@@ -1993,7 +1993,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.44';
+var VERSAO_SITE = '1.45';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -9663,21 +9663,34 @@ function evoBotoes(s) {
 /* v1.44 (desenvolvimento autônomo, motor 0.42.0): ao aprovar, ou ao desenvolver uma ideia guardada, o master escolhe QUANDO a Equipe começa.
    Padrão "Deixar na fila" (nada começa sem a escolha dele); a publicação continua com o ok do master. */
 var EVO_QUANDO = [
-  { id: 'agora', rot: 'Agora', sub: 'A Equipe começa em poucos minutos' },
+  { id: 'agora', rot: 'Agora', sub: 'em até 1 hora' },
   { id: 'agendar', rot: 'Agendar horário', sub: 'Escolha o dia e a hora' },
-  { id: 'fila', rot: 'Deixar na fila', sub: 'Lembro você no sininho até escolher' }
+  { id: 'rotina', rot: 'Na rotina', sub: '' }
 ];
+/* v1.45: "Na rotina" = a construção das 23h (hoje; depois das 23h, amanhã). Vai ao motor como horário agendado. */
+function evoRotinaQuando() {
+  var p = {}, f;
+  try {
+    f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    f.forEach(function (x) { p[x.type] = x.value; });
+  } catch (e) { return null; }
+  var d = new Date(p.year + '-' + p.month + '-' + p.day + 'T23:00:00-03:00'), amanha = parseInt(p.hour, 10) >= 23;
+  if (isNaN(d.getTime())) return null;
+  if (amanha) d = new Date(d.getTime() + 86400000);
+  return { iso: d.toISOString(), amanha: amanha };
+}
 var EVO_MSG_DESENV = 'Boa notícia! A ideia que guardamos com carinho vai ser desenvolvida agora. Avisamos você assim que estiver no app.';
 function evoQuandoHtml() {
-  var q = E.quando || 'fila', min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  var q = E.quando || 'rotina', min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   return '<div class="evo-quando" role="radiogroup" aria-label="Quando desenvolver?"><b class="rot-campo">Quando desenvolver?</b>' +
     EVO_QUANDO.map(function (o) {
-      return '<button type="button" class="evo-q' + (q === o.id ? ' on' : '') + '" data-evoq="' + o.id + '" role="radio" aria-checked="' + (q === o.id) + '"><span>' + esc(o.rot) + '<small>' + esc(o.sub) + '</small></span></button>' +
+      return '<button type="button" class="evo-q' + (q === o.id ? ' on' : '') + '" data-evoq="' + o.id + '" role="radio" aria-checked="' + (q === o.id) + '"><span>' + esc(o.rot) + '<small>' + esc(o.id === 'rotina' ? (function () { var r = evoRotinaQuando(); return r && r.amanha ? 'amanhã às 23h' : 'hoje às 23h'; })() : o.sub) + '</small></span></button>' +
         (o.id === 'agendar' && q === 'agendar' ? '<input class="campo" type="datetime-local" id="evoQuandoEm" aria-label="Dia e hora" min="' + min + '" value="' + esc(E.quandoEm || '') + '">' : '');
     }).join('') + '</div>';
 }
 function evoQuandoDados() {
-  var q = E.quando || 'fila';
+  var q = E.quando || 'rotina';
+  if (q === 'rotina') { var r = evoRotinaQuando(); return r ? { quando: 'agendar', desenvolverEm: r.iso } : null; }
   if (q !== 'agendar') return { quando: q, desenvolverEm: '' };
   var v = E.quandoEm || ($('evoQuandoEm') ? $('evoQuandoEm').value : ''), d = v ? new Date(v) : null;
   if (!d || isNaN(d.getTime()) || d.getTime() < Date.now() - 60000) return null;
@@ -9703,7 +9716,7 @@ function evoDesenvBloco(s) {
   if (s.pendencia) h += '<div class="evo-bloco evo-bl-pend"><b>A Equipe precisa de você</b><p>' + esc(s.pendencia) + '</p><p class="cartao-meta" style="margin:.25em 0 0">Abra o chat do Maestro para continuar.</p></div>';
   if (s.etapa === 'Pronta para publicar') linha = 'Pronta' + (s.prontaEm ? ' em ' + evoDataHora(s.prontaEm) : '') + '. Confira a prévia e dê o seu ok para publicar.';
   else if (s.etapa === 'Em desenvolvimento' || s.etapa === 'Em revisão') {
-    linha = q === 'AGORA' ? 'A Equipe começa agora' + (s.desenvolverEm ? ' (pedido de ' + evoDataHora(s.desenvolverEm) + ')' : '') + '.'
+    linha = q === 'AGORA' ? 'A Equipe começa em até 1 hora' + (s.desenvolverEm ? ' (pedido de ' + evoDataHora(s.desenvolverEm) + ')' : '') + '.'
       : q === 'AGENDADA' ? 'Começa em ' + evoDataHora(s.desenvolverEm) + '.' : q === 'FILA' ? 'Na fila: escolha quando a Equipe deve começar.' : '';
   }
   if (linha) h += '<div class="evo-bloco"><b>Desenvolvimento</b><p>' + esc(linha) + '</p></div>';
@@ -9903,7 +9916,7 @@ function cliqueEvolucao(ev) {
   var a = b.getAttribute('data-evo'); if (!a) return;
   if (a === 'cancelar') { E.modo = null; E.txtDigitado = null; desenharEvolucao(); return; }
   if (a === 'copiarPedido') { var spc = evoItem(E.aberto); if (spc) evoCopiarPedido(spc); return; }
-  if (a !== 'confirmar') { E.modo = a; E.txtDigitado = null; E.quando = 'fila'; E.quandoEm = ''; desenharEvolucao(); return; }
+  if (a !== 'confirmar') { E.modo = a; E.txtDigitado = null; E.quando = 'rotina'; E.quandoEm = ''; desenharEvolucao(); return; }
   var s = evoItem(E.aberto); if (!s || E.ocupado) return;
   var txt = $('evoTxt') ? $('evoTxt').value.trim() : '';
   var m = E.modo, chamada, qd = null;
