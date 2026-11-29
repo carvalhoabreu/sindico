@@ -1002,6 +1002,11 @@ a.bt{text-decoration:none}
 .evo-acoes .bt.link{background:none;color:var(--azul);padding:0;min-height:2.75em;text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
 .evo-comp{display:flex;flex-direction:column;gap:.5em}
 .evo-comp .evo-acoes{justify-content:flex-end;gap:1em}
+.evo-quando{display:flex;flex-direction:column;gap:.5em}
+.evo-q{display:flex;align-items:center;width:100%;min-height:max(var(--toque),48px);padding:.5em .9em;background:transparent;border:1.5px solid var(--linha);border-radius:.75em;color:var(--azul);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.evo-q small{display:block;font-weight:400;font-size:.8em;color:var(--suave)}
+.evo-q.on{border-color:var(--ouro);background:var(--creme)}
+.evo-bl-pend{border:1.5px solid var(--ouro);background:var(--ouro-fundo)}
 .sug-perg{display:flex;flex-direction:column;gap:.5em;margin-top:.35em}
 @media (max-width:767px){.evo{padding:.875em .875em 1.5em}.evo-acoes>.bt{flex:1 1 auto}}
 /* ================= v1.34 (esteira E2): Evolução por etapa e Minhas sugestões — tokens do bloco v1.30 ================= */
@@ -1988,7 +1993,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.43';
+var VERSAO_SITE = '1.44';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -9578,7 +9583,8 @@ var EVO_GRUPOS = [ // reserva, se o motor não mandar os grupos
   { id: 'construcao', nome: 'Construção', etapas: ['Em desenvolvimento', 'Em revisão', 'Pronta para publicar'] },
   { id: 'outras', nome: 'Outras', etapas: ['Planejada', 'Implementada', 'Recusada', 'Já existe'] }
 ];
-var EVO_ROT_ETAPA = { 'Implementada': 'No ar' }; // nome curto na aba (a etapa continua "Implementada")
+var EVO_ROT_ETAPA = { 'Implementada': 'No ar', 'Planejada': 'Guardada' }; // nome na tela (a etapa continua "Implementada" / "Planejada")
+function evoRot(et) { return EVO_ROT_ETAPA[et] || et; }
 var EVO_MOVER = ['Nova', 'Triagem', 'Em análise', 'Para decidir', 'Em desenvolvimento', 'Em revisão', 'Pronta para publicar', 'Planejada'];
 var EVO_RESP = [{ id: 'Maestro', rot: 'Maestro' }, { id: 'Engenheiro', rot: 'Engenheiro' }, { id: 'Designer', rot: 'Designer' }, { id: 'Master', rot: 'Você' }, { id: 'Autor', rot: 'Autor' }];
 var EVO_PRIO = ['Alta', 'Média', 'Baixa'];
@@ -9591,7 +9597,7 @@ function evoMontar() {
   if (!(S.portal && S.portal.usuario && S.portal.usuario.master)) return;
   var antes = E; // troca de faixa (girar o celular) reabre o módulo: mantém a aba, o filtro e o card aberto
   E = { dados: null, todos: [], grupo: antes ? antes.grupo : 'decidir', etapa: antes ? antes.etapa : 'Para decidir', resp: antes ? antes.resp : '',
-    aberto: antes ? antes.aberto : null, modo: null, ocupado: false };
+    aberto: antes ? antes.aberto : null, modo: null, ocupado: false, auto: antes ? 1 : 0 };
   moduloTela('Evolução do app', 'Carregando…', '<div class="evo" id="evo"><p class="vazio">Carregando…</p></div>', function (raiz) {
     raiz.addEventListener('click', cliqueEvolucao);
     raiz.addEventListener('change', mudancaEvolucao);
@@ -9607,6 +9613,7 @@ function carregarEvolucao() {
     var vistos = {}; E.todos = [];
     Object.keys(r.abas || {}).forEach(function (k) { r.abas[k].forEach(function (s) { if (!vistos[s.id]) { vistos[s.id] = 1; E.todos.push(s); } }); });
     E.todos.forEach(function (s) { if (!s.etapa) s.etapa = evoEtapaDoStatus(s.status); });
+    if (!E.auto) { E.auto = 1; if (!evoN('Para decidir') && evoN('Pronta para publicar')) { E.grupo = 'construcao'; E.etapa = 'Pronta para publicar'; } } // v1.44: abre onde há algo esperando o seu ok
     if (S.portal && S.portal.evolucao) { S.portal.evolucao.decidir = evoN('Para decidir'); desenharLateralGestao(); }
     desenharEvolucao();
   });
@@ -9636,7 +9643,7 @@ function evoRec(s) {
   if (s.agentePendente) return '<span class="evo-selo agente">Com o agente · volta às 7h40</span>';
   if (!s.analisadaEm) return '';
   var r = norm(s.recomendacao), cls = r.indexOf('APROV') === 0 ? 'azul' : r.indexOf('PLANEJ') === 0 ? 'ouro' : 'cinza';
-  return '<span class="evo-selo ' + cls + '">' + esc(s.recomendacao ? 'Recomendo ' + s.recomendacao.toLowerCase() : 'Parecer pronto') + '</span>' +
+  return '<span class="evo-selo ' + cls + '">' + esc(s.recomendacao ? 'Recomendo ' + (norm(s.recomendacao) === 'PLANEJAR' ? 'guardar para depois' : s.recomendacao.toLowerCase()) : 'Parecer pronto') + '</span>' +
     (s.esforco ? '<span class="cartao-meta">Esforço ' + esc(s.esforco) + '</span>' : '');
 }
 function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim(); }
@@ -9644,19 +9651,74 @@ var EVO_DECIDE = ['Nova', 'Triagem', 'Em análise', 'Aguardando autor', 'Para de
 function evoBotoes(s) {
   var b = function (acao, rot, cls) { return '<button class="bt' + (cls ? ' ' + cls : '') + '" data-evo="' + acao + '">' + rot + '</button>'; };
   var et = s.etapa;
-  if (EVO_DECIDE.indexOf(et) >= 0) return b('aprovar', 'Aprovar') + b('planejar', 'Planejar', 'claro') + b('recusar', 'Recusar', 'claro') +
+  if (EVO_DECIDE.indexOf(et) >= 0) return b('aprovar', 'Aprovar') + b('planejar', 'Guardar para depois', 'claro') + b('recusar', 'Recusar', 'claro') +
     '<div class="evo-mais">' + b('jaexiste', 'Já existe', 'link') + (s.doMaster || et === 'Aguardando autor' ? '' : b('perguntar', 'Perguntar ao autor', 'link')) +
     b('conversar', 'Conversar com o agente', 'link') + '</div>';
-  if (et === 'Planejada') return b('aprovar', 'Começar agora') + b('implementar', 'Preparar implementação', 'claro') + b('recusar', 'Recusar', 'claro');
-  if (et === 'Em desenvolvimento' || et === 'Em revisão' || et === 'Pronta para publicar') return b('implementar', 'Preparar implementação', 'claro') + b('noAr', 'Marcar como no ar');
+  if (et === 'Planejada') return b('desenvolver', 'Desenvolver') + b('implementar', 'Preparar implementação', 'claro') + b('recusar', 'Recusar', 'claro');
+  if (et === 'Em desenvolvimento' || et === 'Em revisão' || et === 'Pronta para publicar') return (et === 'Pronta para publicar' ? b('publicar', 'Publicar') : '') +
+    (et === 'Em desenvolvimento' && norm(s.quando) === 'FILA' ? b('quandoMudar', 'Escolher quando') : '') + b('implementar', 'Preparar implementação', 'claro') +
+    b('noAr', 'Marcar como no ar', et === 'Pronta para publicar' ? 'claro' : '');
   return '';
+}
+/* v1.44 (desenvolvimento autônomo, motor 0.42.0): ao aprovar, ou ao desenvolver uma ideia guardada, o master escolhe QUANDO a Equipe começa.
+   Padrão "Deixar na fila" (nada começa sem a escolha dele); a publicação continua com o ok do master. */
+var EVO_QUANDO = [
+  { id: 'agora', rot: 'Agora', sub: 'A Equipe começa em poucos minutos' },
+  { id: 'agendar', rot: 'Agendar horário', sub: 'Escolha o dia e a hora' },
+  { id: 'fila', rot: 'Deixar na fila', sub: 'Lembro você no sininho até escolher' }
+];
+var EVO_MSG_DESENV = 'Boa notícia! A ideia que guardamos com carinho vai ser desenvolvida agora. Avisamos você assim que estiver no app.';
+function evoQuandoHtml() {
+  var q = E.quando || 'fila', min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  return '<div class="evo-quando" role="radiogroup" aria-label="Quando desenvolver?"><b class="rot-campo">Quando desenvolver?</b>' +
+    EVO_QUANDO.map(function (o) {
+      return '<button type="button" class="evo-q' + (q === o.id ? ' on' : '') + '" data-evoq="' + o.id + '" role="radio" aria-checked="' + (q === o.id) + '"><span>' + esc(o.rot) + '<small>' + esc(o.sub) + '</small></span></button>' +
+        (o.id === 'agendar' && q === 'agendar' ? '<input class="campo" type="datetime-local" id="evoQuandoEm" aria-label="Dia e hora" min="' + min + '" value="' + esc(E.quandoEm || '') + '">' : '');
+    }).join('') + '</div>';
+}
+function evoQuandoDados() {
+  var q = E.quando || 'fila';
+  if (q !== 'agendar') return { quando: q, desenvolverEm: '' };
+  var v = E.quandoEm || ($('evoQuandoEm') ? $('evoQuandoEm').value : ''), d = v ? new Date(v) : null;
+  if (!d || isNaN(d.getTime()) || d.getTime() < Date.now() - 60000) return null;
+  return { quando: q, desenvolverEm: d.toISOString() };
+}
+function evoDataHora(iso) {
+  var d = iso ? new Date(iso) : null;
+  if (!d || isNaN(d.getTime())) return '';
+  try { return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).replace(', ', ' às '); } catch (e) { return ''; }
+}
+function evoPedidoPublicar(s) { return 'Maestro, pode publicar a ' + s.id + ' (' + String(s.texto || '').replace(/\s+/g, ' ').slice(0, 70) + ')'; }
+function evoPublicarHtml(s) {
+  return '<div class="evo-comp"><label class="rot-campo">Para publicar, abra o chat do Maestro e envie este pedido. A Equipe publica, faz o backup e confere no ar.</label>' +
+    '<div class="evo-bloco"><p>' + esc(evoPedidoPublicar(s)) + '</p></div>' +
+    '<div class="evo-acoes"><button class="bt-link" data-evo="cancelar">Voltar</button><button class="bt" data-evo="copiarPedido">Copiar pedido</button></div></div>';
+}
+function evoCopiarPedido(s) {
+  var t = evoPedidoPublicar(s), ok = function () { avisar('Pedido copiado. Cole no chat do Maestro.'); }, falha = function () { avisar('Não deu para copiar. Selecione o texto e copie.', true); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, falha); else falha(); } catch (e) { falha(); }
+}
+function evoDesenvBloco(s) {
+  var h = '', q = norm(s.quando), linha = '';
+  if (s.pendencia) h += '<div class="evo-bloco evo-bl-pend"><b>A Equipe precisa de você</b><p>' + esc(s.pendencia) + '</p><p class="cartao-meta" style="margin:.25em 0 0">Abra o chat do Maestro para continuar.</p></div>';
+  if (s.etapa === 'Pronta para publicar') linha = 'Pronta' + (s.prontaEm ? ' em ' + evoDataHora(s.prontaEm) : '') + '. Confira a prévia e dê o seu ok para publicar.';
+  else if (s.etapa === 'Em desenvolvimento' || s.etapa === 'Em revisão') {
+    linha = q === 'AGORA' ? 'A Equipe começa agora' + (s.desenvolverEm ? ' (pedido de ' + evoDataHora(s.desenvolverEm) + ')' : '') + '.'
+      : q === 'AGENDADA' ? 'Começa em ' + evoDataHora(s.desenvolverEm) + '.' : q === 'FILA' ? 'Na fila: escolha quando a Equipe deve começar.' : '';
+  }
+  if (linha) h += '<div class="evo-bloco"><b>Desenvolvimento</b><p>' + esc(linha) + '</p></div>';
+  if (s.rascunho && /^https:\/\/(drive|docs)\.google\.com\//.test(s.rascunho)) h += '<div class="evo-acoes"><a class="bt claro" href="' + esc(s.rascunho) + '" target="_blank" rel="noopener">Ver rascunho</a></div>';
+  return h;
 }
 function evoCompositor(s) {
   var m = E.modo;
   if (!m) return '';
+  if (m === 'publicar') return evoPublicarHtml(s);
   var cfg = {
     aprovar: { rot: s.doMaster ? 'Aprovar' : 'Aprovar e enviar', txt: s.msgAprovar, ajuda: 'Agradecimento que vai para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail)' },
-    planejar: { rot: s.doMaster ? 'Planejar' : 'Planejar e enviar', txt: s.msgAprovar, ajuda: 'Agradecimento que vai para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail)' },
+    planejar: { rot: s.doMaster ? 'Guardar para depois' : 'Guardar e enviar', txt: s.msgAprovar, ajuda: 'Mensagem que vai para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail): a ideia é boa, mas fica guardada para uma próxima etapa' },
+    desenvolver: { rot: s.doMaster ? 'Desenvolver' : 'Desenvolver e avisar', txt: EVO_MSG_DESENV, ajuda: 'Aviso que vai para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail)' },
+    quandoMudar: { rot: 'Salvar', txt: null, ajuda: 'Escolha quando a Equipe deve começar a desenvolver.' },
     recusar: { rot: s.doMaster ? 'Recusar' : 'Recusar e enviar', txt: s.msgRecusar, ajuda: 'Mensagem gentil para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail)' },
     jaexiste: { rot: s.doMaster ? 'Marcar como já existe' : 'Marcar e enviar', txt: EVO_MSG_JAEXISTE, ajuda: 'Mensagem para ' + primeiro(s.autorNome) + ' (sininho, notificação e e-mail), igual à da recusa' },
     perguntar: { rot: 'Enviar pergunta', txt: '', ajuda: 'Pergunta para ' + primeiro(s.autorNome) + ' (sininho e notificação)' },
@@ -9664,9 +9726,10 @@ function evoCompositor(s) {
     implementar: { rot: 'Pedir ao agente', txt: '', ajuda: 'Observação opcional. O agente devolve o plano em "Como fazer"; a publicação continua com o seu ok numa conversa.' },
     noAr: { rot: s.doMaster ? 'Marcar como no ar' : 'Marcar e avisar', txt: null, ajuda: s.doMaster ? 'A sugestão vai para "No ar".' : primeiro(s.autorNome) + ' recebe pelo app um agradecimento dizendo que a ideia dele ajudou a melhorar o app.' }
   }[m];
-  var semTexto = cfg.txt === null || ((m === 'aprovar' || m === 'planejar' || m === 'recusar' || m === 'jaexiste') && s.doMaster);
-  return '<div class="evo-comp"><label class="rot-campo" for="evoTxt">' + esc(s.doMaster && !semTexto ? cfg.ajuda : (s.doMaster ? 'Sugestão sua: nada é enviado.' : cfg.ajuda)) + '</label>' +
-    (semTexto ? '' : '<textarea class="campo" id="evoTxt" rows="4" maxlength="1500">' + esc(cfg.txt || '') + '</textarea>') +
+  var semTexto = cfg.txt === null || ((m === 'aprovar' || m === 'planejar' || m === 'recusar' || m === 'jaexiste' || m === 'desenvolver') && s.doMaster);
+  return '<div class="evo-comp"><label class="rot-campo" for="evoTxt">' + esc(m === 'quandoMudar' ? cfg.ajuda : (s.doMaster && !semTexto ? cfg.ajuda : (s.doMaster ? 'Sugestão sua: nada é enviado.' : cfg.ajuda))) + '</label>' +
+    (semTexto ? '' : '<textarea class="campo" id="evoTxt" rows="4" maxlength="1500">' + esc(E.txtDigitado != null ? E.txtDigitado : (cfg.txt || '')) + '</textarea>') +
+    ((m === 'aprovar' || m === 'desenvolver' || m === 'quandoMudar') ? evoQuandoHtml() : '') +
     '<div class="evo-acoes"><button class="bt-link" data-evo="cancelar">Cancelar</button><button class="bt" data-evo="confirmar"' + (E.ocupado ? ' disabled' : '') + '>' + (E.ocupado ? 'Salvando…' : esc(cfg.rot)) + '</button></div></div>';
 }
 function primeiro(n) { return String(n || '').split(' ')[0] || 'a pessoa'; }
@@ -9729,7 +9792,7 @@ function evoMoverCampo(s) {
   var ops = EVO_MOVER.filter(function (x) { return x !== s.etapa; });
   return '<div class="evo-mover"><label class="rot-campo" for="evoMover">Mover para outra etapa</label>' +
     '<select class="campo" id="evoMover" data-evomover="' + esc(s.id) + '"><option value="">Escolher etapa…</option>' +
-    ops.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') + '</select></div>';
+    ops.map(function (x) { return '<option value="' + esc(x) + '">' + esc(evoRot(x)) + '</option>'; }).join('') + '</select></div>';
 }
 function evoCard(s, comEtapa) {
   var aberto = E.aberto === s.id;
@@ -9737,13 +9800,13 @@ function evoCard(s, comEtapa) {
     '<button class="evo-topo" data-evoabrir="' + esc(s.id) + '" aria-expanded="' + aberto + '">' +
     '<span class="evo-tipo">' + esc(s.tipo) + ' · ' + esc(s.doMaster ? 'Você' : s.autorNome) + (s.autorEmpresa && !s.doMaster ? ' · ' + esc(gesNomeEmp(s.autorEmpresa)) : '') + ' · ' + esc(quando(s.em)) + '</span>' +
     '<span class="evo-txt">' + esc(s.texto) + '</span>' +
-    '<span class="evo-linha">' + (comEtapa ? '<span class="evo-selo etapa">' + esc(s.etapa) + '</span>' : '') +
+    '<span class="evo-linha">' + (comEtapa ? '<span class="evo-selo etapa">' + esc(evoRot(s.etapa)) + '</span>' : '') +
     (s.prioridade ? '<span class="evo-selo prio p-' + norm(s.prioridade).toLowerCase() + '">Prioridade ' + esc(s.prioridade.toLowerCase()) + '</span>' : '') +
     evoRespSelo(s) + (s.etapa === 'Para decidir' || s.agentePendente ? evoRec(s) : '') +
     (s.versao && s.etapa === 'Implementada' ? '<span class="cartao-meta">' + esc(s.versao) + '</span>' : '') + '</span></button>';
   if (aberto) {
     var fim = s.etapa === 'Implementada' || s.etapa === 'Recusada' || s.etapa === 'Já existe';
-    h += '<div class="evo-det">' + evoTempo(s) +
+    h += '<div class="evo-det">' + evoTempo(s) + evoDesenvBloco(s) +
       evoBloco('Parecer', s.parecer) + evoBloco('Parecer do Engenheiro', s.parecerEngenheiro) + evoBloco('Parecer do Designer', s.parecerDesigner) +
       evoBloco('Como fazer', s.comoFazer) +
       evoBloco('Sua pergunta', s.pergunta) + evoBloco('Resposta de ' + primeiro(s.autorNome), s.respostaAutor) +
@@ -9802,6 +9865,7 @@ function desenharEvolucao() {
 function evoItem(id) { return E.todos.filter(function (s) { return s.id === id; })[0] || null; }
 function mudancaEvolucao(ev) {
   var el = ev.target; if (!E || !el) return;
+  if (el.id === 'evoQuandoEm') { E.quandoEm = el.value; return; }
   if (el.hasAttribute('data-evoresp')) { E.resp = el.value; E.aberto = null; E.modo = null; desenharEvolucao(); return; }
   if (el.hasAttribute('data-evomover') && el.value) {
     var s = evoItem(el.getAttribute('data-evomover')), etapa = el.value;
@@ -9819,6 +9883,7 @@ function mudancaEvolucao(ev) {
 }
 function cliqueEvolucao(ev) {
   var b = ev.target.closest('button'); if (!b || !E) return;
+  if (b.hasAttribute('data-evoq')) { if ($('evoTxt')) E.txtDigitado = $('evoTxt').value; E.quando = b.getAttribute('data-evoq'); desenharEvolucao(); var inp = $('evoQuandoEm'); if (inp) inp.focus(); return; }
   if (b.hasAttribute('data-evogrupo')) { E.grupo = b.getAttribute('data-evogrupo'); E.aberto = null; E.modo = null; desenharEvolucao(); return; }
   if (b.hasAttribute('data-evoetapa')) { E.etapa = b.getAttribute('data-evoetapa'); E.grupo = evoGrupoDe(E.etapa); E.aberto = null; E.modo = null; desenharEvolucao(); return; }
   if (b.hasAttribute('data-evoabrir')) { var id = b.getAttribute('data-evoabrir'); E.aberto = E.aberto === id ? null : id; E.modo = null; desenharEvolucao(); return; }
@@ -9836,12 +9901,15 @@ function cliqueEvolucao(ev) {
     return;
   }
   var a = b.getAttribute('data-evo'); if (!a) return;
-  if (a === 'cancelar') { E.modo = null; desenharEvolucao(); return; }
-  if (a !== 'confirmar') { E.modo = a; desenharEvolucao(); return; }
+  if (a === 'cancelar') { E.modo = null; E.txtDigitado = null; desenharEvolucao(); return; }
+  if (a === 'copiarPedido') { var spc = evoItem(E.aberto); if (spc) evoCopiarPedido(spc); return; }
+  if (a !== 'confirmar') { E.modo = a; E.txtDigitado = null; E.quando = 'fila'; E.quandoEm = ''; desenharEvolucao(); return; }
   var s = evoItem(E.aberto); if (!s || E.ocupado) return;
   var txt = $('evoTxt') ? $('evoTxt').value.trim() : '';
-  var m = E.modo, chamada;
-  if (m === 'aprovar' || m === 'planejar' || m === 'recusar' || m === 'jaexiste') chamada = api('evolucao.decidir', { id: s.id, decisao: m, mensagem: txt, categoria: (m === 'aprovar' || m === 'planejar') ? (s._catSel || '') : '' });
+  var m = E.modo, chamada, qd = null;
+  if (m === 'aprovar' || m === 'desenvolver' || m === 'quandoMudar') { qd = evoQuandoDados(); if (!qd) { avisar('Escolha o dia e a hora (que ainda não passou).', true); return; } }
+  if (m === 'aprovar' || m === 'planejar' || m === 'recusar' || m === 'jaexiste') chamada = api('evolucao.decidir', { id: s.id, decisao: m, mensagem: txt, categoria: (m === 'aprovar' || m === 'planejar') ? (s._catSel || '') : '', quando: qd ? qd.quando : undefined, desenvolverEm: qd ? qd.desenvolverEm : undefined });
+  else if (m === 'desenvolver' || m === 'quandoMudar') chamada = api('evolucao.quando', { id: s.id, quando: qd.quando, desenvolverEm: qd.desenvolverEm, mensagem: txt });
   else if (m === 'perguntar') { if (!txt) { avisar('Escreva a pergunta.', true); return; } chamada = api('evolucao.perguntar', { id: s.id, pergunta: txt }); }
   else if (m === 'conversar') { if (!txt) { avisar('Escreva o que o agente deve considerar.', true); return; } chamada = api('evolucao.pedirAgente', { id: s.id, tipo: 'conversar', texto: txt }); }
   else if (m === 'implementar') chamada = api('evolucao.pedirAgente', { id: s.id, tipo: 'implementar', texto: txt });
@@ -9851,11 +9919,11 @@ function cliqueEvolucao(ev) {
     E.ocupado = false;
     if (!r.ok) { avisar(r.mensagem, true); return; }
     if (r.ignorado) return;
-    var msg = { aprovar: 'Sugestão aprovada', planejar: 'Sugestão planejada', recusar: 'Sugestão recusada', jaexiste: 'Marcada como já existe', perguntar: 'Pergunta enviada',
+    var msg = { aprovar: 'Sugestão aprovada', planejar: 'Ideia guardada para depois', desenvolver: 'Indo para desenvolvimento', quandoMudar: 'Horário salvo', recusar: 'Sugestão recusada', jaexiste: 'Marcada como já existe', perguntar: 'Pergunta enviada',
       conversar: 'Pedido enviado ao agente', implementar: 'Pedido enviado ao agente', noAr: 'Marcada como no ar' }[m];
     if (r.avisado) msg += ' · ' + primeiro(s.autorNome) + ' foi avisado';
     avisar(msg);
-    E.modo = null; E.aberto = null;
+    E.modo = null; E.aberto = null; E.txtDigitado = null;
     carregarEvolucao();
   }, function () { E.ocupado = false; });
 }
