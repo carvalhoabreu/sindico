@@ -535,6 +535,11 @@ body.janela-aberta .sugerir-flut{display:none}
 .marca{background:none;border:none;padding:.25em .6em .25em .25em;border-radius:999px;text-align:left;cursor:default;color:inherit}
 .marca.clicavel{cursor:pointer}
 .marca.clicavel:hover{background:var(--creme)}
+/* v1.48 · logo horizontal no cabecalho (SUG-0017): nomes viram texto so para leitor de tela */
+.marca{min-height:44px}
+.marca img.marca-h{width:auto;height:2.75em;max-width:13em;border:none;border-radius:0;background:none;object-fit:contain}
+.perfil{min-width:44px;min-height:44px;justify-content:center}
+.marca-nomes{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .marca-chev{display:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--creme2);align-items:center;justify-content:center;flex:none}
 .marca.clicavel .marca-chev{display:inline-flex}
 .menu.portal{right:auto;width:25em;max-height:calc(100vh - 6em);overflow-y:auto}
@@ -941,6 +946,7 @@ a.bt{text-decoration:none}
 @media (max-width:767px){
   .topo{padding:calc(.75em + var(--topo-seg)) 1em .75em;gap:.6em}
   .marca-nomes{flex-direction:column;align-items:flex-start;gap:.1em}
+  .marca img.marca-h{height:2.5em;max-width:11em}
   .marca-sub{font-size:.6875em;letter-spacing:.14em}
   .coluna-icones{display:none}
   .cab{display:none}
@@ -1891,7 +1897,7 @@ a.bt{text-decoration:none}
 <div id="app" hidden>
   <header class="topo">
     <button class="marca" id="btMarca" aria-label="Menu do portal">
-      <img src="logo.png" alt="" width="40" height="40">
+      <img class="marca-h" src="logo-horizontal.png" alt="Carvalho &amp; Abreu · Sindicatura Profissional" width="160" height="45">
       <div class="marca-nomes">
         <span class="marca-nome" id="nomeApp">Síndico</span>
         <span class="marca-sub">Carvalho &amp; Abreu</span>
@@ -2009,7 +2015,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.47';
+var VERSAO_SITE = '1.48';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
