@@ -1610,6 +1610,17 @@ a.bt{text-decoration:none}
 .pc-opc{display:flex;align-items:center;min-height:3.625em;padding:0 1.1em;border-radius:var(--raio);border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:1.0625em;text-align:left;transition:border-color var(--mov) ease}
 .pc-opc:hover{border-color:var(--ouro)}
 .pc-opc.ocupado{border-color:var(--ouro);background:var(--ouro-fundo)}
+/* v1.49 (Fase 4): "Marque o que tem" — caixas de marcar; 2 colunas no celular, 3 a partir de 640 px — tokens do bloco v1.30 */
+.pc-mks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--esp-2);margin:var(--esp-2) 0 var(--esp-3)}
+.pc-mk{display:flex;align-items:center;gap:.6em;min-height:3.25em;padding:.4em .75em;border-radius:var(--raio);border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:1em;line-height:1.2;text-align:left;overflow-wrap:break-word;hyphens:auto;transition:border-color var(--mov) ease}
+.pc-mk::before{content:"";flex:none;width:1.25em;height:1.25em;border:1.5px solid var(--linha);border-radius:.3em;background:#fff}
+.pc-mk:hover{border-color:var(--ouro)}
+.pc-mk[aria-pressed="true"]{border-color:var(--ouro);background:var(--ouro-fundo);box-shadow:inset 0 0 0 .5px var(--ouro)}
+.pc-mk[aria-pressed="true"]::before{border-color:#7C5E24;background:#7C5E24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (max-width:420px){.pc-mk{font-size:.9375em;gap:.5em;padding:.4em .5em}.pc-mk::before{width:1.125em;height:1.125em}}
+@media (max-width:380px){.pc-mk{font-size:.875em;letter-spacing:-.01em;gap:.4em;padding:.4em .45em;min-height:3.72em}}
+@media (max-width:339px){.pc-mks{grid-template-columns:1fr}}
+@media (min-width:640px){.pc-mks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pc-sug{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);flex-wrap:wrap;margin:0 0 var(--esp-3);padding:var(--esp-3);border-left:3px solid var(--ouro);background:var(--ouro-fundo);border-radius:0 var(--raio) var(--raio) 0}
 .pc-sug span{display:flex;flex-direction:column;font-size:.9375em}
 .pc-sug small{font-size:.8125em;color:var(--suave)}
@@ -2015,7 +2026,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.48';
+var VERSAO_SITE = '1.49';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -10506,11 +10517,61 @@ function pcCompletar(cod) {
   api('perfil.completar', { codigo: cod }).then(function (r) {
     if (!PC || PC.vista !== 'k.' + cod || !$('pc')) return;
     if (!r.ok) { pcCorpo(pcVoltar('c.' + cod, 'Voltar ao condomínio') + '<p class="vazio">' + esc(r.mensagem) + '</p>'); return; }
-    PC.comp = { cod: cod, nome: r.condominio.nome, perguntas: r.perguntas, valores: r.valores || {}, id: null, feitos: {}, pulados: {}, fim: false };
+    PC.comp = { cod: cod, nome: r.condominio.nome, perguntas: pcCompAgrupar(r.perguntas, r.grupos || {}), valores: r.valores || {}, id: null, feitos: {}, pulados: {}, fim: false };
     pcCompPassar(null);
   });
 }
+/* v1.49 (Fase 4): os itens de um "Marque o que tem" viram UMA pergunta (o grupo), no lugar do primeiro item.
+   Sem grupos do motor (antes da 0.45.0 ou do migrarFase4) a lista volta como veio. */
+function pcCompAgrupar(L, gs) {
+  var out = [], por = {};
+  (L || []).forEach(function (p) {
+    var g = p.marcarEm && gs[p.marcarEm];
+    if (!g || !p.sim || !p.nao) { out.push(p); return; }
+    var v = por[p.marcarEm];
+    if (!v) { v = por[p.marcarEm] = { id: 'G:' + p.marcarEm, mae: p.marcarEm, grupo: g.grupo, pergunta: g.pergunta, ajuda: g.ajuda, itens: [], marcados: {}, daEquipe: 0 }; out.push(v); }
+    v.itens.push(p);
+    if (p.sugestao) { v.daEquipe++; if (norm(p.sugestao.valor) === norm(p.sim)) v.marcados[p.id] = 1; } // resposta da equipe aguardando: já vem marcada
+  });
+  return out;
+}
+function pcMarcasItens(p) { return p.itens.filter(pcCompAplica); }
+function pcMarcasRotulo(p) {
+  var L = pcMarcasItens(p), n = L.filter(function (c) { return p.marcados[c.id]; }).length;
+  return n ? 'Confirmar: ' + n + ' tem · ' + (L.length - n) + ' não tem' : 'Confirmar: não tem nenhum';
+}
+function pcHtmlMarcas(p) {
+  var L = pcMarcasItens(p);
+  return (p.daEquipe ? '<p class="pc-nota">A equipe do prédio já respondeu ' + (p.daEquipe === 1 ? '1 item' : p.daEquipe + ' itens') + ': o que ela marcou como “Sim” já vem marcado. Confira antes de confirmar.</p>' : '') +
+    '<div class="pc-mks" role="group" aria-label="' + esc(p.pergunta) + '">' + L.map(function (c) {
+      return '<button class="pc-mk" data-pcmarca="' + esc(c.id) + '" aria-pressed="' + (p.marcados[c.id] ? 'true' : 'false') + '"><span>' + esc(c.rotulo || c.pergunta) + '</span></button>';
+    }).join('') + '</div><div class="pc-acoes"><button class="bt" data-pcacao="grupoSalvar"><span id="pcMkRot">' + esc(pcMarcasRotulo(p)) + '</span></button></div>';
+}
+function pcCompAtual() { var C = PC.comp; return C ? C.perguntas.filter(function (x) { return x.id === C.id; })[0] : null; }
+function pcMarcar(b) {
+  var p = pcCompAtual(); if (!p || !p.itens) return;
+  var id = b.getAttribute('data-pcmarca');
+  if (p.marcados[id]) delete p.marcados[id]; else p.marcados[id] = 1;
+  b.setAttribute('aria-pressed', p.marcados[id] ? 'true' : 'false');
+  var r = $('pcMkRot'); if (r) r.textContent = pcMarcasRotulo(p);
+}
+function pcGrupoSalvar() {
+  var C = PC.comp, p = pcCompAtual();
+  if (!p || !p.itens) return;
+  var L = pcMarcasItens(p);
+  if (!L.length) { pcCompPassar(p.id); return; }
+  var marc = {}; L.forEach(function (c) { if (p.marcados[c.id]) marc[c.id] = 1; });
+  api('perfil.salvarGrupo', { codigo: C.cod, id: p.mae, itens: L.map(function (c) { return { id: c.id, valor: marc[c.id] ? c.sim : c.nao }; }) }).then(function (r) {
+    if (r.ignorado || !PC || PC.comp !== C) return;
+    if (!r.ok) { pcErro(r); return; }
+    C.feitos[p.id] = L.length; delete C.pulados[p.id];
+    L.forEach(function (c) { C.valores[c.campo] = marc[c.id] ? c.sim : c.nao; });
+    PC.cond = null; S.pcPedindo = false; pcAtualizarN();
+    setTimeout(function () { if (PC && PC.comp === C) pcCompPassar(p.id); }, 250);
+  });
+}
 function pcCompAplica(p) {
+  if (p.itens) return p.itens.some(pcCompAplica); // v1.49: o grupo aparece se algum item se aplica
   var c = p.mostrarSe; if (!c) return true;
   var C = PC.comp, v = C.valores[c.campo];
   if (v === undefined || v === null || String(v).trim() === '') return true;
@@ -10551,7 +10612,8 @@ function pcDesComp() {
     '<div class="pc-rot" style="margin-top:1em">' + esc(p.grupo || '') + '</div><h2 class="pc-q-perg" tabindex="-1">' + esc(p.pergunta) + '</h2>' + (p.ajuda ? '<p class="pc-nota">' + esc(p.ajuda) + '</p>' : '');
   if (p.sugestao) h += '<div class="pc-sug"><span>Resposta da equipe aguardando você: <b>' + esc(p.sugestao.valor) + '</b><small>' + esc(p.sugestao.nome) + ' (' + esc(p.sugestao.posto) + ') · ' + pcData(p.sugestao.data, true) + '</small></span>' +
     '<button class="bt ouro" data-pcsalvar="' + esc(p.sugestao.valor) + '"><span>Usar esta</span></button></div>';
-  if (p.tipo === 'Lista') h += '<div class="pc-opcs">' + p.opcoes.map(function (o) { return '<button class="pc-opc" data-pcsalvar="' + esc(o.rotulo) + '"><span>' + esc(o.rotulo) + '</span></button>'; }).join('') + '</div>';
+  if (p.itens) h += pcHtmlMarcas(p); // v1.49
+  else if (p.tipo === 'Lista') h += '<div class="pc-opcs">' + p.opcoes.map(function (o) { return '<button class="pc-opc" data-pcsalvar="' + esc(o.rotulo) + '"><span>' + esc(o.rotulo) + '</span></button>'; }).join('') + '</div>';
   else {
     var campo = p.tipo === 'Texto longo' ? '<textarea class="campo" id="pcResp" rows="4" maxlength="2000"></textarea>'
       : '<input class="campo" id="pcResp"' + (p.tipo === 'Número' ? ' inputmode="decimal"' : p.tipo === 'Data' ? ' type="date" min="1990-01-01" max="2100-12-31"' : ' maxlength="200"') + ' autocomplete="off">';
@@ -10708,7 +10770,7 @@ function pcDesPerguntas(manter) {
     '<button class="bt claro" data-pcacao="recarregar"><span>Recarregar</span></button>' +
     '<button class="bt claro" data-pcacao="config"><span>Configurações do formulário</span></button></div>' +
     '<p class="pc-meta">Configurações: validade do link, WhatsApp e nome do síndico, postos e mensagens de envio.</p></section>';
-  if ((r.problemas || []).length) h += '<section class="pc-card pc-prob"><h2>Com problema na planilha</h2><p class="pc-nota">Estas linhas ficam fora do formulário até serem corrigidas.</p><ul>' +
+  if ((r.problemas || []).length) h += '<section class="pc-card pc-prob"><h2>Com problema na planilha</h2><p class="pc-nota">Estas linhas ficam fora do formulário até serem corrigidas. As que dizem “segue como pergunta avulsa” continuam no formulário, só não entram no grupo.</p><ul>' +
     r.problemas.map(function (x) { return '<li><b>' + esc(x.id || '?') + '</b> ' + esc(x.problema || x.motivo || '') + '</li>'; }).join('') + '</ul></section>';
   var grupos = [];
   r.perguntas.slice().sort(function (a, b) { return (a.ordem || 0) - (b.ordem || 0); }).forEach(function (p) {
@@ -10721,7 +10783,8 @@ function pcDesPerguntas(manter) {
       g.itens.map(function (p) {
         var cond = p.mostrarSe ? ' · só se ' + esc(p.mostrarSe.campo + ' ' + p.mostrarSe.op + ' ' + p.mostrarSe.valor) : '';
         return '<li class="' + (!p.ativa ? 'off' : '') + (p.problema ? ' prob' : '') + '"><span class="pc-ord">' + esc(p.ordem) + '</span><span><b>' + esc(p.pergunta) + '</b><small>' +
-          esc(p.publico) + ' · ' + esc(norm(p.destino) === 'NOTA' ? 'Nota (não vai para a ficha)' : p.destino) + ' · ' + esc(p.tipo || '?') + cond + (p.ativa ? '' : ' · Desligada') + '</small>' +
+          esc(p.publico) + ' · ' + esc(norm(p.destino) === 'NOTA' ? 'Nota (não vai para a ficha)' : (p.tipo === 'Marque o que tem' ? 'Agrupa os itens ligados a ' + p.id : p.destino)) + ' · ' + esc(p.tipo || '?') +
+          (p.marcarEm ? ' · item de ' + esc(p.marcarEm) + (p.rotulo ? ' (“' + esc(p.rotulo) + '”)' : '') : '') + cond + (p.ativa ? '' : ' · Desligada') + '</small>' + // v1.49
           (p.problema ? '<em>' + esc(p.problema) + '</em>' : '') + '</span></li>';
       }).join('') + '</ol></section>';
   }).join('') + '</div>';
@@ -10735,6 +10798,7 @@ function pcClique(e) {
   if (b.hasAttribute('data-pc')) { e.preventDefault(); pcIr(b.getAttribute('data-pc')); return; }
   if (b.hasAttribute('data-pcir')) { var alvo = $(b.getAttribute('data-pcir')); if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (b.hasAttribute('data-pccopiar')) { var l = pcLinkAtivo(b.getAttribute('data-pccopiar')); if (l) copiarTexto(l.url, 'Link copiado'); return; }
+  if (b.hasAttribute('data-pcmarca')) { pcMarcar(b); return; } // v1.49
   if (b.hasAttribute('data-pcsalvar')) { pcCompSalvar(b.getAttribute('data-pcsalvar')); return; }
   var a = b.getAttribute('data-pcacao'), C = PC.comp;
   switch (a) {
@@ -10758,6 +10822,7 @@ function pcClique(e) {
         });
       break;
     case 'compSalvar': var cp = $('pcResp'); if (cp) pcCompSalvar(cp.value); break;
+    case 'grupoSalvar': pcGrupoSalvar(); break; // v1.49
     case 'compPular': if (C) { C.pulados[C.id] = 1; pcCompPassar(C.id); } break;
     case 'compVoltar':
       if (C) { var L = pcCompLista(), i = L.indexOf(C.perguntas.filter(function (x) { return x.id === C.id; })[0]); var ant = L.slice(0, Math.max(0, i)).filter(function (p) { return !C.feitos[p.id]; }).pop(); if (ant) { C.id = ant.id; pcDesComp(); } }

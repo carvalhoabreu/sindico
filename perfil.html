@@ -79,6 +79,15 @@ h1,h2{font-family:Lora,Georgia,serif;font-weight:700;color:var(--azul);margin:0;
 .opc[aria-pressed="true"]{border:2px solid var(--ouro);background:var(--ouro-fundo)}
 .opc[aria-pressed="true"]::after{content:"";width:.5rem;height:.95rem;border:solid var(--ouro-txt);border-width:0 .18rem .18rem 0;transform:rotate(45deg) translate(-.1rem,-.1rem);flex:none}
 .opc .atual{font-size:.75rem;font-weight:600;color:var(--suave);margin-left:auto}
+/* v1.49 (Fase 4): "Marque o que tem" — caixas de marcar em 2 colunas (1 coluna em tela muito estreita) */
+.marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 1rem}
+.mk{display:flex;align-items:center;gap:.625rem;min-height:3.25rem;padding:.4rem .75rem;border:1.5px solid var(--linha-bt);border-radius:var(--raio);background:#fff;color:var(--azul);font-weight:600;font-size:1rem;line-height:1.2;text-align:left;overflow-wrap:break-word;hyphens:auto;transition:border-color var(--mov),background var(--mov)}
+.mk::before{content:"";flex:none;width:1.25rem;height:1.25rem;border:1.5px solid var(--linha-bt);border-radius:.3rem;background:#fff}
+.mk:hover{border-color:var(--ouro)}
+.mk[aria-pressed="true"]{border:2px solid var(--ouro);background:var(--ouro-fundo);padding:calc(.4rem - .5px) calc(.75rem - .5px)}
+.mk[aria-pressed="true"]::before{border-color:var(--ouro-txt);background:var(--ouro-txt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (max-width:420px){.mk{font-size:.9375rem;gap:.5rem;padding:.4rem .5rem}.mk[aria-pressed="true"]{padding:calc(.4rem - .5px) calc(.5rem - .5px)}.mk::before{width:1.125rem;height:1.125rem}}
+@media (max-width:339px){.marcas{grid-template-columns:1fr}}
 .postos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .postos .opc{margin:0;font-size:1rem;min-height:3.25rem;padding:.4rem .875rem}
 .campo{width:100%;min-height:3.25rem;border:1.5px solid var(--linha-bt);border-radius:.75rem;padding:.65rem 1rem;font-size:1.0625rem;background:#fff;color:var(--texto)}
@@ -155,6 +164,7 @@ function chamar(corpo) {
 var TOKEN = '';
 try { TOKEN = String(new URLSearchParams(location.search).get('t') || '').trim().toLowerCase(); } catch (e) { TOKEN = ''; }
 var CHAVE = 'pfl_' + TOKEN.slice(0, 32);
+var GRUPOS = {}; // v1.49 (Fase 4): perguntas-mãe "Marque o que tem" (uma tela para vários itens de sim/não)
 var F = null, E = null, PERG = {}, ENVIO = { emCurso: false, lentoTimer: null, lento: false, limite: false, falhou: false };
 var tela = { fase: 'carregando', id: null, corrigindo: false, outroPosto: '' };
 var travado = false; // evita o toque duplo enquanto a tela troca
@@ -201,7 +211,31 @@ function aplica(p) {
   return true;
 }
 /* Primeiro as perguntas em branco; as já preenchidas vão para a tela final "Está certo?". */
-function emBranco() { return F.perguntas.filter(function (p) { return (p.nota || !p.atual) && aplica(p); }); }
+/* v1.49 (Fase 4): os itens de um "Marque o que tem" entram como UMA tela (o grupo), no lugar do primeiro item. */
+function itensDo(g) { return g.filhos.filter(function (c) { return !c.atual && aplica(c); }); }
+function lugar(x) { return F.perguntas.indexOf(x.filhos ? x.filhos[0] : x); }
+function emBranco() {
+  var L = [], visto = {};
+  F.perguntas.forEach(function (p) {
+    if (!((p.nota || !p.atual) && aplica(p))) return;
+    if (p.g) { if (!visto[p.g.id]) { visto[p.g.id] = 1; L.push(p.g); } return; }
+    L.push(p);
+  });
+  return L;
+}
+function marcasDo(g) {
+  E.marca = E.marca || {};
+  if (!E.marca[g.mae]) { // primeira vez: parte do que esta pessoa já respondeu nos itens
+    var m = {};
+    g.filhos.forEach(function (c) { var r = E.resp[c.id]; if (r && !r.naoSei && r.rot === c.sim) m[c.id] = 1; });
+    E.marca[g.mae] = m;
+  }
+  return E.marca[g.mae];
+}
+function rotuloGrupo(g) {
+  var L = itensDo(g), m = marcasDo(g), n = L.filter(function (c) { return m[c.id]; }).length;
+  return n ? 'Confirmar: ' + n + ' tem · ' + (L.length - n) + ' não tem' : 'Confirmar: não tem nenhum';
+}
 function preenchidas() { return F.perguntas.filter(function (p) { return !p.nota && p.atual && aplica(p); }); }
 
 /* ================= Envio (cada resposta grava na hora; sem sinal fica na fila do aparelho) ================= */
@@ -340,6 +374,7 @@ function posicao(p) {
 function telaPergunta() {
   var p = PERG[tela.id];
   if (!p) return proxima(null);
+  if (p.filhos) return telaGrupo(p); // v1.49
   var corr = tela.corrigindo, ps = posicao(p), r = E.resp[p.id];
   var tot = ps.total + ps.extra, n = corr ? tot : ps.i + 1;
   var pct = corr ? 96 : Math.round((ps.i) / Math.max(1, tot) * 100);
@@ -375,6 +410,20 @@ function telaPergunta() {
     (corr ? '<button class="bt" data-a="manter">Manter como está</button>' : '<button class="bt" data-a="naosei">Não sei</button>') + '</div>';
   montar(h);
 }
+/* v1.49 (Fase 4): tela "Marque o que tem". Marcar não grava; "Confirmar" grava Sim nos marcados e Não nos outros. */
+function telaGrupo(g) {
+  var ps = posicao(g), tot = ps.total + ps.extra, L = itensDo(g), m = marcasDo(g);
+  if (!L.length) return proxima(g.id);
+  var h = faixa() + '<div class="prog"><div class="barra"><i style="width:' + Math.round(ps.i / Math.max(1, tot) * 100) + '%"></i></div><div class="meta"><span>' +
+    (ps.i + 1) + ' de ' + ps.total + '</span><span id="salvo">' + htmlSalvo() + '</span></div></div>';
+  h += '<div class="corpo"><div class="grupo">' + esc(g.grupo || '') + '</div><h1 class="perg">' + esc(g.pergunta) + '</h1>';
+  h += '<p class="ajuda">' + esc(g.ajuda || 'Toque em tudo o que existe. O que ficar sem marcar entra como “não tem”.') + '</p>';
+  h += '<div class="marcas" role="group" aria-label="' + esc(g.pergunta) + '">' + L.map(function (c) {
+    return '<button class="mk" data-marca="' + esc(c.id) + '" aria-pressed="' + (m[c.id] ? 'true' : 'false') + '"><span>' + esc(c.rotulo || c.pergunta) + '</span></button>';
+  }).join('') + '</div><button class="bt pri largo" data-a="grupoOk" id="grupoOk">' + esc(rotuloGrupo(g)) + '</button>';
+  h += '</div><div class="pe"><button class="bt so" data-a="voltar">Voltar</button><button class="bt" data-a="grupoNaoSei">Não sei</button></div>';
+  montar(h);
+}
 function paraIso(v) { var m = String(v || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''); }
 function deIso(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function telaConferir() {
@@ -401,7 +450,10 @@ function htmlFimEnvio() {
 }
 function telaFim() {
   var vals = Object.keys(E.resp).map(function (k) { return E.resp[k]; }).filter(function (r) { return PERG[r.id]; });
-  var ns = vals.filter(function (r) { return r.naoSei; }).length, ok = vals.length - ns;
+  var unOk = {}, unNs = {}; // v1.49: os itens de um "Marque o que tem" contam como uma resposta
+  vals.forEach(function (r) { var p = PERG[r.id], u = p.g ? p.g.id : p.id; if (r.naoSei) unNs[u] = 1; else unOk[u] = 1; });
+  Object.keys(unOk).forEach(function (u) { delete unNs[u]; });
+  var ns = Object.keys(unNs).length, ok = Object.keys(unOk).length;
   var h = faixa() + '<div class="corpo centro"><div class="selo-grande">' + IC_OK + '</div>' +
     '<h1 class="perg">Obrigado' + (primeiro(E.nome) ? ', ' + esc(primeiro(E.nome)) : '') + '!</h1>' +
     '<div id="fimEnvio">' + htmlFimEnvio() + '</div>' +
@@ -436,8 +488,8 @@ function proxima(atualId) {
   if (atualId) {
     var p = PERG[atualId], i = L.indexOf(p);
     if (i < 0) { // deixou de se aplicar (ex.: respondeu 0 elevadores): segue pela ordem do catálogo
-      var k = F.perguntas.indexOf(p);
-      L = L.filter(function (x) { return F.perguntas.indexOf(x) > k; });
+      var k = lugar(p);
+      L = L.filter(function (x) { return lugar(x) > k; });
       return L.length ? ir('pergunta', L[0].id) : ir('conferir');
     }
     return i + 1 < L.length ? ir('pergunta', L[i + 1].id) : ir('conferir');
@@ -498,6 +550,16 @@ $app.addEventListener('click', function (ev) {
     cp.value = String(Math.max(0, Math.round(n) + Number(b.getAttribute('data-passo'))));
     return;
   }
+  if (b.hasAttribute('data-marca')) { // v1.49: marcar ou desmarcar um item (só muda a tela; grava no Confirmar)
+    var gm = tela.id && PERG[tela.id];
+    if (!gm || !gm.filhos) return;
+    var mm = marcasDo(gm), idm = b.getAttribute('data-marca');
+    if (mm[idm]) delete mm[idm]; else mm[idm] = 1;
+    b.setAttribute('aria-pressed', mm[idm] ? 'true' : 'false');
+    var bo = document.getElementById('grupoOk'); if (bo) bo.textContent = rotuloGrupo(gm);
+    salvarEstado();
+    return;
+  }
   if (travado) return;
   var p = tela.id && PERG[tela.id];
   if (b.hasAttribute('data-opc') && p) {
@@ -537,6 +599,25 @@ $app.addEventListener('click', function (ev) {
       registrar(p, { naoSei: true });
       falar('Registrado: não sei');
       depoisDeResponder(p.id); break;
+    case 'grupoOk': // v1.49: um Sim/Não por item, cada um na sua coluna
+      if (!p || !p.filhos) break;
+      travado = true;
+      var mk = marcasDo(p), nSim = 0;
+      itensDo(p).forEach(function (c) {
+        var rot = mk[c.id] ? c.sim : c.nao, o = c.opcoes.filter(function (x) { return x.rotulo === rot; })[0];
+        if (mk[c.id]) nSim++;
+        registrar(c, { v: o ? o.valor : rot, rot: rot });
+      });
+      falar('Salvo: ' + (nSim ? nSim + ' marcado' + (nSim === 1 ? '' : 's') : 'nenhum marcado'));
+      setTimeout(function () { depoisDeResponder(p.id); }, 220); break;
+    case 'grupoNaoSei':
+      if (!p || !p.filhos) break;
+      travado = true;
+      itensDo(p).forEach(function (c) { registrar(c, { naoSei: true }); });
+      if (E.marca) delete E.marca[p.mae];
+      salvarEstado();
+      falar('Registrado: não sei');
+      depoisDeResponder(p.id); break;
     case 'manter': tela.corrigindo = false; ir('conferir'); break;
     case 'concluir': ir('fim'); break;
     case 'revisar': ir('conferir'); break;
@@ -568,6 +649,15 @@ function abrir() {
     if (!r.ativo) { mostrarExpirado(r.condominio && (r.condominio.nome || r.condominio)); return; }
     F.perguntas = (r.perguntas || []).map(function (p) { p.opcoes = p.opcoes || []; return p; });
     PERG = {}; F.perguntas.forEach(function (p) { PERG[p.id] = p; });
+    GRUPOS = {}; // v1.49 (Fase 4): o motor 0.45.0 manda grupos; sem eles, tudo segue como pergunta avulsa
+    var gs = r.grupos || {};
+    F.perguntas.forEach(function (p) {
+      var g = p.marcarEm && gs[p.marcarEm];
+      if (!g || !p.sim || !p.nao) return;
+      var v = GRUPOS[p.marcarEm] || (GRUPOS[p.marcarEm] = { id: 'G:' + p.marcarEm, mae: p.marcarEm, pergunta: g.pergunta, ajuda: g.ajuda, grupo: g.grupo, filhos: [], opcoes: [] });
+      v.filhos.push(p); p.g = v;
+    });
+    Object.keys(GRUPOS).forEach(function (k) { PERG[GRUPOS[k].id] = GRUPOS[k]; });
     E = lerLocal(CHAVE);
     if (!E || !E.sessao) E = novoEstado();
     E.resp = E.resp || {}; E.fila = (E.fila || []).filter(function (id) { return E.resp[id]; });
