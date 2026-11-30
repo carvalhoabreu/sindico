@@ -10,10 +10,10 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Perfil do condomínio — formulário sem login (site 1.36, etapa P2). Uma pergunta por tela, para o celular.
-   Mesma marca do portal: azul-marinho, dourado só de acento, creme de fundo; Lora nos títulos, Inter no texto. */
+   Mesma marca do portal: azul-marinho, dourado só de acento, creme de fundo; Inter nos títulos e no texto. */
 :root{
   --azul:#0F2646; --azul2:#16325C; --ouro:#C9A46A; --ouro-claro:#E3C894; --ouro-fundo:#F3E6CC; --ouro-txt:#7C5E24;
   --creme:#F8F4EC; --creme2:#F1EBDD; --linha:#E2DACA; --linha-bt:#CFC6B3;
@@ -31,7 +31,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 h1:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2{font-family:Lora,Georgia,serif;font-weight:700;color:var(--azul);margin:0;line-height:1.2;text-wrap:balance}
+h1,h2{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;color:var(--azul);margin:0;line-height:1.2;text-wrap:balance}
 
 /* Moldura: no celular ocupa a tela; no computador vira um cartão centralizado */
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--creme);max-width:34rem;margin:0 auto}
@@ -43,7 +43,7 @@ h1,h2{font-family:Lora,Georgia,serif;font-weight:700;color:var(--azul);margin:0;
 .faixa{background:var(--azul);color:#fff;padding:calc(.75rem + var(--topo-seg)) 1.125rem .75rem;display:flex;align-items:center;gap:.75rem;border-bottom:2px solid var(--ouro);flex:none}
 .faixa img{width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;border:2px solid var(--ouro);flex:none}
 .faixa .t{line-height:1.25;flex:1}
-.faixa .t b{display:block;font:700 1.0625rem Lora,Georgia,serif}
+.faixa .t b{display:block;font:600 1.0625rem Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .faixa .t span{font-size:.8125rem;color:var(--ouro-claro)}
 /* Progresso */
 .prog{flex:none;padding:.75rem 1.125rem 0}
@@ -97,7 +97,7 @@ textarea.campo{min-height:9rem;resize:vertical;line-height:1.5}
 .erro-campo{color:var(--vinho);font-size:.875rem;font-weight:600;margin:.5rem 0 0}
 .passo{display:flex;align-items:center;gap:.625rem;margin:.25rem 0 1rem}
 .passo button{width:3.5rem;height:3.5rem;border-radius:50%;border:1.5px solid var(--linha-bt);background:#fff;color:var(--azul);font-size:1.625rem;font-weight:600;flex:none;display:grid;place-items:center;padding:0}
-.passo .campo{text-align:center;font:700 1.75rem Lora,Georgia,serif;color:var(--azul)}
+.passo .campo{text-align:center;font:600 1.75rem Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--azul)}
 /* Conferência dos preenchidos */
 .conf{list-style:none;margin:0;padding:0}
 .conf li{display:flex;align-items:center;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--linha)}
@@ -114,7 +114,7 @@ textarea.campo{min-height:9rem;resize:vertical;line-height:1.5}
 /* Marca grande (abertura e link expirado) */
 .marca{background:radial-gradient(120% 90% at 50% 0%,#1A3A66 0%,var(--azul) 70%);color:#fff;text-align:center;padding:calc(2.5rem + var(--topo-seg)) 1.25rem 2rem;border-bottom:2px solid var(--ouro);flex:none}
 .marca img{width:5.5rem;height:5.5rem;border-radius:50%;background:#fff;border:3px solid var(--ouro)}
-.marca .n{font:700 1.5rem/1.1 Lora,Georgia,serif;margin-top:.75rem;letter-spacing:.01em}
+.marca .n{font:600 1.5rem/1.1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin-top:.75rem;letter-spacing:.01em}
 .marca .s{font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-claro);margin-top:.375rem}
 .rodape{flex:none;text-align:center;font-size:.8125rem;line-height:1.5;color:var(--suave);padding:1rem 1.125rem calc(1.125rem + var(--baixo-seg));border-top:1px solid var(--linha)}
 .wa svg{flex:none}
