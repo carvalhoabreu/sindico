@@ -1885,6 +1885,15 @@ a.bt{text-decoration:none}
 .cd-sug label{display:block;font-weight:600;color:#0F2646;margin-bottom:.4em}
 .cd-sug textarea{width:100%;box-sizing:border-box;border:1px solid rgba(15,38,70,.25);border-radius:10px;padding:.7em;font:inherit;min-height:7em;resize:vertical}
 .cd-cfg-abas .chip-op{min-height:44px}
+
+/* v1.51 (SUG-0006): Relatório das listas */
+.rl-barra{display:flex;justify-content:flex-end;margin:.25em 0 .5em}
+.rl-barra .bt,.rl-acoes .bt{min-height:44px}
+.rl-campo{display:block;margin:0 0 .75em;font-size:.8125em;font-weight:600;color:var(--suave2)}
+.rl-campo select,.rl-campo input{display:block;width:100%;min-height:44px;margin-top:.25em;border:1.5px solid var(--linha);border-radius:.625em;padding:0 .75em;font:inherit;font-size:1.0769em;color:var(--azul);background:#fff}
+.rl-acoes{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.5em}
+.rl-acoes .bt{flex:1 1 9em}
+.rl-nota{font-size:.8125em;color:var(--suave2);margin:.5em 0 0}
 </style>
 </head>
 <body>
@@ -1986,6 +1995,7 @@ a.bt{text-decoration:none}
       <div id="faixaGuia"></div>
       <nav class="cats" id="cats" aria-label="Categorias" hidden></nav>
       <nav class="condos" id="condos" aria-label="Condomínios"></nav>
+      <div class="rl-barra"><button class="bt claro" type="button" data-acao="relLista" id="btRelLista"><span>Relatório</span></button></div>
       <div class="area">
         <div class="lista" id="lista"><div class="carregando">Carregando tarefas…</div></div>
         <div class="fundo-det" id="fundoDet"></div>
@@ -2029,7 +2039,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.50';
+var VERSAO_SITE = '1.51';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3688,6 +3698,120 @@ function abrirPeriodo() {
   });
 }
 
+/* ================= Relatório das listas de Tarefas (v1.51, SUG-0006) ================= */
+function relListaPeriodo(p, de, ate) {
+  var hoje = diaSP(new Date()), ano = Number(hoje.slice(0, 4)), mes = Number(hoje.slice(5, 7));
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var fim = function (a, m) { return new Date(Date.UTC(a, m, 0)).getUTCDate(); };
+  if (p === '7d') return { de: somarDias(hoje, -6), ate: hoje };
+  if (p === 'mesAnt') { var a = mes === 1 ? ano - 1 : ano, m = mes === 1 ? 12 : mes - 1; return { de: a + '-' + pad(m) + '-01', ate: a + '-' + pad(m) + '-' + pad(fim(a, m)) }; }
+  if (p === 'mes') return { de: ano + '-' + pad(mes) + '-01', ate: hoje };
+  if (p === 'datas') return { de: de, ate: ate };
+  return { de: somarDias(hoje, -29), ate: hoje };
+}
+function relListaDia(iso) { if (!iso) return ''; var d = diaSP(new Date(iso)); return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); }
+function relListaEmpresas() {
+  var mapa = {};
+  ((S.dados && S.dados.tarefas) || []).forEach(function (t) { if (t.empresa) mapa[t.empresa] = 1; });
+  ((S.dados && S.dados.condos) || []).forEach(function (c) { (c.empresasParaCriar || []).forEach(function (e) { mapa[e] = 1; }); });
+  if (S.conc && S.conc.res) (S.conc.res.empresas || []).forEach(function (e) { mapa[e] = 1; });
+  return Object.keys(mapa).sort(cmpNome);
+}
+function relListaCsv(r, f) {
+  var conc = r.visao === 'concluidas';
+  var cab = ['Condomínio', 'Título', 'Categoria', 'Empresa', conc ? 'Concluída por' : 'Responsável', 'Criada em', 'Situação', conc ? 'Dias até concluir' : 'Dias em aberto', conc ? 'Concluída em' : 'Último follow-up'];
+  var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var linhas = [cab.map(q).join(';')];
+  r.linhas.forEach(function (x) {
+    linhas.push([x.condoNome, x.titulo, x.categoria, x.empresa, x.responsavel, relListaDia(x.criadoEm), x.situacao, x.dias, relListaDia(conc ? x.concluidoEm : x.ultimoFollowup)].map(q).join(';'));
+  });
+  return '﻿' + linhas.join('\r\n') + '\r\n';
+}
+function relListaTitulo(f) { return 'Tarefas ' + (f.visao === 'concluidas' ? 'concluídas' : 'abertas') + ' · ' + (f.condo === 'todos' ? 'todos os condomínios' : nomeCondo(f.condo)); }
+function relListaNomeArq(f, ext) {
+  var base = 'tarefas-' + (f.visao === 'concluidas' ? 'concluidas' : 'abertas') + '-' + (f.condo === 'todos' ? 'todos' : f.condo) + '-' + diaSP(new Date());
+  return base.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').toLowerCase() + '.' + ext;
+}
+function relListaBaixarCsv(r, f) {
+  var blob = new Blob([relListaCsv(r, f)], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = relListaNomeArq(f, 'csv');
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function relListaHtmlPdf(r, f) {
+  var conc = r.visao === 'concluidas';
+  var filtros = [];
+  if (conc) filtros.push('Período: ' + relListaDia(f.de + 'T12:00:00Z') + ' a ' + relListaDia(f.ate + 'T12:00:00Z'));
+  if (f.empresa) filtros.push('Empresa: ' + f.empresa);
+  if (f.busca) filtros.push('Título contém “' + f.busca + '”');
+  var corpo = r.linhas.map(function (x) {
+    return '<tr><td>' + esc(x.condoNome) + '</td><td>' + esc(x.titulo) + '</td><td>' + esc(x.categoria) + '</td><td>' + esc(x.empresa) + '</td><td>' + esc(x.situacao) + '</td><td class="n">' + x.dias + '</td><td>' + esc(relListaDia(conc ? x.concluidoEm : x.criadoEm)) + '</td></tr>';
+  }).join('');
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(relListaTitulo(f)) + '</title><style>' +
+    '@page{size:A4 landscape;margin:12mm}body{font:12px/1.4 Inter,Arial,sans-serif;color:#0F2646;margin:0;background:#fff}' +
+    'header{border-bottom:3px solid #C9A46A;padding:0 0 8px;margin-bottom:10px}h1{font:700 20px/1.2 Lora,Georgia,serif;margin:0}' +
+    'header p{margin:3px 0 0;color:#5A6577}table{width:100%;border-collapse:collapse}th{background:#0F2646;color:#fff;text-align:left;padding:6px 8px;font-size:11px}' +
+    'td{padding:6px 8px;border-bottom:1px solid #E5DFD2;vertical-align:top}tr:nth-child(even) td{background:#F8F4EC}td.n{text-align:right}thead{display:table-header-group}tr{break-inside:avoid}' +
+    'footer{margin-top:10px;color:#5A6577;font-size:10px}</style></head><body><header><h1>' + esc(relListaTitulo(f)) + '</h1><p>' +
+    esc(filtros.concat([r.total + (r.total === 1 ? ' tarefa' : ' tarefas'), 'Gerado em ' + relListaDia(r.geradoEm)]).join(' · ')) + '</p></header>' +
+    '<table><thead><tr><th>Condomínio</th><th>Título</th><th>Categoria</th><th>Empresa</th><th>Situação</th><th>' + (conc ? 'Dias até concluir' : 'Dias em aberto') + '</th><th>' + (conc ? 'Concluída em' : 'Criada em') + '</th></tr></thead><tbody>' + corpo + '</tbody></table>' +
+    (r.cortado ? '<footer>Relatório limitado às primeiras ' + r.linhas.length + ' tarefas. Refine os filtros para ver o restante.</footer>' : '') +
+    '<footer>Carvalho &amp; Abreu · Sindicância Profissional</footer></body></html>';
+}
+function abrirRelLista() {
+  var condos = condosAlfa((S.dados && S.dados.condos) || []);
+  var verConc = !!(S.dados && S.dados.usuario && S.dados.usuario.verConcluidas);
+  var empresas = relListaEmpresas();
+  var visao = S.visao === 'concluidas' && verConc ? 'concluidas' : 'abertas';
+  var h = '<div class="jan-corpo">' +
+    (verConc ? '<div class="seg seg-largo" role="group" aria-label="Lista">' +
+      '<button type="button" data-rlvisao="abertas" aria-pressed="' + (visao === 'abertas') + '">Abertas</button>' +
+      '<button type="button" data-rlvisao="concluidas" aria-pressed="' + (visao === 'concluidas') + '">Concluídas</button></div><div style="height:.75em"></div>' : '') +
+    '<label class="rl-campo">Condomínio<select id="rlCondo"><option value="todos">Todos</option>' + condos.map(function (c) { return '<option value="' + esc(c.codigo) + '"' + (S.condo === c.codigo ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select></label>' +
+    (empresas.length > 1 ? '<label class="rl-campo">Empresa<select id="rlEmpresa"><option value="">Todas</option>' + empresas.map(function (e) { return '<option>' + esc(e) + '</option>'; }).join('') + '</select></label>' : '') +
+    '<label class="rl-campo">Título contém<input id="rlBusca" type="search" maxlength="80" autocomplete="off" placeholder="Parte do título (opcional)"></label>' +
+    '<div id="rlPeriodo"' + (visao === 'concluidas' ? '' : ' hidden') + '><label class="rl-campo">Período<select id="rlPer"><option value="30d">Últimos 30 dias</option><option value="7d">Últimos 7 dias</option><option value="mes">Mês atual</option><option value="mesAnt">Mês anterior</option><option value="datas">Escolher datas…</option></select></label>' +
+      '<div id="rlDatas" hidden><label class="rl-campo">De<input type="date" id="rlDe"></label><label class="rl-campo">Até<input type="date" id="rlAte"></label></div></div>' +
+    '<div class="rl-acoes"><button class="bt" type="button" id="rlCsv"><span>Baixar planilha</span></button><button class="bt claro" type="button" id="rlPdf"><span>PDF</span></button></div>' +
+    '<p class="rl-nota">Mostra só as tarefas que você já pode ver no app.</p></div>';
+  abrirJanela('Relatório', 'Das listas de Tarefas', h, 'centro', function (raiz) {
+    var v = visao;
+    var pegar = function () {
+      var f = { visao: v, condo: raiz.querySelector('#rlCondo').value, empresa: (raiz.querySelector('#rlEmpresa') || {}).value || '', busca: raiz.querySelector('#rlBusca').value.trim() };
+      if (v === 'concluidas') {
+        var p = raiz.querySelector('#rlPer').value, d = relListaPeriodo(p, raiz.querySelector('#rlDe').value, raiz.querySelector('#rlAte').value);
+        if (!d.de || !d.ate || d.de > d.ate) { avisar('Confira as datas: a primeira não pode ser depois da segunda.', true); return null; }
+        f.de = d.de; f.ate = d.ate;
+      }
+      return f;
+    };
+    raiz.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rlvisao]');
+      if (!b) return;
+      v = b.getAttribute('data-rlvisao');
+      Array.prototype.forEach.call(raiz.querySelectorAll('[data-rlvisao]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      raiz.querySelector('#rlPeriodo').hidden = v !== 'concluidas';
+    });
+    raiz.querySelector('#rlPer').addEventListener('change', function () { raiz.querySelector('#rlDatas').hidden = this.value !== 'datas'; });
+    var gerar = function (bt, formato) {
+      var f = pegar(); if (!f) return;
+      var w = null;
+      if (formato === 'pdf') { w = window.open('', '_blank'); if (!w) { avisar('O navegador bloqueou a janela do PDF. Permita pop-ups para este endereço e tente de novo.', true); return; } w.document.write('<p style="font:16px Inter,Arial">Gerando relatório…</p>'); }
+      var liberar = ocupar(bt, 'Gerando…');
+      api('tarefas.relatorioLista', f).then(function (r) {
+        liberar();
+        if (!r.ok) { if (w) w.close(); avisar(r.mensagem || 'Não foi possível gerar o relatório.', true); return; }
+        if (!r.linhas.length) { if (w) w.close(); avisar('Nenhuma tarefa com esses filtros.', true); return; }
+        if (formato === 'pdf') { w.document.open(); w.document.write(relListaHtmlPdf(r, f)); w.document.close(); setTimeout(function () { try { w.focus(); w.print(); } catch (x) {} }, 400); }
+        else { relListaBaixarCsv(r, f); avisar('Planilha gerada (' + r.total + (r.total === 1 ? ' tarefa' : ' tarefas') + ').'); }
+      });
+    };
+    raiz.querySelector('#rlCsv').addEventListener('click', function () { gerar(this, 'csv'); });
+    raiz.querySelector('#rlPdf').addEventListener('click', function () { gerar(this, 'pdf'); });
+  });
+}
+
 /* ================= Anexos: fotos Antes/Depois e documentos (v1.9) ================= */
 var ANX_PARTE = 5 * 1024 * 1024;
 var CACHE_ANX = 'sindico-anexos-v1';
@@ -4619,7 +4743,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
- 'tarefas.relBaixar evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
+ 'tarefas.relBaixar tarefas.relatorioLista evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
  'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
@@ -10173,6 +10297,7 @@ document.addEventListener('click', function (e) {
     case 'tentarFila': S.avisouFila = false; processarFila(); break;
     case 'tirarClip': if (S.det) { delete S.anexoObs[S.det.id]; desenharDetalhe(); } break;
     case 'concPeriodo': abrirPeriodo(); break;
+    case 'relLista': abrirRelLista(); break; // v1.51 (SUG-0006)
     case 'concMais': carregarConcluidas(true); break;
     case 'enviarObs': enviarObs(); break;
     case 'editarTitulo': S.editandoTitulo = true; desenharDetalhe(); var it = $('txtTitulo'); it.focus(); it.select(); break;
