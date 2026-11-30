@@ -26,7 +26,7 @@
   --topo-seg:env(safe-area-inset-top,0px); --baixo-seg:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:contain} /* v1.52 (SUG-0018): o navegador não recarrega a página ao puxar; o app atualiza só os dados */
 body{margin:0;background:var(--creme);color:var(--texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -372,7 +372,15 @@ button.obs-auto:hover{background:var(--creme)}
 .grupo-cab{display:flex;align-items:center;gap:.6em;min-height:3em;padding:0 .25em;border:none;background:none;width:100%;text-align:left;color:inherit}
 .grupo-nome{font-size:.8125em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
 .grupo-n{font-size:.75em;font-weight:700;color:var(--suave);background:var(--creme2);border-radius:999px;padding:.15em .55em}
-.grupo-urg{font-size:.75em;font-weight:700;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.15em .55em}
+.grupo-urg{display:inline-flex;align-items:center;justify-content:center;gap:.25em;flex:none;min-width:2em;white-space:nowrap;font-size:.75em;font-weight:700;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.15em .55em} /* v1.52 (SUG-0025): ícone + número, sem a palavra */
+.grupo-urg svg{flex:none}
+/* v1.52 (SUG-0018): puxar para atualizar */
+.ptr{position:fixed;left:50%;top:calc(var(--topo-h,3.5em) + .5em);transform:translate(-50%,-4em);opacity:0;z-index:40;display:flex;align-items:center;gap:.5em;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:.5em 1em;min-height:2.75em;color:var(--azul);font-size:.875em;font-weight:600;box-shadow:0 4px 14px rgba(15,38,70,.12);pointer-events:none;transition:opacity .15s ease}
+.ptr.vis{opacity:1}.ptr.anim{transition:transform .2s ease,opacity .15s ease}
+.ptr-circ{width:1.1em;height:1.1em;border-radius:50%;border:2px solid var(--ouro);border-top-color:transparent;flex:none}
+.ptr.gira .ptr-circ{animation:gira .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.ptr.gira .ptr-circ{animation:none;border-top-color:var(--ouro)}.ptr,.ptr.anim{transition:none}}
+@media (min-width:1024px){.ptr{display:none}}
 .grupo-esp{flex:1}
 .grupo-corpo{display:flex;flex-direction:column;gap:.6em}
 .grupos-sem{margin:0;text-align:center;font-size:.875em;color:var(--suave)}
@@ -531,6 +539,10 @@ body.janela-aberta .sugerir-flut{display:none}
   .aviso{left:7em}
 }
 @media (min-width:1024px){.fundo-det{display:none!important}}
+/* v1.52 (SUG-0011): "Voltar à lista" fica fixo no topo da tarefa aberta, mesmo com a página rolada */
+@media (max-width:1023px){.det-topo{position:sticky;top:calc(-1em - var(--topo-seg));z-index:5;margin:calc(-1em - var(--topo-seg)) -1em 0;padding:calc(.5em + var(--topo-seg)) 1em .5em;background:#fff;border-bottom:1px solid var(--linha2)}}
+@media (max-width:1023px){.det-topo .voltar{min-height:44px;min-width:44px}}
+@media (min-width:768px) and (max-width:1023px){.det-topo{top:calc(-1.5em - var(--topo-seg));margin:calc(-1.5em - var(--topo-seg)) -1.5em 0;padding:calc(.5em + var(--topo-seg)) 1.5em .5em}}
 @media (min-width:1024px){.det-topo{position:absolute;top:1.4em;right:1.4em}.det-topo+.bloco{padding-right:3.25em}.bt-compart{width:2.75em;padding:0;justify-content:center}.bt-compart span{display:none}}
 
 /* ---------- Celular (até 767) ---------- */
@@ -2039,7 +2051,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.51';
+var VERSAO_SITE = '1.52';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -2082,6 +2094,10 @@ function guardar(chave, valor) { try { if (valor == null) sessionStorage.removeI
 function ler(chave) { try { return sessionStorage.getItem(chave); } catch (e) { return null; } }
 function guardarLocal(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
 function lerLocal(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+/* v1.52 (SUG-0018): a sessão sobrevive ao recarregar e ao reabrir o app (7 dias, renovada no uso; o motor valida de novo) */
+var SESSAO_DIAS_LOCAL = 7;
+function guardarSessaoLocal(token, google) { try { if (!token) { localStorage.removeItem('sessaoPersist'); return; } localStorage.setItem('sessaoPersist', JSON.stringify({ t: token, g: google || null, exp: Date.now() + SESSAO_DIAS_LOCAL * 86400000 })); } catch (e) {} }
+function lerSessaoLocal() { try { var o = JSON.parse(localStorage.getItem('sessaoPersist') || 'null'); if (o && o.t && o.exp > Date.now()) return o; localStorage.removeItem('sessaoPersist'); } catch (e) {} return null; }
 function faixa() { var w = window.innerWidth; return w < 768 ? 'celular' : w < 1024 ? 'tablet' : 'computador'; }
 
 var TZ = 'America/Sao_Paulo';
@@ -2172,6 +2188,7 @@ var IC = {
   maisBranco: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3C894" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   att: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>',
   relogioP: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  alertaV: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>',
   alertaP: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B16" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>',
   okVerde: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
   listaP: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
@@ -2191,7 +2208,7 @@ function api(acao, dados) {
   if (!API_LEITURA[acao] && !API_PROPRIA[acao]) return gravar(acao, dados); // v1.30: toda escrita passa por gravar()
   return chamar({ fn: 'api', sessao: S.sessao, acao: acao, dados: dados || {} }).then(function (r) {
     if (!r.ok && (r.codigo === 'SESSAO' || r.codigo === 'NAO_AUTORIZADO' && acao === 'tarefas.inicio')) {
-      sair(r.mensagem);
+      sair(r.codigo === 'SESSAO' ? 'Sua sessão expirou. Entre de novo.' : r.mensagem);
       throw r;
     }
     return r;
@@ -2245,7 +2262,7 @@ function aoEntrarGoogle(resp) {
 }
 function concluirEntrada(r, info) {
   S.sessao = r.sessao; S.google = info; S.tokenPendente = null;
-  guardar('sessao', r.sessao); guardar('google', JSON.stringify(info)); guardar('convite', null);
+  guardar('sessao', r.sessao); guardar('google', JSON.stringify(info)); guardar('convite', null); guardarSessaoLocal(r.sessao, info);
   S.portal = r; S.dados = r.tarefas || null;
   abrirApp();
 }
@@ -2342,9 +2359,10 @@ function sair(msg) {
   if (S.sessao) chamar({ fn: 'api', sessao: S.sessao, acao: 'portal.sair', dados: {} });
   S.sessao = null; S.dados = null; S.det = null; S.selId = null; S.roteado = false; S.bd = null; S.bdErro = ''; S.bdCarregando = false; BDS.dec = null; BDS.ad = null; BDS.feitos = {};
   mostrarModulo('tarefas');
-  guardar('sessao', null); guardar('google', null);
+  guardar('sessao', null); guardar('google', null); guardarSessaoLocal(null);
   try { google.accounts.id.disableAutoSelect(); } catch (e) {}
   fecharCamadas();
+  S.msgEntrada = msg || '';
   mostrarEntrada(msg || '');
 }
 
@@ -3064,7 +3082,7 @@ function ir(id, op) {
 function mostrarModulo(id, arg) {
   var host = $('modHost'), pr = $('principal'), tar = id === 'tarefas';
   if (id !== modAtual) fecharCamadas();
-  if (!tar && S.selId) fecharDetalhe();
+  if (!tar && S.selId) { S.histDet = false; fecharDetalhe(); } // v1.52: trocar de módulo não mexe no histórico
   host.innerHTML = '';
   modAtual = id;
   pr.hidden = !tar; host.hidden = tar;
@@ -3100,7 +3118,10 @@ function medirCasca() {
   st.setProperty('--topo-h', t.offsetHeight + 'px');
   st.setProperty('--baixo-h', (b && b.offsetHeight ? b.offsetHeight : 0) + 'px');
 }
-window.addEventListener('popstate', function () { if (S.sessao && !$('app').hidden) ir(modDaUrl(), { semHistorico: true }); });
+window.addEventListener('popstate', function () {
+  if (S.histDet && S.selId) { S.histDet = false; fecharDetalhe(); return; } // v1.52 (SUG-0011): voltar do celular = fechar a tarefa e ficar na lista
+  if (S.sessao && !$('app').hidden) ir(modDaUrl(), { semHistorico: true });
+});
 
 /* ---- Lateral recolhível (computador): faixa de ícones, lembrada neste navegador; atalho "[" ---- */
 function lateralRecolhida() { return document.documentElement.getAttribute('data-lateral') === 'recolhida'; }
@@ -3148,11 +3169,59 @@ function recarregar() {
   recarregando = true;
   return Promise.all([api('portal.inicio'), api('tarefas.inicio', S.cat ? { categoria: S.cat } : {})]).then(function (rs) {
     recarregando = false;
-    if (rs[0] && rs[0].ok) { S.portal = rs[0]; if (!$('app').hidden) desenharPortal(); }
+    if (rs[0] && rs[0].ok) { S.portal = rs[0]; if (!$('app').hidden) desenharPortal(); guardarSessaoLocal(S.sessao, S.google); } // v1.52: renova os 7 dias no uso
     if (rs[1] && rs[1].ok) { S.dados = rs[1]; if ($('app').hidden) abrirApp(); else desenhar(); }
     else if (rs[1]) avisar(rs[1].mensagem, true);
   }).catch(function () { recarregando = false; });
 }
+
+/* ================= v1.52 (SUG-0018): puxar para atualizar =================
+   Puxar a lista para baixo (no topo) busca os dados de novo no lugar, sem recarregar a página e sem ir para o login. */
+var PTR = { y0: 0, dy: 0, ativo: false, el: null, busy: false };
+function ptrEl() {
+  if (!PTR.el) {
+    var e = document.createElement('div'); e.className = 'ptr'; e.id = 'ptr'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite');
+    e.innerHTML = '<span class="ptr-circ"></span><span class="ptr-tx"></span>'; document.body.appendChild(e); PTR.el = e;
+  }
+  return PTR.el;
+}
+function ptrMostrar(dy, texto) {
+  var e = ptrEl(); e.classList.remove('anim'); e.classList.add('vis');
+  e.style.transform = 'translate(-50%,' + (Math.min(dy, 140) * 0.5 - 56) + 'px)';
+  e.querySelector('.ptr-tx').textContent = texto;
+}
+function ptrFechar() {
+  var e = ptrEl(); e.classList.add('anim'); e.classList.remove('vis', 'gira'); e.style.transform = 'translate(-50%,-4em)';
+  PTR.ativo = false; PTR.dy = 0;
+}
+function ptrAtualizar() {
+  if (PTR.busy) return; PTR.busy = true;
+  var e = ptrEl(); e.classList.add('anim', 'vis', 'gira'); e.style.transform = 'translate(-50%,0)';
+  e.querySelector('.ptr-tx').textContent = 'Atualizando…';
+  recarregar().then(function () {
+    e.classList.remove('gira'); e.querySelector('.ptr-tx').textContent = 'Atualizado ✓';
+    setTimeout(function () { PTR.busy = false; ptrFechar(); }, 700);
+  });
+}
+document.addEventListener('touchstart', function (e) {
+  PTR.ativo = false;
+  if (PTR.busy || !S.sessao || $('app').hidden || modAtual !== 'tarefas' || faixa() === 'computador' || e.touches.length !== 1) return;
+  if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) return;
+  if (document.body.classList.contains('com-sel') || document.body.classList.contains('janela-aberta') || S.ordem || $('camadas').innerHTML) return;
+  if (e.target.closest && e.target.closest('textarea,input,select,.detalhe,.topo')) return;
+  PTR.y0 = e.touches[0].clientY; PTR.dy = 0; PTR.ativo = true;
+}, { passive: true });
+document.addEventListener('touchmove', function (e) {
+  if (!PTR.ativo) return;
+  var dy = e.touches[0].clientY - PTR.y0;
+  if (dy <= 8) { if (PTR.dy) ptrFechar(); return; }
+  PTR.dy = dy; ptrMostrar(dy, dy >= 90 ? 'Solte para atualizar' : 'Puxe para atualizar');
+}, { passive: true });
+document.addEventListener('touchend', function () {
+  if (!PTR.ativo) return;
+  if (PTR.dy >= 90) { PTR.ativo = false; ptrAtualizar(); } else ptrFechar();
+}, { passive: true });
+document.addEventListener('touchcancel', function () { if (PTR.ativo) ptrFechar(); }, { passive: true });
 
 /* ================= Lista ================= */
 function desenhar() {
@@ -3348,7 +3417,7 @@ function desenharListaPorCondo(vis) {
       '<button class="grupo-cab" data-grupo="' + esc(g.cod) + '" aria-expanded="' + aberto + '"' + (emOrdem ? ' disabled' : '') + '>' +
         '<span class="grupo-nome">' + esc(nomeCondo(g.cod)) + '</span>' +
         '<span class="grupo-n">' + g.tarefas.length + '</span>' +
-        (g.urg ? '<span class="grupo-urg">' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '</span>' : '') +
+        (g.urg ? '<span class="grupo-urg" role="img" aria-label="' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '" title="' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '">' + IC.alertaV + g.urg + '</span>' : '') + // v1.52 (SUG-0025)
         '<span class="grupo-esp"></span>' + (emOrdem ? '' : aberto ? IC.chevBaixo : IC.chevDir) +
       '</button>' + (bts ? bts + '</div>' : '') +
       (emOrdem ? '<div class="grupo-corpo">' + ordCorpo(g.cod, g.tarefas, true) + '</div>'
@@ -4974,6 +5043,7 @@ function abrirTarefa(id, silencioso) {
   if (S.editandoPreco !== id) S.editandoPreco = null;
   if (S.recusandoCompra !== id) S.recusandoCompra = null;
   document.body.classList.add('com-sel');
+  if (!S.histDet && faixa() !== 'computador') { try { history.pushState({ m: 'tarefas', det: id }, '', location.href); S.histDet = true; } catch (e) {} } // v1.52 (SUG-0011): o voltar do celular fecha a tarefa
   marcarSelecionado();
   if (!silencioso || !S.det || S.det.id !== id) {
     S.det = null;
@@ -4990,6 +5060,7 @@ function abrirTarefa(id, silencioso) {
   });
 }
 function fecharDetalhe() {
+  if (S.histDet) { S.histDet = false; try { history.back(); } catch (e) {} } // v1.52: tira a entrada que a tarefa aberta pôs no histórico
   S.selId = null; S.det = null; S.editandoDesc = false;
   document.body.classList.remove('com-sel');
   $('detalhe').innerHTML = '<p class="detalhe-vazio">Escolha uma tarefa na lista para ver os detalhes.</p>';
@@ -12031,17 +12102,18 @@ function iniciar() {
   lerConviteUrl();
   guardarLinkDireto();
   S.sessao = ler('sessao');
+  if (!S.sessao) { var sl = lerSessaoLocal(); if (sl) { S.sessao = sl.t; guardar('sessao', sl.t); if (sl.g) guardar('google', JSON.stringify(sl.g)); } } // v1.52 (SUG-0018)
   try { S.google = JSON.parse(ler('google') || 'null'); } catch (e) { S.google = null; }
   if (S.sessao) {
     $('entradaTexto').textContent = 'Abrindo…';
     recarregar(); // a casca abre assim que o portal e as tarefas chegam
   }
   chamar({ fn: 'config' }).then(function (c) {
-    if (!c.ok || !c.clientId) { if (!S.sessao) mostrarEntrada(c.mensagem || 'Não foi possível carregar o aplicativo. Tente de novo em instantes.'); return; }
+    if (!c.ok || !c.clientId) { if (!S.sessao) mostrarEntrada(c.mensagem || S.msgEntrada || 'Não foi possível carregar o aplicativo. Tente de novo em instantes.'); return; }
     S.cfg = c;
     carregarScriptGoogle();
     verificarPush();
-    if (!S.sessao) mostrarEntrada();
+    if (!S.sessao) mostrarEntrada(S.msgEntrada || ''); // v1.52: mantém o aviso "Sua sessão expirou"
   });
 }
 /* ================= v1.43: aviso de nova versão =================
