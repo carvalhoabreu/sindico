@@ -1899,6 +1899,18 @@ a.bt{text-decoration:none}
 .cd-sug textarea{width:100%;box-sizing:border-box;border:1px solid rgba(15,38,70,.25);border-radius:10px;padding:.7em;font:inherit;min-height:7em;resize:vertical}
 .cd-cfg-abas .chip-op{min-height:44px}
 
+/* v1.54 (SUG-0016): Acompanhamento em cartões no celular, sem rolagem lateral */
+.rs-cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6em}
+.rs-card{background:#fff;border-radius:1em;box-shadow:var(--sombra);padding:.9em 1em;display:flex;flex-direction:column;gap:.45em}
+.rs-card .l1{display:flex;justify-content:space-between;align-items:center;gap:.6em}
+.rs-card .l2{font-weight:600;color:var(--azul);line-height:1.3;overflow-wrap:anywhere}
+.rs-card .l3{font-size:.875em;color:var(--suave2);line-height:1.4;overflow-wrap:anywhere}
+.rs-card .l4{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;font-size:.875em;color:var(--suave2)}
+.rs-card .l4 b{font-size:1.0625rem;color:var(--azul);font-weight:700;white-space:nowrap}
+.rs-card .bt{min-height:44px;width:100%;font-size:.875em}
+.rs-card .rs-baixa{display:flex;flex-direction:column;gap:.5em}
+.rs-card .rs-baixa input{min-height:44px}
+.rs-cards-mais{align-self:stretch;min-height:44px;width:100%}
 /* v1.53: lixeira dos anexos com confirmação visível */
 /* v1.51 (SUG-0006): Relatório das listas */
 .rl-barra{display:flex;justify-content:flex-end;margin:.25em 0 .5em}
@@ -2053,7 +2065,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.53';
+var VERSAO_SITE = '1.54';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -11678,6 +11690,29 @@ function rsApConcluir(ap, r) {
 }
 
 /* --- Acompanhamento --- */
+function rsCelular() { try { return window.matchMedia('(max-width:767px)').matches; } catch (e) { return false; } }
+try { window.matchMedia('(max-width:767px)').addEventListener('change', function () { if (RS && RS.aba === 'acomp' && $('rs')) rsDesenhar(); }); } catch (e) {}
+function rsPillAcomp(l) { return l.situacao === 'CONCLUÍDO' ? 'verde' : l.situacao === 'GERAR' ? 'ouro' : l.atrasado ? '' : 'azul'; }
+function rsTxtAcomp(l) { return l.situacao === 'GERAR' ? 'Aguardando envio' : l.situacao === 'CONCLUÍDO' ? 'Concluído' : l.atrasado ? 'Há ' + l.dias + ' dias' : 'Enviado'; }
+/* v1.54: cartões no celular; 3 mais recentes + "Ver todos (N)" (expande no lugar, sem rolagem interna) */
+function rsCartoesAcomp(lista, ver) {
+  var tudo = !!(RS.acompTodos && RS.acompTodos[ver]), vis = tudo ? lista : lista.slice(0, 3);
+  var h = '<ul class="rs-cards">';
+  vis.forEach(function (l) {
+    var pode = ver === 'abertos' && l.situacao !== 'GERAR', bx = RS.baixa && RS.baixa.linha === l.linha;
+    h += '<li class="rs-card"><div class="l1"><span class="numdoc cartao-meta">' + esc(l.numDoc || '—') + '</span><span class="rs-selo ' + rsPillAcomp(l) + '">' + esc(rsTxtAcomp(l)) + '</span></div>' +
+      '<div class="l2">' + esc(rsNomeCondo(l.codigo)) + '</div>' +
+      '<div class="l3">' + esc(l.tipo) + (l.descricao ? ' · ' + esc(l.descricao) : '') + '</div>' +
+      '<div class="l4"><span>' + (ver === 'abertos' ? 'Enviado em ' : 'Recebido em ') + esc(rsData(ver === 'abertos' ? l.enviadoEm : l.recebidoEm) || '—') + '</span><b>' + esc(rsMoeda(l.valor)) + '</b></div>';
+    if (pode && bx) h += '<span class="rs-baixa"><label class="sr" for="rsDataBaixa">Data do recebimento</label><input type="date" id="rsDataBaixa" max="' + rsHoje() + '" value="' + esc(RS.baixa.data) + '">' +
+      '<button class="bt-link" data-rs="cancBaixa" style="min-height:44px">Cancelar</button><button class="bt" data-rs="baixa">Confirmar</button></span>';
+    else if (pode) h += '<button class="bt claro" data-rs="abrirBaixa" data-rslinha="' + l.linha + '">Caiu na conta</button>';
+    h += '</li>';
+  });
+  h += '</ul>';
+  if (lista.length > 3) h += '<button class="bt claro rs-cards-mais" data-rs="acompTodos" data-rsver2="' + ver + '" aria-expanded="' + tudo + '">' + (tudo ? 'Mostrar só os 3 mais recentes' : 'Ver todos (' + lista.length + ')') + '</button>';
+  return h;
+}
 function rsHtmlAcomp() {
   var a = RS.acomp;
   if (!a && RS.verAcomp === 'bat') a = { abertos: [], concluidos: [] };
@@ -11695,6 +11730,7 @@ function rsHtmlAcomp() {
     h += '<div class="rs-total" role="status"><span>' + (ver === 'abertos' ? 'A receber' : 'Recebido') + ' · ' + lista.length + (lista.length === 1 ? ' item' : ' itens') + '</span><b>' + rsMoeda(soma) + '</b></div>';
   }
   if (!lista.length) return h + '<p class="vazio">' + (ver === 'abertos' ? 'Nada a receber. Tudo em dia.' : 'Nenhum recebido ainda.') + '</p>';
+  if (rsCelular()) return h + rsCartoesAcomp(lista, ver);
   h += '<div class="rs-tab"><table><thead><tr><th>Documento</th><th>Condomínio</th><th>Tipo</th><th style="text-align:right">Valor</th><th>' + (ver === 'abertos' ? 'Enviado em' : 'Recebido em') + '</th><th>Situação</th><th><span class="sr">Ação</span></th></tr></thead><tbody>';
   lista.forEach(function (l) {
     var pode = ver === 'abertos' && l.situacao !== 'GERAR', bx = RS.baixa && RS.baixa.linha === l.linha;
@@ -11831,6 +11867,7 @@ function cliqueRess(ev) {
   else if (a === 'aprovarTodos') rsAprovar((RS.rev || []).filter(rsPodeEnviar).map(function (x) { return x.id; }), b);
   else if (a === 'abrirBaixa') { RS.baixa = { linha: Number(b.getAttribute('data-rslinha')), data: rsHoje() }; rsDesenhar(); }
   else if (a === 'cancBaixa') { RS.baixa = null; rsDesenhar(); }
+  else if (a === 'acompTodos') { var vv = b.getAttribute('data-rsver2'); RS.acompTodos = RS.acompTodos || {}; RS.acompTodos[vv] = !RS.acompTodos[vv]; rsDesenhar(); }
   else if (a === 'baixa') rsBaixa(b);
   else if (a === 'batNovo') { RS.bat = null; rsDesenhar(); }
   else if (/^bat/.test(a)) rsBatAcao(a, b.getAttribute('data-rsk'), b);
