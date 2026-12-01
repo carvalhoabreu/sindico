@@ -277,7 +277,8 @@ button.obs-auto:hover{background:var(--creme)}
 .anx-arq-abrir b{font-size:.9375em;font-weight:600;color:var(--azul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .anx-arq-abrir small{font-size:.8125em;color:var(--suave)}
 .anx-x{width:2.75em;height:2.75em;border-radius:50%;border:none;background:none;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
-.anx-x.confirmar{background:var(--vinho-fundo)}
+.anx-x.confirmar{width:auto;min-width:44px;height:44px;padding:0 1em;border-radius:999px;background:var(--vinho);color:#fff;font:inherit;font-size:.8125em;font-weight:600;white-space:nowrap}
+.anx-x-txt{pointer-events:none}
 .arrastando{background:var(--ouro-fundo,#FBF8F2);outline:2px dashed var(--ouro);outline-offset:4px}
 .anx-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.6em}
 .anx-gb{min-height:5.25em;border-radius:.875em;border:1.5px solid var(--linha);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;font-weight:600;font-size:.9375em;color:var(--azul)}
@@ -1898,6 +1899,7 @@ a.bt{text-decoration:none}
 .cd-sug textarea{width:100%;box-sizing:border-box;border:1px solid rgba(15,38,70,.25);border-radius:10px;padding:.7em;font:inherit;min-height:7em;resize:vertical}
 .cd-cfg-abas .chip-op{min-height:44px}
 
+/* v1.53: lixeira dos anexos com confirmação visível */
 /* v1.51 (SUG-0006): Relatório das listas */
 .rl-barra{display:flex;justify-content:flex-end;margin:.25em 0 .5em}
 .rl-barra .bt,.rl-acoes .bt{min-height:44px}
@@ -2051,7 +2053,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.52';
+var VERSAO_SITE = '1.53';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4499,10 +4501,11 @@ function confirmarExcluirAnexo(id, bt) {
   if (bt.getAttribute('data-confirmar') !== '1') {
     bt.setAttribute('data-confirmar', '1');
     var sp = bt.querySelector('span');
-    var antes = sp ? sp.textContent : '';
-    if (sp) sp.textContent = 'Toque de novo para excluir'; else bt.setAttribute('aria-label', 'Toque de novo para excluir');
+    var antes = sp ? sp.textContent : bt.innerHTML, rotulo = bt.getAttribute('aria-label');
+    if (sp) sp.textContent = 'Toque de novo para excluir';
+    else { bt.innerHTML = '<span class="anx-x-txt">Excluir?</span>'; bt.setAttribute('aria-label', 'Toque de novo para excluir'); } /* v1.52: o aviso fica visível também no botão só com ícone */
     bt.classList.add('confirmar');
-    setTimeout(function () { if (document.body.contains(bt)) { bt.removeAttribute('data-confirmar'); bt.classList.remove('confirmar'); if (sp) sp.textContent = antes; } }, 3500);
+    setTimeout(function () { if (document.body.contains(bt)) { bt.removeAttribute('data-confirmar'); bt.classList.remove('confirmar'); if (sp) sp.textContent = antes; else { bt.innerHTML = antes; if (rotulo) bt.setAttribute('aria-label', rotulo); } } }, 5000);
     return;
   }
   var a = anexoPorId(id); if (!a) return;
