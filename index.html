@@ -1938,6 +1938,37 @@ textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
 .fil-emp{display:flex;flex-direction:column;gap:.4em;margin:0 0 .9em}
 .fil-emp .chips-linha{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .fil-emp .chip-op{min-height:44px;white-space:nowrap;flex:none}
+/* v1.58: Agenda da equipe, etapa 2a (lista de tarefas) */
+.selo-visita{display:inline-flex;align-items:center;gap:.4em;align-self:flex-start;position:relative;font-size:.75em;font-weight:600;color:var(--azul);background:#fff;border:1px solid var(--ouro);border-radius:999px;padding:.25em .75em .25em .55em;cursor:pointer}
+.selo-visita::after{content:'';position:absolute;inset:-.7em -.3em}
+.selo-visita svg{flex:none}
+.cartao.agd-sel{cursor:pointer}
+.cartao.agd-marcado{border-color:var(--ouro);background:var(--ouro-fundo)}
+.agd-chk{flex:none;width:1.6em;height:1.6em;border-radius:.4em;border:2px solid var(--azul);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.agd-marcado .agd-chk{background:var(--azul)}
+.agd-marcado .agd-chk::after{content:'';width:.45em;height:.8em;border:solid #fff;border-width:0 .2em .2em 0;transform:rotate(45deg) translate(-.05em,-.08em)}
+.agd-barra{position:fixed;left:0;right:0;bottom:calc(var(--baixo-h,0px) + var(--baixo-seg));z-index:60;display:flex;align-items:center;gap:.6em;flex-wrap:wrap;padding:.7em 1em;background:var(--azul);color:#fff;box-shadow:var(--sombra-alta)}
+@media (min-width:1024px){.agd-barra{left:16em}}
+.agd-barra .agd-cont{flex:1;min-width:7em;font-weight:600;font-size:.9375em}
+.agd-barra .bt{min-height:44px}
+.agd-barra .bt.claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.agd-barra .bt.ouro{background:transparent;color:#fff;border-color:var(--ouro)}
+.agd-barra .bt[disabled]{opacity:.5}
+body.agd-selecionando #lista{padding-bottom:6em}
+.agd-folha .agd-bloco{border:1px solid var(--linha);border-radius:.9em;padding:.8em .9em;display:flex;flex-direction:column;gap:.55em;background:#fff}
+.agd-folha h3{margin:0;font-size:.9375em;color:var(--azul)}
+.agd-folha .agd-op{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.9375em;cursor:pointer}
+.agd-folha .agd-op input{width:1.25em;height:1.25em;flex:none}
+.agd-folha .agd-nova{display:flex;flex-wrap:wrap;gap:.5em;padding-left:1.85em}
+.agd-folha .agd-nova label{display:flex;flex-direction:column;gap:.2em;flex:1;min-width:8em;font-size:.8125em;font-weight:600;color:var(--suave2)}
+.agd-folha .agd-nova select,.agd-folha .agd-nova input{min-height:44px;border:1.5px solid var(--linha);border-radius:.6em;padding:0 .6em;background:#fff;font-size:1rem;font-weight:400;color:var(--texto)}
+.agd-folha .agd-vazio{font-size:.875em;color:var(--suave)}
+.agd-folha .agd-pub{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.875em;color:var(--suave2)}
+.agd-folha .agd-rodape{display:flex;justify-content:flex-end}
+.agd-visita dl{display:grid;grid-template-columns:auto 1fr;gap:.35em .9em;margin:0;font-size:.9375em}
+.agd-visita dt{color:var(--suave2);font-weight:600}
+.agd-visita dd{margin:0}
+.agd-visita ul{margin:.2em 0 0;padding-left:1.2em;font-size:.9375em}
 .anx-dot.m{background:var(--azul2)}
 .exec .exec-lin{display:flex;flex-direction:column;gap:.15em}
 .exec .exec-lin b{font-size:.8125rem;color:var(--suave);font-weight:600}
@@ -2101,7 +2132,7 @@ textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.57';
+var VERSAO_SITE = '1.58';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3412,6 +3443,7 @@ function tarefasVisiveis() {
   var lista = S.dados.tarefas || [];
   if (faixaAtiva()) lista = lista.filter(function (t) { return t.categoria === S.cat; });
   if (filtroEmpAtivo()) lista = lista.filter(function (t) { return t.empresa === S.filtroEmp; }); // v1.56 (SUG-0021)
+  if (agdSite() && S.filtroAgd) lista = lista.filter(function (t) { return S.filtroAgd === 'ag' ? !!t.proxVisita : !t.proxVisita; }); // v1.58
   return S.condo === 'todos' ? lista : lista.filter(function (t) { return t.condo === S.condo; });
 }
 
@@ -3422,7 +3454,8 @@ function empresasDaCat() {
   return Object.keys(set).sort(cmpNome);
 }
 function filtroEmpAtivo() { return !!S.filtroEmp && empresasDaCat().indexOf(S.filtroEmp) >= 0; }
-function htmlFiltroEmp() {
+function htmlFiltroEmp() { return htmlFiltroEmp0() + htmlFiltroAgd(); } // v1.58: + filtro da Agenda
+function htmlFiltroEmp0() {
   var es = empresasDaCat();
   if (es.length < 2) return '';
   if (S.filtroEmp && es.indexOf(S.filtroEmp) < 0) S.filtroEmp = '';
@@ -3460,7 +3493,8 @@ function metaDe(t, semCondo) {
 function cartao(t, agrupado, ord) {
   var k = ord ? (t.urgente ? ' k-urg' : '') : agrupado ? (t.urgente ? ' k-urg' : t.paraVoce ? ' k-voce' : '') : '';
   var pos = ord && t.urgente ? ord.k + 1 : t.posicao;
-  return '<article class="cartao' + k + (S.selId === t.id && !ord ? ' sel' : '') + (ord && S.ordem && S.ordem.brilho === t.id ? ' brilho' : '') + '" data-id="' + esc(t.id) + '">' +
+  return '<article class="cartao' + k + agdClasse(t) + (S.selId === t.id && !ord ? ' sel' : '') + (ord && S.ordem && S.ordem.brilho === t.id ? ' brilho' : '') + '" data-id="' + esc(t.id) + '">' +
+    (ord ? '' : agdChk(t)) +
     (t.urgente ? '<div class="posicao" aria-label="Urgente ' + pos + '">' + pos + '</div>' : '') +
     (ord ? '<div class="cartao-abrir">' : '<button class="cartao-abrir" data-abrir="' + esc(t.id) + '">') +
       '<span class="cartao-titulo">' + esc(t.titulo) +
@@ -3469,6 +3503,7 @@ function cartao(t, agrupado, ord) {
       '<span class="cartao-meta">' + esc(metaDe(t, agrupado)) + anxInd(t) + '</span>' +
       (t.etiqueta ? '<span class="etiqueta">' + esc(t.etiqueta) + '</span>' : '') +
       (t.nNovos ? '<span class="selo-novo">Novo follow-up' + (t.nNovos > 1 ? ' · ' + t.nNovos : '') + '</span>' : '') + // v1.56 (SUG-0020)
+    agdSeloHtml(t) + // v1.58: visita marcada
     (ord ? '</div>' : '</button>') +
     (!ord ? botaoRota(t) : '') + // v1.36 (C2)
     (ord ? ordSetas(t, ord) : ehInspecaoT(t) || t.soAcompanha
@@ -4941,7 +4976,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -5702,6 +5737,7 @@ function abrirOpcoes(id, soCompartilhar) {
     '<button class="menu-item" data-opc="copiartexto">' + IC.copiar + 'Copiar texto</button>' +
     '<button class="menu-item" data-opc="copiar">' + IC.link + 'Copiar link</button>' +
     (soCompartilhar ? '' : '<button class="menu-item" data-opc="abrir">' + IC.abrir + 'Abrir tarefa</button>') +
+    (soCompartilhar ? '' : agdItensMenu(t)) +
     '</div></div>';
   abrirJanela(t.titulo, nomeCondo(t.condo) + ' · ' + t.id, h, 'centro', function (raiz) {
     raiz.addEventListener('click', function (e) {
@@ -5713,6 +5749,9 @@ function abrirOpcoes(id, soCompartilhar) {
       if (o === 'copiartexto') copiarTexto(textoCompart(t), 'Texto copiado');
       if (o === 'copiar') copiarLink(id);
       if (o === 'abrir') abrirTarefa(id);
+      if (o === 'agd-incluir') agdAbrirFolha([id]);
+      if (o === 'agd-tirar') agdTirarDaVisita(id);
+      if (o === 'agd-sel') agdLigarSel(id);
     });
   });
 }
@@ -5721,7 +5760,7 @@ var segurar = { timer: null, x: 0, y: 0, ultimo: 0, ignorarClique: false };
 function cartaoIdDe(el) { var c = el && el.closest && el.closest('.cartao'); return c ? c.getAttribute('data-id') : null; }
 function dispararSegurar(id) {
   if (Date.now() - segurar.ultimo < 900) return;
-  var t = tarefaPorId(id); if (!t || !podeCompartilhar(t.condo)) return;
+  var t = tarefaPorId(id); if (!t || !podeCompartilhar(t.condo) || agdSel.on) return;
   segurar.ultimo = Date.now(); segurar.ignorarClique = true;
   if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
   abrirOpcoes(id, false);
@@ -10538,10 +10577,199 @@ function avisar(texto, erro, acao) {
   avisoTimer = setTimeout(function () { area.innerHTML = ''; }, ((acao && acao.seg) || (erro ? 6 : 3)) * 1000);
 }
 
+/* ================= Agenda da equipe, etapa 2a (v1.58): lista de tarefas ================= */
+var agdSel = { on: false, ids: {} };
+var AGD_IC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+var AGD_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function agdSite() { var a = S.portal && S.portal.agenda; return a && a.liga ? a : null; }
+function agdN(x) { return String(x == null ? '' : x).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim(); }
+/* Esta pessoa pode pôr esta tarefa numa visita? (só a empresa que ela planeja; só categoria que entra na agenda; só tarefa aberta) */
+function agdPode(t) {
+  var a = agdSite(); if (!a || !t || t.status === 'Concluída') return false;
+  var emp = agdN(t.empresa);
+  return (a.planeja || []).some(function (e) { return agdN(e) === emp; }) && (a.categorias || []).some(function (c) { return agdN(c) === agdN(t.categoria); });
+}
+function agdHoje() {
+  try { return new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); }
+  catch (e) { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+}
+function agdMais(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function agdDiaBr(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
+function agdRotuloDia(iso) {
+  var h = agdHoje();
+  if (iso === h) return 'hoje';
+  if (iso === agdMais(h, 1)) return 'amanhã';
+  return AGD_SEM[new Date(iso + 'T12:00:00Z').getUTCDay()] + ' ' + agdDiaBr(iso);
+}
+function agdSeloHtml(t) {
+  var pv = t.proxVisita; if (!pv || !agdSite()) return '';
+  var txt = 'Visita ' + agdRotuloDia(pv.dia) + ' ' + pv.hora;
+  return '<span class="selo-visita" role="button" data-visita="' + esc(pv.id + '|' + pv.dia + '|' + t.condo) + '" aria-label="' + esc(txt + ': ver a visita') + '">' + AGD_IC + esc(txt) + '</span>';
+}
+function agdClasse(t) { return agdSel.on && agdPode(t) ? ' agd-sel' + (agdSel.ids[t.id] ? ' agd-marcado' : '') : ''; }
+function agdChk(t) { return agdSel.on && agdPode(t) ? '<span class="agd-chk" role="checkbox" aria-checked="' + (agdSel.ids[t.id] ? 'true' : 'false') + '" aria-label="Selecionar: ' + esc(t.titulo) + '"></span>' : ''; }
+
+/* Filtro Agendadas | Sem agendamento (só quando a Agenda está ligada para a pessoa e há o que filtrar) */
+function htmlFiltroAgd() {
+  var a = agdSite(); if (!a || !S.dados) return '';
+  if (!(S.dados.tarefas || []).some(function (t) { return !!t.proxVisita; }) && !(a.planeja || []).length) return '';
+  return '<div class="fil-emp" role="group" aria-label="Filtrar por agendamento"><span class="rot-campo">Agenda</span><div class="chips-linha">' +
+    [['', 'Todas'], ['ag', 'Agendadas'], ['sem', 'Sem agendamento']].map(function (o) {
+      return '<button type="button" class="chip-op" data-fil-agd="' + o[0] + '" aria-pressed="' + ((S.filtroAgd || '') === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div></div>';
+}
+
+/* Menu do cartão (segurar) */
+function agdItensMenu(t) {
+  if (!agdPode(t)) return '';
+  return '<button class="menu-item" data-opc="agd-incluir">' + AGD_IC + (t.proxVisita ? 'Mudar de visita' : 'Incluir em visita') + '</button>' +
+    (t.proxVisita ? '<button class="menu-item" data-opc="agd-tirar">' + AGD_IC + 'Tirar da visita</button>' : '') +
+    '<button class="menu-item" data-opc="agd-sel">' + AGD_IC + 'Selecionar várias</button>';
+}
+function agdTirarDaVisita(id) {
+  var t = tarefaPorId(id); if (!t || !t.proxVisita) return;
+  api('agenda.tirarTarefas', { visita: t.proxVisita.id, tarefas: [id] }).then(function (r) {
+    if (r && r.ok) { avisar('Tarefa tirada da visita.'); recarregar(); } else if (r) avisar(r.mensagem || 'Não foi possível tirar da visita.', true);
+  });
+}
+
+/* Seleção de várias tarefas */
+function agdLigarSel(id) { agdSel.on = true; agdSel.ids = {}; if (id) agdSel.ids[id] = 1; agdBarra(); desenharLista(); }
+function agdSair() { agdSel.on = false; agdSel.ids = {}; agdBarra(); if (S.dados && modAtual === 'tarefas') desenharLista(); }
+function agdAlternar(id) {
+  var t = tarefaPorId(id); if (!t || !agdPode(t)) return;
+  if (agdSel.ids[id]) delete agdSel.ids[id]; else agdSel.ids[id] = 1;
+  agdBarra(); desenharLista();
+}
+function agdSelTodas() { tarefasVisiveis().forEach(function (t) { if (agdPode(t)) agdSel.ids[t.id] = 1; }); agdBarra(); desenharLista(); }
+function agdBarra() {
+  var el = $('agdBarra');
+  if (!agdSel.on) { if (el) el.remove(); document.body.classList.remove('agd-selecionando'); return; }
+  var n = Object.keys(agdSel.ids).length;
+  if (!el) { el = document.createElement('div'); el.id = 'agdBarra'; el.className = 'agd-barra'; document.body.appendChild(el); }
+  document.body.classList.add('agd-selecionando');
+  el.innerHTML = '<span class="agd-cont" role="status">' + n + (n === 1 ? ' selecionada' : ' selecionadas') + '</span>' +
+    '<button type="button" class="bt claro" data-agd="todas">Todas</button>' +
+    '<button type="button" class="bt claro" data-agd="sair">Cancelar</button>' +
+    '<button type="button" class="bt ouro" data-agd="incluir"' + (n ? '' : ' disabled') + '>Incluir em visita</button>';
+}
+
+/* Folha "Incluir em visita": uma visita por condomínio (existente ou nova); tudo ou nada no motor */
+function agdBlocoHtml(g, i) {
+  var n = g.ids.length;
+  return '<section class="agd-bloco" data-k="' + i + '"><h3>' + esc(nomeCondo(g.condo)) + ' · ' + n + (n === 1 ? ' tarefa' : ' tarefas') + '</h3><div class="agd-conteudo"><span class="agd-vazio">Carregando…</span></div></section>';
+}
+function agdAbrirFolha(ids) {
+  if (!agdSite()) return;
+  var mapa = {}, G = [];
+  ids.forEach(function (id) {
+    var t = tarefaPorId(id); if (!t || !agdPode(t)) return;
+    var k = t.condo + '|' + t.empresa;
+    if (!mapa[k]) { mapa[k] = { condo: t.condo, empresa: t.empresa, ids: [] }; G.push(mapa[k]); }
+    mapa[k].ids.push(id);
+  });
+  if (!G.length) { avisar('Essas tarefas não podem entrar numa visita.', true); return; }
+  var h = '<div class="jan-corpo agd-folha">' + G.map(agdBlocoHtml).join('') +
+    '<label class="agd-pub"><input type="checkbox" id="agdPub" checked><span>Publicar já: a visita passa a valer para quem atende e aparece na lista</span></label>' +
+    '<div class="agd-rodape"><button type="button" class="bt ouro" id="agdOk" data-agd="confirmar" disabled>Incluir</button></div></div>';
+  abrirJanela('Incluir em visita', G.length === 1 ? nomeCondo(G[0].condo) : G.length + ' condomínios', h, 'centro', function (raiz) {
+    var opcoes = {};
+    var validar = function () {
+      var ok = true;
+      Array.prototype.forEach.call(raiz.querySelectorAll('.agd-bloco'), function (bl) {
+        var r = bl.querySelector('input[type=radio]:checked');
+        if (!r) { ok = false; return; }
+        if (r.value === 'n') { var p = bl.querySelector('.agd-pessoa').value, d = bl.querySelector('.agd-dia').value, hh = bl.querySelector('.agd-hora').value; if (!p || !d || d < agdHoje() || !/^\d{2}:\d{2}$/.test(hh)) ok = false; }
+      });
+      var bt = raiz.querySelector('#agdOk'); if (bt) bt.disabled = !ok;
+    };
+    G.forEach(function (g, i) {
+      Promise.all([api('agenda.visitasDoCondominio', { empresa: g.empresa, condo: g.condo }), opcoes[g.empresa] || (opcoes[g.empresa] = api('agenda.opcoes', { empresa: g.empresa }))]).then(function (rs) {
+        var bl = raiz.querySelector('.agd-bloco[data-k="' + i + '"]'); if (!bl) return;
+        if (!rs[0] || !rs[0].ok || !rs[1] || !rs[1].ok) { bl.querySelector('.agd-conteudo').innerHTML = '<span class="agd-vazio">' + esc((rs[0] && rs[0].mensagem) || (rs[1] && rs[1].mensagem) || 'Não foi possível carregar.') + '</span>'; return; }
+        var c = (rs[1].condos || []).filter(function (x) { return x.codigo === g.condo; })[0], pessoas = c ? c.pessoas : [];
+        var vs = rs[0].visitas || [], nome = 'agd' + i, pre = G[0] && raiz.querySelector('.agd-bloco[data-k="0"] .agd-pessoa');
+        var html = vs.map(function (v) {
+          var nt = (v.tarefas || []).length;
+          return '<label class="agd-op"><input type="radio" name="' + nome + '" value="v:' + esc(v.id) + '"><span>' + esc(agdRotuloDia(v.dia) + ' ' + v.hora + ' · ' + (v.responsavelNome || v.responsavel) + ' · ' + nt + (nt === 1 ? ' tarefa' : ' tarefas') + (v.status === 'Rascunho' ? ' (rascunho)' : '')) + '</span></label>';
+        }).join('');
+        html += '<label class="agd-op"><input type="radio" name="' + nome + '" value="n"' + (vs.length ? '' : ' checked') + '><span>Nova visita</span></label>' +
+          '<div class="agd-nova"' + (vs.length ? ' hidden' : '') + '>' +
+          '<label>Quem vai<select class="agd-pessoa"><option value="">Escolha…</option>' + pessoas.map(function (p) { return '<option value="' + esc(p.email) + '">' + esc(p.nome || p.email) + '</option>'; }).join('') + '</select></label>' +
+          '<label>Dia<input type="date" class="agd-dia" min="' + agdHoje() + '" value="' + agdMais(agdHoje(), 1) + '"></label>' +
+          '<label>Hora<input type="time" class="agd-hora" value="09:00"></label></div>';
+        bl.querySelector('.agd-conteudo').innerHTML = html;
+        if (i > 0 && pre) { // sugere a pessoa, o dia e a hora do primeiro condomínio
+          var p0 = raiz.querySelector('.agd-bloco[data-k="0"]'); if (p0) {
+            var sp = bl.querySelector('.agd-pessoa'), v0 = p0.querySelector('.agd-pessoa'); if (v0 && v0.value && sp.querySelector('option[value="' + v0.value.replace(/"/g, '') + '"]')) sp.value = v0.value;
+            bl.querySelector('.agd-dia').value = p0.querySelector('.agd-dia').value; bl.querySelector('.agd-hora').value = p0.querySelector('.agd-hora').value;
+          }
+        }
+        validar();
+      });
+    });
+    raiz.addEventListener('change', function (e) {
+      var r = e.target.closest('input[type=radio]');
+      if (r) { var bl = r.closest('.agd-bloco'), nv = bl.querySelector('.agd-nova'); if (nv) nv.hidden = r.value !== 'n'; }
+      validar();
+    });
+    raiz.addEventListener('input', validar);
+    raiz.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-agd="confirmar"]'); if (!b) return;
+      var destinos = [];
+      G.forEach(function (g, i) {
+        var bl = raiz.querySelector('.agd-bloco[data-k="' + i + '"]'), r = bl.querySelector('input[type=radio]:checked');
+        if (r.value === 'n') destinos.push({ nova: { empresa: g.empresa, condo: g.condo, dia: bl.querySelector('.agd-dia').value, hora: bl.querySelector('.agd-hora').value, responsavel: bl.querySelector('.agd-pessoa').value }, tarefas: g.ids });
+        else destinos.push({ visita: r.value.slice(2), tarefas: g.ids });
+      });
+      var pub = !!raiz.querySelector('#agdPub').checked;
+      api('agenda.incluirTarefas', { destinos: destinos }).then(function (r) {
+        if (!r || !r.ok) { if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível incluir.', true); return; }
+        var total = ids.length, aPub = {};
+        (r.destinos || []).forEach(function (d) { var v = d.visita; if (pub && v && v.status === 'Rascunho') aPub[v.empresa + '|' + v.dia] = { empresa: v.empresa, dia: v.dia }; });
+        var fim = function () { fecharCamadas(); agdSair(); avisar(total === 1 ? 'Tarefa incluída na visita.' : total + ' tarefas incluídas.'); recarregar(); };
+        var chaves = Object.keys(aPub);
+        if (!chaves.length) { fim(); return; }
+        var passo = function (k) {
+          if (k >= chaves.length) { fim(); return; }
+          api('agenda.publicar', aPub[chaves[k]]).then(function (q) { if (q && !q.ok && !q.ignorado) avisar(q.mensagem || 'A visita ficou em rascunho.', true); passo(k + 1); });
+        };
+        passo(0);
+      });
+    });
+  });
+}
+
+/* Ver a visita (leitura; quem planeja edita no Planejar o dia, etapa 2b) */
+function agdAbrirVisita(chave) {
+  var p = String(chave).split('|');
+  api('agenda.dia', { dia: p[1], condo: p[2] }).then(function (r) {
+    if (!r || !r.ok) { if (r) avisar(r.mensagem || 'Não foi possível abrir a visita.', true); return; }
+    var v = (r.visitas || []).filter(function (x) { return x.id === p[0]; })[0];
+    if (!v) { avisar('Esta visita não está mais na agenda.', true); return; }
+    var h = '<div class="jan-corpo agd-visita"><dl>' +
+      '<dt>Quando</dt><dd>' + esc(agdRotuloDia(v.dia) + ' (' + agdDiaBr(v.dia) + '), ' + v.hora + ' às ' + v.fim) + '</dd>' +
+      '<dt>Quem vai</dt><dd>' + esc(v.responsavelNome || v.responsavel) + '</dd>' +
+      '<dt>Situação</dt><dd>' + esc(v.status) + '</dd>' +
+      (v.observacao ? '<dt>Recado</dt><dd>' + esc(v.observacao) + '</dd>' : '') + '</dl>' +
+      '<div><b>Tarefas da visita</b><ul>' + (v.tarefas || []).map(function (t) { return '<li>' + esc(t.titulo || t.id) + '</li>'; }).join('') + '</ul></div></div>';
+    abrirJanela('Visita ' + agdRotuloDia(v.dia) + ' ' + v.hora, nomeCondo(v.condo), h, 'centro');
+  });
+}
+function agdAcao(b) {
+  var a = b.getAttribute('data-agd');
+  if (a === 'sair') agdSair();
+  else if (a === 'todas') agdSelTodas();
+  else if (a === 'incluir') { var ids = Object.keys(agdSel.ids); if (ids.length) agdAbrirFolha(ids); }
+}
+
 /* ================= Eventos ================= */
 document.addEventListener('click', function (e) {
   if (segurar.ignorarClique && cartaoIdDe(e.target)) { segurar.ignorarClique = false; e.preventDefault(); return; }
   segurar.ignorarClique = false;
+  var avs = e.target.closest('[data-visita]'); if (avs) { e.preventDefault(); agdAbrirVisita(avs.getAttribute('data-visita')); return; } // v1.58
+  if (agdSel.on) { var cs = e.target.closest('.cartao'); if (cs && !e.target.closest('.concluir, [data-compartilhar], [data-rota]')) { e.preventDefault(); agdAlternar(cs.getAttribute('data-id')); return; } }
+  var aab = e.target.closest('[data-agd]'); if (aab) { e.preventDefault(); if (aab.getAttribute('data-agd') !== 'confirmar') { agdAcao(aab); return; } }
   var sh = e.target.closest('[data-compartilhar]');
   if (sh) { e.preventDefault(); compartilhar(sh.getAttribute('data-compartilhar')); return; }
   var ro = e.target.closest('[data-rota]'); // v1.36 (C2): Como chegar
@@ -10556,6 +10784,7 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-abrir')) { abrirTarefa(b.getAttribute('data-abrir')); return; }
   if (b.hasAttribute('data-condo')) { S.condo = b.getAttribute('data-condo'); desenharCondos(); desenharLista(); return; }
   if (b.hasAttribute('data-cat-faixa')) { trocarCat(b.getAttribute('data-cat-faixa')); return; }
+  if (b.hasAttribute('data-fil-agd')) { S.filtroAgd = b.getAttribute('data-fil-agd'); desenharLista(); return; } // v1.58
   if (b.hasAttribute('data-fil-emp')) { S.filtroEmp = b.getAttribute('data-fil-emp'); desenharLista(); return; } // v1.56 (SUG-0021)
   if (b.hasAttribute('data-visao')) { trocarVisao(b.getAttribute('data-visao')); return; }
   if (b.hasAttribute('data-anexar')) { abrirAnexar(b.getAttribute('data-anexar')); if (b.getAttribute('data-anexar') === 'Documento') { /* folha já abre no documento */ } return; }
