@@ -1899,6 +1899,9 @@ a.bt{text-decoration:none}
 .cd-sug textarea{width:100%;box-sizing:border-box;border:1px solid rgba(15,38,70,.25);border-radius:10px;padding:.7em;font:inherit;min-height:7em;resize:vertical}
 .cd-cfg-abas .chip-op{min-height:44px}
 
+/* v1.55 (SUG-0023): caixas de texto crescem com o conteúdo; redimensionar vertical */
+textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
+.dica-voz{font-size:.8125em;color:var(--suave2);margin:.1em 0 0;line-height:1.4}
 /* v1.54 (SUG-0016): Acompanhamento em cartões no celular, sem rolagem lateral */
 .rs-cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6em}
 .rs-card{background:#fff;border-radius:1em;box-shadow:var(--sombra);padding:.9em 1em;display:flex;flex-direction:column;gap:.45em}
@@ -2065,7 +2068,7 @@ a.bt{text-decoration:none}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.54';
+var VERSAO_SITE = '1.55';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5359,6 +5362,15 @@ function acaoCompra(acao, el) {
   }
 }
 
+/* v1.55: altura automática das caixas de texto (exceto o follow-up, que tem teto próprio em ajustarAltura) */
+function autoCresce(el) {
+  if (!el || el.id === 'txtObs') return;
+  var min = parseFloat(getComputedStyle(el).minHeight) || 0;
+  el.style.height = 'auto';
+  el.style.height = Math.min(Math.max(el.scrollHeight + 2, min), Math.round(window.innerHeight * 0.6)) + 'px';
+}
+document.addEventListener('input', function (e) { var t = e.target; if (t && t.tagName === 'TEXTAREA' && (t.classList.contains('campo') || t.closest('.cd-sug'))) autoCresce(t); });
+document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.tagName === 'TEXTAREA' && t.value && (t.classList.contains('campo') || t.closest('.cd-sug'))) autoCresce(t); });
 function ajustarAltura(el) {
   if (!el) return;
   el.style.height = 'auto';
@@ -9843,6 +9855,7 @@ function abrirSugestao(verMinhas) {
       '<span class="erro-txt" id="sugErro" hidden></span></div>' +
       '<label class="rot-campo" for="sugTexto">Conte em uma frase' + (faixa() === 'celular' ? ' (ou dite pelo teclado)' : '') + '</label>' +
       '<textarea class="campo" id="sugTexto" rows="3" maxlength="1000" placeholder="O botão de concluir poderia ficar maior"></textarea>' +
+      (faixa() === 'celular' ? '<p class="dica-voz">Prefere falar? Use o microfone do teclado.</p>' : '') +
       '<div class="origem">' + IC.local + '<span>Vai junto: ' + esc(origem) + '</span></div>' +
       '<div class="jan-rodape"><button class="bt-link" data-acao="minhas">Minhas sugestões</button><button class="bt" data-acao="enviarSug">Enviar</button></div></div>';
   };
