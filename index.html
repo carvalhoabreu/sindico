@@ -1923,6 +1923,13 @@ textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
 .rl-acoes{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.5em}
 .rl-acoes .bt{flex:1 1 9em}
 .rl-nota{font-size:.8125em;color:var(--suave2);margin:.5em 0 0}
+/* v1.57 */
+.contato .ct-nome{font-weight:600;overflow-wrap:anywhere}
+.contato .ct-sub{color:var(--suave);font-size:.875rem;overflow-wrap:anywhere}
+.contato .ct-acoes{display:flex;gap:.6em;flex-wrap:wrap}
+.contato .ct-acoes a{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;min-width:44px;padding:0 1em;border:1px solid var(--azul);border-radius:999px;color:var(--azul);font-weight:600;text-decoration:none}
+.contato .ct-aviso{font-size:.8125rem;color:var(--suave);margin:0}
+.contato .linha-campos .campo,.contato select.campo{min-height:44px}
 /* v1.56 */
 .selo-novo{display:inline-flex;align-items:center;gap:.45em;align-self:flex-start;font-size:.75em;font-weight:600;color:var(--azul);background:var(--ouro-fundo);border-radius:999px;padding:.3em .75em .3em .65em}
 .selo-novo::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--ouro);flex:none}
@@ -2094,7 +2101,7 @@ textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.56';
+var VERSAO_SITE = '1.57';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5160,7 +5167,7 @@ function desfazer(id) {
 function abrirTarefa(id, silencioso) {
   if (!silencioso && modAtual !== 'tarefas') ir('tarefas'); // v1.30: a tarefa abre no módulo Tarefas
   guardarLocal('ultimaTarefa', id);
-  S.selId = id; S.editandoDesc = false; S.editandoTitulo = false; S.editandoExec = null;
+  S.selId = id; S.editandoDesc = false; S.editandoTitulo = false; S.editandoExec = null; S.editandoContato = null;
   if (S.editandoPreco !== id) S.editandoPreco = null;
   if (S.recusandoCompra !== id) S.recusandoCompra = null;
   document.body.classList.add('com-sel');
@@ -5225,6 +5232,35 @@ function htmlExecucao(t) {
     h += '<div class="exec-lin"><b>Agendado para</b><span' + (ex.agendado ? '' : ' class="exec-vazio"') + '>' + esc(execDataTxt(ex) || 'Ainda sem data') + '</span></div>' +
       '<div class="exec-lin"><b>Como será executado</b><span' + (ex.obs ? '' : ' class="exec-vazio"') + '>' + esc(ex.obs || 'Ainda sem descrição') + '</span></div>' +
       (pode ? '<button class="bt-link" data-acao="editarExec" style="align-self:flex-start;min-height:44px">' + (ex.obs || ex.agendado ? 'Editar' : 'Informar execução') + '</button>' : '');
+  }
+  return h + '</section>';
+}
+/* ---------- Contato do morador (v1.57, SUG-0014 etapa 2) ---------- */
+function ctDigitos(tel) { return String(tel || '').replace(/\D/g, ''); }
+function htmlContato(t) {
+  var c = t.contato, pode = !!(t.pode && t.pode.contato);
+  if (!c && !pode) return '';
+  c = c || {};
+  var h = '<section class="bloco contato" aria-label="Contato do morador" style="gap:.6em"><span class="rotulo">Contato do morador</span>';
+  if (pode && S.editandoContato === t.id) {
+    var vs = ['', 'Mora', 'Proprietário', 'Inquilino', 'Outro'];
+    h += '<label class="rot-campo" for="ctNome">Nome</label><input class="campo" id="ctNome" maxlength="80" autocomplete="off" value="' + esc(c.nome || '') + '">' +
+      '<div class="linha-campos"><label style="flex:1"><span class="rot-campo">Telefone com DDD</span><input class="campo" id="ctTel" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="' + esc(c.telefone || '') + '"></label>' +
+      '<label style="flex:1"><span class="rot-campo">Vínculo · opcional</span><select class="campo" id="ctVinc">' + vs.map(function (v) { return '<option value="' + esc(v) + '"' + (v === (c.vinculo || '') ? ' selected' : '') + '>' + esc(v || 'Não informar') + '</option>'; }).join('') + '</select></label></div>' +
+      '<label class="rot-campo" for="ctObs">Observação · opcional</label><input class="campo" id="ctObs" maxlength="120" autocomplete="off" placeholder="Ex.: melhor horário após as 18h" value="' + esc(c.obs || '') + '">' +
+      '<p class="ct-aviso">Dado pessoal: use só para agendar a visita. A empresa designada vê enquanto a tarefa estiver aberta. Deixe tudo em branco para remover.</p>' +
+      '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="cancelarContato">Cancelar</button><button class="bt" data-acao="salvarContato">Salvar</button></div>';
+  } else if (c.tem) {
+    var d = ctDigitos(c.telefone), zap = d.length <= 11 ? '55' + d : d;
+    h += '<div class="ct-nome">' + esc(c.nome) + '</div>' +
+      '<div class="ct-sub">' + esc([c.vinculo, c.telefone].filter(Boolean).join(' · ')) + '</div>' +
+      (c.obs ? '<div class="ct-sub">' + esc(c.obs) + '</div>' : '') +
+      (d ? '<div class="ct-acoes"><a href="tel:+55' + esc(d) + '" aria-label="Ligar para ' + esc(c.nome) + '">Ligar</a><a href="https://wa.me/' + esc(zap) + '" target="_blank" rel="noopener" aria-label="Chamar ' + esc(c.nome) + ' no WhatsApp">WhatsApp</a></div>' : '') +
+      (t.status === 'Concluída' ? '' : '<p class="ct-aviso">Visível à empresa designada só enquanto a tarefa estiver aberta.</p>') +
+      (pode ? '<button class="bt-link" data-acao="editarContato" style="align-self:flex-start;min-height:44px">Editar contato</button>' : '');
+  } else {
+    h += '<div class="exec-lin"><span class="exec-vazio">Nenhum contato informado</span></div>' +
+      (pode ? '<button class="bt-link" data-acao="editarContato" style="align-self:flex-start;min-height:44px">Informar contato</button>' : '');
   }
   return h + '</section>';
 }
@@ -5296,6 +5332,7 @@ function desenharDetalhe() {
   }
 
   h += htmlExecucao(t); // v1.56 (SUG-0014)
+  h += htmlContato(t); // v1.57 (SUG-0014 etapa 2)
   h += '<div id="blocoAnexos">' + htmlAnexos(t) + '</div>';
   h += '<div class="bloco" style="gap:.75em"><span class="rotulo">Follow-up</span>';
   var obs = t.observacoes || [];
@@ -10588,6 +10625,11 @@ document.addEventListener('click', function (e) {
     case 'tirarImgEmp': salvarImgEmp(b.getAttribute('data-emp'), '', b); break;
     case 'editarExec': S.editandoExec = S.det.id; desenharDetalhe(); if ($('exObs')) $('exObs').focus(); break;
     case 'cancelarExec': S.editandoExec = null; desenharDetalhe(); break;
+    case 'editarContato': S.editandoContato = S.det.id; desenharDetalhe(); if ($('ctNome')) $('ctNome').focus(); break;
+    case 'cancelarContato': S.editandoContato = null; desenharDetalhe(); break;
+    case 'salvarContato':
+      acaoDetalhe('contato', { nome: $('ctNome').value, telefone: $('ctTel').value, vinculo: $('ctVinc').value, obs: $('ctObs').value }, function (r) { S.editandoContato = null; avisar(r.semMudanca ? 'Nada mudou' : 'Contato salvo'); }, b);
+      break;
     case 'salvarExec':
       var exD = $('exData').value, exH = $('exHora').value;
       if (exH && !exD) { avisar('Escolha a data da execução.', true); $('exData').focus(); break; }
