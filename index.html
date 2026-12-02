@@ -2016,6 +2016,39 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .ag-nota{margin:0;font-size:.875em;color:var(--suave2)}
 .ag .bt,.ag-folha .bt{min-height:44px}
 
+/* ---- v1.60: grade de horários e arrastar (computador) ---- */
+.ag-gw{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1em;align-items:start}
+.ag-gr{--px:64px;position:relative;min-height:20rem;max-height:calc(100vh - var(--topo-h,0px) - 15rem);overflow:auto;background:#fff;border:1px solid var(--linha);border-radius:1em}
+.ag-gtopo,.ag-gcorpo{display:grid;grid-template-columns:3.5rem repeat(var(--n),minmax(11rem,1fr))}
+.ag-gtopo{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--linha)}
+.ag-gtopo b{padding:.7em .6em;font-size:.9375rem;color:var(--azul);border-left:1px solid var(--linha2);overflow-wrap:anywhere}
+.ag-eixo{position:relative}
+.ag-hr{position:absolute;right:.5em;transform:translateY(-.55em);font-size:.75rem;color:var(--suave2);font-variant-numeric:tabular-nums}
+.ag-hr.p{transform:none}
+.ag-col{position:relative;border-left:1px solid var(--linha2);background-image:repeating-linear-gradient(to bottom,var(--linha2) 0,var(--linha2) 1px,transparent 1px,transparent var(--px))}
+.ag-bloco{position:absolute;box-sizing:border-box;overflow:hidden;padding:.25em .5em .5em;border:1px solid var(--azul);border-radius:.6em;background:#E8EDF6;color:var(--azul);font-size:.8125rem;line-height:1.3;cursor:grab;user-select:none;touch-action:none}
+.ag-bloco.rasc{border:1px dashed var(--ouro);background:#FBF4E6;color:#4F3A10}
+.ag-bloco.choque{box-shadow:inset 3px 0 0 var(--vinho)}
+.ag-bloco:focus-visible{outline:3px solid var(--ouro);outline-offset:1px;z-index:3}
+.ag-bloco small{display:block;color:var(--suave2)}
+.ag-bt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-av{color:var(--vinho);font-weight:700}
+.ag-alca{position:absolute;left:0;right:0;bottom:0;height:10px;cursor:ns-resize}
+.ag-alca::after{content:"";position:absolute;left:50%;bottom:3px;width:28px;height:3px;margin-left:-14px;border-radius:2px;background:currentColor;opacity:.4}
+.ag-bloco.origem{opacity:.35}
+.ag-bloco.alvo-ok{outline:3px solid var(--ouro)}
+.ag-bloco.alvo-no{outline:3px solid var(--vinho)}
+.ag-fantasma{position:fixed;z-index:60;pointer-events:none;opacity:.92;box-shadow:0 8px 24px rgba(15,38,70,.25);cursor:grabbing}
+.ag-alvo{position:absolute;left:2px;right:2px;z-index:2;box-sizing:border-box;padding:.15em .4em;border:2px dashed var(--ouro);border-radius:.6em;background:rgba(201,164,106,.15);color:var(--azul);font-size:.75rem;font-weight:700;pointer-events:none}
+.ag-alvo.no{border-color:var(--vinho);background:rgba(138,46,46,.1);color:var(--vinho)}
+.ag-pn{position:sticky;top:.5em;display:flex;flex-direction:column;gap:.5em;max-height:calc(100vh - var(--topo-h,0px) - 15rem);overflow:auto;padding:.8em;background:#fff;border:1px solid var(--linha);border-radius:1em}
+.ag-pn h3{margin:0;font-size:1rem;color:var(--azul)}
+.ag-pn h4{margin:.5em 0 0;font-size:.875rem;color:var(--azul)}
+.ag-tchip{padding:.5em .7em;border:1px solid var(--linha);border-radius:.7em;background:var(--creme);color:var(--texto);font-size:.875rem;cursor:grab;user-select:none;touch-action:none}
+.ag-tchip small{display:block;font-size:.75rem;color:var(--suave2)}
+.ag-tchip:focus-visible{outline:3px solid var(--ouro)}
+@media (max-width:1279px){.ag-gw{grid-template-columns:minmax(0,1fr) 14rem}}
+
 .anx-dot.m{background:var(--azul2)}
 .exec .exec-lin{display:flex;flex-direction:column;gap:.15em}
 .exec .exec-lin b{font-size:.8125rem;color:var(--suave);font-weight:600}
@@ -2179,7 +2212,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.59';
+var VERSAO_SITE = '1.60';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -10823,7 +10856,7 @@ function agRotulo(iso) {
 function agPlural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
 function agOpcoes() {
   var e = AG.empresa;
-  if (!AG.opc[e]) AG.opc[e] = api('agenda.opcoes', { empresa: e }).then(function (r) { if (!r || !r.ok) { delete AG.opc[e]; return null; } return r; });
+  if (!AG.opc[e]) AG.opc[e] = api('agenda.opcoes', { empresa: e }).then(function (r) { if (!r || !r.ok) { delete AG.opc[e]; return null; } AG.opcR = AG.opcR || {}; AG.opcR[e] = r; return r; });
   return AG.opc[e];
 }
 function agMontar() {
@@ -10836,11 +10869,12 @@ function agMontar() {
       else if (e.target.id === 'agEmp') { AG.empresa = e.target.value; AG.dados = null; agCarregar(); }
     });
     raiz.addEventListener('click', function (e) { var i = e.target.closest('.ag-data input'); if (i && i.showPicker) { try { i.showPicker(); } catch (x) {} } });
+    raiz.addEventListener('pointerdown', agPonteiro); raiz.addEventListener('keydown', agTecla); // v1.60
     agDesenhar(); agCarregar();
   });
 }
 function agCarregar() {
-  var tk = ++AG.tk; AG.carregando = true; AG.erro = ''; agDesenhar();
+  var tk = ++AG.tk; AG.carregando = true; AG.erro = ''; AG.ta = null; agDesenhar();
   api('agenda.dia', { dia: AG.dia, empresa: AG.empresa }).then(function (r) {
     if (tk !== AG.tk) return;
     AG.carregando = false;
@@ -10862,6 +10896,7 @@ function agVisHtml(v) {
 }
 function agDesenhar() {
   var el = $('ag'); if (!el) return;
+  var gr0 = $('agGr'), rol = gr0 ? [gr0.scrollTop, gr0.scrollLeft] : null; // v1.60
   var a = agdSite() || {}, vs = agVisitas(), hoje = agdHoje(), rasc = vs.filter(function (v) { return v.status === 'Rascunho'; }).length;
   var h = '<div class="ag-barra"><div class="ag-dia">' +
     '<button type="button" class="ag-seta" data-ag="ant" aria-label="Dia anterior"' + (AG.dia <= hoje ? ' disabled' : '') + '>' + '<span style="display:flex;transform:rotate(90deg)">' + IC.chevD + '</span>' + '</button>' +
@@ -10876,6 +10911,7 @@ function agDesenhar() {
     (rasc ? '<button type="button" class="bt ouro" data-ag="publicar">Publicar plano (' + rasc + ')</button>' : '') + '</div></div>';
   if (AG.erro) h += '<div class="ag-vazio" role="alert">' + esc(AG.erro) + ' <button type="button" class="bt claro" data-ag="tentar">Tentar de novo</button></div>';
   else if (!AG.carregando && !vs.length) h += '<div class="ag-vazio">Nenhuma visita em ' + esc(agRotulo(AG.dia)) + '. Toque em “Nova visita” para planejar.</div>';
+  else if (vs.length && faixa() === 'computador') h += agGradeHtml(vs); // v1.60
   else if (vs.length) {
     var gs = {}, ordem = [];
     vs.forEach(function (v) {
@@ -10889,8 +10925,12 @@ function agDesenhar() {
     }).join('') + '</div>';
   }
   el.innerHTML = h;
+  AG.faixa = faixa();
+  var lv0 = $('agLive'); if (lv0 && AG.live) lv0.textContent = AG.live;
+  var gr1 = $('agGr'); if (gr1) { if (rol) { gr1.scrollTop = rol[0]; gr1.scrollLeft = rol[1]; } else gr1.scrollTop = Math.max(0, (8 * 60 - AG.grade.ini) / 60 * AG_PX); if (!AG.carregando) { if (AG.ta) agPainelPinta(); else agPainelCarregar(); } }
 }
 function agClique(b) {
+  if (AG.supr) return; // v1.60: o clique que termina um arraste não abre a folha
   var a = b.getAttribute('data-ag');
   if (a === 'ant') { if (AG.dia > agdHoje()) { AG.dia = agdMais(AG.dia, -1); agCarregar(); } }
   else if (a === 'prox') { AG.dia = agdMais(AG.dia, 1); agCarregar(); }
@@ -10993,6 +11033,239 @@ function agFolha(v) {
     });
   });
 }
+
+/* ---- v1.60: grade de horários e arrastar (computador). Celular e tablet seguem com a lista. ---- */
+var AG_PX = 64;
+function agMin(h) { var p = String(h).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+function agHoraDe(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+function agSnap(m) { return Math.round(m / 15) * 15; }
+function agFaixaGrade(vs) {
+  var ini = 7 * 60, fim = 19 * 60;
+  vs.forEach(function (v) { var a = agMin(v.hora), b = a + v.duracao; if (a < ini) ini = Math.floor(a / 60) * 60; if (b > fim) fim = Math.ceil(b / 60) * 60; });
+  return { ini: ini, fim: Math.min(fim, 1440) };
+}
+function agColunas(vs) {
+  var gs = {}, ordem = [];
+  vs.forEach(function (v) {
+    var k = AG.visao === 'condo' ? v.condo : v.responsavel;
+    if (!gs[k]) { gs[k] = { k: k, nome: AG.visao === 'condo' ? nomeCondo(v.condo) : (v.responsavelNome || v.responsavel), vs: [] }; ordem.push(k); }
+    gs[k].vs.push(v);
+  });
+  ordem.sort(function (x, y) { return gs[x].nome < gs[y].nome ? -1 : gs[x].nome > gs[y].nome ? 1 : 0; });
+  return ordem.map(function (k) { return gs[k]; });
+}
+/* Visitas que se sobrepõem na mesma coluna ficam lado a lado */
+function agFaixas(lista) {
+  var ord = lista.slice().sort(function (a, b) { return (agMin(a.hora) - agMin(b.hora)) || (a.id < b.id ? -1 : 1); });
+  var res = {}, cluster = [], fimCl = -1;
+  var fecha = function () { var n = 0; cluster.forEach(function (c) { n = Math.max(n, c.lane + 1); }); cluster.forEach(function (c) { res[c.id] = { lane: c.lane, lanes: n }; }); cluster = []; };
+  ord.forEach(function (v) {
+    var a = agMin(v.hora), b = a + v.duracao;
+    if (cluster.length && a >= fimCl) { fecha(); fimCl = -1; }
+    var usadas = cluster.filter(function (c) { return c.fim > a; }).map(function (c) { return c.lane; }), l = 0;
+    while (usadas.indexOf(l) >= 0) l++;
+    cluster.push({ id: v.id, lane: l, fim: b }); fimCl = Math.max(fimCl, b);
+  });
+  fecha(); return res;
+}
+function agBlocoHtml(v, fx, f) {
+  var a = agMin(v.hora), top = (a - f.ini) / 60 * AG_PX, alt = Math.max(v.duracao / 60 * AG_PX, 22), w = 100 / fx.lanes;
+  var rasc = v.status === 'Rascunho', ch = (v.choques || []).length, nt = (v.tarefas || []).length;
+  var outro = AG.visao === 'condo' ? (v.responsavelNome || v.responsavel) : nomeCondo(v.condo);
+  return '<div class="ag-bloco' + (rasc ? ' rasc' : '') + (ch ? ' choque' : '') + '" role="button" tabindex="0" data-ag="editar" data-id="' + esc(v.id) + '" data-condo="' + esc(v.condo) + '" style="top:' + top + 'px;height:' + alt + 'px;left:calc(' + (fx.lane * w) + '% + 2px);width:calc(' + w + '% - 4px)" aria-label="' +
+    esc('Visita das ' + v.hora + ' às ' + v.fim + ', ' + outro + ', ' + agPlural(nt, 'tarefa', 'tarefas') + ', ' + v.status + (ch ? ', com choque de horário' : '') + '. Setas movem 15 minutos, Shift e setas mudam a duração, Enter edita.') + '">' +
+    '<span class="ag-bt"><b>' + esc(v.hora) + '</b> ' + (ch ? '<span class="ag-av" aria-hidden="true">⚠</span> ' : '') + esc(outro) + '</span>' +
+    (alt >= 44 ? '<small>' + agPlural(nt, 'tarefa', 'tarefas') + ' · ' + esc(v.status) + '</small>' : '') +
+    '<span class="ag-alca" aria-hidden="true"></span></div>';
+}
+function agGradeHtml(vs) {
+  var f = agFaixaGrade(vs), cols = agColunas(vs), H = (f.fim - f.ini) / 60 * AG_PX, eixo = '';
+  AG.grade = f; AG.colNomes = {};
+  for (var m = f.ini; m <= f.fim; m += 60) eixo += '<span class="ag-hr' + (m === f.ini ? ' p' : '') + '" style="top:' + ((m - f.ini) / 60 * AG_PX + (m === f.ini ? 2 : 0)) + 'px">' + agHoraDe(m).slice(0, 2) + 'h</span>';
+  return '<div class="ag-gw"><div class="ag-gr" id="agGr" style="--n:' + cols.length + '"><div class="ag-gtopo"><span></span>' +
+    cols.map(function (c) { AG.colNomes[c.k] = c.nome; return '<b>' + esc(c.nome) + '</b>'; }).join('') + '</div>' +
+    '<div class="ag-gcorpo" style="height:' + H + 'px"><div class="ag-eixo">' + eixo + '</div>' +
+    cols.map(function (c) { var fx = agFaixas(c.vs); return '<div class="ag-col" data-col="' + esc(c.k) + '">' + c.vs.map(function (v) { return agBlocoHtml(v, fx[v.id], f); }).join('') + '</div>'; }).join('') +
+    '</div></div><aside class="ag-pn" id="agPn" aria-label="Tarefas abertas"></aside></div><div class="sr" id="agLive" role="status" aria-live="polite"></div>';
+}
+/* Painel de tarefas abertas dos condomínios que têm visita no dia */
+function agPainelCarregar() {
+  var pn = $('agPn'); if (!pn) return;
+  var cs = {}; agVisitas().forEach(function (v) { cs[v.condo] = 1; });
+  var lista = Object.keys(cs).sort(function (a, b) { var x = nomeCondo(a), y = nomeCondo(b); return x < y ? -1 : x > y ? 1 : 0; }), tk = AG.tk;
+  pn.innerHTML = '<h3>Tarefas abertas</h3><p class="ag-nota">Carregando…</p>';
+  Promise.all(lista.map(function (c) { return api('agenda.tarefasAbertas', { empresa: AG.empresa, condo: c }); })).then(function (rs) {
+    if (tk !== AG.tk || !$('agPn')) return;
+    var ta = {}, ordem = [];
+    lista.forEach(function (c, i) {
+      var r = rs[i], arr = [];
+      if (r && r.ok) (r.tarefas || []).forEach(function (t) { ta[t.id] = { id: t.id, condo: c, titulo: t.titulo, urgente: t.urgente, visita: t.visita || null }; arr.push(t.id); });
+      ordem.push({ condo: c, ids: arr, erro: !(r && r.ok) });
+    });
+    AG.ta = ta; AG.taOrdem = ordem; agPainelPinta();
+  });
+}
+function agPainelPinta() {
+  var pn = $('agPn'); if (!pn || !AG.ta) return;
+  pn.innerHTML = '<h3>Tarefas abertas</h3><p class="ag-nota">Arraste uma tarefa para uma visita do mesmo condomínio.</p>' +
+    (AG.taOrdem || []).map(function (g) {
+      return '<h4>' + esc(nomeCondo(g.condo)) + '</h4>' + (g.erro ? '<p class="ag-nota">Não foi possível carregar.</p>' : !g.ids.length ? '<p class="ag-nota">Nenhuma tarefa aberta.</p>' : g.ids.map(function (id) {
+        var t = AG.ta[id];
+        return '<div class="ag-tchip" tabindex="0" data-t="' + esc(id) + '"><span>' + esc(t.titulo) + '</span><small>' + (t.urgente ? 'Urgente · ' : '') + (t.visita ? 'Visita ' + esc(agdRotuloDia(t.visita.dia)) + ' ' + esc(t.visita.hora) : 'Sem visita') + '</small></div>';
+      }).join(''));
+    }).join('');
+}
+function agServe(email, condo) {
+  var o = AG.opcR && AG.opcR[AG.empresa], c = o && o.condos.filter(function (x) { return x.codigo === condo; })[0];
+  return !!(c && c.pessoas.some(function (p) { return p.email === email; }));
+}
+/* Arrastar com o mouse: visita (horário e coluna), borda de baixo (duração) e tarefa (para outra visita) */
+var AGX = null;
+function agPonteiro(e) {
+  if (e.button !== 0 || AG.salvando || faixa() !== 'computador') return;
+  var alca = e.target.closest('.ag-alca'), bl = e.target.closest('.ag-bloco'), tc = e.target.closest('.ag-tchip');
+  var el = tc || bl; if (!el) return;
+  AGX = { tipo: tc ? 'tarefa' : alca ? 'alca' : 'mover', el: el, x0: e.clientX, y0: e.clientY, r: el.getBoundingClientRect(), ativo: false };
+  if (AGX.tipo !== 'tarefa') { AGX.v = agVisitas().filter(function (x) { return x.id === el.getAttribute('data-id'); })[0]; if (!AGX.v) { AGX = null; return; } }
+  document.addEventListener('pointermove', agPtrMove); document.addEventListener('pointerup', agPtrUp);
+  document.addEventListener('pointercancel', agPtrCancel); document.addEventListener('keydown', agPtrEsc, true);
+  if (alca) e.preventDefault();
+}
+function agLimpar() {
+  document.removeEventListener('pointermove', agPtrMove); document.removeEventListener('pointerup', agPtrUp);
+  document.removeEventListener('pointercancel', agPtrCancel); document.removeEventListener('keydown', agPtrEsc, true);
+  var X = AGX; AGX = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.ag-fantasma, .ag-alvo'), function (n) { n.remove(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.origem, .alvo-ok, .alvo-no'), function (n) { n.classList.remove('origem', 'alvo-ok', 'alvo-no'); });
+  return X;
+}
+function agPtrCancel() { var X = agLimpar(); if (X && X.ativo && X.tipo === 'alca') agDesenhar(); }
+function agPtrEsc(e) { if (e.key === 'Escape' && AGX) { e.stopPropagation(); e.preventDefault(); var X = agLimpar(); if (X && X.ativo) { AG.supr = true; setTimeout(function () { AG.supr = false; }, 80); if (X.tipo === 'alca') agDesenhar(); } } }
+function agPtrMove(e) {
+  var X = AGX; if (!X) return;
+  var dx = e.clientX - X.x0, dy = e.clientY - X.y0;
+  if (!X.ativo) {
+    if (Math.abs(dx) + Math.abs(dy) < 5) return;
+    X.ativo = true;
+    if (X.tipo !== 'alca') {
+      var g = X.el.cloneNode(true); g.removeAttribute('data-ag'); g.removeAttribute('data-id'); g.removeAttribute('data-t'); g.removeAttribute('tabindex'); g.removeAttribute('aria-label'); g.setAttribute('aria-hidden', 'true');
+      g.classList.add('ag-fantasma'); g.style.cssText = 'left:' + X.r.left + 'px;top:' + X.r.top + 'px;width:' + X.r.width + 'px;height:' + X.r.height + 'px';
+      document.body.appendChild(g); X.fantasma = g; X.el.classList.add('origem');
+    }
+  }
+  if (X.tipo === 'alca') {
+    var dur = agSnap((e.clientY - X.r.top) / AG_PX * 60);
+    dur = Math.max(15, Math.min(dur, 480, 1440 - agMin(X.v.hora))); X.durNova = dur;
+    X.el.style.height = Math.max(dur / 60 * AG_PX, 22) + 'px';
+    return;
+  }
+  X.fantasma.style.left = (X.r.left + dx) + 'px'; X.fantasma.style.top = (X.r.top + dy) + 'px';
+  if (X.tipo === 'mover') agAlvoVisita(X, e); else agAlvoTarefa(X, e);
+}
+function agAlvoVisita(X, e) {
+  var cols = Array.prototype.slice.call(document.querySelectorAll('#agGr .ag-col')), corpo = document.querySelector('#agGr .ag-gcorpo'); if (!corpo || !cols.length) return;
+  var col = cols.filter(function (c) { var r = c.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; })[0] || X.colAnt || cols[0]; X.colAnt = col;
+  var f = AG.grade, v = X.v, topo = X.r.top + (e.clientY - X.y0) - corpo.getBoundingClientRect().top;
+  var min = f.ini + agSnap(topo / AG_PX * 60); min = Math.max(f.ini, Math.min(min, f.fim - v.duracao));
+  var k = col.getAttribute('data-col'), valido = AG.visao === 'condo' ? k === v.condo : (k === v.responsavel || agServe(k, v.condo));
+  X.alvo = { col: k, min: min, valido: valido };
+  var al = document.querySelector('.ag-alvo'); if (!al) { al = document.createElement('div'); al.className = 'ag-alvo'; }
+  if (al.parentNode !== col) col.appendChild(al);
+  al.classList.toggle('no', !valido);
+  al.style.top = ((min - f.ini) / 60 * AG_PX) + 'px'; al.style.height = Math.max(v.duracao / 60 * AG_PX, 22) + 'px';
+  al.textContent = agHoraDe(min) + ' – ' + agHoraDe(min + v.duracao) + (valido ? '' : ' · não dá');
+}
+function agBlocoSob(e) {
+  var n = document.elementFromPoint(e.clientX, e.clientY); return n && n.closest ? n.closest('.ag-bloco') : null;
+}
+function agAlvoTarefa(X, e) {
+  Array.prototype.forEach.call(document.querySelectorAll('.alvo-ok, .alvo-no'), function (n) { n.classList.remove('alvo-ok', 'alvo-no'); });
+  var bl = agBlocoSob(e), t = AG.ta && AG.ta[X.el.getAttribute('data-t')]; if (!bl || !t) return;
+  bl.classList.add(bl.getAttribute('data-condo') === t.condo ? 'alvo-ok' : 'alvo-no');
+}
+function agPtrUp(e) {
+  var X = agLimpar(); if (!X || !X.ativo) return;
+  AG.supr = true; setTimeout(function () { AG.supr = false; }, 80);
+  if (X.tipo === 'mover') agSoltarVisita(X);
+  else if (X.tipo === 'alca') { if (!X.durNova || X.durNova === X.v.duracao) agDesenhar(); else agGravarVisita(X.v, { duracao: X.durNova }, 'Duração alterada.'); }
+  else agSoltarTarefa(X, e);
+}
+function agSoltarVisita(X) {
+  var v = X.v, a = X.alvo; if (!a) return;
+  var resp = v.responsavel;
+  if (!a.valido) {
+    avisar(AG.visao === 'condo' ? 'A visita é de um só condomínio. Para trocar quem vai, use “Por pessoa” ou Editar.' : (AG.colNomes[a.col] || 'Essa pessoa') + ' não atende este condomínio.', true); return;
+  }
+  if (AG.visao === 'pessoa' && a.col !== v.responsavel) resp = a.col;
+  var hora = agHoraDe(a.min);
+  if (hora === v.hora && resp === v.responsavel) return;
+  var mud = { hora: hora }; if (resp !== v.responsavel) mud.responsavel = resp;
+  agGravarVisita(v, mud, 'Visita movida.');
+}
+/* Grava uma mudança de visita (otimista); volta ao lugar se falhar; Desfazer por alguns segundos */
+function agGravarVisita(v, mud, msg, ant, jaAplicado) {
+  ant = ant || { hora: v.hora, fim: v.fim, responsavel: v.responsavel, responsavelNome: v.responsavelNome, duracao: v.duracao };
+  var dados = { id: v.id }; Object.keys(mud).forEach(function (k) { dados[k] = mud[k]; });
+  if (!jaAplicado) agAplicarLocal(v, mud);
+  AG.salvando = true; agDesenhar();
+  api('agenda.salvarVisita', dados).then(function (r) {
+    AG.salvando = false;
+    if (!r || !r.ok) {
+      v.hora = ant.hora; v.fim = ant.fim; v.responsavel = ant.responsavel; v.responsavelNome = ant.responsavelNome; v.duracao = ant.duracao; agDesenhar();
+      if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível salvar a mudança.', true); return;
+    }
+    avisar(msg + (r.choques && r.choques.length ? ' Atenção: choque de horário.' : ''), false, { rotulo: 'Desfazer', seg: 8, fn: function () {
+      api('agenda.salvarVisita', { id: v.id, hora: ant.hora, duracao: ant.duracao, responsavel: ant.responsavel }).then(function (q) {
+        if (q && q.ok) { avisar('Voltou como estava.'); agCarregar(); recarregar(); } else if (q && !q.ignorado) avisar(q.mensagem || 'Não foi possível desfazer.', true);
+      });
+    } });
+    agCarregar(); recarregar();
+  });
+}
+function agAplicarLocal(v, mud) {
+  if (mud.hora) v.hora = mud.hora;
+  if (mud.duracao) v.duracao = mud.duracao;
+  if (mud.responsavel) { v.responsavel = mud.responsavel; v.responsavelNome = (AG.colNomes && AG.colNomes[mud.responsavel]) || v.responsavelNome; }
+  v.fim = agHoraDe(Math.min(1439, agMin(v.hora) + v.duracao));
+}
+function agSoltarTarefa(X, e) {
+  var bl = agBlocoSob(e), id = X.el.getAttribute('data-t'), t = AG.ta && AG.ta[id]; if (!bl || !t) return;
+  if (bl.getAttribute('data-condo') !== t.condo) { avisar('Essa tarefa é de outro condomínio. Solte numa visita de ' + nomeCondo(t.condo) + '.', true); return; }
+  var vid = bl.getAttribute('data-id'); if (t.visita && t.visita.id === vid) return;
+  var ant = t.visita, v = agVisitas().filter(function (x) { return x.id === vid; })[0];
+  api('agenda.incluirTarefas', { destinos: [{ visita: vid, tarefas: [id] }] }).then(function (r) {
+    if (!r || !r.ok) { if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível incluir a tarefa.', true); return; }
+    avisar('Tarefa incluída na visita das ' + (v ? v.hora : '') + '.', false, { rotulo: 'Desfazer', seg: 8, fn: function () {
+      var volta = ant ? api('agenda.incluirTarefas', { destinos: [{ visita: ant.id, tarefas: [id] }] }) : api('agenda.tirarTarefas', { visita: vid, tarefas: [id] });
+      volta.then(function (q) { if (q && q.ok) { avisar('Voltou como estava.'); agCarregar(); recarregar(); } else if (q && !q.ignorado) avisar(q.mensagem || 'Não foi possível desfazer.', true); });
+    } });
+    agCarregar(); recarregar();
+  });
+}
+/* Teclado: setas movem a visita 15 min; Shift + setas mudam a duração; Enter edita */
+var agTecTimer = null, agTecAnt = null;
+function agTecla(e) {
+  var bl = e.target.closest && e.target.closest('.ag-bloco'); if (!bl || AG.salvando) return;
+  var v = agVisitas().filter(function (x) { return x.id === bl.getAttribute('data-id'); })[0]; if (!v) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); agFolha(v); return; }
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  var d = e.key === 'ArrowDown' ? 15 : -15, mud = {};
+  if (e.shiftKey) { var nd = v.duracao + d; if (nd < 15 || nd > 480 || agMin(v.hora) + nd > 1440) return; mud.duracao = nd; }
+  else { var nm = agMin(v.hora) + d; if (nm < 0 || nm + v.duracao > 1440) return; mud.hora = agHoraDe(nm); }
+  if (!agTecAnt || agTecAnt.id !== v.id) agTecAnt = { id: v.id, ant: { hora: v.hora, fim: v.fim, responsavel: v.responsavel, responsavelNome: v.responsavelNome, duracao: v.duracao } };
+  agAplicarLocal(v, mud); agDesenhar();
+  var f = document.querySelector('.ag-bloco[data-id="' + v.id + '"]'); if (f) f.focus();
+  AG.live = 'Visita das ' + v.hora + ' às ' + v.fim; var lv = $('agLive'); if (lv) lv.textContent = AG.live;
+  clearTimeout(agTecTimer);
+  agTecTimer = setTimeout(function () {
+    var A = agTecAnt; agTecAnt = null; if (!A) return;
+    var mudF = {}; if (v.hora !== A.ant.hora) mudF.hora = v.hora; if (v.duracao !== A.ant.duracao) mudF.duracao = v.duracao;
+    if (!Object.keys(mudF).length) return;
+    agGravarVisita(v, mudF, 'Visita atualizada.', A.ant, true);
+  }, 700);
+}
+window.addEventListener('resize', function () { if (modAtual === 'agenda' && $('ag') && AG.faixa && AG.faixa !== faixa()) agDesenhar(); });
 /* Publicar o plano do dia: rascunho passa a valer; os avisos ao síndico chegam na etapa 3 */
 function agPublicar() {
   var n = agVisitas().filter(function (v) { return v.status === 'Rascunho'; }).length; if (!n) return;
