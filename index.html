@@ -2242,7 +2242,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.62';
+var VERSAO_SITE = '1.63';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5502,7 +5502,7 @@ function desenharDetalhe() {
     '</div>' +
     (S.editandoUnid && pode.titulo && t.tituloUnidade
       ? '<div class="det-unid-ed"><label><span class="rot-campo">Unidade de quem relata</span><input class="campo" id="txtUnid" maxlength="20" autocomplete="off" value="' + esc(t.unidade) + '"></label>' +
-        '<label><span class="rot-campo">Bloco</span><input class="campo" id="txtBloco" maxlength="20" autocomplete="off" value="' + esc(t.bloco) + '"></label>' +
+        (umaTorreCod(t.condo) ? '' : '<label><span class="rot-campo">Bloco</span><input class="campo" id="txtBloco" maxlength="20" autocomplete="off" value="' + esc(t.bloco) + '"></label>') +
         '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="cancelarUnidade">Cancelar</button><button class="bt" data-acao="salvarUnidade">Salvar unidade</button></div></div>'
       : (t.unidadeCampos && (t.bloco || t.unidade || t.envolvidos || (pode.titulo && t.tituloUnidade)) ? '<div class="det-unid">' + (t.unidade ? '<span>Unidade <b>' + esc(t.unidade) + '</b></span>' : '') +
         (t.bloco ? '<span>Bloco <b>' + esc(t.bloco) + '</b></span>' : '') +
@@ -7967,7 +7967,7 @@ function abrirNova(opcoes) {
       raiz.querySelector('#novaCorpo').innerHTML =
         (cat.interna && u.master ? '<p class="nova-nota"><b>Interna.</b> Só os perfis que você habilitou veem.' + (cat.unidade ? ' Avisos mostram só condomínio e unidade.' : '') + '</p>' : '') +
         htmlOrigemNova(cat, S.nova) +
-        htmlUnidadeNova(cat, S.nova) +
+        htmlUnidadeNova(cat, S.nova, !!c.umaTorre) +
         htmlAssuntoNova(cat, S.nova) +
         (emps.length > 1 ? '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="novaEmp">Empresa</label><select class="campo" id="novaEmp">' +
           emps.map(function (e) { return '<option' + (e === empAtual ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select></div>'
@@ -9159,6 +9159,7 @@ function trocarCat(nome) {
   if (p && p.categoria !== nome) { carregarCatAbertas(nome); return; }
   desenharCats(); desenharCondos(); desenharLista();
 }
+function umaTorreCod(cod) { var c = ((S.dados && S.dados.condos) || []).filter(function (x) { return x.codigo === cod; })[0]; return !!(c && c.umaTorre); } // v1.63: TORRES = 1 → sem campo Bloco
 function textoUnidade(t) { return [t.bloco ? 'Bloco ' + t.bloco : '', t.unidade ? 'Unid. ' + t.unidade : ''].filter(Boolean).join(' · '); }
 
 /* ---------- Nova tarefa: assunto e campos de unidade ---------- */
@@ -9175,10 +9176,10 @@ function htmlAssuntoNova(cat, estado) {
       '<p class="dica-campo" style="margin:0">' + (S.dados.usuario.master ? 'O assunto fica como proposta em Configurações › Categorias e assuntos.' : 'O síndico recebe a proposta e decide se inclui. A tarefa fica sem assunto até lá.') + '</p>' : '') +
     '</div>';
 }
-function htmlUnidadeNova(cat, estado) {
+function htmlUnidadeNova(cat, estado, umaTorre) {
   if (!cat || !cat.unidade) return '';
   return '<div class="linha-campos"><label style="flex:1"><span class="rot-campo">' + (cat.tituloUnidade ? 'Unidade de quem relata' : 'Unidade') + '</span><input class="campo" id="novaUnid" maxlength="20" autocomplete="off" inputmode="text" value="' + esc(estado.unidade || '') + '"></label>' +
-    '<label style="flex:1"><span class="rot-campo">Bloco</span><input class="campo" id="novaBloco" maxlength="20" autocomplete="off" value="' + esc(estado.bloco || '') + '"></label></div>';
+    (umaTorre ? '' : '<label style="flex:1"><span class="rot-campo">Bloco</span><input class="campo" id="novaBloco" maxlength="20" autocomplete="off" value="' + esc(estado.bloco || '') + '"></label>') + '</div>'; // v1.63: uma torre só = sem Bloco
 }
 /* v1.62 (1C): Origem do relato, Unidades envolvidas em linhas e relato ajustável */
 function htmlOrigemNova(cat, estado) {
@@ -9238,7 +9239,7 @@ function dadosCatNova(raiz, cat) {
   var n = S.nova || {}, d = {};
   if (n.assunto === '__outro') { if ((n.assuntoNovo || '').trim()) d.assuntoNovo = n.assuntoNovo.trim(); }
   else if (n.assunto) d.assunto = n.assunto;
-  if (cat && cat.unidade) { d.bloco = n.bloco || ''; d.unidade = n.unidade || ''; d.envolvidos = n.envolvidos || ''; }
+  if (cat && cat.unidade) { d.bloco = umaTorreCod(n.condo) ? '' : (n.bloco || ''); d.unidade = n.unidade || ''; d.envolvidos = n.envolvidos || ''; }
   if (cat && cat.tituloUnidade && n.origemRelato) d.origemRelato = n.origemRelato; // v1.62
   if (cat && cat.tituloUnidade) d.responderMorador = respMoradorNova(n);
   return d;
@@ -11594,7 +11595,7 @@ document.addEventListener('click', function (e) {
     case 'editarUnidade': S.editandoUnid = true; desenharDetalhe(); if ($('txtUnid')) $('txtUnid').focus(); break; // v1.62 (1C)
     case 'cancelarUnidade': S.editandoUnid = false; desenharDetalhe(); break;
     case 'salvarUnidade':
-      if (S.det) acaoDetalhe('unidade', { bloco: $('txtBloco').value, unidade: $('txtUnid').value, versao: S.det.versao }, function () { S.editandoUnid = false; avisar('Unidade corrigida'); }, b);
+      if (S.det) acaoDetalhe('unidade', { bloco: $('txtBloco') ? $('txtBloco').value : '', unidade: $('txtUnid').value, versao: S.det.versao }, function () { S.editandoUnid = false; avisar('Unidade corrigida'); }, b);
       break;
     case 'salvarTitulo': salvarTitulo(); break;
     case 'compartDet': if (S.det) compartilhar(S.det.id); break;
