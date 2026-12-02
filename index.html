@@ -209,6 +209,7 @@ button{cursor:pointer}
 .cartao-titulo{font-size:1.0625em;font-weight:500;line-height:1.3;color:var(--texto);overflow-wrap:anywhere}
 .secao.urg .cartao-titulo,.secao.voce .cartao-titulo{font-weight:600;color:var(--azul)}
 .cartao-meta{font-size:.8125em;color:var(--suave)}
+.selo-sigilo{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--azul);border:1px solid var(--ouro);border-radius:999px;padding:.3em .7em}
 .etiqueta{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.3em .7em}
 .concluir{flex:none;width:2.75em;height:2.75em;border-radius:50%;border:2px solid #B8C0D0;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .concluir svg{stroke:#8A93A8}
@@ -2242,7 +2243,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.64';
+var VERSAO_SITE = '1.65';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3613,6 +3614,7 @@ function cartao(t, agrupado, ord) {
       '</span>' +
       '<span class="cartao-meta">' + esc(metaDe(t, agrupado)) + anxInd(t) + '</span>' +
       htmlEtqAssunto(t) + // v1.62
+      (t.sigilo ? '<span class="selo-sigilo" title="Ocorrência da equipe: só você vê, porque você relatou">Sigilo · só você vê</span>' : '') + // v1.65
       (t.etiqueta ? '<span class="etiqueta">' + esc(t.etiqueta) + '</span>' : '') +
       (t.nNovos ? '<span class="selo-novo">Novo follow-up' + (t.nNovos > 1 ? ' · ' + t.nNovos : '') + '</span>' : '') + // v1.56 (SUG-0020)
     agdSeloHtml(t) + // v1.58: visita marcada
@@ -5509,7 +5511,7 @@ function desenharDetalhe() {
         (pode.titulo && t.tituloUnidade ? '<button class="edit-tit" data-acao="editarUnidade" aria-label="Corrigir a unidade" title="Corrigir a unidade">' + IC.lapis + '</button>' : '') +
         (t.origemRelato ? '<span>Origem: <b>' + esc(t.origemRelato) + '</b></span>' : '') +
         (t.envolvidos ? '<span class="det-env">Envolvidas: <b>' + esc(String(t.envolvidos).split('\n').join(' · ')) + '</b></span>' : '') + '</div>' : '')) +
-    (t.tituloUnidade && (pode.descricao || t.responderMorador) ? htmlRespMorador(t.responderMorador, 'data-acao="respMorador"', !pode.descricao) : '') +
+    (t.tituloUnidade && !t.portaria && (pode.descricao || t.responderMorador) ? htmlRespMorador(t.responderMorador, 'data-acao="respMorador"', !pode.descricao) : '') +
     '</div>';
 
   h += htmlRotaDet(t); // v1.36 (C2)
@@ -5546,6 +5548,8 @@ function desenharDetalhe() {
     h += '<div class="bloco"><label class="rotulo" for="txtDesc">Descrição</label>' +
       '<textarea class="campo" id="txtDesc" rows="4" maxlength="2000">' + esc(t.descricao) + '</textarea>' +
       '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="cancelarDesc">Cancelar</button><button class="bt" data-acao="salvarDesc">Salvar descrição</button></div></div>';
+  } else if (t.relatoOculto) {
+    h += '<div class="bloco"><span class="rotulo">Descrição</span><p class="desc">O relato desta ocorrência não aparece para a portaria.</p></div>'; // v1.65
   } else if (t.descricao) {
     h += '<div class="bloco"><span class="rotulo">Descrição</span><p class="desc">' + esc(t.descricao) + '</p>' +
       (pode.descricao ? '<button class="bt-link" data-acao="editarDesc" style="align-self:flex-start">Editar descrição</button>' : '') + '</div>';
@@ -7719,6 +7723,7 @@ var PF_DESC = {
   Colaborador: ['Carvalho & Abreu', 'Equipe da casa com O no condomínio (até a v1.20 contava como Operador). Vê e conclui as tarefas dos condomínios marcados.'],
   'Líder': ['L no condomínio', 'Pessoa marcada com L no condomínio. Organiza a fila da equipe.'],
   Compras: ['atividade da casa', 'Quem tem a atividade Compras. Usa só as categorias ligadas aqui; as ações seguem o fluxo de Aquisições.'],
+  Portaria: ['atividade da casa', 'Quem tem a atividade Portaria e administração (um condomínio). Registra ocorrências e acompanha as abertas; não vê ocorrência da equipe (Configurações › Tarefas › Sigilo), follow-up da casa nem a chave Responder ao morador.'],
   Operador: ['empresa parceira', 'Funcionário de empresa parceira com O no condomínio. Vê e conclui as tarefas dos condomínios em que tem O.']
 };
 function abrirPerfis() {
@@ -9166,6 +9171,7 @@ function prefixoUnid(cod, b, u) { // igual ao motor (prefixoUnidade_)
   if (r && r.rotulos) { var q = b.replace(/^q(uadra)?\.?\s*/i, ''), l = u.replace(/^l(ote)?\.?\s*/i, ''); return (q ? 'Q' + q + ' ' : '') + 'L' + l; }
   return u + b;
 }
+function condoPortaria(cod) { var c = ((S.dados && S.dados.condos) || []).filter(function (x) { return x.codigo === cod; })[0]; return !!(c && c.portaria); } // v1.65: perfil Portaria e administração (sem a chave Responder ao morador)
 function umaTorreCod(cod) { var c = ((S.dados && S.dados.condos) || []).filter(function (x) { return x.codigo === cod; })[0]; return !!(c && c.umaTorre); } // v1.63: TORRES = 1 → sem campo Bloco
 function textoUnidade(t) { var r = rotCondo(t.condo), ab = r.unidade === 'Unidade' ? 'Unid.' : r.unidade; return [t.bloco ? r.bloco + ' ' + t.bloco : '', t.unidade ? ab + ' ' + t.unidade : ''].filter(Boolean).join(' · '); }
 
@@ -9225,7 +9231,7 @@ function htmlRespMorador(on, atr, desab) { // v1.62 (1E): só a chave; o envio a
 }
 function htmlEnvolvidosNova(cat, estado) {
   if (!cat || !cat.unidade) return '';
-  if (cat.tituloUnidade) return htmlEnvolvidosLinhas(estado) + htmlRespMorador(respMoradorNova(estado), 'data-resp-nova="1"');
+  if (cat.tituloUnidade) return htmlEnvolvidosLinhas(estado) + (condoPortaria(estado.condo) ? '' : htmlRespMorador(respMoradorNova(estado), 'data-resp-nova="1"'));
   return '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="novaEnv">Envolvidos · opcional</label><input class="campo" id="novaEnv" maxlength="300" autocomplete="off" placeholder="Ex.: morador da 42B, porteiro do turno" value="' + esc(estado.envolvidos || '') + '"></div>';
 }
 function lerCamposCat(raiz) {
@@ -9249,7 +9255,7 @@ function dadosCatNova(raiz, cat) {
   else if (n.assunto) d.assunto = n.assunto;
   if (cat && cat.unidade) { d.bloco = umaTorreCod(n.condo) ? '' : (n.bloco || ''); d.unidade = n.unidade || ''; d.envolvidos = n.envolvidos || ''; }
   if (cat && cat.tituloUnidade && n.origemRelato) d.origemRelato = n.origemRelato; // v1.62
-  if (cat && cat.tituloUnidade) d.responderMorador = respMoradorNova(n);
+  if (cat && cat.tituloUnidade && !condoPortaria(n.condo)) d.responderMorador = respMoradorNova(n);
   return d;
 }
 function validarCatNova(cat) {
