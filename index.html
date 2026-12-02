@@ -1969,6 +1969,53 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .agd-visita dt{color:var(--suave2);font-weight:600}
 .agd-visita dd{margin:0}
 .agd-visita ul{margin:.2em 0 0;padding-left:1.2em;font-size:.9375em}
+/* ---- v1.59: Planejar o dia (Agenda da equipe, etapa 2b) ---- */
+.ag{display:flex;flex-direction:column;gap:1em;padding:1em 1em calc(var(--baixo-h,0px) + 1.5em)}
+.ag-barra{display:flex;flex-wrap:wrap;align-items:center;gap:.6em .9em}
+.ag-dia{display:flex;align-items:center;gap:.4em}
+.ag-seta{min-width:44px;min-height:44px;border:1.5px solid var(--linha);border-radius:.75em;background:#fff;color:var(--azul);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ag-seta:disabled{opacity:.4;cursor:default}
+.ag-data{position:relative;display:flex;align-items:center;gap:.5em;min-height:44px;padding:0 .9em;border:1.5px solid var(--linha);border-radius:.75em;background:#fff;font-weight:700;color:var(--azul);white-space:nowrap}
+.ag-data input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ag-chips{display:flex;gap:.4em;flex-wrap:wrap}
+.ag .chip-op{min-height:44px}
+.ag select.ag-emp{min-height:44px;border:1.5px solid var(--linha);border-radius:.75em;padding:0 .7em;background:#fff;font-weight:600;color:var(--azul);font-size:.9375em}
+.ag-resumo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em}
+.ag-resumo .ag-n{font-weight:600;color:var(--suave2)}
+.ag-acoes{display:flex;gap:.5em;flex-wrap:wrap}
+.ag-grupos{display:grid;grid-template-columns:1fr;gap:.9em}
+@media (min-width:1024px){.ag-grupos{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));align-items:start}}
+.ag-grupo{background:#fff;border:1px solid var(--linha);border-radius:1em;padding:.8em;display:flex;flex-direction:column;gap:.55em}
+.ag-grupo h3{margin:0;font-size:1rem;color:var(--azul)}
+.ag-grupo h3 small{font-weight:600;color:var(--suave2);margin-left:.4em}
+.ag-vis{display:flex;align-items:center;gap:.8em;width:100%;min-height:56px;padding:.6em .8em;border:1px solid var(--linha);border-radius:.8em;background:var(--creme);color:var(--texto);text-align:left;cursor:pointer}
+.ag-vis:hover{background:var(--creme2)}
+.ag-vis.rasc{border-style:dashed;border-color:var(--ouro)}
+.ag-hora{min-width:3.8em;font-weight:700;color:var(--azul);font-variant-numeric:tabular-nums}
+.ag-hora small{display:block;font-weight:400;font-size:.75em;color:var(--suave2)}
+.ag-corpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1em}
+.ag-corpo b{overflow-wrap:anywhere}
+.ag-corpo small{color:var(--suave2)}
+.ag-st{flex:none;font-size:.75em;font-weight:700;padding:.25em .65em;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--azul)}
+.ag-vis.rasc .ag-st{border-color:var(--ouro);background:#FBF4E6;color:#6F5219}
+.ag-choque{color:var(--vinho);font-size:.8125em;font-weight:600}
+.ag-vazio{padding:1.4em 1em;text-align:center;color:var(--suave2);background:#fff;border:1px dashed var(--linha);border-radius:1em}
+.ag-folha{display:flex;flex-direction:column;gap:.8em}
+.ag-folha label{display:flex;flex-direction:column;gap:.25em;font-size:.8125em;font-weight:600;color:var(--suave2)}
+.ag-folha select,.ag-folha input:not([type=checkbox]),.ag-folha textarea{min-height:44px;border:1.5px solid var(--linha);border-radius:.6em;padding:0 .6em;background:#fff;font-size:1rem;font-weight:400;color:var(--texto)}
+.ag-folha textarea{padding:.5em .6em;min-height:4.5em;font-family:inherit}
+.ag-linha{display:flex;flex-wrap:wrap;gap:.6em}
+.ag-linha label{flex:1;min-width:9.5em}
+.ag-tarefas{margin:0;padding:.4em .7em;border:1px solid var(--linha);border-radius:.8em;display:flex;flex-direction:column}
+.ag-tarefas legend{padding:0 .3em;font-size:.8125em;font-weight:700;color:var(--azul)}
+.ag-folha .ag-tar{flex-direction:row;align-items:flex-start;gap:.7em;min-height:44px;padding:.5em 0;font-size:.9375em;font-weight:400;color:var(--texto);cursor:pointer}
+.ag-folha .ag-tar input{flex:none;width:22px;height:22px;min-height:0;margin-top:.1em;accent-color:var(--azul)}
+.ag-tar small{display:block;font-size:.8125em;color:var(--suave2)}
+.ag-tar .ag-urg{color:var(--vinho);font-weight:700}
+.ag-rodape{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.6em;padding-top:.3em}
+.ag-nota{margin:0;font-size:.875em;color:var(--suave2)}
+.ag .bt,.ag-folha .bt{min-height:44px}
+
 .anx-dot.m{background:var(--azul2)}
 .exec .exec-lin{display:flex;flex-direction:column;gap:.15em}
 .exec .exec-lin b{font-size:.8125rem;color:var(--suave);font-weight:600}
@@ -2132,7 +2179,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.58';
+var VERSAO_SITE = '1.59';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3133,7 +3180,8 @@ var MODULOS = {
   evolucao: { pode: function () { return !!(S.portal && S.portal.usuario && S.portal.usuario.master); }, abrir: function () { evoMontar(); } },
   perfil: { pode: function () { return temPerfil(); }, abrir: function () { pcMontar(); } }, // v1.36 (P2): Perfil dos condomínios
   condominios: { pode: function () { return temCondominios(); }, abrir: function (arg) { cdMontar(arg); } }, // v1.36 (C2)
-  bomdia: { pode: function () { return temBomDia(); }, abrir: function () { bdMontar(); } } // v1.41: Bom dia, etapa 1 (só leitura)
+  bomdia: { pode: function () { return temBomDia(); }, abrir: function () { bdMontar(); } }, // v1.41: Bom dia, etapa 1 (só leitura)
+  agenda: { pode: function () { return agdPlaneja(); }, abrir: function () { agMontar(); } } // v1.59: Planejar o dia (Agenda da equipe, etapa 2b)
 };
 var modAtual = 'tarefas';
 function modDaUrl() {
@@ -6262,7 +6310,8 @@ function htmlMenuPortal() {
         nd ? '<span class="selo estatico">' + nd + '</span>' : '') +
       (g && g.configuracoes ? mpLin('configuracoes', ICO_CFG, 'Configurações', 'Parâmetros gerais e de cada módulo') : '') + '</div>';
   }
-  if (podeRoteiros() || podeProgramadas() || podeRelatorios()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + // v1.27; v1.28 Relatórios
+  if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + // v1.27; v1.28 Relatórios
+    (agdPlaneja() ? mpLin('agenda', AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#0F2646'), 'Planejar o dia', 'Quem vai a que condomínio, e o que olhar lá') : '') + // v1.59
     (podeProgramadas() ? mpLin('programadas', ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"'), 'Programadas', 'Tarefas que se repetem, geradas sozinhas') : '') +
     (podeRoteiros() ? mpLin('roteiros', ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"'), 'Roteiros', 'Itens das inspeções, por condomínio') : '') +
     (podeRelatorios() ? mpLin('relatorios', ICO_REL, 'Relatórios', 'Inspeção em PDF e os mensais') : '') + '</div>';
@@ -6322,7 +6371,8 @@ function desenharLateralGestao() {
   if (eb) eb.innerHTML = emBreve().map(function (m) { return '<div class="lat-breve"><i aria-hidden="true"></i><span>' + esc(m) + '</span></div>'; }).join('');
   var g = S.portal && S.portal.gestao, el = $('latGestao');
   if (!el) return;
-  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + // v1.27; v1.28 Relatórios
+  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + // v1.27; v1.28 Relatórios
+    (agdPlaneja() ? '<button class="lat-item" data-acao="agenda" data-mod="agenda">' + AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#C9A46A') + '<span style="flex:1">Planejar o dia</span></button>' : '') + // v1.59
     (podeProgramadas() ? '<button class="lat-item" data-acao="programadas">' + ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Programadas</span></button>' : '') +
     (podeRoteiros() ? '<button class="lat-item" data-acao="roteiros">' + ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Roteiros</span></button>' : '') +
     (podeRelatorios() ? '<button class="lat-item" data-acao="relatorios">' + ICO_REL.replace('currentColor', '#C9A46A') + '<span style="flex:1">Relatórios</span></button>' : '') : '';
@@ -10763,11 +10813,206 @@ function agdAcao(b) {
   else if (a === 'incluir') { var ids = Object.keys(agdSel.ids); if (ids.length) agdAbrirFolha(ids); }
 }
 
+/* ================= Agenda da equipe, etapa 2b (v1.59): Planejar o dia ================= */
+var AG = { empresa: '', dia: '', visao: 'condo', dados: null, opc: {}, carregando: false, erro: '', tk: 0, pessoa: '' };
+function agdPlaneja() { var a = agdSite(); return !!(a && (a.planeja || []).length); }
+function agRotulo(iso) {
+  var h = agdHoje(), pre = iso === h ? 'Hoje, ' : iso === agdMais(h, 1) ? 'Amanhã, ' : '';
+  return pre + AGD_SEM[new Date(iso + 'T12:00:00Z').getUTCDay()] + ' ' + agdDiaBr(iso);
+}
+function agPlural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+function agOpcoes() {
+  var e = AG.empresa;
+  if (!AG.opc[e]) AG.opc[e] = api('agenda.opcoes', { empresa: e }).then(function (r) { if (!r || !r.ok) { delete AG.opc[e]; return null; } return r; });
+  return AG.opc[e];
+}
+function agMontar() {
+  var a = agdSite(); if (!a || !agdPlaneja()) return;
+  if (!AG.empresa || (a.planeja || []).indexOf(AG.empresa) < 0) AG.empresa = a.planeja[0];
+  if (!AG.dia || AG.dia < agdHoje()) AG.dia = agdMais(agdHoje(), 1);
+  moduloTela('Planejar o dia', 'Quem vai a que condomínio, e o que olhar lá', '<div class="ag" id="ag"></div>', function (raiz) {
+    raiz.addEventListener('change', function (e) {
+      if (e.target.id === 'agData' && e.target.value && e.target.value >= agdHoje()) { AG.dia = e.target.value; agCarregar(); }
+      else if (e.target.id === 'agEmp') { AG.empresa = e.target.value; AG.dados = null; agCarregar(); }
+    });
+    raiz.addEventListener('click', function (e) { var i = e.target.closest('.ag-data input'); if (i && i.showPicker) { try { i.showPicker(); } catch (x) {} } });
+    agDesenhar(); agCarregar();
+  });
+}
+function agCarregar() {
+  var tk = ++AG.tk; AG.carregando = true; AG.erro = ''; agDesenhar();
+  api('agenda.dia', { dia: AG.dia, empresa: AG.empresa }).then(function (r) {
+    if (tk !== AG.tk) return;
+    AG.carregando = false;
+    if (!r || !r.ok) { AG.erro = (r && r.mensagem) || 'Não foi possível carregar o dia.'; AG.dados = null; }
+    else AG.dados = r;
+    agDesenhar();
+  });
+  agOpcoes();
+}
+function agVisitas() { return AG.dados ? (AG.dados.visitas || []).filter(function (v) { return agdN(v.empresa) === agdN(AG.empresa); }) : []; }
+function agVisHtml(v) {
+  var rasc = v.status === 'Rascunho', nt = (v.tarefas || []).length, outro = AG.visao === 'condo' ? (v.responsavelNome || v.responsavel) : nomeCondo(v.condo);
+  var ch = (v.choques || [])[0];
+  return '<button type="button" class="ag-vis' + (rasc ? ' rasc' : '') + '" data-ag="editar" data-id="' + esc(v.id) + '" aria-label="' + esc('Visita ' + v.hora + ', ' + outro + ', ' + agPlural(nt, 'tarefa', 'tarefas') + ', ' + v.status + ': editar') + '">' +
+    '<span class="ag-hora">' + esc(v.hora) + '<small>até ' + esc(v.fim) + '</small></span>' +
+    '<span class="ag-corpo"><b>' + esc(outro) + '</b><small>' + agPlural(nt, 'tarefa', 'tarefas') + '</small>' +
+    (ch ? '<span class="ag-choque">⚠ Choque com a visita das ' + esc(ch.hora) + ' (' + esc(nomeCondo(ch.condo)) + ')</span>' : '') + '</span>' +
+    '<span class="ag-st">' + esc(v.status) + '</span></button>';
+}
+function agDesenhar() {
+  var el = $('ag'); if (!el) return;
+  var a = agdSite() || {}, vs = agVisitas(), hoje = agdHoje(), rasc = vs.filter(function (v) { return v.status === 'Rascunho'; }).length;
+  var h = '<div class="ag-barra"><div class="ag-dia">' +
+    '<button type="button" class="ag-seta" data-ag="ant" aria-label="Dia anterior"' + (AG.dia <= hoje ? ' disabled' : '') + '>' + '<span style="display:flex;transform:rotate(90deg)">' + IC.chevD + '</span>' + '</button>' +
+    '<label class="ag-data">' + AGD_IC + '<span>' + esc(agRotulo(AG.dia)) + '</span><input type="date" id="agData" min="' + hoje + '" value="' + esc(AG.dia) + '" aria-label="Escolher o dia"></label>' +
+    '<button type="button" class="ag-seta" data-ag="prox" aria-label="Próximo dia">' + '<span style="display:flex;transform:rotate(-90deg)">' + IC.chevD + '</span>' + '</button></div>' +
+    '<div class="ag-chips"><button type="button" class="chip-op" data-ag="hoje" aria-pressed="' + (AG.dia === hoje) + '">Hoje</button><button type="button" class="chip-op" data-ag="amanha" aria-pressed="' + (AG.dia === agdMais(hoje, 1)) + '">Amanhã</button></div>' +
+    ((a.planeja || []).length > 1 ? '<select class="ag-emp" id="agEmp" aria-label="Empresa">' + a.planeja.map(function (e) { return '<option value="' + esc(e) + '"' + (e === AG.empresa ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select>' : '') +
+    '<div class="ag-chips" role="group" aria-label="Ver por"><button type="button" class="chip-op" data-ag="visao" data-v="condo" aria-pressed="' + (AG.visao === 'condo') + '">Por condomínio</button><button type="button" class="chip-op" data-ag="visao" data-v="pessoa" aria-pressed="' + (AG.visao === 'pessoa') + '">Por pessoa</button></div></div>';
+  h += '<div class="ag-resumo"><span class="ag-n" role="status">' + (AG.carregando ? 'Carregando…' : AG.erro ? '' : agPlural(vs.length, 'visita', 'visitas') + (rasc ? ' · ' + agPlural(rasc, 'em rascunho', 'em rascunho') : '')) + '</span><div class="ag-acoes">' +
+    '<button type="button" class="bt claro" data-ag="nova"' + (rasc ? '' : ' hidden') + '>Nova visita</button>' +
+    '<button type="button" class="bt ouro" data-ag="nova"' + (rasc ? ' hidden' : '') + '>Nova visita</button>' +
+    (rasc ? '<button type="button" class="bt ouro" data-ag="publicar">Publicar plano (' + rasc + ')</button>' : '') + '</div></div>';
+  if (AG.erro) h += '<div class="ag-vazio" role="alert">' + esc(AG.erro) + ' <button type="button" class="bt claro" data-ag="tentar">Tentar de novo</button></div>';
+  else if (!AG.carregando && !vs.length) h += '<div class="ag-vazio">Nenhuma visita em ' + esc(agRotulo(AG.dia)) + '. Toque em “Nova visita” para planejar.</div>';
+  else if (vs.length) {
+    var gs = {}, ordem = [];
+    vs.forEach(function (v) {
+      var k = AG.visao === 'condo' ? v.condo : v.responsavel;
+      if (!gs[k]) { gs[k] = { nome: AG.visao === 'condo' ? nomeCondo(v.condo) : (v.responsavelNome || v.responsavel), vs: [] }; ordem.push(k); }
+      gs[k].vs.push(v);
+    });
+    ordem.sort(function (x, y) { return gs[x].nome < gs[y].nome ? -1 : gs[x].nome > gs[y].nome ? 1 : 0; });
+    h += '<div class="ag-grupos">' + ordem.map(function (k) {
+      return '<section class="ag-grupo"><h3>' + esc(gs[k].nome) + '<small>' + agPlural(gs[k].vs.length, 'visita', 'visitas') + '</small></h3>' + gs[k].vs.map(agVisHtml).join('') + '</section>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = h;
+}
+function agClique(b) {
+  var a = b.getAttribute('data-ag');
+  if (a === 'ant') { if (AG.dia > agdHoje()) { AG.dia = agdMais(AG.dia, -1); agCarregar(); } }
+  else if (a === 'prox') { AG.dia = agdMais(AG.dia, 1); agCarregar(); }
+  else if (a === 'hoje') { AG.dia = agdHoje(); agCarregar(); }
+  else if (a === 'amanha') { AG.dia = agdMais(agdHoje(), 1); agCarregar(); }
+  else if (a === 'visao') { AG.visao = b.getAttribute('data-v'); agDesenhar(); }
+  else if (a === 'tentar') agCarregar();
+  else if (a === 'nova') agFolha(null);
+  else if (a === 'editar') { var v = agVisitas().filter(function (x) { return x.id === b.getAttribute('data-id'); })[0]; if (v) agFolha(v); }
+  else if (a === 'publicar') agPublicar();
+  else if (a === 'publicar-ok') agPublicarOk(b);
+}
+/* Folha da visita: nova ou editar. As tarefas marcadas são a lista COMPLETA da visita. */
+function agDurOpcoes(atual) {
+  var l = [30, 45, 60, 90, 120, 180, 240]; if (atual && l.indexOf(atual) < 0) { l.push(atual); l.sort(function (x, y) { return x - y; }); }
+  return l.map(function (m) { return '<option value="' + m + '"' + (m === atual ? ' selected' : '') + '>' + (m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : (m / 60) + ' h')) + '</option>'; }).join('');
+}
+function agFolha(v) {
+  var novo = !v, emp = AG.empresa;
+  var h = '<div class="jan-corpo ag-folha"><span class="ag-nota" id="agCarga">Carregando…</span></div>';
+  abrirJanela(novo ? 'Nova visita' : 'Editar visita', agRotulo(v ? v.dia : AG.dia), h, 'centro', function (raiz) {
+    agOpcoes().then(function (o) {
+      var corpo = raiz.querySelector('.jan-corpo'); if (!corpo) return;
+      if (!o) { corpo.innerHTML = '<p class="ag-nota">Não foi possível carregar os condomínios. Feche e tente de novo.</p>'; return; }
+      var dur = v ? v.duracao : o.duracaoPadrao;
+      corpo.innerHTML =
+        '<label>Condomínio<select id="agCondo"' + (novo ? '' : ' disabled') + '>' + (novo ? '<option value="">Escolha…</option>' : '') +
+          o.condos.filter(function (c) { return novo || c.codigo === v.condo; }).map(function (c) { return '<option value="' + esc(c.codigo) + '"' + (!novo && c.codigo === v.condo ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Quem vai<select id="agPessoa"><option value="">Escolha…</option></select></label>' +
+        '<div class="ag-linha"><label>Dia<input type="date" id="agDia" min="' + agdHoje() + '" value="' + esc(v ? v.dia : AG.dia) + '"></label>' +
+        '<label>Hora<input type="time" id="agHora" value="' + esc(v ? v.hora : '09:00') + '"></label>' +
+        '<label>Duração<select id="agDur">' + agDurOpcoes(dur) + '</select></label></div>' +
+        '<label>Recado para quem vai (opcional)<textarea id="agObs" maxlength="300" rows="2">' + esc(v ? v.observacao || '' : '') + '</textarea></label>' +
+        '<fieldset class="ag-tarefas"><legend>Tarefas desta visita</legend><div id="agTar"><span class="ag-nota">Escolha o condomínio para ver as tarefas abertas.</span></div></fieldset>' +
+        (!novo && v.status !== 'Rascunho' ? '<p class="ag-nota">Esta visita já está publicada: o que você mudar vale na hora.</p>' : '') +
+        '<div class="ag-rodape">' + (novo ? '' : '<button type="button" class="bt claro" data-ag="tirar">Tirar da agenda</button>') +
+        '<button type="button" class="bt ouro" id="agSalvar" data-ag="salvar" disabled>' + (novo ? 'Criar visita' : 'Salvar') + '</button></div>';
+      var condoEl = raiz.querySelector('#agCondo'), pesEl = raiz.querySelector('#agPessoa'), tarEl = raiz.querySelector('#agTar');
+      var extra = []; // tarefas da visita que a lista de abertas não traz: ficam como estão
+      var validar = function () {
+        var ok = !!condoEl.value && !!pesEl.value && /^\d{2}:\d{2}$/.test(raiz.querySelector('#agHora').value) && raiz.querySelector('#agDia').value >= agdHoje();
+        raiz.querySelector('#agSalvar').disabled = !ok;
+      };
+      var pessoas = function () {
+        var c = o.condos.filter(function (x) { return x.codigo === condoEl.value; })[0], lista = c ? c.pessoas.slice() : [];
+        if (v && !lista.some(function (p) { return p.email === v.responsavel; })) lista.push({ email: v.responsavel, nome: v.responsavelNome });
+        var atual = pesEl.value || (v ? v.responsavel : AG.pessoa);
+        pesEl.innerHTML = '<option value="">Escolha…</option>' + lista.map(function (p) { return '<option value="' + esc(p.email) + '">' + esc(p.nome || p.email) + '</option>'; }).join('');
+        if (atual && lista.some(function (p) { return p.email === atual; })) pesEl.value = atual;
+      };
+      var tarefas = function () {
+        if (!condoEl.value) { tarEl.innerHTML = '<span class="ag-nota">Escolha o condomínio para ver as tarefas abertas.</span>'; return; }
+        tarEl.innerHTML = '<span class="ag-nota">Carregando tarefas…</span>';
+        var cod = condoEl.value;
+        api('agenda.tarefasAbertas', { empresa: emp, condo: cod }).then(function (r) {
+          if (condoEl.value !== cod) return;
+          if (!r || !r.ok) { tarEl.innerHTML = '<span class="ag-nota">' + esc((r && r.mensagem) || 'Não foi possível carregar as tarefas.') + '</span>'; return; }
+          var dentro = v ? (v.tarefas || []).map(function (t) { return t.id; }) : [], vistos = {};
+          extra = dentro.filter(function (id) { return !r.tarefas.some(function (t) { return t.id === id; }); });
+          tarEl.innerHTML = r.tarefas.length ? r.tarefas.map(function (t) {
+            var marcada = dentro.indexOf(t.id) >= 0 || (novo && t.sugerida && !t.visita), outra = t.visita && (!v || t.visita.id !== v.id);
+            return '<label class="ag-tar"><input type="checkbox" value="' + esc(t.id) + '"' + (marcada ? ' checked' : '') + '><span>' + esc(t.titulo) +
+              '<small>' + (t.urgente ? '<span class="ag-urg">Urgente</span> · ' : '') + (t.etiqueta ? esc(t.etiqueta) + ' · ' : '') + esc(t.categoria || '') +
+              (outra ? ' · já está na visita de ' + esc(agRotulo(t.visita.dia)) + ' ' + esc(t.visita.hora) + ' (passa para esta)' : '') + '</small></span></label>';
+          }).join('') : '<span class="ag-nota">Nenhuma tarefa aberta neste condomínio.</span>';
+        });
+      };
+      pessoas(); if (!novo) tarefas();
+      condoEl.addEventListener('change', function () { pesEl.value = ''; pessoas(); tarefas(); validar(); });
+      raiz.addEventListener('input', validar); raiz.addEventListener('change', validar);
+      validar();
+      raiz.addEventListener('click', function (e) {
+        var bt = e.target.closest('[data-ag]'); if (!bt) return;
+        var acao = bt.getAttribute('data-ag');
+        if (acao === 'salvar') {
+          var ids = Array.prototype.map.call(raiz.querySelectorAll('#agTar input:checked'), function (i) { return i.value; }).concat(extra);
+          var d = { dia: raiz.querySelector('#agDia').value, hora: raiz.querySelector('#agHora').value, duracao: Number(raiz.querySelector('#agDur').value),
+            responsavel: pesEl.value, observacao: raiz.querySelector('#agObs').value.trim(), tarefas: ids };
+          if (novo) { d.empresa = emp; d.condo = condoEl.value; } else d.id = v.id;
+          AG.pessoa = d.responsavel;
+          api('agenda.salvarVisita', d).then(function (r) {
+            if (!r || !r.ok) { if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível salvar a visita.', true); return; }
+            fecharCamadas(); AG.dia = d.dia;
+            avisar(r.choques && r.choques.length ? 'Visita salva. Atenção: choque de horário com outra visita da mesma pessoa.' : novo ? 'Visita criada em rascunho.' : 'Visita atualizada.');
+            agCarregar(); recarregar();
+          });
+        } else if (acao === 'tirar') {
+          api('agenda.tirarDaAgenda', { id: v.id }).then(function (r) {
+            if (!r || !r.ok) { if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível tirar a visita da agenda.', true); return; }
+            fecharCamadas(); agCarregar(); recarregar();
+            avisar('Visita tirada da agenda.', false, { rotulo: 'Desfazer', seg: r.segundosDesfazer || 8, fn: function () {
+              api('agenda.restaurar', { id: v.id }).then(function (q) {
+                if (q && q.ok) { avisar('A visita voltou para a agenda.'); agCarregar(); recarregar(); }
+                else if (q && !q.ignorado) avisar(q.mensagem || 'Não foi possível desfazer.', true);
+              });
+            } });
+          });
+        }
+      });
+    });
+  });
+}
+/* Publicar o plano do dia: rascunho passa a valer; os avisos ao síndico chegam na etapa 3 */
+function agPublicar() {
+  var n = agVisitas().filter(function (v) { return v.status === 'Rascunho'; }).length; if (!n) return;
+  abrirJanela('Publicar o plano', agRotulo(AG.dia), '<div class="jan-corpo ag-folha"><p>' + agPlural(n, 'visita em rascunho passa', 'visitas em rascunho passam') + ' a valer para quem atende e aparecem na lista de tarefas.</p>' +
+    '<p class="ag-nota">Antes de publicar, confirme com o síndico que o dia e a hora estão livres no condomínio.</p>' +
+    '<div class="ag-rodape"><button type="button" class="bt claro" data-acao="fecharJan">Agora não</button><button type="button" class="bt ouro" data-ag="publicar-ok">Publicar</button></div></div>', 'centro');
+}
+function agPublicarOk() {
+  api('agenda.publicar', { empresa: AG.empresa, dia: AG.dia }).then(function (r) {
+    if (!r || !r.ok) { if (r && !r.ignorado) avisar(r.mensagem || 'Não foi possível publicar.', true); return; }
+    fecharCamadas(); avisar(agPlural(r.publicadas || 0, 'visita publicada.', 'visitas publicadas.')); agCarregar(); recarregar();
+  });
+}
+
 /* ================= Eventos ================= */
 document.addEventListener('click', function (e) {
   if (segurar.ignorarClique && cartaoIdDe(e.target)) { segurar.ignorarClique = false; e.preventDefault(); return; }
   segurar.ignorarClique = false;
   var avs = e.target.closest('[data-visita]'); if (avs) { e.preventDefault(); agdAbrirVisita(avs.getAttribute('data-visita')); return; } // v1.58
+  var agb = e.target.closest('[data-ag]'); if (agb) { e.preventDefault(); agClique(agb); return; } // v1.59
   if (agdSel.on) { var cs = e.target.closest('.cartao'); if (cs && !e.target.closest('.concluir, [data-compartilhar], [data-rota]')) { e.preventDefault(); agdAlternar(cs.getAttribute('data-id')); return; } }
   var aab = e.target.closest('[data-agd]'); if (aab) { e.preventDefault(); if (aab.getAttribute('data-agd') !== 'confirmar') { agdAcao(aab); return; } }
   var sh = e.target.closest('[data-compartilhar]');
@@ -10822,6 +11067,7 @@ document.addEventListener('click', function (e) {
     case 'roteiros': fecharCamadas(); abrirRoteiros(); break; // v1.27
     case 'programadas': var prgCod = b.getAttribute('data-prg'); fecharCamadas(); abrirProgramadas(prgCod); break; // v1.27 (6.3)
     case 'relatorios': fecharCamadas(); abrirRelatorios(); break; // v1.28 (6.4)
+    case 'agenda': fecharCamadas(); ir('agenda'); break; // v1.59
     case 'guia': fecharCamadas(); abrirGuia(); break;
     case 'fecharFaixaGuia': guardarLocal('faixaGuiaFechada', hojeLocal()); desenharFaixaGuia(); break;
     case 'pedidos': fecharCamadas(); abrirPedidos(); break;
