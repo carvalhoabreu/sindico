@@ -2017,6 +2017,9 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .ag .bt,.ag-folha .bt{min-height:44px}
 
 /* ---- v1.60: grade de horários e arrastar (computador) ---- */
+.ag-plt{position:absolute;left:0;right:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(15,38,70,.06) 0,rgba(15,38,70,.06) 6px,rgba(15,38,70,.025) 6px,rgba(15,38,70,.025) 12px)}
+.ag-leg{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .8em;margin:0 0 .5em;font-size:.8125rem;color:var(--suave2)}
+.ag-leg-i{flex:none;width:1.4em;height:1em;border-radius:.25em;border:1px solid var(--linha);background:repeating-linear-gradient(135deg,rgba(15,38,70,.16) 0,rgba(15,38,70,.16) 4px,rgba(15,38,70,.05) 4px,rgba(15,38,70,.05) 8px)}
 .ag-gw{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1em;align-items:start}
 .ag-gr{--px:64px;position:relative;min-height:20rem;max-height:calc(100vh - var(--topo-h,0px) - 15rem);overflow:auto;background:#fff;border:1px solid var(--linha);border-radius:1em}
 .ag-gtopo,.ag-gcorpo{display:grid;grid-template-columns:3.5rem repeat(var(--n),minmax(11rem,1fr))}
@@ -2212,7 +2215,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.60';
+var VERSAO_SITE = '1.61';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -10927,11 +10930,12 @@ function agDesenhar() {
   el.innerHTML = h;
   AG.faixa = faixa();
   var lv0 = $('agLive'); if (lv0 && AG.live) lv0.textContent = AG.live;
-  var gr1 = $('agGr'); if (gr1) { if (rol) { gr1.scrollTop = rol[0]; gr1.scrollLeft = rol[1]; } else gr1.scrollTop = Math.max(0, (8 * 60 - AG.grade.ini) / 60 * AG_PX); if (!AG.carregando) { if (AG.ta) agPainelPinta(); else agPainelCarregar(); } }
+  var gr1 = $('agGr'); if (gr1) { if (rol) { gr1.scrollTop = rol[0]; gr1.scrollLeft = rol[1]; } else gr1.scrollTop = Math.max(0, (AG.grade.wi - AG.grade.ini) / 60 * AG_PX - 4); if (!AG.carregando) { if (AG.ta) agPainelPinta(); else agPainelCarregar(); } }
 }
 function agClique(b) {
   if (AG.supr) return; // v1.60: o clique que termina um arraste não abre a folha
   var a = b.getAttribute('data-ag');
+  if (a === 'exp-ini' || a === 'exp-fim') { var i0 = AG.grade ? AG.grade.ini : 0; if (a === 'exp-ini') AG.expIni = !AG.expIni; else AG.expFim = !AG.expFim; agDesenhar(); var g = $('agGr'); if (g && AG.grade) g.scrollTop += (i0 - AG.grade.ini) / 60 * AG_PX; return; } // v1.61
   if (a === 'ant') { if (AG.dia > agdHoje()) { AG.dia = agdMais(AG.dia, -1); agCarregar(); } }
   else if (a === 'prox') { AG.dia = agdMais(AG.dia, 1); agCarregar(); }
   else if (a === 'hoje') { AG.dia = agdHoje(); agCarregar(); }
@@ -11039,10 +11043,16 @@ var AG_PX = 64;
 function agMin(h) { var p = String(h).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
 function agHoraDe(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
 function agSnap(m) { return Math.round(m / 15) * 15; }
+function agJanela() {
+  var j = (agdSite() || {}).janela || {}, i = Number(j.ini), f = Number(j.fim);
+  return (i >= 0 && i <= 23 && f >= 1 && f <= 24 && f > i) ? { ini: i * 60, fim: f * 60 } : { ini: 7 * 60, fim: 19 * 60 }; // v1.61: janela padrão vem das Configurações
+}
+/* Faixa visível: a janela padrão; amplia sozinha se há visita fora dela; os botões "antes/depois" mostram o resto do dia (plantão). */
 function agFaixaGrade(vs) {
-  var ini = 7 * 60, fim = 19 * 60;
-  vs.forEach(function (v) { var a = agMin(v.hora), b = a + v.duracao; if (a < ini) ini = Math.floor(a / 60) * 60; if (b > fim) fim = Math.ceil(b / 60) * 60; });
-  return { ini: ini, fim: Math.min(fim, 1440) };
+  var w = agJanela(), ini = w.ini, fim = w.fim;
+  vs.forEach(function (v) { var a = agMin(v.hora), b = a + v.duracao; if (a < ini) ini = Math.floor(a / 60) * 60; if (b > fim) fim = Math.min(1440, Math.ceil(b / 60) * 60); });
+  if (AG.expIni) ini = 0; if (AG.expFim) fim = 1440;
+  return { ini: ini, fim: fim, wi: w.ini, wf: w.fim };
 }
 function agColunas(vs) {
   var gs = {}, ordem = [];
@@ -11078,14 +11088,22 @@ function agBlocoHtml(v, fx, f) {
     (alt >= 44 ? '<small>' + agPlural(nt, 'tarefa', 'tarefas') + ' · ' + esc(v.status) + '</small>' : '') +
     '<span class="ag-alca" aria-hidden="true"></span></div>';
 }
+function agPlantao(f) {
+  var z = '';
+  if (f.wi > f.ini) z += '<div class="ag-plt" aria-hidden="true" style="top:0;height:' + ((f.wi - f.ini) / 60 * AG_PX) + 'px"></div>';
+  if (f.wf < f.fim) z += '<div class="ag-plt" aria-hidden="true" style="top:' + ((f.wf - f.ini) / 60 * AG_PX) + 'px;height:' + ((f.fim - f.wf) / 60 * AG_PX) + 'px"></div>';
+  return z;
+}
 function agGradeHtml(vs) {
   var f = agFaixaGrade(vs), cols = agColunas(vs), H = (f.fim - f.ini) / 60 * AG_PX, eixo = '';
   AG.grade = f; AG.colNomes = {};
   for (var m = f.ini; m <= f.fim; m += 60) eixo += '<span class="ag-hr' + (m === f.ini ? ' p' : '') + '" style="top:' + ((m - f.ini) / 60 * AG_PX + (m === f.ini ? 2 : 0)) + 'px">' + agHoraDe(m).slice(0, 2) + 'h</span>';
-  return '<div class="ag-gw"><div class="ag-gr" id="agGr" style="--n:' + cols.length + '"><div class="ag-gtopo"><span></span>' +
+  return '<div class="ag-leg"><span class="ag-leg-i" aria-hidden="true"></span><span>Janela padrão ' + agHoraDe(f.wi).slice(0, 2) + 'h–' + agHoraDe(f.wf % 1440).slice(0, 2) + 'h. Fora dela é plantão: dá para agendar do mesmo jeito.</span>' +
+    (f.wi > 0 ? '<button type="button" class="chip-op" data-ag="exp-ini" aria-pressed="' + !!AG.expIni + '">Ver antes das ' + agHoraDe(f.wi).slice(0, 2) + 'h</button>' : '') +
+    (f.wf < 1440 ? '<button type="button" class="chip-op" data-ag="exp-fim" aria-pressed="' + !!AG.expFim + '">Ver depois das ' + agHoraDe(f.wf).slice(0, 2) + 'h</button>' : '') + '</div><div class="ag-gw"><div class="ag-gr" id="agGr" style="--n:' + cols.length + '"><div class="ag-gtopo"><span></span>' +
     cols.map(function (c) { AG.colNomes[c.k] = c.nome; return '<b>' + esc(c.nome) + '</b>'; }).join('') + '</div>' +
     '<div class="ag-gcorpo" style="height:' + H + 'px"><div class="ag-eixo">' + eixo + '</div>' +
-    cols.map(function (c) { var fx = agFaixas(c.vs); return '<div class="ag-col" data-col="' + esc(c.k) + '">' + c.vs.map(function (v) { return agBlocoHtml(v, fx[v.id], f); }).join('') + '</div>'; }).join('') +
+    cols.map(function (c) { var fx = agFaixas(c.vs); return '<div class="ag-col" data-col="' + esc(c.k) + '">' + agPlantao(f) + c.vs.map(function (v) { return agBlocoHtml(v, fx[v.id], f); }).join('') + '</div>'; }).join('') +
     '</div></div><aside class="ag-pn" id="agPn" aria-label="Tarefas abertas"></aside></div><div class="sr" id="agLive" role="status" aria-live="polite"></div>';
 }
 /* Painel de tarefas abertas dos condomínios que têm visita no dia */
