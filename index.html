@@ -2243,7 +2243,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.65';
+var VERSAO_SITE = '1.66';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -2870,6 +2870,7 @@ function botaoRota(t) {
   return '<button class="rota-bt" data-rota="' + esc(t.condo) + '" aria-label="Como chegar: ' + esc(t.titulo) + '" title="Como chegar">' + ICO_ROTA + '</button>';
 }
 function htmlRotaDet(t) {
+  if (t && t.mostrarRota === false) return ''; // v1.66: categoria com "Sem rota e agenda" (Ocorrência) não mostra Como chegar no detalhe
   var r = t.rota || rotaDoCondo(t.condo);
   if (!r || !r.mapsUrl) return '';
   return '<div class="det-rota' + (t.rotaDestaque ? ' destaque' : '') + '"><div class="det-rota-tx"><b>Como chegar</b><span>' + esc(r.endereco) + '</span>' +
