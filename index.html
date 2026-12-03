@@ -644,6 +644,18 @@ a.bt[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .ges-tag.verde{background:#E6F0E6;color:#24502A}
 .ges-tag.cinza{background:#ECEEF2;color:#4A5468}
 .ges-tag.ouro{background:var(--ouro-fundo);color:#5C4520}
+.ges-tag.azul{background:#E4EAF4;color:#0F2646}
+.ges-campo select{min-height:3em;border-radius:.75em;border:1.5px solid var(--linha);padding:0 .9em;font:inherit;font-size:1em;color:var(--texto);background:#fff}
+.ges-campo select:focus{border-color:var(--azul);outline:none}
+.el-cartao{border:1px solid var(--linha2);border-radius:.75em;padding:.8em .9em;display:flex;flex-direction:column;gap:.5em;align-items:flex-start;background:#fff}
+.el-cartao p{margin:0;font-size:.8125em;line-height:1.5}
+.el-muda{width:100%;display:flex;flex-direction:column;gap:.5em;font-size:.8125em;line-height:1.5}
+.el-muda>div{display:flex;justify-content:space-between;gap:.75em}
+.el-muda>div>span:first-child{color:var(--texto2,#5B6577);flex:none}
+.el-muda>div>span:last-child{text-align:right}
+.el-acoes{display:flex;flex-direction:column;gap:.6em}
+.quem-rel{border:1px solid var(--ouro,#C9A46A);border-radius:.75em;padding:.8em .9em;display:flex;flex-direction:column;gap:.4em;background:#fff}
+
 .ges-cab{display:flex;align-items:center;gap:.8em;padding-bottom:.85em;border-bottom:1px solid var(--linha2)}
 .ges-cab .avatar{width:3em;height:3em;font-size:1em}
 .ges-cab .tx{flex:1;min-width:0}
@@ -2246,7 +2258,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.68';
+var VERSAO_SITE = '1.69';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5143,7 +5155,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('portal.inicio portal.pedidos portal.gestao portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('portal.inicio portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
@@ -5514,10 +5526,11 @@ function desenharDetalhe() {
       ? '<div class="det-unid-ed"><label><span class="rot-campo">' + esc(rotCondo(t.condo).unidade) + ' de quem relata</span><input class="campo" id="txtUnid" maxlength="20" autocomplete="off" value="' + esc(t.unidade) + '"></label>' +
         (umaTorreCod(t.condo) ? '' : '<label><span class="rot-campo">' + esc(rotCondo(t.condo).bloco) + '</span><input class="campo" id="txtBloco" maxlength="20" autocomplete="off" value="' + esc(t.bloco) + '"></label>') +
         '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="cancelarUnidade">Cancelar</button><button class="bt" data-acao="salvarUnidade">Salvar unidade</button></div></div>'
-      : (t.unidadeCampos && (t.bloco || t.unidade || t.envolvidos || (pode.titulo && t.tituloUnidade)) ? '<div class="det-unid">' + (t.unidade ? '<span>' + esc(rotCondo(t.condo).unidade) + ' <b>' + esc(t.unidade) + '</b></span>' : '') +
+      : (t.unidadeCampos && (t.bloco || t.unidade || t.envolvidos || t.quemRelatou || (pode.titulo && t.tituloUnidade)) ? '<div class="det-unid">' + (t.unidade ? '<span>' + esc(rotCondo(t.condo).unidade) + ' <b>' + esc(t.unidade) + '</b></span>' : '') +
         (t.bloco ? '<span>' + esc(rotCondo(t.condo).bloco) + ' <b>' + esc(t.bloco) + '</b></span>' : '') +
         (pode.titulo && t.tituloUnidade ? '<button class="edit-tit" data-acao="editarUnidade" aria-label="Corrigir a unidade" title="Corrigir a unidade">' + IC.lapis + '</button>' : '') +
         (t.origemRelato ? '<span>Origem: <b>' + esc(t.origemRelato) + '</b></span>' : '') +
+        (t.quemRelatou ? '<span>Relatado por: <b>' + esc(t.quemRelatou) + '</b></span>' : '') + // v1.69
         (t.envolvidos ? '<span class="det-env">Envolvidas: <b>' + esc(String(t.envolvidos).split('\n').join(' · ')) + '</b></span>' : '') + '</div>' : '')) +
     (t.tituloUnidade && !t.portaria && (pode.descricao || t.responderMorador) ? htmlRespMorador(t.responderMorador, 'data-acao="respMorador"', !pode.descricao) : '') +
     '</div>';
@@ -6778,7 +6791,7 @@ function posDecisao(raiz, id) {
 function gesNorm(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toUpperCase(); }
 var G = null;
 function abrirGestao(aba) {
-  G = { dados: null, aba: aba || 'pessoas', emp: '', situ: 'Ativo', busca: '', sel: null, novo: false, form: null, conf: '' };
+  G = { dados: null, aba: aba || 'pessoas', emp: '', situ: 'Ativo', busca: '', sel: null, novo: false, form: null, conf: '', el: null };
   abrirJanela('Pessoas e empresas', 'Carregando…',
     '<div class="ges" id="ges"><div class="ges-lista" id="gesLista"><p class="vazio">Carregando…</p></div><div class="ges-ficha" id="gesFicha"></div></div>',
     'gestao', function (raiz) {
@@ -6806,6 +6819,8 @@ function gesNomeEmp(ape) { return ehCasa(ape) ? 'Carvalho & Abreu' : ape; }
 function gesResumoAcesso(u) {
   if (u.master) return 'Master · todos os condomínios';
   var cods = Object.keys(u.papeis || {});
+  if (u.equipeLocal) return 'Equipe local' + (cods.length ? ' · ' + gesCondoNome(cods[0]) : ''); // v1.69
+
   var perf = u.perfil === 'Operador' && ehCasa(u.empresa) ? 'Colaborador' : u.perfil;
   var partes = [perf + (u.atividade ? ' · ' + u.atividade : '')];
   if (!cods.length) partes.push(u.perfil === 'Gestor' ? 'todos da empresa' : (u.atividade ? 'todos da casa' : 'sem condomínio'));
@@ -6818,7 +6833,7 @@ function desenharGestao() {
   var raiz = $('ges').closest('.janela');
   var ativos = d.usuarios.filter(function (u) { return u.status === 'Ativo'; }).length;
   raiz.querySelector('.jan-cab small').textContent = ativos + (ativos === 1 ? ' pessoa ativa · ' : ' pessoas ativas · ') + d.empresas.length + (d.empresas.length === 1 ? ' empresa' : ' empresas');
-  $('ges').classList.toggle('com-ficha', !!(G.sel || G.novo));
+  $('ges').classList.toggle('com-ficha', !!(G.sel || G.novo || G.el));
   desenharGesLista();
   desenharGesFicha();
 }
@@ -6829,6 +6844,7 @@ function desenharGesLista() {
     '<button role="tab" data-ges-aba="empresas" aria-pressed="' + (G.aba === 'empresas') + '">Empresas <span class="q">' + d.empresas.length + '</span></button></div>';
   if (G.aba === 'pessoas') {
     h += '<button class="bt grande" data-ges-novo="pessoa">+ Cadastrar pessoa</button>';
+    if (d.equipeLocal && d.equipeLocal.pode) h += '<button class="bt claro grande" data-ges-el="novo">+ Cadastrar equipe local</button>'; // v1.69
     var porEmp = {};
     d.usuarios.forEach(function (u) { porEmp[u.empresa] = (porEmp[u.empresa] || 0) + 1; });
     h += '<div class="ges-chips"><button class="chip" data-ges-emp="" aria-pressed="' + (!G.emp) + '">Todas <span class="n">' + d.usuarios.length + '</span></button>' +
@@ -6853,7 +6869,7 @@ function desenharGesLista() {
       h += '<p class="rotulo ges-grupo">' + esc(gesNomeEmp(e.apelido)) + ' · ' + us.length + '</p>';
       us.forEach(function (u) {
         h += '<button class="ges-item' + (G.sel === u.email ? ' sel' : '') + '" data-ges-pessoa="' + esc(u.email) + '">' + avatarDe(null, u.nome) +
-          '<span class="tx"><b>' + esc(u.nome) + '</b><small>' + esc(gesResumoAcesso(u)) + '</small></span>' + IC.chevD + '</button>';
+          '<span class="tx"><b>' + esc(u.nome) + '</b><small>' + esc(gesResumoAcesso(u)) + '</small></span>' + (u.equipeLocal ? '<span class="ges-tag azul">Equipe local</span>' : '') + IC.chevD + '</button>';
       });
     });
   } else {
@@ -6894,6 +6910,8 @@ function htmlFichaPessoa(f) {
     h += '<div class="alerta-ouro">Este é o cadastro do master: vê todos os condomínios e todas as empresas. Ele só muda direto na planilha.</div>';
     return h + htmlHistorico(u.email);
   }
+  if (u && d.equipeLocal && d.equipeLocal.pode) h += htmlCartaoEquipeLocal(u); // v1.69
+  if (u && u.equipeLocal) return h + htmlHistorico(u.email) + rodapeFicha(f, u); // v1.69: equipe local não edita empresa, perfil nem condomínios aqui
   var em = gesEmpresa(f.empresa);
   var ativas = d.empresas.filter(function (e) { return e.ativa || e.apelido === f.empresa; });
   h += '<span class="rotulo">Empresa</span><div class="pills">' + ativas.map(function (e) {
@@ -6942,7 +6960,7 @@ function rodapeFicha(f, u) {
   }
   h += '<div class="entrada-msg" id="gesErro" role="alert" hidden></div><div class="ges-rodape">' +
     '<button class="bt-link" data-ges-voltar>Cancelar</button><span class="esp"></span>' +
-    '<button class="bt" id="gesSalvar"' + (f.novo || f.mudou ? '' : ' disabled') + '>' + (f.novo ? 'Cadastrar e liberar' : 'Salvar alterações') + '</button></div>';
+    (u && u.equipeLocal ? '' : '<button class="bt" id="gesSalvar"' + (f.novo || f.mudou ? '' : ' disabled') + '>' + (f.novo ? 'Cadastrar e liberar' : 'Salvar alterações') + '</button>') + '</div>';
   return h;
 }
 function htmlHistorico(chave) {
@@ -6962,7 +6980,7 @@ function carregarHistorico() {
   });
 }
 function rotuloCampo(c) {
-  var m = { 'EMPRESA': 'Empresa', 'PERFIL': 'Perfil', 'CONDOMÍNIOS': 'Condomínios', 'STATUS': 'Situação', 'NOME': 'Nome', 'MÓDULOS': 'Módulos', 'ATIVIDADE PRINCIPAL': 'Atividade', 'ATIVA': 'Ativa' };
+  var m = { 'EMPRESA': 'Empresa', 'PERFIL': 'Perfil', 'CONDOMÍNIOS': 'Condomínios', 'STATUS': 'Situação', 'NOME': 'Nome', 'MÓDULOS': 'Módulos', 'ATIVIDADE PRINCIPAL': 'Atividade', 'ATIVA': 'Ativa', 'EQUIPE LOCAL': 'Equipe local' };
   return m[c] || c;
 }
 
@@ -7012,6 +7030,7 @@ function htmlFichaEmpresa(f) {
 
 function desenharGesFicha() {
   var el = $('gesFicha'); if (!el) return;
+  if (G.el) { var tp = el.scrollTop; el.innerHTML = htmlEquipeLocal(); el.scrollTop = tp; return; } // v1.69
   var f = G.form;
   if (!f) {
     el.innerHTML = '<p class="vazio ges-dica">' + (G.aba === 'pessoas' ? 'Escolha uma pessoa na lista para ver e mudar o acesso.' : 'Escolha uma empresa para ver os condomínios que ela atende.') + '</p>';
@@ -7033,6 +7052,8 @@ function gesMarcarMudou() {
 function cliqueGestao(ev) {
   var b = ev.target.closest('button'); if (!b || !G || !G.dados) return;
   var a;
+  if (elClique(b)) return; // v1.69: Equipe local
+  if (b.hasAttribute('data-ges-aba') || b.hasAttribute('data-ges-pessoa') || b.hasAttribute('data-ges-empresa') || b.hasAttribute('data-ges-novo') || b.hasAttribute('data-ges-voltar')) G.el = null;
   if ((a = b.getAttribute('data-ges-aba'))) { G.aba = a; G.sel = null; G.novo = false; G.form = null; G.conf = ''; desenharGestao(); return; }
   if (b.hasAttribute('data-ges-emp')) { G.emp = b.getAttribute('data-ges-emp'); desenharGesLista(); return; }
   if ((a = b.getAttribute('data-ges-situ'))) { G.situ = a; desenharGesLista(); return; }
@@ -7084,15 +7105,143 @@ function entradaGestao(ev) {
     var nb = $('gesBusca'); if (nb) { nb.focus(); try { nb.setSelectionRange(pos, pos); } catch (e) {} }
     return;
   }
+  if (G.el && (t.id === 'elNome' || t.id === 'elEmail')) { G.el[t.id === 'elNome' ? 'nome' : 'email'] = t.value; G.el.erro = ''; return; } // v1.69
   var f = G && G.form; if (!f) return;
   var mapa = { gesNome: 'nome', gesEmail: 'email', gesApelido: 'apelido', gesRazao: 'razao', gesTipo: 'tipoForn', gesEmailEmp: 'email' };
   if (mapa[t.id]) { f[mapa[t.id]] = t.value; f.mudou = true; }
 }
 function mudancaGestao(ev) {
+  if (G && G.el && ev.target.id === 'elCondo') { G.el.condo = ev.target.value; G.el.previa = null; G.el.erro = ''; if (G.el.tipo === 'converter') { desenharGesFicha(); elPedirPrevia(); } else desenharGesFicha(); return; } // v1.69
   var m = ev.target.getAttribute && ev.target.getAttribute('data-gf-mod');
   if (m && G.form) { G.form.modulos[m] = ev.target.checked; gesMarcarMudou(); }
 }
 function gesErro(msg) { var e = $('gesErro'); if (e) { e.textContent = msg; e.hidden = false; } }
+/* ---------- v1.69: Equipe local (cadastrar, converter, desfazer) ---------- */
+function elCondosCasa() { return ((G.dados && G.dados.condos) || []).map(function (c) { return c.codigo; }); }
+function htmlCartaoEquipeLocal(u) {
+  if (u.master) return '';
+  if (u.equipeLocal) {
+    var cod = Object.keys(u.papeis || {})[0], conf = G.conf === 'desfazer';
+    return '<div class="el-cartao"><span class="rotulo">Equipe local</span><p>Esta pessoa é da equipe local' + (cod ? ' de ' + esc(gesCondoNome(cod)) : '') + '. Registra ocorrências e acompanha as abertas só desse condomínio.</p>' +
+      (u.podeDesfazerEquipeLocal ? '<p>Foi convertida de outro perfil. Desfazer devolve o cadastro ao que era antes.</p><button class="bt ' + (conf ? 'perigo' : 'claro') + '" data-el-desfazer>' + (conf ? 'Confirmar: desfazer a conversão' : 'Desfazer a conversão') + '</button>' : '') + '</div>';
+  }
+  return '<div class="el-cartao"><span class="rotulo">Faz parte da equipe local?</span><p>Se esta pessoa é da portaria ou da administração local de um condomínio, converta o cadastro para o perfil Equipe local. Ela continua entrando com o mesmo e-mail (Google).</p>' +
+    '<button class="bt claro" data-ges-el="converter">Converter em equipe local</button></div>';
+}
+function htmlEquipeLocal() {
+  var e = G.el, conv = e.tipo === 'converter', p = e.previa, cs = elCondosCasa(), h = '';
+  h += '<button class="bt-link ges-voltar" data-el-cancelar>‹ ' + (conv ? esc(e.nome) : 'Pessoas') + '</button>';
+  h += '<h2 class="ges-tit">' + (conv ? 'Converter em equipe local' : 'Cadastrar equipe local') + '</h2>';
+  if (conv) h += '<p class="dica-campo" style="margin:0">' + esc(e.nome) + ' · ' + esc(e.email) + '</p>';
+  else h += '<p class="dica-campo" style="margin:0">A conta nasce ativa, sem convite nem aprovação. Entra com o e-mail (conta Google).</p>';
+  h += '<div class="el-cartao"><span class="rotulo">Perfil</span><p>Equipe local · Operador · um condomínio. Não precisa escolher papel nem atividade.</p></div>';
+  h += '<label class="ges-campo"><span class="rotulo">Condomínio</span><select id="elCondo">' + (e.condo ? '' : '<option value="">Escolha…</option>') +
+    cs.map(function (c) { return '<option value="' + esc(c) + '"' + (c === e.condo ? ' selected' : '') + '>' + esc(gesCondoNome(c)) + '</option>'; }).join('') + '</select></label>' +
+    '<p class="dica-campo" style="margin:0">Uma conta, um condomínio.</p>';
+  if (!conv) {
+    h += '<label class="ges-campo"><span class="rotulo">Nome</span><input type="text" id="elNome" maxlength="80" placeholder="Ex.: Portaria Ilhabela" value="' + esc(e.nome) + '"></label>' +
+      '<label class="ges-campo"><span class="rotulo">E-mail da conta Google</span><input type="email" id="elEmail" maxlength="120" placeholder="portaria@gmail.com" value="' + esc(e.email) + '" autocomplete="off"></label>' +
+      '<p class="dica-campo" style="margin:0">Pode ser um e-mail geral, compartilhado pela equipe do posto, ou o de uma pessoa. Se for compartilhado, troque a senha da conta Google quando um funcionário sair.</p>';
+    if (G.dados.equipeLocal && G.dados.equipeLocal.pedirQuemRelatou) h += '<div class="el-cartao"><span class="rotulo">Quem relatou</span><p>Se a conta é compartilhada, o nome de quem fez o relato pode ser informado na ocorrência.</p></div>';
+  }
+  if (p) {
+    if (p.existe && p.mudancas && p.mudancas.length) {
+      h += '<div class="el-cartao"><span class="rotulo">O que muda</span><div class="el-muda">' + p.mudancas.map(function (m) {
+        return '<div><span>' + esc(m.campo) + '</span><span>' + esc(m.antes) + ' → ' + esc(m.depois) + '</span></div>';
+      }).join('') + '</div></div>';
+    }
+    if (p.existe && !conv && !(p.mudancas && p.mudancas.length)) h += '<div class="alerta-ouro">Este e-mail já está cadastrado' + (p.jaEquipeLocal ? ' como equipe local deste condomínio.' : '.') + '</div>';
+    if (p.lider) h += '<div class="alerta-ouro"><b>Este usuário é líder.</b> ' + esc(p.lider.texto) + '<br>' + esc(p.lider.regra) + '</div>';
+    (p.avisos || []).forEach(function (a) { h += '<p class="dica-campo" style="margin:0">' + esc(a) + '</p>'; });
+  } else if (conv && e.condo && !e.erro) h += '<p class="dica-campo" style="margin:0">Conferindo o que muda…</p>';
+  h += '<div class="entrada-msg" id="gesErro" role="alert"' + (e.erro ? '' : ' hidden') + '>' + esc(e.erro || '') + '</div>';
+  var pronto = conv ? !!p && !p.jaEquipeLocal : true, rot;
+  if (conv) rot = 'Confirmar conversão';
+  else if (p && p.lider) rot = 'Confirmar e cadastrar equipe local';
+  else if (p && p.existe) rot = 'Confirmar e converter';
+  else rot = 'Cadastrar equipe local';
+  h += '<div class="ges-rodape"><button class="bt-link" data-el-cancelar>Cancelar</button><span class="esp"></span><button class="bt" id="elOk" data-el-ok' + (pronto ? '' : ' disabled') + '>' + rot + '</button></div>';
+  return h;
+}
+function elPedirPrevia() {
+  var e = G.el; if (!e) return Promise.resolve();
+  e.previa = null; e.erro = '';
+  return api('portal.equipeLocalPrevia', { email: e.email, nome: e.nome, condo: e.condo }).then(function (r) {
+    if (G.el !== e) return;
+    if (!r.ok) e.erro = r.mensagem || 'Não foi possível conferir.'; else e.previa = r;
+    desenharGesFicha();
+  });
+}
+function elClique(b) {
+  var a = b.getAttribute('data-ges-el');
+  if (a === 'novo') {
+    var cs = elCondosCasa();
+    G.sel = null; G.novo = false; G.form = null; G.conf = '';
+    G.el = { tipo: 'cadastro', email: '', nome: '', condo: cs.length === 1 ? cs[0] : '', previa: null, erro: '' };
+    desenharGestao(); var f = $('gesFicha'); if (f) f.scrollTop = 0; return true;
+  }
+  if (a === 'converter') {
+    var u = G.dados.usuarios.filter(function (x) { return x.email === G.sel; })[0]; if (!u) return true;
+    var cods = Object.keys(u.papeis || {}), cs2 = elCondosCasa();
+    G.conf = '';
+    G.el = { tipo: 'converter', email: u.email, nome: u.nome, condo: cods.length === 1 ? cods[0] : (cs2.length === 1 ? cs2[0] : ''), previa: null, erro: '' };
+    desenharGestao(); var f2 = $('gesFicha'); if (f2) f2.scrollTop = 0;
+    if (G.el.condo) elPedirPrevia();
+    return true;
+  }
+  if (b.hasAttribute('data-el-cancelar')) { G.el = null; G.conf = ''; desenharGestao(); return true; }
+  if (b.hasAttribute('data-el-ok')) { elConfirmar(b); return true; }
+  if (b.hasAttribute('data-el-desfazer')) { elDesfazer(b); return true; }
+  return false;
+}
+function elConfirmar(bt) {
+  var e = G.el; if (!e) return;
+  if (!e.condo) { e.erro = 'Escolha o condomínio.'; desenharGesFicha(); return; }
+  if (e.tipo === 'cadastro') {
+    if (!String(e.nome).trim()) { e.erro = 'Escreva o nome.'; desenharGesFicha(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e.email).trim())) { e.erro = 'Confira o e-mail.'; desenharGesFicha(); return; }
+    e.email = String(e.email).trim().toLowerCase();
+    if (!e.previa) { // 1º toque: confere; conta nova e sem líder grava direto, o resto mostra o que muda
+      umaVez('elPrevia:' + e.email, bt, 'Conferindo…', function () { return api('portal.equipeLocalPrevia', { email: e.email, nome: e.nome, condo: e.condo }); }).then(function (r) {
+        if (G.el !== e || r.ignorado) return;
+        if (!r.ok) { e.erro = r.mensagem || 'Não foi possível conferir.'; desenharGesFicha(); return; }
+        e.previa = r; e.erro = '';
+        if (!r.existe && !r.lider) elGravar(null); else desenharGesFicha();
+      });
+      return;
+    }
+  }
+  elGravar(bt);
+}
+function elGravar(bt) {
+  var e = G.el; if (!e) return;
+  umaVez('elSalvar:' + e.email, bt, e.tipo === 'converter' ? 'Convertendo…' : 'Cadastrando…', function () {
+    return api('portal.equipeLocalSalvar', { email: e.email, nome: e.nome, condo: e.condo, confirmarLider: !!(e.previa && e.previa.lider) });
+  }).then(function (r) {
+    if (G.el !== e || r.ignorado) return;
+    if (!r.ok) { e.erro = r.mensagem || 'Não foi possível salvar.'; desenharGesFicha(); return; }
+    avisar(r.convertido ? e.nome + ' agora é equipe local de ' + gesCondoNome(r.condo || e.condo) : 'Equipe local cadastrada · acesso liberado');
+    G.el = null; G.sel = r.email; G.novo = false; G.emp = ''; G.situ = 'Ativo'; G.conf = '';
+    carregarGestao(true).then(function () {
+      var u = G.dados && G.dados.usuarios.filter(function (x) { return x.email === r.email; })[0];
+      G.form = u ? formDePessoa(u) : null; desenharGestao();
+    });
+  });
+}
+function elDesfazer(bt) {
+  var f = G.form; if (!f) return;
+  if (G.conf !== 'desfazer') { G.conf = 'desfazer'; var h = $('gesHist'); if (h) f.histHtml = h.innerHTML; desenharGesFicha(); return; }
+  umaVez('elDesfazer:' + f.email, bt, 'Desfazendo…', function () { return api('portal.equipeLocalDesfazer', { email: f.email }); }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) { G.conf = ''; desenharGesFicha(); return gesErro(r.mensagem); }
+    avisar('Conversão desfeita');
+    G.conf = '';
+    carregarGestao(true).then(function () {
+      var u = G.dados && G.dados.usuarios.filter(function (x) { return x.email === f.email; })[0];
+      G.form = u ? formDePessoa(u) : null; desenharGestao();
+    });
+  });
+}
 function salvarPessoaGestao(bt) {
   var f = G.form;
   var mods = Object.keys(f.modulos).filter(function (k) { return f.modulos[k]; });
@@ -7736,7 +7885,8 @@ var PF_DESC = {
   Colaborador: ['Carvalho & Abreu', 'Equipe da casa com O no condomínio (até a v1.20 contava como Operador). Vê e conclui as tarefas dos condomínios marcados.'],
   'Líder': ['L no condomínio', 'Pessoa marcada com L no condomínio. Organiza a fila da equipe.'],
   Compras: ['atividade da casa', 'Quem tem a atividade Compras. Usa só as categorias ligadas aqui; as ações seguem o fluxo de Aquisições.'],
-  Portaria: ['atividade da casa', 'Quem tem a atividade Portaria e administração (um condomínio). Registra ocorrências e acompanha as abertas; não vê ocorrência da equipe (Configurações › Tarefas › Sigilo), follow-up da casa nem a chave Responder ao morador.'],
+  'Equipe local': ['atividade da casa', 'Quem tem a atividade Equipe local (um condomínio): a conta do posto ou a pessoa da administração local. Registra ocorrências e acompanha as abertas; não vê ocorrência da equipe (Configurações › Tarefas › Sigilo), follow-up da casa nem a chave Responder ao morador.'],
+  Portaria: ['atividade da casa', 'Equipe local (nome antigo, antes da migração 0.58.0).'],
   Operador: ['empresa parceira', 'Funcionário de empresa parceira com O no condomínio. Vê e conclui as tarefas dos condomínios em que tem O.']
 };
 function abrirPerfis() {
@@ -9242,9 +9392,15 @@ function htmlRespMorador(on, atr, desab) { // v1.62 (1E): só a chave; o envio a
   return '<div class="cf-item resp-mor"><div class="cf-tx"><b>Responder ao morador</b><small>' + (on ? 'O time prepara a resposta final ao concluir. Nada é enviado sem o seu aval.' : 'Sem resposta ao morador nesta ocorrência.') + '</small></div>' +
     '<button type="button" class="pf-sw" role="switch" ' + atr + ' aria-checked="' + !!on + '" aria-label="Responder ao morador"' + (desab ? ' disabled' : '') + '></button></div>';
 }
+function htmlQuemRelatouNova(estado) { // v1.69: conta do posto é compartilhada; texto livre opcional, até 60 caracteres
+  if (!condoPortaria(estado.condo) || !(S.dados && S.dados.regras && S.dados.regras.quemRelatou)) return '';
+  return '<div class="quem-rel"><label class="rot-campo" for="novaQuem">Quem relatou <span style="font-weight:400">(opcional)</span></label>' +
+    '<input class="campo" id="novaQuem" maxlength="60" autocomplete="off" placeholder="Ex.: Carlos, turno da noite" value="' + esc(estado.quemRelatou || '') + '">' +
+    '<small class="dica-campo">Vários funcionários usam esta conta. Informe quem fez o relato para a autoria ficar registrada.</small></div>';
+}
 function htmlEnvolvidosNova(cat, estado) {
   if (!cat || !cat.unidade) return '';
-  if (cat.tituloUnidade) return htmlEnvolvidosLinhas(estado) + (condoPortaria(estado.condo) ? '' : htmlRespMorador(respMoradorNova(estado), 'data-resp-nova="1"'));
+  if (cat.tituloUnidade) return htmlEnvolvidosLinhas(estado) + htmlQuemRelatouNova(estado) + (condoPortaria(estado.condo) ? '' : htmlRespMorador(respMoradorNova(estado), 'data-resp-nova="1"'));
   return '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="novaEnv">Envolvidos · opcional</label><input class="campo" id="novaEnv" maxlength="300" autocomplete="off" placeholder="Ex.: morador da 42B, porteiro do turno" value="' + esc(estado.envolvidos || '') + '"></div>';
 }
 function lerCamposCat(raiz) {
@@ -9254,6 +9410,7 @@ function lerCamposCat(raiz) {
   if (g('#novaBloco') !== undefined) n.bloco = g('#novaBloco');
   if (g('#novaUnid') !== undefined) n.unidade = g('#novaUnid');
   if (g('#novaEnv') !== undefined) n.envolvidos = g('#novaEnv');
+  if (g('#novaQuem') !== undefined) n.quemRelatou = g('#novaQuem'); // v1.69
   var rows = raiz.querySelectorAll('.env-linha'); // v1.62: Unidades envolvidas
   if (n.envFixo) { n.envFixo = false; rows = []; } // a tela ainda é a antiga: vale a lista já alterada
   if (rows.length) {
@@ -9269,6 +9426,7 @@ function dadosCatNova(raiz, cat) {
   if (cat && cat.unidade) { d.bloco = umaTorreCod(n.condo) ? '' : (n.bloco || ''); d.unidade = n.unidade || ''; d.envolvidos = n.envolvidos || ''; }
   if (cat && cat.tituloUnidade && n.origemRelato) d.origemRelato = n.origemRelato; // v1.62
   if (cat && cat.tituloUnidade && !condoPortaria(n.condo)) d.responderMorador = respMoradorNova(n);
+  if (cat && cat.tituloUnidade && condoPortaria(n.condo) && (n.quemRelatou || '').trim()) d.quemRelatou = n.quemRelatou.trim().slice(0, 60); // v1.69
   return d;
 }
 function validarCatNova(cat) {
