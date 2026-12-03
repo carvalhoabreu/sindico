@@ -2113,6 +2113,47 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .emp-img .emp-av img{width:100%;height:100%;object-fit:cover;display:block}
 .emp-img .emp-bts{display:flex;gap:.6em;flex-wrap:wrap}
 .emp-mini{display:inline-block;width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;vertical-align:-.25em;margin-right:.4em}
+/* ================= v1.70 (Ocorrências, etapa 3): solicitação à parte externa — tokens do bloco v1.30 ================= */
+#faixaSol:empty{display:none}
+.faixa-sol{border-left:3px solid var(--ouro)}
+.sol-bloco{gap:.6em}
+.sol-caixa{background:#fff;border:1px solid var(--linha);border-radius:.875em;padding:.75em .9em;display:flex;flex-direction:column;gap:.4em}
+.sol-status{background:var(--creme)}
+.sol-status b{color:var(--azul);font-size:.9375em}
+.sol-status small,.sol-meta{font-size:.8125em;color:var(--suave)}
+.sol-cab{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.sol-cab b{color:var(--azul)}
+.sol-st{flex:none;border-radius:999px;padding:.15em .7em;font-size:.75em;font-weight:600}
+.sol-st.ag{background:#FBF3E3;color:#5C4520}.sol-st.ok{background:var(--verde-fundo);color:var(--verde)}.sol-st.fora{background:#EEF1F6;color:var(--suave2)}
+.sol-tx{margin:0;font-size:.875em;color:var(--texto);white-space:pre-wrap;overflow-wrap:anywhere}
+.sol-resp{border-top:1px solid var(--linha2);padding-top:.5em;display:flex;flex-direction:column;gap:.3em}
+.sol-resp small{font-size:.8125em;color:var(--verde);font-weight:600}
+.sol-anx{display:flex;flex-wrap:wrap;gap:.4em}
+.sol-atraso,.sol-prazo.atraso{color:var(--vinho)}
+.sol-prazo{font-size:.8125em;color:var(--suave);flex:none}
+.bt-sol{width:100%;min-height:max(var(--toque,44px),44px);border:1px solid var(--linha);background:transparent;color:var(--azul);font:600 .875em Inter,system-ui,sans-serif;border-radius:.625em;display:inline-flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer}
+.bt-sol.ouro{border-color:var(--ouro)}
+.bt-sol:hover{background:var(--creme)}
+.bt-sol:focus-visible,.sol-chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.sol-nota{margin:0}
+.sol-ped{display:flex;flex-direction:column;gap:.7em}
+.sol-chips{gap:.45em}
+.sol-chip{min-height:44px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2;text-align:left}
+.sol-chip[aria-pressed="true"]{background:#FBF3E3;border-color:var(--ouro);color:var(--azul)}
+.sol-chip small{font-weight:500;font-size:.75em;color:var(--suave)}
+.sol-chip:disabled{opacity:.55;cursor:not-allowed}
+.sol-sub{margin-top:.2em}
+.sol-anxlista{gap:0;padding:.25em .9em}
+.sol-cx{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.875em;cursor:pointer}
+.sol-cx input{width:1.15em;height:1.15em;accent-color:var(--azul)}
+.sol-outro{display:flex;align-items:center;gap:.5em;font-size:.875em;color:var(--suave)}.sol-outro .campo{width:6em}
+.sol-bts{display:flex;flex-direction:column;gap:.5em;margin-top:.2em}
+.solm{display:flex;flex-direction:column;gap:.7em;width:100%;max-width:44em;box-sizing:border-box;padding:.5em 1.5em 2.5em;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:767px){.solm{padding:.5em .875em 2em}}
+.sol-feita{background:var(--verde-fundo);border-color:#B9DCCB}.sol-feita b{color:var(--verde)}.sol-feita small{font-size:.8125em;color:var(--suave2)}
+.emp-tipos .chip-op,.emp-cats .chip-op{min-height:44px}
+.emp-cats .chip-op[aria-pressed="true"],.emp-tipos .chip-op[aria-pressed="true"]{background:#FBF3E3;border-color:var(--ouro);color:var(--azul)}
+@media (prefers-reduced-motion:reduce){.bt-sol,.sol-chip{transition:none}}
 </style>
 </head>
 <body>
@@ -2213,6 +2254,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
         <button class="bt-link rl-link rl-desk" type="button" data-acao="relLista" id="btRelLista"><span>Relatório</span></button>
       </div>
       <div id="faixaGuia"></div>
+      <div id="faixaSol"></div>
       <nav class="cats" id="cats" aria-label="Categorias" hidden></nav>
       <nav class="condos" id="condos" aria-label="Condomínios"></nav>
       <div class="area">
@@ -2258,7 +2300,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.69';
+var VERSAO_SITE = '1.70';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3262,7 +3304,8 @@ var MODULOS = {
   perfil: { pode: function () { return temPerfil(); }, abrir: function () { pcMontar(); } }, // v1.36 (P2): Perfil dos condomínios
   condominios: { pode: function () { return temCondominios(); }, abrir: function (arg) { cdMontar(arg); } }, // v1.36 (C2)
   bomdia: { pode: function () { return temBomDia(); }, abrir: function () { bdMontar(); } }, // v1.41: Bom dia, etapa 1 (só leitura)
-  agenda: { pode: function () { return agdPlaneja(); }, abrir: function () { agMontar(); } } // v1.59: Planejar o dia (Agenda da equipe, etapa 2b)
+  agenda: { pode: function () { return agdPlaneja(); }, abrir: function () { agMontar(); } }, // v1.59: Planejar o dia (Agenda da equipe, etapa 2b)
+  solicitacoes: { pode: function () { return temSolicitacoes(); }, abrir: function () { solmMontar(); } } // v1.70: visão da parte externa (Ocorrências, etapa 3)
 };
 var modAtual = 'tarefas';
 function modDaUrl() {
@@ -5160,7 +5203,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -5581,6 +5624,7 @@ function desenharDetalhe() {
     h += '<button class="bt-link" data-acao="editarDesc" style="align-self:flex-start">+ Adicionar descrição</button>';
   }
 
+  h += htmlSolicitacoes(t); // v1.70 (Ocorrências, etapa 3)
   h += htmlExecucao(t); // v1.56 (SUG-0014)
   h += htmlContato(t); // v1.57 (SUG-0014 etapa 2)
   h += '<div id="blocoAnexos">' + htmlAnexos(t) + '</div>';
@@ -5645,6 +5689,257 @@ function desenharDetalhe() {
   if ($('obsMic')) ligarMicrofone($('obsMic'), $('txtObs'), { max: 1000, rot: 'Ditar o follow-up' }); // v1.68
   carregarMiniaturas();
   if (S.ins && S.ins.id === t.id) insDesenhar();
+}
+
+/* ================= v1.70 (Ocorrências, etapa 3): solicitação à parte externa =================
+   Casa: bloco "Solicitações a partes externas" na ocorrência + janela "Pedir a uma parte".
+   Parte externa (administradora, jurídico, garantidora): módulo ?m=solicitacoes, só o que aguarda resposta.
+   A barreira está no motor: a parte nunca recebe o relator, a ocorrência nem o acompanhamento interno. */
+var SOLP = null, SOLM = { dados: null, carregando: false, aberta: '', texto: {}, anexos: {}, enviando: {}, feitas: [] };
+function solData(iso) { if (!iso) return ''; var d = new Date(iso); return new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit' }).format(d); }
+function solQuando(iso) { if (!iso) return ''; var d = new Date(iso); return solData(iso) + ', ' + horaSP(d).replace(':', 'h'); }
+function solListaE(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]; }
+function solPilula(st) { return '<span class="sol-st ' + (st === 'Atendida' ? 'ok' : st === 'Retirada' ? 'fora' : 'ag') + '">' + esc(st) + '</span>'; }
+function htmlSolicitacoes(t) {
+  if (!t.solicitacoes) return '';
+  var p = t.pode || {}, ss = t.solicitacoes, ag = ss.filter(function (s) { return s.status === 'Aguardando'; });
+  var h = '<div class="bloco sol-bloco" id="blocoSol">';
+  if (ag.length) h += '<div class="sol-caixa sol-status"><span class="rotulo">Status</span><b>Em tratamento · aguardando retorno de ' + esc(solListaE(ag.map(function (s) { return s.rotulo; }))) + '</b>' +
+    '<small>Prazo da parte: ' + esc(solData(t.prazoParte)) + ' · enquanto isso, o prazo da ocorrência fica pausado</small></div>';
+  h += '<span class="rotulo">Solicitações a partes externas</span>';
+  if (!ss.length) h += '<p class="cartao-meta">Nenhuma solicitação ainda.</p>';
+  ss.forEach(function (s) {
+    h += '<div class="sol-caixa"><div class="sol-cab"><b>' + esc(s.rotulo) + '</b>' + solPilula(s.status) + '</div>' +
+      '<p class="sol-tx">' + esc(s.texto) + '</p>' +
+      (s.anexos.length ? '<div class="sol-anx">' + s.anexos.map(function (a) { return '<button class="obs-chip" data-baixar="' + esc(a.id) + '">' + IC.clipP + '<span>' + esc(a.nome) + '</span></button>'; }).join('') + '</div>' : '') +
+      '<small class="sol-meta">Pedida ' + esc(solQuando(s.criadaEm)) + ' por ' + esc(String(s.criadaPor).split(' ')[0]) + ' · prazo ' + esc(solData(s.prazo)) + (s.atrasada ? ' · <b class="sol-atraso">vencido</b>' : '') + (s.cobrancas ? ' · ' + s.cobrancas + (s.cobrancas === 1 ? ' cobrança' : ' cobranças') : '') + '</small>';
+    if (s.status === 'Atendida') {
+      h += '<div class="sol-resp"><small>Resposta de ' + esc(s.respondidaPor) + ' · ' + esc(solQuando(s.respondidaEm)) + '</small>' + (s.resposta ? '<p class="sol-tx">' + esc(s.resposta) + '</p>' : '') +
+        (s.anexosResp.length ? '<div class="sol-anx">' + s.anexosResp.map(function (a) { return '<button class="obs-chip" data-baixar="' + esc(a.id) + '">' + IC.clipP + '<span>' + esc(a.nome) + '</span></button>'; }).join('') + '</div>' : '') + '</div>';
+    } else if (s.status === 'Retirada') {
+      h += '<small class="sol-meta">Trazida de volta sem resposta por ' + esc(String(s.retiradaPor).split(' ')[0]) + ' · ' + esc(solQuando(s.retiradaEm)) + '</small>';
+    } else if (p.retirarParte) {
+      h += '<button class="bt-sol" data-sol="retirar" data-sol-id="' + esc(s.id) + '">' + (SOLP && SOLP.confirmaRetirar === s.id ? 'Toque de novo para trazer de volta' : 'Trazer de volta sem resposta') + '</button>';
+    }
+    h += '</div>';
+  });
+  if (p.pedirParte) h += '<button class="bt-sol ouro" data-sol="abrir">+ Pedir a uma parte</button>';
+  h += '<p class="dica-campo sol-nota">A parte vê só o resumo e os anexos que você marcar. Nunca o relator nem o acompanhamento interno.</p></div>';
+  return h;
+}
+/* ---- Pedir a uma parte (janela) ---- */
+function solAbrirPedir() {
+  var t = S.det; if (!t) return;
+  SOLP = { id: t.id, op: null, para: null, texto: '', anexos: {}, prazo: 0, outro: '', erro: '' };
+  abrirJanela('Pedir a uma parte', 'Ocorrência · ' + nomeCondo(t.condo), '<div class="jan-corpo sol-ped" id="solPed"><p class="vazio">Carregando…</p></div>', 'centro', function (raiz) {
+    raiz.addEventListener('input', function (e) {
+      if (!SOLP) return;
+      if (e.target.id === 'solTexto') { SOLP.texto = e.target.value; ajustarAltura(e.target); }
+      if (e.target.id === 'solOutro') SOLP.outro = e.target.value;
+    });
+    raiz.addEventListener('change', function (e) { if (SOLP && e.target.hasAttribute('data-sol-anx')) SOLP.anexos[e.target.getAttribute('data-sol-anx')] = e.target.checked; });
+  });
+  api('tarefas.solOpcoes', { id: t.id }).then(function (r) {
+    if (!SOLP || SOLP.id !== t.id) return;
+    if (!r.ok) { SOLP.erro = r.mensagem; solDesenharPedir(); return; }
+    SOLP.op = r; SOLP.prazo = r.prazoPadrao;
+    (r.anexos || []).forEach(function (a) { SOLP.anexos[a.id] = false; });
+    solDesenharPedir();
+  }).catch(function () { if (SOLP) { SOLP.erro = 'Sem conexão. Tente de novo.'; solDesenharPedir(); } });
+}
+function solParaChave(o) { return o.empresa ? 'e:' + o.empresa : 'p:' + o.email; }
+function solDesenharPedir() {
+  var el = $('solPed'); if (!el || !SOLP) return;
+  if (SOLP.erro && !SOLP.op) { el.innerHTML = '<p class="vazio">' + esc(SOLP.erro) + '</p>'; return; }
+  var r = SOLP.op, sel = SOLP.para ? solParaChave(SOLP.para) : '';
+  var chip = function (chave, rot, extra, desl) {
+    return '<button type="button" class="chip-op sol-chip" data-sol="para" data-sol-para="' + esc(chave) + '" aria-pressed="' + (sel === chave) + '"' + (desl ? ' disabled' : '') + '>' + esc(rot) + (extra ? '<small>' + esc(extra) + '</small>' : '') + '</button>';
+  };
+  var h = '<span class="rotulo">Para quem</span>';
+  if (!r.partes.length && !r.equipeLocal.length) {
+    h += '<p class="dica-campo sol-nota">Nenhuma parte participa de Ocorrência neste condomínio. O síndico liga em Configurações › Empresas parceiras › Categorias em que participa.</p>';
+  } else {
+    h += '<div class="chips-linha sol-chips">' + r.partes.map(function (p) {
+      return chip('e:' + p.empresa, p.empresa + (p.tipo ? ' · ' + p.tipo.toLowerCase() : ''), p.respondem.length ? '' : 'sem Gestor ou Líder', !p.respondem.length);
+    }).join('') + '</div>';
+    var nomes = [];
+    r.partes.forEach(function (p) { p.pessoas.forEach(function (q) { nomes.push(chip('p:' + q.email, q.nome, p.empresa)); }); });
+    r.equipeLocal.forEach(function (q) { nomes.push(chip('p:' + q.email, q.nome, 'Equipe local')); });
+    if (nomes.length) h += '<span class="rot-campo sol-sub">Ou direto a uma pessoa</span><div class="chips-linha sol-chips">' + nomes.join('') + '</div>';
+    h += '<p class="dica-campo sol-nota">Só aparecem as partes que participam de Ocorrência. A equipe local do condomínio aparece sempre. Na empresa, respondem o Gestor e o Líder; o Operador, só se o pedido for para ele.</p>';
+  }
+  h += '<label class="rotulo" for="solTexto">O que você precisa</label><div class="desc-wrap"><textarea class="campo" id="solTexto" rows="3" maxlength="' + (r.maxTexto || 1000) + '" placeholder="Ex.: enviar cópia do cadastro da unidade e confirmar o responsável legal">' + esc(SOLP.texto) + '</textarea>' +
+    (temMicro() ? '<button type="button" class="mic mic-desc" id="solMic" aria-label="Ditar o pedido">' + IC.mic + '</button>' : '') + '</div>';
+  if (r.anexos.length) {
+    h += '<span class="rotulo">Anexos visíveis à parte</span><div class="sol-caixa sol-anxlista">' + r.anexos.map(function (a) {
+      return '<label class="sol-cx"><input type="checkbox" data-sol-anx="' + esc(a.id) + '"' + (SOLP.anexos[a.id] ? ' checked' : '') + '><span>' + esc(a.nome) + '</span></label>';
+    }).join('') + '</div><p class="dica-campo sol-nota">Desmarcado, a parte não vê.</p>';
+  }
+  var outro = SOLP.prazo === -1;
+  h += '<span class="rotulo">Prazo</span><div class="chips-linha sol-chips">' + r.prazos.map(function (d) {
+    return '<button type="button" class="chip-op sol-chip" data-sol="prazo" data-sol-prazo="' + d + '" aria-pressed="' + (SOLP.prazo === d) + '">' + d + ' dias úteis</button>';
+  }).join('') + '<button type="button" class="chip-op sol-chip" data-sol="prazo" data-sol-prazo="-1" aria-pressed="' + outro + '">Outro</button></div>' +
+    (outro ? '<label class="sol-outro"><input class="campo" id="solOutro" type="number" inputmode="numeric" min="1" max="30" value="' + esc(SOLP.outro) + '" aria-label="Prazo em dias úteis"><span>dias úteis</span></label>' : '');
+  h += '<span class="erro-txt" id="solErro" role="alert"' + (SOLP.erro ? '' : ' hidden') + '>' + esc(SOLP.erro) + '</span>' +
+    '<div class="sol-bts"><button class="bt-sol ouro" data-sol="enviar"><span>Enviar solicitação</span></button><button class="bt-sol" data-acao="fecharJan">Cancelar</button></div>';
+  el.innerHTML = h;
+  ajustarAltura($('solTexto'));
+  if ($('solMic')) ligarMicrofone($('solMic'), $('solTexto'), { max: r.maxTexto || 1000, rot: 'Ditar o pedido' });
+}
+function solEnviarPedido(b) {
+  if (!SOLP || !SOLP.op) return;
+  var erro = function (m) { SOLP.erro = m; var e = $('solErro'); if (e) { e.textContent = m; e.hidden = false; } };
+  if (!SOLP.para) return erro('Escolha para quem vai a solicitação.');
+  var tx = String(SOLP.texto || '').trim();
+  if (tx.length < 5) return erro('Escreva o que você precisa da parte.');
+  var dias = SOLP.prazo === -1 ? Math.round(Number(SOLP.outro)) : SOLP.prazo;
+  if (!(dias >= 1 && dias <= 30)) return erro('Prazo entre 1 e 30 dias úteis.');
+  var d = { id: SOLP.id, texto: tx, prazoDias: dias, anexos: Object.keys(SOLP.anexos).filter(function (k) { return SOLP.anexos[k]; }) };
+  if (SOLP.para.empresa) d.empresa = SOLP.para.empresa; else d.email = SOLP.para.email;
+  umaVez('solPedir:' + SOLP.id, b, 'Enviando…', function () { return api('tarefas.solPedir', d); }).then(function (r) {
+    if (!r || r.ignorado) return;
+    if (!r.ok) { erro(r.mensagem || 'Não foi possível enviar.'); return; }
+    var id = SOLP.id; SOLP = null; fecharCamadas();
+    avisar('Solicitação enviada · prazo ' + solData(r.solicitacao && r.solicitacao.prazo));
+    abrirTarefa(id, true);
+  });
+}
+function solRetirar(b) {
+  var id = b.getAttribute('data-sol-id'); if (!S.det) return;
+  SOLP = SOLP || {};
+  if (SOLP.confirmaRetirar !== id) { SOLP.confirmaRetirar = id; desenharDetalhe(); return; }
+  SOLP.confirmaRetirar = '';
+  acaoDetalhe('solRetirar', { sol: id }, function () { avisar('Solicitação trazida de volta'); }, b, 'Trazendo…');
+}
+/* ---- Visão da parte: ?m=solicitacoes ---- */
+function temSolicitacoes() { var p = S.portal || {}; return !!p.solicitacoes || !!(p.usuario && p.usuario.empresa && p.usuario.empresa !== 'CARVALHO & ABREU'); }
+function desenharFaixaSol() {
+  var el = $('faixaSol'); if (!el) return;
+  var s = S.portal && S.portal.solicitacoes;
+  if (!s || !s.aguardando) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="faixa-guia faixa-sol" role="region" aria-label="Solicitações aguardando resposta"><span class="ico">' + IC.sino + '</span>' +
+    '<span class="tx"><b>' + s.aguardando + (s.aguardando === 1 ? ' solicitação aguarda' : ' solicitações aguardam') + ' sua resposta</b>Pedidos da Carvalho & Abreu</span>' +
+    '<button class="bt" data-sol="ir">Responder</button></div>';
+}
+function solmMontar() {
+  var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
+  var casa = emp === 'CARVALHO & ABREU';
+  moduloTela(casa ? 'Solicitações para você' : 'Solicitações para a ' + nomeEmpresaCurto(emp), casa ? 'Pedidos da Carvalho & Abreu' : 'Gestor · Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
+    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-solm-tx'); if (k) { SOLM.texto[k] = e.target.value; ajustarAltura(e.target); } });
+    solmCarregar();
+  });
+}
+function nomeEmpresaCurto(e) { return String(e || '').split(' ').map(function (p) { return p.length > 3 ? p.charAt(0) + p.slice(1).toLowerCase() : p; }).join(' '); }
+function solmCarregar() {
+  if (SOLM.carregando) return;
+  SOLM.carregando = true;
+  api('tarefas.solMinhas', {}).then(function (r) {
+    SOLM.carregando = false;
+    if (!r.ok) { $('solm') && ($('solm').innerHTML = '<p class="vazio">' + esc(r.mensagem) + '</p>'); return; }
+    SOLM.dados = r;
+    if (r.aguardando.length === 1) SOLM.aberta = r.aguardando[0].id;
+    if (S.portal) { S.portal.solicitacoes = r.aguardando.length ? { aguardando: r.aguardando.length, empresa: r.empresa } : null; desenharFaixaSol(); }
+    solmDesenhar();
+  }).catch(function () { SOLM.carregando = false; if ($('solm')) $('solm').innerHTML = '<p class="vazio">Sem conexão. <button class="bt-link" data-sol="recarregar">Tentar de novo</button></p>'; });
+}
+function solmDesenhar() {
+  var el = $('solm'); if (!el || !SOLM.dados) return;
+  var ls = SOLM.dados.aguardando, h = '';
+  SOLM.feitas.forEach(function (f) { h += '<div class="sol-caixa sol-feita"><b>Atendimento concluído</b><small>' + esc(f.condo) + ' · resposta enviada ' + esc(solQuando(f.em)) + '</small></div>'; });
+  h += '<span class="rotulo">Aguardando resposta · ' + ls.length + '</span>';
+  if (!ls.length) h += '<p class="vazio">Nada aguardando a sua resposta.</p>';
+  ls.forEach(function (s) {
+    var ab = SOLM.aberta === s.id, anx = SOLM.anexos[s.id] || [];
+    h += '<div class="sol-caixa"><div class="sol-cab"><b>' + esc(s.condo) + '</b><span class="sol-prazo' + (s.atrasada ? ' atraso' : '') + '">' + (s.atrasada ? 'venceu ' : 'até ') + esc(solData(s.prazo)) + '</span></div>' +
+      '<p class="sol-tx">' + esc(s.texto) + '</p>' +
+      (s.anexos.length ? '<div class="sol-anx">' + s.anexos.map(function (a) { return '<button class="obs-chip" data-sol="baixar" data-sol-anx-id="' + esc(a.id) + '" data-sol-nome="' + esc(a.nome) + '" data-sol-tipo="' + esc(a.tipo) + '">' + IC.clipP + '<span>' + esc(a.nome) + '</span></button>'; }).join('') + '</div>' : '') +
+      (s.direta ? '<small class="sol-meta">Pedido direto para você</small>' : '') +
+      (ab ? '' : '<button class="bt-sol ouro" data-sol="responder" data-sol-id="' + esc(s.id) + '">Responder</button>') + '</div>';
+    if (ab) {
+      h += '<label class="rotulo" for="solmTx">Sua resposta</label><textarea class="campo" id="solmTx" data-solm-tx="' + esc(s.id) + '" rows="4" maxlength="' + (SOLM.dados.maxTexto || 2000) + '" placeholder="Escreva a resposta…">' + esc(SOLM.texto[s.id] || '') + '</textarea>' +
+        (anx.length ? '<div class="sol-anx">' + anx.map(function (a) { return '<span class="obs-chip">' + IC.clipP + '<span>' + esc(a.nome) + (a.id ? '' : ' · ' + (a.erro ? 'não enviado' : (a.p || 0) + '%')) + '</span></span>'; }).join('') + '</div>' : '') +
+        '<button class="bt-sol" data-sol="anexar" data-sol-id="' + esc(s.id) + '">' + IC.clipP + '<span>Anexar arquivo</span></button>' +
+        '<span class="erro-txt" id="solmErro" role="alert" hidden></span>' +
+        '<button class="bt-sol ouro" data-sol="enviarResp" data-sol-id="' + esc(s.id) + '"><span>Enviar resposta</span></button>' +
+        '<p class="dica-campo sol-nota">Ao enviar, a solicitação sai da sua lista e fica registrado "atendimento concluído", com data, hora e quem respondeu.</p>';
+    }
+  });
+  el.innerHTML = h;
+  ajustarAltura($('solmTx'));
+}
+function solmAnexar(idSol) {
+  escolherArquivos('arquivo', function (fs) {
+    fs.slice(0, 5).forEach(function (file) {
+      var lista = SOLM.anexos[idSol] = SOLM.anexos[idSol] || [];
+      var it = { nome: file.name || 'arquivo', p: 0, id: '' };
+      lista.push(it); solmDesenhar();
+      var ehFoto = /^image\//.test(file.type) && !/gif|svg/.test(file.type);
+      (ehFoto ? prepararFoto(file) : Promise.resolve([file, null])).then(function (par) {
+        var blob = par[0], tipo = ehFoto ? 'image/jpeg' : (file.type || 'application/octet-stream');
+        if (ehFoto) it.nome = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '.jpg';
+        if (blob.size > 25 * 1048576) throw { mensagem: 'O arquivo passa de 25 MB.' };
+        var base = { sol: idSol, etapa: 'Documento', nome: it.nome, tipo: tipo, tamanho: blob.size, idCliente: novoIdCliente() };
+        var fim = function (r) { if (!r || !r.ok || !r.anexo) throw r || {}; it.id = r.anexo.id; it.p = 100; solmDesenhar(); };
+        if (blob.size <= 4.5 * 1048576) return blobParaB64(blob).then(function (b64) { base.dados = b64; return api('tarefas.anexoIniciar', base); }).then(fim);
+        return api('tarefas.anexoIniciar', base).then(function (r) {
+          if (!r.ok) throw r;
+          var tmp = {};
+          var tentar = function (inicio) {
+            return blobParaB64(blob.slice(inicio, Math.min(blob.size, inicio + r.parte))).then(function (b64) { return api('tarefas.anexoParte', { upload: r.upload, inicio: inicio, dados: b64 }); }).then(function (rp) {
+              if (!rp.ok) throw rp; if (rp.anexo) return rp;
+              it.p = Math.round(rp.recebido / blob.size * 100); solmDesenhar(); return tentar(rp.recebido);
+            });
+          };
+          return tentar(0);
+        }).then(fim);
+      }).catch(function (e) { it.erro = true; solmDesenhar(); avisar((e && e.mensagem) || 'Não foi possível anexar. Tente de novo.', true); });
+    });
+  });
+}
+function solmEnviar(b) {
+  var id = b.getAttribute('data-sol-id'), tx = String(SOLM.texto[id] || '').trim();
+  var anx = (SOLM.anexos[id] || []);
+  var err = function (m) { var e = $('solmErro'); if (e) { e.textContent = m; e.hidden = false; } };
+  if (anx.some(function (a) { return !a.id && !a.erro; })) return err('Espere o anexo terminar de enviar.');
+  var ids = anx.filter(function (a) { return a.id; }).map(function (a) { return a.id; });
+  if (!tx && !ids.length) return err('Escreva a resposta ou anexe um arquivo.');
+  umaVez('solResp:' + id, b, 'Enviando…', function () { return api('tarefas.solResponder', { sol: id, texto: tx, anexos: ids }); }).then(function (r) {
+    if (!r || r.ignorado) return;
+    if (!r.ok) { err(r.mensagem || 'Não foi possível enviar.'); return; }
+    var s = SOLM.dados.aguardando.filter(function (x) { return x.id === id; })[0];
+    SOLM.feitas.unshift({ condo: s ? s.condo : '', em: r.em || new Date().toISOString() });
+    SOLM.dados.aguardando = SOLM.dados.aguardando.filter(function (x) { return x.id !== id; });
+    delete SOLM.texto[id]; delete SOLM.anexos[id]; SOLM.aberta = SOLM.dados.aguardando.length === 1 ? SOLM.dados.aguardando[0].id : '';
+    if (S.portal) { var n = SOLM.dados.aguardando.length; S.portal.solicitacoes = n ? { aguardando: n, empresa: SOLM.dados.empresa } : null; desenharFaixaSol(); }
+    avisar('Resposta enviada · atendimento concluído');
+    solmDesenhar();
+  });
+}
+function solmBaixar(b) {
+  var a = { id: b.getAttribute('data-sol-anx-id'), tipo: b.getAttribute('data-sol-tipo') }, nome = b.getAttribute('data-sol-nome');
+  var liberar = ocupar(b, 'Baixando…');
+  baixarArquivo(a).then(function (blob) { liberar(true); salvarBlob(blob, nome, faixa() === 'computador' && /pdf|image/.test(a.tipo)); })
+    .catch(function (e) { liberar(false); avisar((e && e.mensagem) || 'Não foi possível baixar agora.', true); });
+}
+function solClique(b) {
+  var a = b.getAttribute('data-sol');
+  switch (a) {
+    case 'abrir': solAbrirPedir(); break;
+    case 'para': {
+      var k = b.getAttribute('data-sol-para'), r = SOLP && SOLP.op; if (!r) break;
+      if (k.indexOf('e:') === 0) SOLP.para = { empresa: k.slice(2) }; else SOLP.para = { email: k.slice(2) };
+      SOLP.erro = ''; solDesenharPedir(); break;
+    }
+    case 'prazo': if (SOLP) { SOLP.prazo = Number(b.getAttribute('data-sol-prazo')); solDesenharPedir(); if (SOLP.prazo === -1 && $('solOutro')) $('solOutro').focus(); } break;
+    case 'enviar': solEnviarPedido(b); break;
+    case 'retirar': solRetirar(b); break;
+    case 'ir': ir('solicitacoes'); break;
+    case 'recarregar': solmCarregar(); break;
+    case 'responder': SOLM.aberta = b.getAttribute('data-sol-id'); solmDesenhar(); if ($('solmTx')) $('solmTx').focus(); break;
+    case 'anexar': solmAnexar(b.getAttribute('data-sol-id')); break;
+    case 'enviarResp': solmEnviar(b); break;
+    case 'baixar': solmBaixar(b); break;
+  }
 }
 
 /* ---------- Aquisições = fluxo Compra pontual (v1.18) ---------- */
@@ -6444,6 +6739,7 @@ function desenharPortal() {
   if (tem) { b.setAttribute('aria-haspopup', 'true'); b.removeAttribute('tabindex'); b.setAttribute('aria-label', 'Abrir menu do portal'); }
   else { b.removeAttribute('aria-haspopup'); b.setAttribute('tabindex', '-1'); b.setAttribute('aria-label', 'Síndico'); }
   desenharLateralGestao();
+  desenharFaixaSol(); // v1.70
   if (S.dados) desenharSino();
 }
 function temMenuPortal() {
@@ -9788,16 +10084,30 @@ function ctHtmlEmpresa(ap) {
   var h = '<div class="cf-cab"><button class="cf-voltar" data-cf-ir="empresas">' + IC.voltar + '<span>Empresas parceiras</span></button><h2>' + esc(e.apelido) + '</h2><small class="ct-sub">' + e.pessoas + (e.pessoas === 1 ? ' pessoa' : ' pessoas') + ' · ' + esc(e.condos.length + (e.condos.length === 1 ? ' condomínio' : ' condomínios')) + '</small></div>';
   h += htmlImagemEmpresa(e.apelido, true); // v1.56 (SUG-0022): o master troca a de qualquer empresa
   h += '<span class="rotulo">Módulos compartilhados</span><div class="cf-sec"><div class="cf-item ro"><div class="cf-tx"><b>Tarefas</b><small>Ressarcimentos e Evolução do app são só seus.</small></div></div>' + cdCfgEmpresa(e) + '</div>'; // v1.37 (C3)
-  h += '<span class="rotulo">Categorias em que atua</span><div class="cf-sec">' + f.map(function (r, k) {
+  // v1.70 (Ocorrências, etapa 3): "Categorias em que participa" em chips, atalho por tipo de empresa e quem responde às solicitações
+  h += '<span class="rotulo">Categorias em que participa</span><div class="chips-linha emp-cats" role="group" aria-label="Categorias em que ' + esc(e.apelido) + ' participa">' + f.map(function (r, k) {
+    if (r.emBreve) return '';
+    var mudou = JSON.stringify(r) !== JSON.stringify(e.recebe[k]);
+    return '<button class="chip-op' + (mudou ? ' mudou' : '') + '" data-emp-sw="' + k + '" aria-pressed="' + r.on + '">' + esc(r.nome) + '</button>';
+  }).join('') + '<button class="chip-op" disabled title="Aquisições e Cotação são só da Carvalho & Abreu">Compras · só da casa</button></div>';
+  h += '<p class="dica-campo cf-nota">Só aparece em "Direcionar para" e em "Pedir a uma parte" quem participa da categoria. A casa e a equipe local do condomínio aparecem sempre. Empresa de manutenção não participa de Ocorrência.</p>';
+  var tipos = CF.dados.empresaTipos || [], tipoSel = CF.form['empTipo:' + ap] !== undefined ? CF.form['empTipo:' + ap] : (tipos.filter(function (x) { return (e.tipo || '').toLowerCase().indexOf(x.tipo.toLowerCase()) >= 0; })[0] || {}).tipo || '';
+  if (tipos.length) h += '<span class="rotulo">Atalho por tipo de empresa</span><div class="chips-linha emp-tipos">' + tipos.map(function (x) {
+    return '<button class="chip-op" data-emp-tipo="' + esc(x.tipo) + '" aria-pressed="' + (x.tipo === tipoSel) + '">' + esc(x.tipo) + '</button>';
+  }).join('') + '</div><p class="dica-campo cf-nota">O tipo só preenche as categorias; depois você ajusta uma a uma.' + (e.tipo ? ' Na FORNECEDORES: ' + esc(e.tipo) + '.' : '') + '</p>';
+  var algumAss = f.some(function (r) { var c = ctCat(r.codigo); return r.on && c && c.assuntos.some(function (a) { return a.estado === 'Ativo'; }); });
+  if (algumAss) h += '<span class="rotulo">Assuntos</span><div class="cf-sec">' + f.map(function (r, k) {
     var c = ctCat(r.codigo);
     var ass = c ? c.assuntos.filter(function (a) { return a.estado === 'Ativo'; }) : [];
+    if (!r.on || !ass.length) return '';
     var alguns = r.assuntos !== 'Todos';
-    var mudou = JSON.stringify(r) !== JSON.stringify(e.recebe[k]);
-    return '<div class="cf-item' + (mudou ? ' mudou' : '') + '"><div class="ct-linha"><div class="cf-tx"><b>' + esc(r.nome) + '</b>' + (r.emBreve ? '<small>em breve</small>' : '') + '</div>' +
-      '<button class="pf-sw" role="switch" data-emp-sw="' + k + '" aria-checked="' + r.on + '" aria-label="' + esc(e.apelido + ' recebe ' + r.nome) + '"' + (r.emBreve ? ' disabled' : '') + '></button></div>' +
-      (r.on && ass.length ? '<div class="chips-linha"><button class="chip-op" data-emp-todos="' + k + '" aria-pressed="' + !alguns + '">Todos os assuntos</button><button class="chip-op" data-emp-alguns="' + k + '" aria-pressed="' + alguns + '">Só alguns</button></div>' +
-        (alguns ? '<div class="ct-assch">' + ass.map(function (a) { return '<label><input type="checkbox" data-emp-ass="' + k + '|' + esc(a.codigo) + '"' + (r.assuntos.indexOf(a.codigo) >= 0 ? ' checked' : '') + '> ' + esc(a.nome) + '</label>'; }).join('') + '</div>' : '') : '') + '</div>';
-  }).join('') + '<div class="cf-item ro"><div class="cf-tx"><b>Aquisições e Cotação</b><small>Só da Carvalho & Abreu.</small></div></div></div>';
+    return '<div class="cf-item"><div class="cf-tx"><b>' + esc(r.nome) + '</b></div><div class="chips-linha"><button class="chip-op" data-emp-todos="' + k + '" aria-pressed="' + !alguns + '">Todos os assuntos</button><button class="chip-op" data-emp-alguns="' + k + '" aria-pressed="' + alguns + '">Só alguns</button></div>' +
+      (alguns ? '<div class="ct-assch">' + ass.map(function (a) { return '<label><input type="checkbox" data-emp-ass="' + k + '|' + esc(a.codigo) + '"' + (r.assuntos.indexOf(a.codigo) >= 0 ? ' checked' : '') + '> ' + esc(a.nome) + '</label>'; }).join('') + '</div>' : '') + '</div>';
+  }).join('') + '</div>';
+  var ocoOn = f.some(function (r) { var c = ctCat(r.codigo); return r.on && c && c.edicaoPerfil; });
+  var sp = CF.dados.solicitacao || {};
+  if (ocoOn) h += '<span class="rotulo">Quem responde às solicitações</span><div class="cf-sec"><div class="cf-item ro"><div class="cf-tx"><b>Gestor e Líder respondem às solicitações.</b><small>O Operador só responde se a solicitação for direcionada a ele pelo nome. A empresa nunca vê a ocorrência, o relator nem o acompanhamento interno.</small></div></div></div>' +
+    '<p class="dica-campo cf-nota">Prazo padrão: ' + (sp.prazo || 3) + ' dias úteis. 2ª cobrança ' + (sp.cobrar || 3) + ' dias depois; na 3ª, volta ao síndico. Ajustável em Configurações › Ocorrências.</p>';
   h += '<p class="dica-campo cf-nota">Cada pessoa da empresa continua limitada pelo próprio perfil e pelos condomínios dela. A empresa só vê as tarefas dela: nunca as de outra empresa ou da casa.</p>';
   var mud = JSON.stringify(f) !== JSON.stringify(e.recebe);
   h += '<span class="erro-txt" id="ctErro" role="alert" hidden></span><div class="ct-bts">' + (mud ? '<button class="bt claro" data-ct-acao="descartarEmp" data-ct-ref="' + esc(ap) + '">Descartar</button>' : '') + '<button class="bt" data-ct-acao="salvarEmp" data-ct-ref="' + esc(ap) + '"' + (mud ? '' : ' disabled') + '>Salvar</button></div>';
@@ -9853,6 +10163,11 @@ function cliqueCat(ev, b) {
     ts.forEach(function (t) { m.marcadas[t.id] = !todas; }); m.previa = null; desenharCfg(); return true;
   }
   if ((a = b.getAttribute('data-emp-sw'))) { var fe = CF.form['emp:' + CF.vista.slice(8)]; fe[+a].on = !fe[+a].on; if (!fe[+a].on) fe[+a].assuntos = 'Todos'; desenharCfg(); return true; }
+  if ((a = b.getAttribute('data-emp-tipo'))) { // v1.70: atalho por tipo preenche as categorias
+    var apT = CF.vista.slice(8), fT = CF.form['emp:' + apT], tp = (CF.dados.empresaTipos || []).filter(function (x) { return x.tipo === a; })[0];
+    if (fT && tp) { var nomesT = tp.categorias.map(function (x) { return x.toLowerCase(); }); fT.forEach(function (r) { if (r.emBreve) return; var on = nomesT.indexOf(String(r.nome).toLowerCase()) >= 0; if (on !== r.on) { r.on = on; r.assuntos = 'Todos'; } }); CF.form['empTipo:' + apT] = a; }
+    desenharCfg(); return true;
+  }
   if ((a = b.getAttribute('data-emp-todos'))) { CF.form['emp:' + CF.vista.slice(8)][+a].assuntos = 'Todos'; desenharCfg(); return true; }
   if ((a = b.getAttribute('data-emp-alguns'))) { var fx = CF.form['emp:' + CF.vista.slice(8)][+a]; if (fx.assuntos === 'Todos') fx.assuntos = []; desenharCfg(); return true; }
   if (!(a = b.getAttribute('data-ct-acao'))) return false;
@@ -11688,6 +12003,7 @@ document.addEventListener('click', function (e) {
   segurar.ignorarClique = false;
   var avs = e.target.closest('[data-visita]'); if (avs) { e.preventDefault(); agdAbrirVisita(avs.getAttribute('data-visita')); return; } // v1.58
   var agb = e.target.closest('[data-ag]'); if (agb) { e.preventDefault(); agClique(agb); return; } // v1.59
+  var slb = e.target.closest('[data-sol]'); if (slb && !slb.disabled) { e.preventDefault(); solClique(slb); return; } // v1.70 (Ocorrências, etapa 3)
   if (agdSel.on) { var cs = e.target.closest('.cartao'); if (cs && !e.target.closest('.concluir, [data-compartilhar], [data-rota]')) { e.preventDefault(); agdAlternar(cs.getAttribute('data-id')); return; } }
   var aab = e.target.closest('[data-agd]'); if (aab) { e.preventDefault(); if (aab.getAttribute('data-agd') !== 'confirmar') { agdAcao(aab); return; } }
   var sh = e.target.closest('[data-compartilhar]');
