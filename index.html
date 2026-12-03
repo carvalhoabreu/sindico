@@ -2243,7 +2243,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.66';
+var VERSAO_SITE = '1.67';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5594,7 +5594,7 @@ function desenharDetalhe() {
         return '<button class="obs-chip" ' + (a.etapa === 'Documento' ? 'data-baixar' : 'data-verfoto') + '="' + esc(a.id) + '">' + IC.clipP + '<span>' + esc(a.etapa === 'Documento' ? nomeCurtoAnexo(a) : 'Foto ' + ETAPA_ROT[a.etapa]) + '</span></button>';
       }).join('') +
       (o.excluida ? '<span class="obs-aviso">Excluída por ' + esc(o.excluidaPor) + ' · ' + esc(quando(o.excluidaEm)) + '</span>' : '') +
-      (o.podeExcluir ? '<button class="obs-excluir" data-excluirobs="' + esc(o.id) + '">Excluir (até ' + esc(horaSP(new Date(o.excluirAte))) + ')</button>' : '') +
+      (o.podeExcluir ? '<button class="obs-excluir" data-excluirobs="' + esc(o.id) + '">' + (o.excluirAte ? 'Excluir (até ' + esc(horaSP(new Date(o.excluirAte))) + ')' : 'Excluir') + '</button>' : '') /* v1.67: em Ocorrência não há prazo (excluirAte vazio quebrava a tela) */ +
       '</div></div>';
   });
   if (pode.observar) {
