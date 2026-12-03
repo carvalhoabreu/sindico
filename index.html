@@ -521,6 +521,9 @@ body.janela-aberta .sugerir-flut{display:none}
 .chave[aria-checked="true"] i::after{left:1.35em}
 .mic{width:2.75em;height:2.75em;border-radius:.75em;border:1.5px solid var(--ouro);background:#fff;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
 .mic.ouvindo{background:var(--vinho);border-color:var(--vinho)}
+.relato-ed{margin:.25em 0 0;font-size:.8125em;color:var(--suave)}
+.relato-ant summary{cursor:pointer;font-size:.8125em;color:var(--azul);min-height:44px;display:flex;align-items:center}
+.relato-ant .desc{border-left:3px solid var(--ouro);padding-left:.6em;opacity:.85}
 .mic.ouvindo svg{stroke:#fff}
 .sug-item{border:1px solid var(--linha2);border-radius:.75em;padding:.7em .85em;display:flex;flex-direction:column;gap:.25em}
 .sug-item small{color:var(--suave)}
@@ -2243,7 +2246,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.67';
+var VERSAO_SITE = '1.68';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4109,8 +4112,9 @@ function relListaPeriodo(p, de, ate) {
 function relListaDia(iso) { if (!iso) return ''; var d = diaSP(new Date(iso)); return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); }
 function relListaEmpresas() {
   var mapa = {};
-  ((S.dados && S.dados.tarefas) || []).forEach(function (t) { if (t.empresa) mapa[t.empresa] = 1; });
-  ((S.dados && S.dados.condos) || []).forEach(function (c) { (c.empresasParaCriar || []).forEach(function (e) { mapa[e] = 1; }); });
+  var soCat = faixaAtiva() ? S.cat : ''; // v1.68: só as empresas da categoria aberta (Ocorrência não lista as de manutenção)
+  ((S.dados && S.dados.tarefas) || []).forEach(function (t) { if (t.empresa && (!soCat || t.categoria === soCat)) mapa[t.empresa] = 1; });
+  ((S.dados && S.dados.condos) || []).forEach(function (c) { var pc = soCat && c.porCategoria && c.porCategoria[soCat]; ((pc ? pc.empresas : c.empresasParaCriar) || []).forEach(function (e) { mapa[e] = 1; }); });
   if (S.conc && S.conc.res) (S.conc.res.empresas || []).forEach(function (e) { mapa[e] = 1; });
   return Object.keys(mapa).sort(cmpNome);
 }
@@ -5304,7 +5308,8 @@ function confirmarConcluir(id) {
     (desfechos.length ? '<div class="sol-campo"><span class="rot-campo" id="rotDesf">Desfecho</span><div class="chips-linha" role="radiogroup" aria-labelledby="rotDesf" id="confDesf">' +
       desfechos.map(function (x) { return '<button type="button" class="chip-op" role="radio" aria-checked="false" data-desf="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div></div>' : '') +
     '<div class="sol-campo"><label class="rot-campo" for="confSolucao">Descreva a solução final</label>' +
-    '<textarea class="campo" id="confSolucao" rows="4" maxlength="1000" placeholder="O que foi feito para resolver? Ex.: troquei o disjuntor e testei o circuito" aria-required="true"></textarea>' +
+    '<div class="desc-wrap"><textarea class="campo" id="confSolucao" rows="4" maxlength="1000" placeholder="O que foi feito para resolver? Ex.: troquei o disjuntor e testei o circuito" aria-required="true"></textarea>' +
+    (temMicro() ? '<button type="button" class="mic mic-desc" id="solMic" aria-label="Ditar a solução">' + IC.mic + '</button>' : '') + '</div>' + // v1.68
     '<div class="sol-ajuda falta" id="confSolAjuda"><span>Obrigatório para concluir.</span><b id="confSolN"></b></div></div>' +
     (lembrarDepois
       ? '<div class="anx-lembrete">' + IC.camera + '<span>Esta tarefa tem <b>' + t.nAntes + (t.nAntes === 1 ? ' foto' : ' fotos') + ' do antes</b> e nenhuma do depois. Registrar o resultado ajuda no relatório aos moradores.</span></div>' +
@@ -5334,6 +5339,8 @@ function confirmarConcluir(id) {
       nn.textContent = n >= SOL_MIN ? (pronto ? '' : 'Escolha o desfecho') : (n ? 'Faltam ' + (SOL_MIN - n) + ' letras' : 'Mínimo de ' + SOL_MIN + ' letras');
     }
     tx.addEventListener('input', confere); confere();
+    var solMic = raiz.querySelector('#solMic');
+    if (solMic) ligarMicrofone(solMic, tx, { max: 1000, rot: 'Ditar a solução' }); // v1.68
     ok.addEventListener('click', function () {
       if (ok.classList.contains('ocupado') || letras() < SOL_MIN || (desfechos.length && !desfSel)) { if (letras() < SOL_MIN) { try { tx.focus(); } catch (e) {} } return; }
       ok.classList.add('ocupado');
@@ -5552,7 +5559,10 @@ function desenharDetalhe() {
   } else if (t.relatoOculto) {
     h += '<div class="bloco"><span class="rotulo">Descrição</span><p class="desc">O relato desta ocorrência não aparece para a portaria.</p></div>'; // v1.65
   } else if (t.descricao) {
+    var re = t.relatoEditado; // v1.68: "Editado por X" e versão anterior para quem pode editar
     h += '<div class="bloco"><span class="rotulo">Descrição</span><p class="desc">' + esc(t.descricao) + '</p>' +
+      (re ? '<p class="relato-ed">Editado por ' + esc(re.por) + ' · ' + esc(quando(re.em)) + '</p>' +
+        (re.anterior ? '<details class="relato-ant"><summary>Ver versão anterior</summary><p class="desc">' + esc(re.anterior) + '</p></details>' : '') : '') +
       (pode.descricao ? '<button class="bt-link" data-acao="editarDesc" style="align-self:flex-start">Editar descrição</button>' : '') + '</div>';
   } else if (pode.descricao) {
     h += '<button class="bt-link" data-acao="editarDesc" style="align-self:flex-start">+ Adicionar descrição</button>';
@@ -5602,6 +5612,7 @@ function desenharDetalhe() {
     if (clipObs) h += '<div class="obs-anexo">' + IC.clipP + '<span>' + esc(ehVideoArq(clipObs.file) ? 'Vídeo · ' + clipObs.file.name : clipObs.etapa === 'Documento' ? clipObs.file.name : 'Foto ' + ETAPA_ROT[clipObs.etapa] + ' · ' + clipObs.file.name) + '</span><button data-acao="tirarClip" aria-label="Tirar anexo">' + IC.x + '</button></div>';
     h += '<div class="linha-campos">' + (pode.anexar ? '<button class="bt-clip" data-acao="clipObs" aria-label="Anexar foto ou arquivo ao follow-up" title="Anexar">' + IC.clip + '</button>' : '') + '<label class="sr" for="txtObs">Escrever follow-up</label>' +
       '<textarea class="campo" id="txtObs" rows="1" maxlength="1000" placeholder="Escrever follow-up" style="resize:none">' + esc(S.rascunhoObs[t.id] || '') + '</textarea>' +
+      (temMicro() ? '<button type="button" class="mic" id="obsMic" aria-label="Ditar o follow-up">' + IC.mic + '</button>' : '') + // v1.68
       '<button class="bt claro" data-acao="enviarObs">Enviar</button></div>';
   }
   h += '</div>';
@@ -5618,6 +5629,7 @@ function desenharDetalhe() {
   }
   $('detalhe').innerHTML = h;
   ajustarAltura($('txtObs'));
+  if ($('obsMic')) ligarMicrofone($('obsMic'), $('txtObs'), { max: 1000, rot: 'Ditar o follow-up' }); // v1.68
   carregarMiniaturas();
   if (S.ins && S.ins.id === t.id) insDesenhar();
 }
@@ -10358,6 +10370,8 @@ function criarTarefa(raiz, condo, confirmar, opcoes, categoria) {
   });
 }
 
+/* v1.68: quem tem microfone (Master e quem abre Ocorrência) também dita follow-up e solução */
+function temMicro() { var u = (S.dados && S.dados.usuario) || {}; return !!(u.microfone && (window.SpeechRecognition || window.webkitSpeechRecognition)); }
 function ligarMicrofone(bt, campo, op) {
   op = op || {}; var maxMic = op.max || 120, rotMic = op.rot || 'Ditar o título';
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
