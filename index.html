@@ -2315,7 +2315,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.72';
+var VERSAO_SITE = '1.73';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6342,8 +6342,9 @@ function compartilharCriada() {
 }
 /* v1.72: copiar o comando de comunicado a partir da tarefa concluída de manutenção.
    Quem vê: perfis em regras.comunicado.perfis (Configurações, quando o motor enviar); até lá, Master e Síndico.
-   Texto: regras.comunicado.texto com {id}; até lá, "Maestro, comunicado da tarefa {id}". */
-var COMUNIC_PADRAO = { perfis: ['Master', 'Síndico'], texto: 'Maestro, comunicado da tarefa {id}' };
+   Texto: regras.comunicado.texto com {id}; até lá, "Maestro, comunicado da tarefa {id} · impressão".
+   v1.73 (ECO-0030): o padrão pede sempre a versão de impressão direto (texto + PDF/PNG numa entrega só). */
+var COMUNIC_PADRAO = { perfis: ['Master', 'Síndico'], texto: 'Maestro, comunicado da tarefa {id} · impressão' };
 function cfgComunicado() {
   var r = (S.dados && S.dados.regras && S.dados.regras.comunicado) || {};
   return { perfis: Array.isArray(r.perfis) ? r.perfis : COMUNIC_PADRAO.perfis, texto: String(r.texto || '').indexOf('{id}') >= 0 ? String(r.texto) : COMUNIC_PADRAO.texto };
