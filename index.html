@@ -2157,6 +2157,8 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .bt-sol:focus-visible,.sol-chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
 .sol-nota{margin:0}
 .sol-ped{display:flex;flex-direction:column;gap:.7em}
+.sol-ped textarea.campo{flex-shrink:0;min-height:6.5em;resize:vertical}
+#pinItens{min-height:7.5em}
 .sol-chips{gap:.45em}
 .sol-chip{min-height:44px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2;text-align:left}
 .sol-chip[aria-pressed="true"]{background:#FBF3E3;border-color:var(--ouro);color:var(--azul)}
@@ -2321,7 +2323,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.75';
+var VERSAO_SITE = '1.76';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
