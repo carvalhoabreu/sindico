@@ -527,6 +527,11 @@ body.janela-aberta .sugerir-flut{display:none}
 .relato-ant summary{cursor:pointer;font-size:.8125em;color:var(--azul);min-height:44px;display:flex;align-items:center}
 .relato-ant .desc{border-left:3px solid var(--ouro);padding-left:.6em;opacity:.85}
 .mic.ouvindo svg{stroke:#fff}
+/* v1.75: microfone visível em todo campo de texto (camada própria, sem mexer no layout das telas) */
+#vozCamada{position:fixed;left:0;top:0;width:0;height:0;z-index:130}
+.voz-bt{position:fixed;pointer-events:auto;box-shadow:0 1px 6px rgba(15,38,70,.18)}
+.voz-bt svg{pointer-events:none}
+.voz-reserva{padding-right:3.6em !important}
 .sug-item{border:1px solid var(--linha2);border-radius:.75em;padding:.7em .85em;display:flex;flex-direction:column;gap:.25em}
 .sug-item small{color:var(--suave)}
 .sug-status{align-self:flex-start;font-size:.75em;font-weight:700;border-radius:999px;padding:.2em .6em;background:#EEF1F6;color:var(--azul)}
@@ -2316,7 +2321,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.74';
+var VERSAO_SITE = '1.75';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -8656,7 +8661,7 @@ function abrirNova(opcoes) {
       lerCamposCat(raiz);
       var comUnid = !!cat.unidade;
       var u = d.usuario || {};
-      var temMic = u.microfone && (window.SpeechRecognition || window.webkitSpeechRecognition);
+      var temMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition); // v1.75: todos os perfis
       var tituloAntes = raiz.querySelector('#novaTitulo') ? raiz.querySelector('#novaTitulo').value : (opcoes.titulo || '');
       var descAntes = raiz.querySelector('#novaDesc') ? raiz.querySelector('#novaDesc').value : (opcoes.descricao || '');
       var descOn = comUnid || (raiz.querySelector('#novaChaveDesc') ? raiz.querySelector('#novaChaveDesc').getAttribute('aria-checked') === 'true' : !!opcoes.descricao);
@@ -11077,9 +11082,10 @@ function criarTarefa(raiz, condo, confirmar, opcoes, categoria) {
 }
 
 /* v1.68: quem tem microfone (Master e quem abre Ocorrência) também dita follow-up e solução */
-function temMicro() { var u = (S.dados && S.dados.usuario) || {}; return !!(u.microfone && (window.SpeechRecognition || window.webkitSpeechRecognition)); }
+function temMicro() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); } // v1.75: todos os perfis
 function ligarMicrofone(bt, campo, op) {
   op = op || {}; var maxMic = op.max || 120, rotMic = op.rot || 'Ditar o título';
+  campo.setAttribute('data-mic', '1'); // v1.75: já tem botão próprio
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null;
   bt.addEventListener('click', function () {
@@ -11100,6 +11106,109 @@ function ligarMicrofone(bt, campo, op) {
     rec.start();
   });
 }
+
+/* ================= v1.75: microfone em todo campo de texto =================
+   Cada textarea e input de texto/busca ganha um microfone visível no canto inferior direito, inclusive os criados depois.
+   Ficam de fora: número, data, hora, e-mail, senha, código (inputmode numérico/tel/e-mail/url), só leitura, campo
+   estreito demais, data-semmic e os que já têm microfone próprio (data-mic). Os botões vivem numa camada à parte
+   (#vozCamada) e acompanham o campo; se algo cobre o campo (janela, aviso), o botão some. O toque não abre o teclado. */
+var VOZ = { camada: null, mapa: null, rec: null, campo: null, pend: null, agenda: 0 };
+function vozElegivel(el) {
+  if (!el || el.nodeType !== 1 || el.disabled || el.readOnly) return false;
+  if (el.hasAttribute('data-mic') || el.hasAttribute('data-semmic') || (el.closest && el.closest('[data-semmic]'))) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName !== 'INPUT') return false;
+  var tp = (el.getAttribute('type') || 'text').toLowerCase();
+  if (tp !== 'text' && tp !== 'search') return false;
+  var im = (el.getAttribute('inputmode') || '').toLowerCase();
+  if (im === 'numeric' || im === 'decimal' || im === 'tel' || im === 'email' || im === 'url') return false;
+  var ac = (el.getAttribute('autocomplete') || '').toLowerCase();
+  if (/one-time-code|password|email|username/.test(ac)) return false;
+  return true;
+}
+function vozBotaoDe(c) {
+  var b = VOZ.mapa.get(c);
+  if (b) return b;
+  b = document.createElement('button');
+  b.type = 'button'; b.className = 'mic voz-bt'; b.tabIndex = -1;
+  b.setAttribute('aria-label', 'Ditar neste campo'); b.innerHTML = IC.mic;
+  var segura = function (e) { e.preventDefault(); }; // não tira o foco nem abre o teclado
+  b.addEventListener('pointerdown', segura); b.addEventListener('mousedown', segura);
+  b.addEventListener('click', function () { vozAlternar(c, b); });
+  b._campo = c; VOZ.camada.appendChild(b); VOZ.mapa.set(c, b);
+  return b;
+}
+function vozSincronizar() {
+  VOZ.agenda = 0;
+  if (!temMicro()) return;
+  var vv = window.visualViewport;
+  var vT = vv ? vv.offsetTop : 0, vA = vv ? vv.height : window.innerHeight, vE = vv ? vv.offsetLeft : 0, vL = vv ? vv.width : window.innerWidth;
+  var campos = document.querySelectorAll('textarea, input'), vivos = [];
+  for (var i = 0; i < campos.length; i++) {
+    var c = campos[i];
+    if (!vozElegivel(c) || !c.getClientRects().length) continue;
+    var r = c.getBoundingClientRect();
+    if (r.width < 140 || r.height < 28 || r.bottom < vT + 4 || r.top > vT + vA - 4 || r.right < vE || r.left > vE + vL) continue;
+    var px = Math.min(Math.max(r.left + 10, vE + 1), vE + vL - 1), py = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), vT + 1), vT + vA - 1);
+    var topo = document.elementFromPoint(px, py);
+    if (!topo || !(topo === c || c.contains(topo) || (topo.closest && topo.closest('label') && topo.closest('label').contains(c)))) continue;
+    var b = vozBotaoDe(c), tam = Math.round(Math.min(44, Math.max(32, r.height - 4)));
+    var y = c.tagName === 'TEXTAREA' ? r.bottom - tam - 6 : r.top + (r.height - tam) / 2;
+    y = Math.max(vT + 2, Math.min(y, vT + vA - tam - 2, r.bottom - tam / 2));
+    var x = Math.max(vE + 2, Math.min(r.right - tam - 6, vE + vL - tam - 2));
+    b.style.width = b.style.height = tam + 'px'; b.style.top = Math.round(y) + 'px'; b.style.left = Math.round(x) + 'px';
+    c.classList.add('voz-reserva'); vivos.push(c);
+  }
+  var todos = VOZ.camada.children;
+  for (var k = todos.length - 1; k >= 0; k--) {
+    var bt = todos[k], dono = bt._campo;
+    if (dono && vivos.indexOf(dono) >= 0) continue;
+    if (dono === VOZ.campo && VOZ.rec) { try { VOZ.rec.stop(); } catch (e) {} }
+    if (dono) { dono.classList.remove('voz-reserva'); VOZ.mapa.delete(dono); }
+    bt.remove();
+  }
+}
+function vozAgendar() { if (!VOZ.agenda) VOZ.agenda = requestAnimationFrame(vozSincronizar); }
+function vozAlternar(c, b) {
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition; if (!Rec) return;
+  if (VOZ.rec) { VOZ.pend = (VOZ.campo === c) ? null : { c: c, b: b }; try { VOZ.rec.stop(); } catch (e) {} return; }
+  var rec = new Rec();
+  rec.lang = 'pt-BR'; rec.interimResults = true; rec.maxAlternatives = 1;
+  var max = c.maxLength > 0 ? c.maxLength : 2000;
+  var base = c.value ? c.value.replace(/\s+$/, '') + ' ' : '';
+  VOZ.rec = rec; VOZ.campo = c; b.classList.add('ouvindo'); b.setAttribute('aria-label', 'Parar de ditar');
+  rec.onresult = function (e) {
+    var txt = '';
+    for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+    c.value = (base + txt).slice(0, max);
+    c.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  rec.onerror = function (e) {
+    if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) avisar('Permita o microfone neste navegador para ditar.', true);
+  };
+  rec.onend = function () {
+    VOZ.rec = null; VOZ.campo = null; b.classList.remove('ouvindo'); b.setAttribute('aria-label', 'Ditar neste campo');
+    var p = VOZ.pend; VOZ.pend = null;
+    if (p && p.c.isConnected) vozAlternar(p.c, p.b);
+  };
+  try { rec.start(); } catch (e) { VOZ.rec = null; VOZ.campo = null; b.classList.remove('ouvindo'); }
+}
+function vozIniciar() {
+  VOZ.camada = document.createElement('div'); VOZ.camada.id = 'vozCamada'; VOZ.camada.setAttribute('role', 'presentation');
+  VOZ.mapa = new WeakMap();
+  document.body.appendChild(VOZ.camada);
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) if (!VOZ.camada.contains(ms[i].target)) { vozAgendar(); return; } // ignora o que a própria camada muda
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled', 'readonly', 'type'] });
+  window.addEventListener('scroll', vozAgendar, true);
+  window.addEventListener('resize', vozAgendar);
+  document.addEventListener('input', vozAgendar, true);
+  document.addEventListener('focusin', vozAgendar);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', vozAgendar); window.visualViewport.addEventListener('scroll', vozAgendar); }
+  setInterval(vozAgendar, 700);
+  vozAgendar();
+}
+if (document.body) vozIniciar(); else document.addEventListener('DOMContentLoaded', vozIniciar);
 
 /* ================= Sugerir melhoria ================= */
 /* v1.34 (esteira E2, decisão 2): o autor vê em que etapa está — 5 passos (Recebida · Em análise · Em desenvolvimento ·
