@@ -203,6 +203,8 @@ button{cursor:pointer}
 .det-topo{display:flex;align-items:center;justify-content:space-between;gap:.5em}
 .bt-compart{display:inline-flex;align-items:center;gap:.4em;margin-left:auto;min-height:2.75em;padding:0 .8em;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.9375em}
 .bt-compart:hover{border-color:var(--ouro)}
+.bt-comunic{width:2.75em;flex-shrink:0;padding:0;justify-content:center}.bt-comunic span{display:none}.bt-comunic+.bt-compart{margin-left:.5em} /* v1.72: só o ícone, para caber no celular */
+@media (max-width:380px){.bt-comunic+.bt-compart{width:2.75em;flex-shrink:0;padding:0;justify-content:center}.bt-comunic+.bt-compart span{display:none}} /* v1.72: em telas estreitas o compartilhar também vira ícone */
 .bt-fechar{display:none;align-items:center;justify-content:center;width:2.75em;min-height:2.75em;padding:0;border-radius:999px;border:1px solid var(--linha);background:#fff;cursor:pointer}
 .bt-fechar:hover{border-color:var(--ouro)}
 .opc-lista{display:flex;flex-direction:column;gap:.25em}
@@ -2313,7 +2315,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.71';
+var VERSAO_SITE = '1.72';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -2389,6 +2391,7 @@ function nomeCondo(cod) {
 }
 
 var IC = {
+  megafone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-5"/><path d="M12 8h0l4.524-3.77A.9.9 0 0 1 18 4.922v12.156a.9.9 0 0 1-1.476.692L12 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h8"/></svg>', // v1.72
   ordem: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>', // v1.30 (D.2)
   check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   checkOuro: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3C894" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -5560,6 +5563,7 @@ function desenharDetalhe() {
   var u = S.dados.usuario || {};
   var pend = t.status !== 'Concluída' && !t.concluidoEm;
   var h = '<div class="det-topo">' + cabDetalheVoltar() +
+    (podeComunicado(t) ? '<button class="bt-compart bt-comunic" data-acao="comunicDet" aria-label="Copiar comando de comunicado" title="Copiar comando de comunicado">' + IC.megafone + '<span>Comunicado</span></button>' : '') + // v1.72
     (podeCompartilhar(t.condo) ? '<button class="bt-compart" data-acao="compartDet" aria-label="Compartilhar tarefa" title="Compartilhar">' + IC.compart + '<span>Compartilhar</span></button>' : '') +
     '<button class="bt-fechar" data-acao="fecharDet" aria-label="Fechar tarefa" title="Fechar">' + IC.xEscuro + '</button></div>';
   h += '<div class="bloco" style="gap:.5em"><span class="det-condo">' + esc(nomeCondo(t.condo)) + ' · ' + esc(t.id) + '</span>' +
@@ -6336,6 +6340,22 @@ function compartilharCriada() {
   if (!tarefaPorId(t.id) && S.dados) S.dados.tarefas = (S.dados.tarefas || []).concat([t]);
   compartilhar(t.id);
 }
+/* v1.72: copiar o comando de comunicado a partir da tarefa concluída de manutenção.
+   Quem vê: perfis em regras.comunicado.perfis (Configurações, quando o motor enviar); até lá, Master e Síndico.
+   Texto: regras.comunicado.texto com {id}; até lá, "Maestro, comunicado da tarefa {id}". */
+var COMUNIC_PADRAO = { perfis: ['Master', 'Síndico'], texto: 'Maestro, comunicado da tarefa {id}' };
+function cfgComunicado() {
+  var r = (S.dados && S.dados.regras && S.dados.regras.comunicado) || {};
+  return { perfis: Array.isArray(r.perfis) ? r.perfis : COMUNIC_PADRAO.perfis, texto: String(r.texto || '').indexOf('{id}') >= 0 ? String(r.texto) : COMUNIC_PADRAO.texto };
+}
+function podeComunicado(t) {
+  if (!t || (t.status !== 'Concluída' && !t.concluidoEm)) return false;
+  if (t.tituloUnidade || t.inspecao) return false; // comunicado não expõe unidade; inspeção tem relatório próprio
+  if (['', 'Geral', 'Manutenção'].indexOf(t.categoria || '') < 0 && t.codigoCategoria !== 'CAT-001') return false;
+  var u = (S.dados && S.dados.usuario) || {}, perfis = cfgComunicado().perfis;
+  return (u.master && perfis.indexOf('Master') >= 0) || perfis.indexOf(u.perfil) >= 0;
+}
+function copiarComunicado(t) { copiarTexto(cfgComunicado().texto.split('{id}').join(t.id), 'Comando copiado. Cole no chat do Maestro.'); }
 function podeCompartilhar(cod) {
   var d = S.dados || {}, u = d.usuario || {};
   if (u.master) return true;
@@ -12293,6 +12313,7 @@ document.addEventListener('click', function (e) {
       break;
     case 'salvarTitulo': salvarTitulo(); break;
     case 'compartDet': if (S.det) compartilhar(S.det.id); break;
+    case 'comunicDet': if (S.det) copiarComunicado(S.det); break; // v1.72
     case 'trocarImgEmp': trocarImgEmp(b.getAttribute('data-emp'), b); break; // v1.56 (SUG-0022)
     case 'tirarImgEmp': salvarImgEmp(b.getAttribute('data-emp'), '', b); break;
     case 'editarExec': S.editandoExec = S.det.id; desenharDetalhe(); if ($('exObs')) $('exObs').focus(); break;
