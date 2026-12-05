@@ -608,6 +608,7 @@ body.janela-aberta .sugerir-flut{display:none}
 a.bt[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .pills{display:flex;gap:.5em;flex-wrap:wrap}
 .pill{min-height:2.5em;padding:0 .9em;border-radius:999px;border:1.5px solid var(--linha);font-size:.875em;font-weight:600;color:var(--azul);background:#fff}
+.pill[data-gf-posto]{min-height:44px} /* v1.74: alvo de toque do posto */
 .pill[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
 .seg{display:flex;background:var(--creme2);border-radius:.625em;padding:.2em;gap:.2em;flex:none}
 .seg button{min-height:2.25em;padding:0 .6em;border:none;border-radius:.5em;background:transparent;font-size:.8125em;font-weight:600;color:var(--suave2)}
@@ -2315,7 +2316,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.73';
+var VERSAO_SITE = '1.74';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7332,6 +7333,7 @@ function gesResumoAcesso(u) {
   if (!cods.length) partes.push(u.perfil === 'Gestor' ? 'todos da empresa' : (u.atividade ? 'todos da casa' : 'sem condomínio'));
   else if (cods.length > 3) partes.push(cods.length + ' condomínios');
   else partes.push(cods.map(function (c) { return gesCondoNome(c) + (u.papeis[c] === 'L' ? ' (L)' : ''); }).join(' · '));
+  if ((u.postos || []).length) partes.push('Posto: ' + u.postos.map(gesCondoNome).join(', ')); // v1.74
   return partes.join(' · ');
 }
 function desenharGestao() {
@@ -7375,7 +7377,7 @@ function desenharGesLista() {
       h += '<p class="rotulo ges-grupo">' + esc(gesNomeEmp(e.apelido)) + ' · ' + us.length + '</p>';
       us.forEach(function (u) {
         h += '<button class="ges-item' + (G.sel === u.email ? ' sel' : '') + '" data-ges-pessoa="' + esc(u.email) + '">' + avatarDe(null, u.nome) +
-          '<span class="tx"><b>' + esc(u.nome) + '</b><small>' + esc(gesResumoAcesso(u)) + '</small></span>' + (u.equipeLocal ? '<span class="ges-tag azul">Equipe local</span>' : '') + IC.chevD + '</button>';
+          '<span class="tx"><b>' + esc(u.nome) + '</b><small>' + esc(gesResumoAcesso(u)) + '</small></span>' + (u.equipeLocal ? '<span class="ges-tag azul">Equipe local</span>' : (u.postos || []).length ? '<span class="ges-tag azul">Posto</span>' : '') + IC.chevD + '</button>';
       });
     });
   } else {
@@ -7397,7 +7399,8 @@ function formDePessoa(u) {
     tipo: 'pessoa', novo: !u, email: u ? u.email : '', nome: u ? u.nome : '', empresa: u ? u.empresa : (G.emp || ''),
     perfil: u ? u.perfil : 'Operador', atividade: u ? u.atividade : '',
     modulos: (u ? u.modulos : ['tarefas']).reduce(function (m, k) { m[k] = true; return m; }, {}),
-    papeis: JSON.parse(JSON.stringify(u ? u.papeis : {})), mudou: false, empresaOriginal: u ? u.empresa : ''
+    papeis: JSON.parse(JSON.stringify(u ? u.papeis : {})), mudou: false, empresaOriginal: u ? u.empresa : '',
+    postos: (u && u.postos ? u.postos : []).slice() // v1.74: posto no condomínio
   };
 }
 function htmlFichaPessoa(f) {
@@ -7453,8 +7456,21 @@ function htmlFichaPessoa(f) {
         return '<button data-gf-papel="' + esc(cod) + '|' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div></div>';
   }).join('') + '</div>';
+  h += htmlPostoPessoa(f, em); // v1.74
   if (u) h += htmlHistorico(u.email);
   return h + rodapeFicha(f, u);
+}
+/** v1.74: Posto no condomínio — quem trabalha fixo ali (zelador, portaria, administração local), de qualquer empresa. */
+function htmlPostoPessoa(f, em) {
+  if (!G.dados.posto || !G.dados.posto.ligado) return '';
+  var cods = em.condos.filter(function (c) { return f.papeis[c]; });
+  f.postos = (f.postos || []).filter(function (c) { return f.papeis[c]; });
+  var h = '<span class="rotulo">Posto no condomínio</span>' +
+    '<p class="dica-campo">Marque onde a pessoa trabalha fixo (zelador, portaria, administração local). Ela passa a aparecer em “Direcionada para” nas tarefas de todas as empresas desse condomínio, inclusive da Carvalho &amp; Abreu.</p>';
+  if (!cods.length) return h + '<p class="dica-campo">Dê acesso a um condomínio acima para marcar o posto.</p>';
+  return h + '<div class="pills">' + cods.map(function (c) {
+    return '<button class="pill" data-gf-posto="' + esc(c) + '" aria-pressed="' + (f.postos.indexOf(c) >= 0) + '">' + esc(gesCondoNome(c)) + '</button>';
+  }).join('') + '</div>';
 }
 function rodapeFicha(f, u) {
   var h = '';
@@ -7591,6 +7607,11 @@ function cliqueGestao(ev) {
   if ((a = b.getAttribute('data-gf-papel'))) {
     var pr = a.split('|');
     if (pr[1]) f.papeis[pr[0]] = pr[1]; else delete f.papeis[pr[0]];
+    gesMarcarMudou(); return;
+  }
+  if ((a = b.getAttribute('data-gf-posto'))) { // v1.74
+    var ip = f.postos.indexOf(a);
+    if (ip >= 0) f.postos.splice(ip, 1); else f.postos.push(a);
     gesMarcarMudou(); return;
   }
   if ((a = b.getAttribute('data-gf-cd'))) {
@@ -7756,7 +7777,8 @@ function salvarPessoaGestao(bt) {
   if (!f.empresa) return gesErro('Escolha a empresa.');
   umaVez('gesPessoa:' + (f.email || 'novo'), bt, f.novo ? 'Cadastrando…' : 'Salvando…', function () {
     return api('portal.salvarUsuario', { email: f.email, novo: f.novo, nome: f.novo ? f.nome : '', empresa: f.empresa, perfil: f.perfil,
-      atividade: f.atividade, modulos: mods, papeis: f.papeis });
+      atividade: f.atividade, modulos: mods, papeis: f.papeis,
+      postos: G.dados.posto && G.dados.posto.ligado ? (f.postos || []).filter(function (c) { return f.papeis[c]; }) : undefined }); // v1.74
   }).then(function (r) {
     if (!r.ok) return gesErro(r.mensagem);
     avisar(r.novo ? 'Acesso liberado para ' + f.nome.trim() : 'Cadastro atualizado');
