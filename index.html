@@ -135,6 +135,56 @@ button{cursor:pointer}
 .cat-b[aria-pressed="true"] .ci{color:var(--ouro-claro)}
 .cat-b[aria-pressed="true"] .n{background:var(--ouro);color:var(--azul)}
 .cat-urg{position:absolute;top:-.25em;right:-.25em;width:.7em;height:.7em;border-radius:50%;background:var(--ouro);border:2px solid #fff}
+/* ---------- v1.78 (topo novo, passo 2): abas sublinhadas + botão redondo da agenda ---------- */
+.cats{display:flex;align-items:center;gap:.5em;margin:0;border-bottom:1px solid var(--linha)}
+.cats .cats-rolo{flex:1 1 0;min-width:0;gap:.25em;padding:0 .25em}
+.cats .cat-b{min-height:max(2.75em,44px);padding:0 .6em;gap:.4em;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--suave);font-size:.9375em;font-weight:600;margin-bottom:-1px}
+.cats .cat-b .ci{color:var(--suave)}
+.cats .cat-b[aria-pressed="true"]{background:transparent;color:var(--azul);border-bottom-color:var(--ouro);font-weight:700}
+.cats .cat-b[aria-pressed="true"] .ci{color:#7A5C27}
+.cats .cat-b[aria-pressed="true"] .n{background:var(--ouro);color:var(--azul)}
+.cats .cat-urg{top:.55em;right:-.1em}
+.cats::before,.cats::after{display:none}
+.bt-agd{flex:none;width:max(2.75em,44px);height:max(2.75em,44px);margin:0 0 .25em;padding:0;border-radius:50%;border:1.5px solid var(--ouro);background:#fff;color:var(--azul);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bt-agd:hover,.bt-agd:active{background:var(--creme2)}
+.bt-agd svg{width:20px;height:20px}
+@media (max-width:440px){.cats .cat-b .ci{display:none}.cats .cat-b{padding:0 .5em}}
+
+/* ---------- v1.79 (topo novo, passo 3): Agenda da equipe em janela ---------- */
+.bt-agd{position:relative}
+.bt-agd .bt-n{position:absolute;top:-.3em;right:-.3em;min-width:1.4em;height:1.4em;padding:0 .35em;border-radius:999px;background:var(--ouro);color:var(--azul);font-size:.75em;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--creme,#F8F4EC)}
+.janela.agw-jan{width:34em}
+.agw{padding:.25em 1.1em 1.1em;display:flex;flex-direction:column;gap:.85em;overflow-y:auto;max-height:calc(92vh - 5em)}
+.agw-esc{font-size:.8125em;color:var(--suave);margin:0}
+.agw-nav{display:flex;align-items:center;gap:.5em}
+.agw-seta{flex:none;width:max(2.75em,44px);height:max(2.75em,44px);border-radius:50%;border:1.5px solid var(--linha);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.agw-seta:hover{border-color:var(--ouro)}
+.agw-dia{flex:1;text-align:center;font-family:Lora,Georgia,serif;font-weight:600;font-size:1.0625em;color:var(--azul)}
+.agw-dia small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.7647em;font-weight:500;color:var(--suave)}
+.agw-hoje{flex:none;min-height:max(2.75em,44px);padding:0 .9em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.875em;cursor:pointer}
+.agw-chips{display:flex;gap:.5em;flex-wrap:wrap}
+.agw-chip{min-height:max(2.75em,44px);padding:0 1em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.875em;cursor:pointer}
+.agw-chip[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.agw-lista{display:flex;flex-direction:column;gap:.6em}
+.agw-vis{display:flex;align-items:center;gap:.8em;width:100%;min-height:56px;padding:.6em .8em;border:1px solid var(--linha);border-radius:.8em;background:var(--creme);color:var(--texto);text-align:left;cursor:pointer}
+.agw-vis:hover{background:var(--creme2)}
+.agw-hora{flex:none;font-weight:700;color:var(--azul);min-width:3.2em}
+.agw-hora small{display:block;font-weight:500;color:var(--suave);font-size:.75em}
+.agw-corpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15em}
+.agw-corpo b{color:var(--azul);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agw-corpo small{color:var(--suave);font-size:.8125em}
+.agw-urg{color:#8A2B2B;font-weight:700}
+.agw-st{flex:none;font-size:.75em;font-weight:600;color:var(--azul);background:#fff;border:1px solid var(--linha);border-radius:999px;padding:.2em .7em}
+.agw-vazio{text-align:center;color:var(--suave);padding:1.4em .5em;margin:0}
+.agw-rod{display:flex;gap:.6em;flex-wrap:wrap}
+.agw-bt{flex:1 1 auto;min-height:max(2.75em,44px);padding:0 1.1em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.9375em;display:inline-flex;align-items:center;justify-content:center;gap:.45em;cursor:pointer}
+.agw-bt.principal{border-color:var(--ouro)}
+.agw-bt:hover{background:var(--creme2)}
+.agw-res h3{font-family:Lora,Georgia,serif;font-size:1.25em;color:var(--azul);margin:.1em 0 .1em}
+.agw-res dl{display:grid;grid-template-columns:auto 1fr;gap:.35em .9em;margin:.3em 0}
+.agw-res dt{color:var(--suave);font-size:.8125em}.agw-res dd{margin:0;color:var(--texto)}
+.agw-tar{display:flex;align-items:center;justify-content:space-between;gap:.6em;width:100%;min-height:max(2.75em,44px);padding:.5em .8em;border:1px solid var(--linha);border-radius:.8em;background:#fff;color:var(--azul);text-align:left;font-weight:600;cursor:pointer}
+.agw-tar[disabled]{opacity:.6;cursor:default}
 .det-unid{display:flex;flex-wrap:wrap;gap:.35em 1em;font-size:.875em;color:var(--suave2)}
 .det-unid b{color:var(--azul)}
 .bt-mudarcat{align-self:flex-start}
@@ -1988,6 +2038,28 @@ textarea.campo,.cd-sug textarea{resize:vertical;max-height:60vh;overflow-y:auto}
 .obs-novo{font-size:.6875rem;font-weight:700;color:var(--azul);background:var(--ouro-fundo);border-radius:999px;padding:.1em .6em;margin-left:.4em}
 .fil-emp{display:flex;flex-direction:column;gap:.4em;margin:0 0 .9em}
 .fil-emp .chips-linha{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+/* ---------- v1.77 (topo novo, passo 1): barra única de filtros ---------- */
+.condos.bf-host{display:block;overflow:visible;margin:0;padding:0}
+.condos.bf-host[hidden]{display:none}
+.bf{display:flex;gap:.5em;align-items:stretch;width:100%}
+.bf-sel{flex:1 1 0;min-width:0;min-height:max(2.75em,44px);display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.25em .9em .25em 1.1em;border-radius:999px;background:#fff;border:2px solid var(--linha);color:var(--azul);text-align:left;cursor:pointer}
+.bf-sel .bf-t{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.bf-sel small{font-size:.6875em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave2)}
+.bf-sel .bf-t span{font-size:.9375em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bf-sel .bf-t.filtrado span{color:var(--azul)}
+.bf-ic{position:relative;flex:none;width:max(2.75em,44px);height:max(2.75em,44px);border-radius:50%;background:#fff;border:2px solid var(--linha);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bf-ic.ativo{border-color:var(--ouro)}
+.bf-ic .bf-n{position:absolute;top:-.3em;right:-.3em;min-width:1.4em;height:1.4em;padding:0 .35em;border-radius:999px;background:var(--ouro);color:var(--azul);font-size:.75em;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.bf-ativos{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.5em}
+.bf-ativos .chip-op{display:inline-flex;align-items:center;gap:.4em;min-height:max(2.25em,36px)}
+.bf-lista{padding:.5em 1em 1em;gap:.4em}
+.bf-op{display:flex;align-items:center;justify-content:space-between;gap:.75em;width:100%;min-height:max(2.75em,44px);padding:0 1em;border-radius:.9em;background:#fff;border:1.5px solid var(--linha);color:var(--azul);font:600 .9375em Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.bf-op[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.bf-op .n{min-width:1.5em;height:1.5em;padding:0 .4em;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:.8125em;font-weight:700;background:var(--creme2);color:var(--azul)}
+.bf-op[aria-pressed="true"] .n{background:var(--ouro)}
+.bf-sec{font-size:.8125em;font-weight:600;color:var(--suave2);margin:.5em 0 0}
+.bf-sec:first-child{margin-top:0}
+
 .fil-emp .chip-op{min-height:44px;white-space:nowrap;flex:none}
 /* v1.58: Agenda da equipe, etapa 2a (lista de tarefas) */
 .selo-visita{display:inline-flex;align-items:center;gap:.4em;align-self:flex-start;position:relative;font-size:.75em;font-weight:600;color:var(--azul);background:#fff;border:1px solid var(--ouro);border-radius:999px;padding:.25em .75em .25em .55em;cursor:pointer}
@@ -2279,7 +2351,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
       <div id="faixaSol"></div>
       <div id="faixaPin"></div>
       <nav class="cats" id="cats" aria-label="Categorias" hidden></nav>
-      <nav class="condos" id="condos" aria-label="Condomínios"></nav>
+      <nav class="condos bf-host" id="condos" aria-label="Filtros da lista"></nav>
       <div class="area">
         <div class="lista" id="lista"><div class="carregando">Carregando tarefas…</div></div>
         <div class="fundo-det" id="fundoDet"></div>
@@ -2323,7 +2395,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.76';
+var VERSAO_SITE = '1.79';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3589,50 +3661,57 @@ function trocarImgEmp(ape, el) {
 function cmpNome(a, b) { return String(a || '').localeCompare(String(b || ''), 'pt-BR', { sensitivity: 'base' }); }
 function condosAlfa(lista) { return (lista || []).slice().sort(function (a, b) { return cmpNome(a.nome, b.nome); }); }
 
+/* ---------- v1.77 (topo novo, passo 1): barra única de filtros ----------
+   Condomínio e Empresa viram dois seletores; Agenda e "Agrupar por" vão para "Mais filtros".
+   Os filtros continuam os mesmos (S.condo, S.filtroEmp, S.filtroAgd, agrupar): só o desenho muda. */
+var BF_IC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
+function bfPrecisaMais() { return S.visao !== 'concluidas' && (htmlFiltroAgd() !== '' || catAssuntos(S.cat).length > 0); }
 function desenharCondos() {
-  if (S.visao === 'concluidas') { desenharCondosConc(); return; }
-  var d = S.dados, condos = condosAlfa(d.condos);
-  var naCat = (d.tarefas || []).filter(function (t) { return !faixaAtiva() || t.categoria === S.cat; });
-  var total = naCat.length;
-  var pendCondo = function (cod) { return naCat.filter(function (t) { return t.condo === cod; }).length; };
-  var html = [];
-  var chip = function (id, nome, n) {
-    return '<button class="chip" data-condo="' + esc(id) + '" aria-pressed="' + (S.condo === id) + '"><span>' + esc(nome) + '</span><span class="n">' + n + '</span></button>';
+  var conc = S.visao === 'concluidas';
+  var condos = condosAlfa(conc ? condosConcluidas() : (S.dados.condos || []));
+  if (!conc && condos.length <= 1) S.condo = condos[0] ? condos[0].codigo : 'todos';
+  if (S.filtroEmp && empresasDaCat().indexOf(S.filtroEmp) < 0) S.filtroEmp = '';
+  var sel = function (tipo, rot, valor, filtrado, aria) {
+    return '<button type="button" class="bf-sel" data-bf="' + tipo + '" aria-haspopup="dialog" aria-label="' + esc(aria + ': ' + valor + '. Tocar para mudar') + '"><span class="bf-t' + (filtrado ? ' filtrado' : '') + '"><small>' + rot + '</small><span>' + esc(valor) + '</span></span>' + IC.chevBaixo + '</button>';
   };
-  if (condos.length > 1) html.push(chip('todos', 'Todos', total));
-  var muitos = condos.length > 6;
-  var resto = [];
-  condos.forEach(function (c) {
-    var np = pendCondo(c.codigo);
-    if (!muitos || np > 0 || S.condo === c.codigo) html.push(chip(c.codigo, c.nome, np));
-    else resto.push(c);
-  });
-  if (resto.length) {
-    html.push('<label class="sr" for="outroCondo">Outro condomínio</label><select class="outros" id="outroCondo"><option value="">Outro condomínio…</option>' +
-      resto.map(function (c) { return '<option value="' + esc(c.codigo) + '">' + esc(c.nome) + '</option>'; }).join('') + '</select>');
+  var h = '', ativos = '';
+  if (condos.length > 1) h += sel('condo', 'Condomínio', S.condo === 'todos' ? 'Todos' : nomeCondo(S.condo), S.condo !== 'todos', 'Condomínio');
+  if (!conc && empresasDaCat().length >= 2) h += sel('emp', 'Empresa', filtroEmpAtivo() ? S.filtroEmp : 'Todas', filtroEmpAtivo(), 'Empresa');
+  if (bfPrecisaMais()) {
+    var temAgd = htmlFiltroAgd() !== '', porAss = modoAssunto(), nAt = (temAgd && S.filtroAgd ? 1 : 0) + (porAss ? 1 : 0);
+    h += '<button type="button" class="bf-ic' + (nAt ? ' ativo' : '') + '" data-bf="mais" aria-haspopup="dialog" aria-label="Mais filtros' + (nAt ? ' (' + nAt + (nAt === 1 ? ' ativo' : ' ativos') + ')' : '') + '" title="Mais filtros">' + BF_IC + (nAt ? '<span class="bf-n" aria-hidden="true">' + nAt + '</span>' : '') + '</button>';
+    if (temAgd && S.filtroAgd) ativos += '<button type="button" class="chip-op on" data-fil-agd="" aria-label="Tirar o filtro: ' + (S.filtroAgd === 'ag' ? 'Agendadas' : 'Sem agendamento') + '">' + (S.filtroAgd === 'ag' ? 'Agendadas' : 'Sem agendamento') + ' <span aria-hidden="true">×</span></button>';
+    if (porAss) ativos += '<button type="button" class="chip-op on" data-agrupar="condo" aria-label="Tirar o agrupamento por assunto">Por assunto <span aria-hidden="true">×</span></button>';
   }
-  if (condos.length <= 1) { S.condo = condos[0] ? condos[0].codigo : 'todos'; $('condos').hidden = true; }
-  else $('condos').hidden = false;
-  $('condos').innerHTML = html.join('');
+  $('condos').hidden = !h;
+  $('condos').innerHTML = h ? '<div class="bf">' + h + '</div>' + (ativos ? '<div class="bf-ativos">' + ativos + '</div>' : '') : '';
 }
-
-function desenharCondosConc() {
-  var condos = condosAlfa(condosConcluidas());
-  var chip = function (id, nome) {
-    return '<button class="chip" data-condo="' + esc(id) + '" aria-pressed="' + (S.condo === id) + '"><span>' + esc(nome) + '</span></button>';
+function bfFecha(b) { if (b && b.closest && b.closest('.janela.bf')) fecharCamadas(); }
+function abrirFiltro(tipo) {
+  var conc = S.visao === 'concluidas', titulo = '', sub = conc ? 'Tarefas concluídas' : 'Tarefas abertas', corpo = '';
+  var op = function (attr, val, nome, ativo, n) {
+    return '<button type="button" class="bf-op" ' + attr + '="' + esc(val) + '" aria-pressed="' + !!ativo + '"><span>' + esc(nome) + '</span>' + (n == null ? '' : '<span class="n">' + n + '</span>') + '</button>';
   };
-  var html = [];
-  if (condos.length > 1) html.push(chip('todos', 'Todos'));
-  var muitos = condos.length > 6, resto = [];
-  condos.forEach(function (c) {
-    if (!muitos || S.condo === c.codigo) html.push(chip(c.codigo, c.nome)); else resto.push(c);
-  });
-  if (resto.length) {
-    html.push('<label class="sr" for="outroCondo">Outro condomínio</label><select class="outros" id="outroCondo"><option value="">Outro condomínio…</option>' +
-      resto.map(function (c) { return '<option value="' + esc(c.codigo) + '">' + esc(c.nome) + '</option>'; }).join('') + '</select>');
+  if (tipo === 'condo') {
+    titulo = 'Condomínio';
+    var condos = condosAlfa(conc ? condosConcluidas() : (S.dados.condos || []));
+    var naCat = (S.dados.tarefas || []).filter(function (t) { return !faixaAtiva() || t.categoria === S.cat; });
+    var h = op('data-condo', 'todos', 'Todos os condomínios', S.condo === 'todos', conc ? null : naCat.length);
+    condos.forEach(function (c) { h += op('data-condo', c.codigo, c.nome, S.condo === c.codigo, conc ? null : naCat.filter(function (t) { return t.condo === c.codigo; }).length); });
+    corpo = '<div class="jan-corpo bf-lista">' + h + '</div>';
+  } else if (tipo === 'emp') {
+    titulo = 'Empresa';
+    var h2 = op('data-fil-emp', '', 'Todas as empresas', !filtroEmpAtivo());
+    empresasDaCat().forEach(function (e) { h2 += op('data-fil-emp', e, e, S.filtroEmp === e); });
+    corpo = '<div class="jan-corpo bf-lista">' + h2 + '</div>';
+  } else {
+    titulo = 'Mais filtros';
+    var h3 = '';
+    if (htmlFiltroAgd() !== '') h3 += '<p class="bf-sec">Agenda</p>' + op('data-fil-agd', '', 'Todas', !S.filtroAgd) + op('data-fil-agd', 'ag', 'Agendadas', S.filtroAgd === 'ag') + op('data-fil-agd', 'sem', 'Sem agendamento', S.filtroAgd === 'sem');
+    if (catAssuntos(S.cat).length) h3 += '<p class="bf-sec">Agrupar por</p>' + op('data-agrupar', 'condo', 'Condomínio', !modoAssunto()) + op('data-agrupar', 'assunto', 'Assunto', modoAssunto());
+    corpo = '<div class="jan-corpo bf-lista">' + h3 + '</div>';
   }
-  $('condos').hidden = condos.length <= 1;
-  $('condos').innerHTML = html.join('');
+  abrirJanela(titulo, sub, corpo, 'centro bf');
 }
 
 function tarefasVisiveis() {
@@ -3650,7 +3729,7 @@ function empresasDaCat() {
   return Object.keys(set).sort(cmpNome);
 }
 function filtroEmpAtivo() { return !!S.filtroEmp && empresasDaCat().indexOf(S.filtroEmp) >= 0; }
-function htmlFiltroEmp() { return htmlFiltroEmp0() + htmlFiltroAgd(); } // v1.58: + filtro da Agenda
+function htmlFiltroEmp() { return ''; } // v1.77: Empresa e Agenda ficam na barra de filtros (desenharCondos)
 function htmlFiltroEmp0() {
   var es = empresasDaCat();
   if (es.length < 2) return '';
@@ -3721,7 +3800,8 @@ function htmlEtqAssunto(t) {
   return '';
 }
 function modoAssunto() { return S.visao !== 'concluidas' && catAssuntos(S.cat).length > 0 && lerLocal('agrupar') === 'assunto'; }
-function htmlAgrupar() {
+function htmlAgrupar() { return ''; } // v1.77: "Agrupar por" fica em Mais filtros
+function htmlAgrupar0() {
   if (S.visao === 'concluidas' || !catAssuntos(S.cat).length) return '';
   var a = modoAssunto();
   return '<div class="agr-bar" role="group" aria-label="Agrupar a lista"><span class="rot-campo">Agrupar por</span><div class="chips-linha">' +
@@ -3766,6 +3846,7 @@ function desenharListaPorAssunto(vis) {
 
 function desenharLista() {
   if (S.visao === 'concluidas') { carregarConcluidas(); return; }
+  desenharCondos(); // v1.77: a barra de filtros acompanha categoria, empresa e agenda
   var vis = tarefasVisiveis();
   if (modoAssunto() && !S.ordem) { desenharListaPorAssunto(vis); return; } // v1.62
   if (agrupadoPorCondo()) { desenharListaPorCondo(vis); return; }
@@ -9836,7 +9917,8 @@ function desenharCats() {
     return '<button class="cat-b" data-cat-faixa="' + esc(nome) + '" aria-pressed="' + (S.cat === nome) + '"' + (c.n ? '' : ' data-vazia="1"') + '>' +
       '<span class="ci" aria-hidden="true">' + (ICO_CAT[(info && info.icone) || 'alerta'] || ICO_CAT.alerta) + '</span><span>' + esc(nome) + '</span>' +
       '<span class="n">' + c.n + '</span>' + (c.u ? '<span class="cat-urg" aria-label="' + c.u + (c.u === 1 ? ' urgente' : ' urgentes') + '"></span>' : '') + '</button>';
-  }).join('') + '</div>';
+  }).join('') + '</div>' + (agdPlaneja() ? '<button type="button" class="bt-agd" data-acao="agJanela" aria-label="Agenda da equipe" title="Agenda da equipe">' + AGD_IC + '</button>' : '');
+  try { agwSelo(); } catch (e) {}
   var rolo = $('catsRolo');
   var bordas = function () { el.classList.toggle('fim', rolo.scrollLeft + rolo.clientWidth >= rolo.scrollWidth - 4); el.classList.toggle('ini', rolo.scrollLeft > 4); };
   rolo.addEventListener('scroll', bordas, { passive: true });
@@ -11892,6 +11974,122 @@ function agdAcao(b) {
   else if (a === 'incluir') { var ids = Object.keys(agdSel.ids); if (ids.length) agdAbrirFolha(ids); }
 }
 
+
+/* ================= v1.79 (topo novo, passo 3): Agenda da equipe em janela sobre as tarefas ================= */
+var AGW = { dia: '', pessoa: '', r: null, tk: 0, carr: false, erro: '', semEmp: false, vis: '', hojeN: null, hojeT: 0 };
+function agwEmpresa() { return filtroEmpAtivo() ? S.filtroEmp : ''; }
+function agwCondo() { return S.condo && S.condo !== 'todos' ? S.condo : ''; }
+function agwSelo() { // contagem das visitas de hoje no botão redondo (busca no máximo a cada 2 minutos)
+  var bt = document.querySelector('#cats .bt-agd'); if (!bt) return;
+  var pinta = function () {
+    var b = document.querySelector('#cats .bt-agd'); if (!b) return;
+    var n = AGW.hojeN || 0, s = b.querySelector('.bt-n');
+    if (s) s.remove();
+    if (n > 0) { var e = document.createElement('span'); e.className = 'bt-n'; e.textContent = n; b.appendChild(e); }
+    b.setAttribute('aria-label', 'Agenda da equipe' + (n > 0 ? ': ' + n + (n === 1 ? ' visita hoje' : ' visitas hoje') : ''));
+  };
+  if (AGW.hojeN !== null) pinta();
+  if (Date.now() - AGW.hojeT < 120000) return;
+  AGW.hojeT = Date.now();
+  api('agenda.dia', { dia: agdHoje() }).then(function (r) { if (r && r.ok) { AGW.hojeN = (r.visitas || []).length; pinta(); } });
+}
+function agwAbrir() {
+  if (!agdPlaneja()) return;
+  AGW.dia = agdHoje(); AGW.pessoa = ''; AGW.r = null; AGW.vis = ''; AGW.erro = ''; AGW.semEmp = false;
+  abrirJanela('Agenda da equipe', 'Visitas do dia', '<div class="agw" id="agw"></div>', 'centro agw-jan', function (raiz) {
+    raiz.addEventListener('click', agwClique);
+    agwCarregar();
+  });
+}
+function agwCarregar() {
+  var tk = ++AGW.tk, emp = agwEmpresa(), a = agdSite() || {};
+  AGW.vis = ''; AGW.erro = '';
+  if (emp && !(a.planeja || []).some(function (e) { return agdN(e) === agdN(emp); })) { AGW.semEmp = true; AGW.r = null; AGW.carr = false; agwDesenhar(); return; }
+  AGW.semEmp = false; AGW.carr = true; agwDesenhar();
+  var d = { dia: AGW.dia }; if (emp) d.empresa = emp; if (agwCondo()) d.condo = agwCondo();
+  api('agenda.dia', d).then(function (r) {
+    if (tk !== AGW.tk) return;
+    AGW.carr = false;
+    if (!r || !r.ok) { AGW.erro = (r && r.mensagem) || 'Não foi possível carregar o dia.'; AGW.r = null; } else AGW.r = r;
+    agwDesenhar();
+  });
+}
+function agwVisitas() { var v = (AGW.r && AGW.r.visitas) || []; return AGW.pessoa ? v.filter(function (x) { return x.responsavel === AGW.pessoa; }) : v; }
+function agwEscopo() {
+  var emp = agwEmpresa(), c = agwCondo();
+  return (emp || 'Todas as empresas') + ' · ' + (c ? nomeCondo(c) : 'Todos os condomínios');
+}
+function agwVisHtml(v) {
+  var nt = (v.tarefas || []).length, urg = (v.tarefas || []).some(function (x) { return x.urgente && !x.concluida; });
+  return '<button type="button" class="agw-vis" data-agw="vis" data-id="' + esc(v.id) + '" aria-label="' + esc('Visita ' + v.hora + ', ' + (v.condoNome || nomeCondo(v.condo)) + ', ' + (v.responsavelNome || v.responsavel)) + '">' +
+    '<span class="agw-hora">' + esc(v.hora) + '<small>até ' + esc(v.fim) + '</small></span>' +
+    '<span class="agw-corpo"><b>' + esc(v.condoNome || nomeCondo(v.condo)) + '</b><small>' + esc(v.responsavelNome || v.responsavel) + ' · ' + agPlural(nt, 'tarefa', 'tarefas') + (urg ? ' · <span class="agw-urg">Urgente</span>' : '') + '</small></span>' +
+    '<span class="agw-st">' + esc(v.status) + '</span></button>';
+}
+function agwDesenhar() {
+  var el = $('agw'); if (!el) return;
+  var h = '';
+  if (AGW.vis) { el.innerHTML = agwResumoHtml(); return; }
+  h += '<p class="agw-esc">' + esc(agwEscopo()) + '</p>';
+  var hoje = agdHoje();
+  h += '<div class="agw-nav"><button type="button" class="agw-seta" data-agw="ant" aria-label="Dia anterior">' + IC.voltar + '</button>' +
+    '<div class="agw-dia">' + esc(agRotulo(AGW.dia)) + '</div>' +
+    '<button type="button" class="agw-seta" data-agw="prox" aria-label="Próximo dia">' + IC.chevD + '</button>' +
+    (AGW.dia !== hoje ? '<button type="button" class="agw-hoje" data-agw="hoje">Hoje</button>' : '') + '</div>';
+  if (AGW.semEmp) {
+    h += '<p class="agw-vazio">A agenda desta empresa ainda não está ligada.</p><div class="agw-rod"><button type="button" class="agw-bt principal" data-agw="todasEmp">Ver todas as empresas</button></div>';
+    el.innerHTML = h; return;
+  }
+  if (AGW.carr) h += '<p class="agw-vazio">Carregando…</p>';
+  else if (AGW.erro) h += '<p class="agw-vazio">' + esc(AGW.erro) + '</p>';
+  else {
+    var todas = (AGW.r && AGW.r.visitas) || [], pess = [], vistos = {};
+    todas.forEach(function (v) { if (!vistos[v.responsavel]) { vistos[v.responsavel] = 1; pess.push([v.responsavel, v.responsavelNome || v.responsavel]); } });
+    if (pess.length > 1) h += '<div class="agw-chips" role="group" aria-label="Pessoas"><button type="button" class="agw-chip" data-agw="pessoa" data-p="" aria-pressed="' + (!AGW.pessoa) + '">Equipe</button>' +
+      pess.map(function (p) { return '<button type="button" class="agw-chip" data-agw="pessoa" data-p="' + esc(p[0]) + '" aria-pressed="' + (AGW.pessoa === p[0]) + '">' + esc(p[1]) + '</button>'; }).join('') + '</div>';
+    var vs = agwVisitas();
+    h += vs.length ? '<div class="agw-lista">' + vs.map(agwVisHtml).join('') + '</div>' : '<p class="agw-vazio">Nenhuma visita neste dia.</p>';
+  }
+  h += '<div class="agw-rod"><button type="button" class="agw-bt" data-agw="completa">' + AGD_IC.replace('width="14" height="14"', 'width="18" height="18"') + 'Abrir agenda completa</button></div>';
+  el.innerHTML = h;
+}
+function agwResumoHtml() {
+  var v = ((AGW.r && AGW.r.visitas) || []).filter(function (x) { return x.id === AGW.vis; })[0];
+  if (!v) return '<p class="agw-vazio">Esta visita não está mais na agenda.</p><div class="agw-rod"><button type="button" class="agw-bt" data-agw="voltar">Voltar</button></div>';
+  var tars = v.tarefas || [], urg = tars.some(function (x) { return x.urgente && !x.concluida; });
+  var h = '<div class="agw-res"><button type="button" class="agw-seta" data-agw="voltar" aria-label="Voltar para a lista">' + IC.voltar + '</button>' +
+    '<h3>' + esc(v.condoNome || nomeCondo(v.condo)) + '</h3>' +
+    '<dl><dt>Quando</dt><dd>' + esc(agRotulo(v.dia) + ', ' + v.hora + ' às ' + v.fim) + '</dd>' +
+    '<dt>Quem vai</dt><dd>' + esc(v.responsavelNome || v.responsavel) + ' · ' + esc(v.empresa) + '</dd>' +
+    '<dt>Situação</dt><dd>' + esc(v.status) + (urg ? ' · <span class="agw-urg">Urgente</span>' : '') + '</dd>' +
+    (v.observacao ? '<dt>Recado</dt><dd>' + esc(v.observacao) + '</dd>' : '') + '</dl></div>' +
+    '<div class="agw-lista"><b>' + (tars.length === 1 ? 'Tarefa da visita' : 'Tarefas da visita') + '</b>' + tars.map(function (x) {
+      return x.concluida ? '<button type="button" class="agw-tar" disabled><span>Tarefa concluída</span></button>' :
+        '<button type="button" class="agw-tar" data-agw="tarefa" data-id="' + esc(x.id) + '"><span>' + esc(x.titulo || x.id) + (x.urgente ? ' · <span class="agw-urg">Urgente</span>' : '') + '</span>' + IC.chevD + '</button>';
+    }).join('') + '</div>' +
+    '<div class="agw-rod">' + (tars.length === 1 && !tars[0].concluida ? '<button type="button" class="agw-bt principal" data-agw="tarefa" data-id="' + esc(tars[0].id) + '">Abrir tarefa</button>' : '') +
+    '<button type="button" class="agw-bt" data-agw="naAgenda" data-id="' + esc(v.id) + '">' + AGD_IC.replace('width="14" height="14"', 'width="18" height="18"') + 'Ver na agenda</button></div>';
+  return h;
+}
+function agwClique(e) {
+  var b = e.target.closest('[data-agw]'); if (!b) return;
+  var a = b.getAttribute('data-agw'), id = b.getAttribute('data-id');
+  if (a === 'ant') { AGW.dia = agdMais(AGW.dia, -1); agwCarregar(); }
+  else if (a === 'prox') { AGW.dia = agdMais(AGW.dia, 1); agwCarregar(); }
+  else if (a === 'hoje') { AGW.dia = agdHoje(); agwCarregar(); }
+  else if (a === 'pessoa') { AGW.pessoa = b.getAttribute('data-p') || ''; agwDesenhar(); }
+  else if (a === 'vis') { AGW.vis = id; agwDesenhar(); var r = $('agw'); if (r) r.scrollTop = 0; }
+  else if (a === 'voltar') { AGW.vis = ''; agwDesenhar(); }
+  else if (a === 'todasEmp') { S.filtroEmp = ''; try { desenharCondos(); desenharLista(); } catch (x) {} agwCarregar(); }
+  else if (a === 'tarefa') { fecharCamadas(); abrirTarefa(id); }
+  else if (a === 'naAgenda') {
+    var v = ((AGW.r && AGW.r.visitas) || []).filter(function (x) { return x.id === id; })[0];
+    if (v) { AG.empresa = v.empresa; AG.dia = v.dia; AG.dados = null; }
+    fecharCamadas(); ir('agenda');
+  }
+  else if (a === 'completa') { fecharCamadas(); ir('agenda'); }
+}
+
 /* ================= Agenda da equipe, etapa 2b (v1.59): Planejar o dia ================= */
 var AG = { empresa: '', dia: '', visao: 'condo', dados: null, opc: {}, carregando: false, erro: '', tk: 0, pessoa: '' };
 function agdPlaneja() { var a = agdSite(); return !!(a && (a.planeja || []).length); }
@@ -12363,12 +12561,13 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-ord')) { var oa = b.getAttribute('data-ord'); if (oa === 'iniciar') ordIniciar(b.getAttribute('data-cod')); else if (oa === 'cancelar') ordCancelar(); else ordPronto(b); return; }
   if (b.hasAttribute('data-concluir')) { confirmarConcluir(b.getAttribute('data-concluir')); return; }
   if (b.hasAttribute('data-abrir')) { abrirTarefa(b.getAttribute('data-abrir')); return; }
-  if (b.hasAttribute('data-condo')) { S.condo = b.getAttribute('data-condo'); desenharCondos(); desenharLista(); return; }
+  if (b.hasAttribute('data-bf')) { abrirFiltro(b.getAttribute('data-bf')); return; } // v1.77
+  if (b.hasAttribute('data-condo')) { bfFecha(b); S.condo = b.getAttribute('data-condo'); desenharCondos(); desenharLista(); return; }
   if (b.hasAttribute('data-cat-faixa')) { trocarCat(b.getAttribute('data-cat-faixa')); return; }
-  if (b.hasAttribute('data-agrupar')) { guardarLocal('agrupar', b.getAttribute('data-agrupar')); desenharLista(); return; } // v1.62
+  if (b.hasAttribute('data-agrupar')) { bfFecha(b); guardarLocal('agrupar', b.getAttribute('data-agrupar')); desenharLista(); return; } // v1.62
   if (b.hasAttribute('data-menucat')) { menuCat(b.getAttribute('data-menucat')); return; } // v1.62
-  if (b.hasAttribute('data-fil-agd')) { S.filtroAgd = b.getAttribute('data-fil-agd'); desenharLista(); return; } // v1.58
-  if (b.hasAttribute('data-fil-emp')) { S.filtroEmp = b.getAttribute('data-fil-emp'); desenharLista(); return; } // v1.56 (SUG-0021)
+  if (b.hasAttribute('data-fil-agd')) { bfFecha(b); S.filtroAgd = b.getAttribute('data-fil-agd'); desenharLista(); return; } // v1.58
+  if (b.hasAttribute('data-fil-emp')) { bfFecha(b); S.filtroEmp = b.getAttribute('data-fil-emp'); desenharLista(); return; } // v1.56 (SUG-0021)
   if (b.hasAttribute('data-visao')) { trocarVisao(b.getAttribute('data-visao')); return; }
   if (b.hasAttribute('data-anexar')) { abrirAnexar(b.getAttribute('data-anexar')); if (b.getAttribute('data-anexar') === 'Documento') { /* folha já abre no documento */ } return; }
   if (b.hasAttribute('data-verfoto')) { abrirFoto(b.getAttribute('data-verfoto')); return; }
@@ -12413,6 +12612,7 @@ document.addEventListener('click', function (e) {
     case 'programadas': var prgCod = b.getAttribute('data-prg'); fecharCamadas(); abrirProgramadas(prgCod); break; // v1.27 (6.3)
     case 'relatorios': fecharCamadas(); abrirRelatorios(); break; // v1.28 (6.4)
     case 'agenda': fecharCamadas(); ir('agenda'); break; // v1.59
+    case 'agJanela': agwAbrir(); break; // v1.79: Agenda da equipe em janela
     case 'guia': fecharCamadas(); abrirGuia(); break;
     case 'fecharFaixaGuia': guardarLocal('faixaGuiaFechada', hojeLocal()); desenharFaixaGuia(); break;
     case 'pedidos': fecharCamadas(); abrirPedidos(); break;
