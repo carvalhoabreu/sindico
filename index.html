@@ -549,6 +549,19 @@ button.obs-auto:hover{background:var(--creme)}
 .grupo-n{font-size:.75em;font-weight:700;color:var(--suave);background:var(--creme2);border-radius:999px;padding:.15em .55em}
 .grupo-urg{display:inline-flex;align-items:center;justify-content:center;gap:.25em;flex:none;min-width:2em;white-space:nowrap;font-size:.75em;font-weight:700;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.15em .55em} /* v1.52 (SUG-0025): ícone + número, sem a palavra */
 .grupo-urg svg{flex:none}
+/* v1.84: Urgência (bordô profundo) acima da Prioridade (ouro). Urgência = emergência; prioridade = o que se faz antes da fila */
+:root{--urgencia:#5E1A2C;--urgencia-fundo:#FBF0F2;--urgencia-linha:#E7C9D0}
+.secao.urgencia h2{color:var(--urgencia)}
+.secao.urgencia .cartao,.cartao.k-urgencia{border-color:var(--urgencia-linha);border-left:4px solid var(--urgencia);background:var(--urgencia-fundo);box-shadow:none}
+.secao.urgencia .cartao-titulo,.cartao.k-urgencia .cartao-titulo{font-weight:600;color:var(--azul)}
+.secao.urgencia .concluir,.cartao.k-urgencia .concluir{border:2.5px solid var(--urgencia)}
+.secao.urgencia .concluir svg,.cartao.k-urgencia .concluir svg{stroke:var(--urgencia)}
+.selo-urgencia{display:inline-flex;align-items:center;align-self:flex-start;font-size:.75em;font-weight:700;color:#fff;background:var(--urgencia);border-radius:999px;padding:.25em .75em;margin-top:.35em}
+.pilula.urgencia{font-weight:700;color:#fff;background:var(--urgencia)}
+.grupo-urg.u{color:#fff;background:var(--urgencia)}
+.bt.urgencia{background:#fff;color:var(--urgencia);border:1.5px solid var(--urgencia)}
+.caixa-creme .bt.ouro,.caixa-creme .bt.urgencia{min-height:44px}
+.bt.urgencia.ativa{background:var(--urgencia);color:#fff}
 /* v1.52 (SUG-0018): puxar para atualizar */
 .ptr{position:fixed;left:50%;top:calc(var(--topo-h,3.5em) + .5em);transform:translate(-50%,-4em);opacity:0;z-index:40;display:flex;align-items:center;gap:.5em;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:.5em 1em;min-height:2.75em;color:var(--azul);font-size:.875em;font-weight:600;box-shadow:0 4px 14px rgba(15,38,70,.12);pointer-events:none;transition:opacity .15s ease}
 .ptr.vis{opacity:1}.ptr.anim{transition:transform .2s ease,opacity .15s ease}
@@ -2550,7 +2563,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.83';
+var VERSAO_SITE = '1.84';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3921,12 +3934,27 @@ function metaDe(t, semCondo) {
   return partes.join(' · ');
 }
 
+/* v1.84: há quanto tempo a urgência foi marcada (minutos, horas ou dias) */
+function haQuantoHora(iso) {
+  var d = iso ? new Date(iso) : null; if (!d || isNaN(d)) return '';
+  var min = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+  if (min < 1) return 'agora';
+  if (min < 60) return 'há ' + min + ' min';
+  var h = Math.floor(min / 60), m = min % 60;
+  if (h < 24) return 'há ' + h + ' h' + (m && h < 6 ? ' ' + (m < 10 ? '0' : '') + m : '');
+  var dias = Math.floor(h / 24); return 'há ' + dias + (dias === 1 ? ' dia' : ' dias');
+}
+function seloUrgencia(t) {
+  return '<span class="selo-urgencia">Urgência' + (t.urgenciaEm ? ' · ' + haQuantoHora(t.urgenciaEm) : '') + (t.urgenciaAvisos ? ' · sem resposta' : '') + '</span>';
+}
+
 function cartao(t, agrupado, ord) {
   var k = ord ? (t.urgente ? ' k-urg' : '') : agrupado ? (t.urgente ? ' k-urg' : t.paraVoce ? ' k-voce' : '') : '';
+  if (t.urgencia && !ord) k = ' k-urgencia'; // v1.84
   var pos = ord && t.urgente ? ord.k + 1 : t.posicao;
   return '<article class="cartao' + k + (t.triagem ? ' k-triagem' : '') + agdClasse(t) + (S.selId === t.id && !ord ? ' sel' : '') + (ord && S.ordem && S.ordem.brilho === t.id ? ' brilho' : '') + '" data-id="' + esc(t.id) + '">' +
     (ord ? '' : agdChk(t)) +
-    (t.urgente ? '<div class="posicao" aria-label="Urgente ' + pos + '">' + pos + '</div>' : '') +
+    (t.urgente && !(t.urgencia && !ord) ? '<div class="posicao" aria-label="Prioridade ' + pos + '">' + pos + '</div>' : '') +
     (ord ? '<div class="cartao-abrir">' : '<button class="cartao-abrir" data-abrir="' + esc(t.id) + '">') +
       '<span class="cartao-titulo">' + esc(t.titulo) +
         (podeCompartilhar(t.condo) ? '<span class="compart" data-compartilhar="' + esc(t.id) + '" role="button" aria-label="Compartilhar: ' + esc(t.titulo) + '">' + IC.compart + '</span>' : '') +
@@ -3935,6 +3963,7 @@ function cartao(t, agrupado, ord) {
       htmlEtqAssunto(t) + // v1.62
       (t.sigilo ? '<span class="selo-sigilo" title="Ocorrência da equipe: só você vê, porque você relatou">Sigilo · só você vê</span>' : '') + // v1.65
       htmlSeloTriagem(t) + // v1.83
+      (t.urgencia && !ord ? seloUrgencia(t) : '') + // v1.84
       (t.etiqueta ? '<span class="etiqueta">' + esc(t.etiqueta) + '</span>' : '') +
       (t.nNovos ? '<span class="selo-novo">Novo follow-up' + (t.nNovos > 1 ? ' · ' + t.nNovos : '') + '</span>' : '') + // v1.56 (SUG-0020)
     agdSeloHtml(t) + // v1.58: visita marcada
@@ -3974,27 +4003,27 @@ function gruposPorAssunto(vis) {
     var k = t.assunto && mapa['ass:' + t.assunto] ? 'ass:' + t.assunto : 'ass:_sem';
     mapa[k].tarefas.push(t);
   });
-  return ordem.map(function (k) { var g = mapa[k]; g.urg = g.tarefas.filter(function (t) { return t.urgente; }).length; return g; })
+  return ordem.map(function (k) { var g = mapa[k]; g.urg = g.tarefas.filter(function (t) { return t.urgencia; }).length; return g; })
     .filter(function (g) { return g.tarefas.length; });
 }
 function desenharListaPorAssunto(vis) {
   var grupos = gruposPorAssunto(vis), fech = gruposFechados();
-  var nUrg = vis.filter(function (t) { return t.urgente; }).length;
+  var nUrg = vis.filter(function (t) { return t.urgencia; }).length;
   var algumAberto = grupos.some(function (g) { return fech.indexOf(g.cod) < 0; });
   var rotTodos = algumAberto ? 'Recolher todos os assuntos' : 'Expandir todos os assuntos';
   var html = htmlFiltroEmp() + htmlAgrupar();
   if (grupos.length) {
-    html += '<div class="grupos-resumo"><span>' + vis.length + (vis.length === 1 ? ' aberta' : ' abertas') + (nUrg ? ' · ' + nUrg + (nUrg === 1 ? ' urgente' : ' urgentes') : '') + '</span>' +
+    html += '<div class="grupos-resumo"><span>' + vis.length + (vis.length === 1 ? ' aberta' : ' abertas') + (nUrg ? ' · ' + nUrg + (nUrg === 1 ? ' urgência' : ' urgências') : '') + '</span>' +
       '<button class="bt-link rl-link rl-mob" type="button" data-acao="relLista">Relatório</button>' +
       '<button class="bt-todos" data-acao="alternarGrupos" aria-label="' + rotTodos + '" title="' + rotTodos + '">' + (algumAberto ? IC.recolher : IC.expandir) + '</button></div>';
   }
   grupos.forEach(function (g) {
     var aberto = fech.indexOf(g.cod) < 0;
-    var ts = g.tarefas.slice().sort(function (a, b) { return (a.urgente ? 0 : a.paraVoce ? 1 : 2) - (b.urgente ? 0 : b.paraVoce ? 1 : 2); });
+    var ts = g.tarefas.slice().sort(function (a, b) { return (a.urgencia ? -1 : a.urgente ? 0 : a.paraVoce ? 1 : 2) - (b.urgencia ? -1 : b.urgente ? 0 : b.paraVoce ? 1 : 2); });
     html += '<section class="grupo' + (aberto ? '' : ' fechado') + '">' +
       '<button class="grupo-cab" data-grupo="' + esc(g.cod) + '" aria-expanded="' + aberto + '">' +
         '<span class="grupo-nome">' + esc(g.nome) + '</span><span class="grupo-n">' + g.tarefas.length + '</span>' +
-        (g.urg ? '<span class="grupo-urg" role="img" aria-label="' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '">' + IC.alertaV + g.urg + '</span>' : '') +
+        (g.urg ? '<span class="grupo-urg" role="img" aria-label="' + g.urg + (g.urg === 1 ? ' urgência' : ' urgências') + '">' + IC.alertaV + g.urg + '</span>' : '') +
         '<span class="grupo-esp"></span>' + (aberto ? IC.chevBaixo : IC.chevDir) + '</button>' +
       (aberto ? '<div class="grupo-corpo">' + ts.map(function (t) { return cartao(t, false); }).join('') + '</div>' : '') + '</section>';
   });
@@ -4012,11 +4041,13 @@ function desenharLista() {
   var btsTopo = vis.length ? ordBotoes(cod1, vis) : '';
   var topo = btsTopo ? '<div class="ord-topo"><span class="ord-nome">' + esc(nomeCondo(cod1)) + '</span><span class="ord-esp"></span>' + btsTopo + '</div>' : '';
   if (ordAtivo(cod1)) { $('lista').innerHTML = topo + ordCorpo(cod1, vis, false); ordDepois(); return; }
-  var urg = vis.filter(function (t) { return t.urgente; });
-  var voce = vis.filter(function (t) { return !t.urgente && t.paraVoce; });
-  var eq = vis.filter(function (t) { return !t.urgente && !t.paraVoce; });
+  var emerg = vis.filter(function (t) { return t.urgencia; }); // v1.84
+  var urg = vis.filter(function (t) { return t.urgente && !t.urgencia; });
+  var voce = vis.filter(function (t) { return !t.urgente && !t.urgencia && t.paraVoce; });
+  var eq = vis.filter(function (t) { return !t.urgente && !t.urgencia && !t.paraVoce; });
   var html = htmlFiltroEmp() + htmlAgrupar() + topo;
-  if (urg.length) html += '<section class="secao urg"><h2>Urgentes</h2>' + urg.map(function (t) { return cartao(t); }).join('') + '</section>';
+  if (emerg.length) html += '<section class="secao urgencia"><h2>Urgências</h2>' + emerg.map(function (t) { return cartao(t); }).join('') + '</section>';
+  if (urg.length) html += '<section class="secao urg"><h2>Prioridades</h2>' + urg.map(function (t) { return cartao(t); }).join('') + '</section>';
   if (voce.length) html += '<section class="secao voce"><h2>Para você</h2>' + voce.map(function (t) { return cartao(t); }).join('') + '</section>';
   html += '<section class="secao"><h2>Equipe</h2>' + (eq.length ? eq.map(function (t) { return cartao(t); }).join('') :
     '<p class="vazio">' + (vis.length ? 'Nada mais para a equipe.' : 'Tudo em dia por aqui.') + '</p>') + '</section>';
@@ -4035,20 +4066,20 @@ function gruposDaLista(vis) {
   vis.forEach(function (t) { (mapa[t.condo] = mapa[t.condo] || []).push(t); });
   return Object.keys(mapa).map(function (cod) {
     var ts = mapa[cod];
-    return { cod: cod, tarefas: ts, urg: ts.filter(function (t) { return t.urgente; }).length };
+    return { cod: cod, tarefas: ts, urg: ts.filter(function (t) { return t.urgencia; }).length };
   }).sort(function (a, b) { return cmpNome(nomeCondo(a.cod), nomeCondo(b.cod)); });
 }
 
 function desenharListaPorCondo(vis) {
   var grupos = gruposDaLista(vis);
   var fech = gruposFechados();
-  var nUrg = vis.filter(function (t) { return t.urgente; }).length;
+  var nUrg = vis.filter(function (t) { return t.urgencia; }).length;
   var algumAberto = grupos.some(function (g) { return fech.indexOf(g.cod) < 0; });
   var rotTodos = algumAberto ? 'Recolher todos os condomínios' : 'Expandir todos os condomínios';
   var html = htmlFiltroEmp() + htmlAgrupar();
   if (grupos.length) {
     html += '<div class="grupos-resumo"><span>' + vis.length + (vis.length === 1 ? ' aberta' : ' abertas') +
-      (nUrg ? ' · ' + nUrg + (nUrg === 1 ? ' urgente' : ' urgentes') : '') + '</span>' +
+      (nUrg ? ' · ' + nUrg + (nUrg === 1 ? ' urgência' : ' urgências') : '') + '</span>' +
       '<button class="bt-link rl-link rl-mob" type="button" data-acao="relLista">Relatório</button>' +
       '<button class="bt-todos" data-acao="alternarGrupos" aria-label="' + rotTodos + '" title="' + rotTodos + '">' +
       (algumAberto ? IC.recolher : IC.expandir) + '</button></div>';
@@ -4056,7 +4087,7 @@ function desenharListaPorCondo(vis) {
   grupos.forEach(function (g) {
     var aberto = fech.indexOf(g.cod) < 0;
     var ts = g.tarefas.slice().sort(function (a, b) {
-      var pa = a.urgente ? 0 : a.paraVoce ? 1 : 2, pb = b.urgente ? 0 : b.paraVoce ? 1 : 2;
+      var pa = a.urgencia ? -1 : a.urgente ? 0 : a.paraVoce ? 1 : 2, pb = b.urgencia ? -1 : b.urgente ? 0 : b.paraVoce ? 1 : 2;
       return pa - pb;
     });
     var emOrdem = ordAtivo(g.cod);
@@ -4066,7 +4097,7 @@ function desenharListaPorCondo(vis) {
       '<button class="grupo-cab" data-grupo="' + esc(g.cod) + '" aria-expanded="' + aberto + '"' + (emOrdem ? ' disabled' : '') + '>' +
         '<span class="grupo-nome">' + esc(nomeCondo(g.cod)) + '</span>' +
         '<span class="grupo-n">' + g.tarefas.length + '</span>' +
-        (g.urg ? '<span class="grupo-urg" role="img" aria-label="' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '" title="' + g.urg + (g.urg === 1 ? ' urgente' : ' urgentes') + '">' + IC.alertaV + g.urg + '</span>' : '') + // v1.52 (SUG-0025)
+        (g.urg ? '<span class="grupo-urg" role="img" aria-label="' + g.urg + (g.urg === 1 ? ' urgência' : ' urgências') + '" title="' + g.urg + (g.urg === 1 ? ' urgência' : ' urgências') + '">' + IC.alertaV + g.urg + '</span>' : '') + // v1.52 (SUG-0025)
         '<span class="grupo-esp"></span>' + (emOrdem ? '' : aberto ? IC.chevBaixo : IC.chevDir) +
       '</button>' + (bts ? bts + '</div>' : '') +
       (emOrdem ? '<div class="grupo-corpo">' + ordCorpo(g.cod, g.tarefas, true) + '</div>'
@@ -4097,6 +4128,8 @@ function ordFila(ts) {
 /* Mesma regra do motor (ordenarLista_): urgentes, "Para você", depois a fila. */
 function ordenarTarefasLocal() {
   (S.dados.tarefas || []).sort(function (a, b) {
+    if (!!a.urgencia !== !!b.urgencia) return a.urgencia ? -1 : 1; // v1.84
+    if (a.urgencia) return ordCmpTxt(a.urgenciaEm || '', b.urgenciaEm || '') || ordCmpTxt(a.criadoEm, b.criadoEm);
     if (a.urgente !== b.urgente) return a.urgente ? -1 : 1;
     if (a.urgente) return (a.posicao - b.posicao) || ordCmpTxt(a.condo + a.empresa, b.condo + b.empresa);
     if (a.paraVoce !== b.paraVoce) return a.paraVoce ? -1 : 1;
@@ -4129,14 +4162,14 @@ function ordReconciliar(ts) {
 function ordCorpo(cod, ts, agrupado) {
   var tem = ordReconciliar(ts), o = S.ordem;
   var voce = ts.some(function (t) { return t.paraVoce && !t.urgente; });
-  var h = '<p class="ord-dica" role="status">Toque nas setas para mudar a ordem. ' + (o.urg.length ? 'As urgentes ficam sempre no bloco de cima. ' : '') +
+  var h = '<p class="ord-dica" role="status">Toque nas setas para mudar a ordem. ' + (o.urg.length ? 'As prioridades ficam sempre no bloco de cima. ' : '') +
     (voce ? 'As direcionadas a você aparecem no lugar da fila e continuam em destaque para você. ' : '') + 'Só vale ao tocar em <b>Pronto</b>.</p>';
   var bloco = function (b, rot, cls) {
     var ids = o[b]; if (!ids.length) return '';
     return '<h3 class="ord-bloco' + cls + '">' + rot + '</h3>' + ids.map(function (id, k) { return cartao(tem[id], agrupado, { b: b, k: k, n: ids.length }); }).join('');
   };
   return '<div class="ordenando">' + h +
-    bloco('urg', 'Urgentes · ficam sempre no topo', ' urg') + bloco('dem', o.urg.length ? 'Demais tarefas' : 'Tarefas', '') + '</div>';
+    bloco('urg', 'Prioridades · ficam sempre no topo', ' urg') + bloco('dem', o.urg.length ? 'Demais tarefas' : 'Tarefas', '') + '</div>';
 }
 function ordSetas(t, ord) {
   var nome = esc(t.titulo), dis = S.ordem && S.ordem.salvando;
@@ -5821,7 +5854,8 @@ function desenharDetalhe() {
       : '<h2 class="det-titulo">' + esc(t.titulo) +
         (pode.titulo ? '<button class="edit-tit" data-acao="editarTitulo" aria-label="Corrigir título" title="Corrigir título">' + IC.lapis + '</button>' : '') + '</h2>') +
     '<div class="pilulas">' +
-    (t.urgente ? '<span class="pilula urg">Urgente ' + t.posicao + '</span>' : '') +
+    (t.urgencia ? '<span class="pilula urgencia">Urgência' + (t.urgenciaEm ? ' · ' + esc(haQuantoHora(t.urgenciaEm)) : '') + (t.urgenciaPor ? ' · por ' + esc(t.urgenciaPor) : '') + '</span>' : '') +
+    (t.urgente ? '<span class="pilula urg">Prioridade ' + t.posicao + '</span>' : '') +
     (t.etiqueta ? '<span class="pilula atraso">' + esc(t.etiqueta) + '</span>' : '') +
     '<span class="pilula forte">' + (imgDaEmpresa(t.empresa) ? '<img class="emp-mini" src="' + esc(imgDaEmpresa(t.empresa)) + '" alt="">' : '') + esc(rotEmpT(t)) + '</span>' +
     (temCategoria(t) || faixaAtiva() || t.assuntoNome ? '<span class="pilula">' + esc(t.categoria + (t.assuntoNome ? ' › ' + t.assuntoNome : '')) + '</span>' : '') +
@@ -5852,7 +5886,11 @@ function desenharDetalhe() {
 
   if (pode.ordenar) {
     h += '<div class="caixa-creme"><span>Prioridade</span>' + // v1.30 (D.2): a ordem muda na lista, em "Alterar ordem"
-      '<button class="bt ouro" data-acao="urgente">' + (t.urgente ? 'Tirar das urgentes' : 'Marcar urgente') + '</button></div>';
+      '<button class="bt ouro" data-acao="urgente">' + (t.urgente ? 'Tirar das prioridades' : 'Marcar prioridade') + '</button></div>';
+  }
+  if (pode.urgencia) { // v1.84: emergência; avisa a empresa na hora, a qualquer hora
+    h += '<div class="caixa-creme"><span>Urgência (emergência: avisa na hora)</span>' +
+      '<button class="bt urgencia' + (t.urgencia ? ' ativa' : '') + '" data-acao="urgencia">' + (t.urgencia ? 'Tirar urgência' : 'Marcar urgência') + '</button></div>';
   }
 
   var gDir = '', gEmp = '';
@@ -6829,11 +6867,26 @@ function marcarUrgente() {
   });
 }
 
+/* v1.84: urgência (sem limite). Marcar pede um toque de confirmação: o aviso sai na hora, mesmo fora do horário. */
+function alternarUrgencia() {
+  var t = S.det; if (!t) return;
+  var bt = document.querySelector('[data-acao="urgencia"]');
+  if (t.urgencia) { acaoDetalhe('tirarUrgencia', {}, function () { avisar('Urgência retirada', false); }, bt); return; }
+  var h = '<div class="jan-corpo"><p style="margin:0">A empresa é avisada agora, mesmo fora do horário, e o síndico também. Use para emergência (vazamento, sem água ou luz, elevador parado, portão travado).</p>' +
+    '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="fecharJan">Cancelar</button><button class="bt urgencia ativa" id="btConfUrg">Marcar urgência</button></div></div>';
+  abrirJanela('Marcar urgência?', t.titulo, h, 'centro', function (raiz) {
+    raiz.querySelector('#btConfUrg').addEventListener('click', function () {
+      fecharCamadas();
+      acaoDetalhe('urgencia', {}, function () { avisar('Urgência marcada e aviso enviado', false); }, bt);
+    });
+  });
+}
+
 function escolherUrgente(t, r) {
-  var h = '<div class="jan-corpo"><p style="margin:0">Já existem ' + r.limite + ' urgentes neste condomínio para ' + esc(rotEmpT(t)) + '. Qual delas sai das urgentes?</p>' +
+  var h = '<div class="jan-corpo"><p style="margin:0">Já existem ' + r.limite + ' prioridades neste condomínio para ' + esc(rotEmpT(t)) + '. Qual delas sai das prioridades?</p>' +
     r.urgentes.map(function (x) { return '<button class="opcao" data-substituir="' + esc(x.id) + '">' + x.posicao + '. ' + esc(x.titulo) + '</button>'; }).join('') +
     '<p class="cartao-meta" style="margin:0">A que sair vai para o topo da lista normal.</p></div>';
-  abrirJanela('Escolha qual sai', 'Limite de urgentes', h, 'centro', function (raiz) {
+  abrirJanela('Escolha qual sai', 'Limite de prioridades', h, 'centro', function (raiz) {
     raiz.addEventListener('click', function (e) {
       var b = e.target.closest('[data-substituir]'); if (!b) return;
       fecharCamadas();
@@ -8222,7 +8275,7 @@ function desenharEquipeFicha() {
   h += '<span class="rotulo">' + (m && m.status !== 'Ativo' ? 'Condomínios ao reativar' : 'Onde trabalha') + '</span>';
   if (gestorAlvo) h += '<p class="dica-campo">É gestor: vê todos os condomínios da empresa. Marque só para direcionar tarefas.</p>';
   h += eqCondosHtml(f.papeis);
-  h += '<p class="dica-campo" style="margin:0">Operador vê e conclui as tarefas. Líder também organiza a fila e marca urgente.</p>';
+  h += '<p class="dica-campo" style="margin:0">Operador vê e conclui as tarefas. Líder também organiza a fila e marca prioridade.</p>';
   if (m && m.status === 'Ativo' && (m.postos || []).length > 1) h += '<span class="rotulo">Cobertura</span>' + atuBlocoVazio(m.email); // v1.82
   h += '<div class="alerta-ouro">' + (m ? (m.status === 'Ativo' ? 'A mudança vai para o síndico aprovar. Até lá, vale o acesso atual.' : 'A reativação vai para o síndico aprovar.')
     : 'O cadastro vai para o síndico aprovar. Quando for aprovado, a pessoa recebe um e-mail e você vê o aviso no sininho.') + '</div>';
@@ -8285,7 +8338,7 @@ function desenharEquipeConferir() {
     '<span class="ges-tag ouro">Pelo seu convite</span></div>';
   h += '<div class="alerta-ouro">Entrou pelo seu link ' + esc(haQuanto(p.em)) + '. Confira se é mesmo da sua equipe antes de enviar.</div>';
   h += '<span class="rotulo">Onde vai trabalhar</span>' + eqCondosHtml(f.papeis);
-  h += '<p class="dica-campo" style="margin:0">Operador vê e conclui as tarefas. Líder também organiza a fila e marca urgente.</p>';
+  h += '<p class="dica-campo" style="margin:0">Operador vê e conclui as tarefas. Líder também organiza a fila e marca prioridade.</p>';
   h += '<div class="entrada-msg" id="eqErro" role="alert" hidden></div>';
   h += '<button class="bt grande" id="eqConfirmar">Enviar para o síndico aprovar</button>';
   h += '<p class="dica-campo eq-prazo" style="margin:0;text-align:center">' + esc(eqSobe(p.sobeEm)) + '</p>';
@@ -9196,7 +9249,7 @@ function abrirDitado(condo) {
     var tempo = function () { var s = D.seg; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
     var urgHtml = function (txt) {
       var p = dtPalavra(txt);
-      return p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": a tarefa nasce <b>Urgente</b> e o aviso sai na hora.</span></div>' : '';
+      return p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": a tarefa nasce como <b>Urgência</b> e o aviso sai na hora.</span></div>' : '';
     };
     var pintarTexto = function () {
       var el = corpo.querySelector('.dit-txt'); if (!el) return;
@@ -9263,7 +9316,7 @@ function abrirDitado(condo) {
         '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="ditTexto">' + (Rec ? 'O que você disse (pode corrigir)' : 'O que precisa e onde') + '</label>' +
         '<div class="desc-wrap"><textarea class="campo" id="ditTexto" rows="5" maxlength="2000" placeholder="Ex.: a torneira do vestiário da piscina está vazando desde ontem">' + esc(txt) + '</textarea>' +
         (Rec ? '<button type="button" class="mic mic-desc" id="ditMicMais" aria-label="Ditar mais">' + IC.mic + '</button>' : '') + '</div></div>' +
-        '<div class="dit-chips" id="ditChips">' + (p ? '<span class="dit-chip urg">Urgente · "' + esc(p) + '"</span>' : '') + '<span class="dit-chip">' + esc(R.categoria || 'Manutenção') + '</span></div>' +
+        '<div class="dit-chips" id="ditChips">' + (p ? '<span class="dit-chip urg">Urgência · "' + esc(p) + '"</span>' : '') + '<span class="dit-chip">' + esc(R.categoria || 'Manutenção') + '</span></div>' +
         '<div class="dit-sec"><span><b>Fotos do antes</b> · opcional</span><span>' + D.fotos.length + ' de ' + DIT_MAX_FOTOS + '</span></div>' +
         '<div class="dit-fotos" id="ditFotos">' + htmlFotos() + '</div>' +
         (V.pode ? '<div class="dit-sec"><span><b>Vídeo</b> · opcional · até ' + Math.round(V.maxSeg / 60 * 10) / 10 + ' min</span></div>' +
@@ -9294,7 +9347,7 @@ function abrirDitado(condo) {
         var id = r.tarefa && r.tarefa.id;
         arqs.forEach(function (f) { enviarAnexo(id, f, 'Antes', { origem: 'ditado' }); });
         var quando = r.ditado && r.ditado.rodadaTxt ? ' · confirmação ' + r.ditado.rodadaTxt : '';
-        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgente e aviso enviado' : 'Tarefa aberta') + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
+        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência e aviso enviado' : 'Tarefa aberta') + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
         if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 7200);
         if (S.condo !== 'todos' && S.condo !== D.condo) S.condo = D.condo;
         recarregar();
@@ -9318,8 +9371,8 @@ function abrirDitado(condo) {
       ajustarAltura(e.target);
       var p = dtPalavra(e.target.value), ch = corpo.querySelector('#ditChips');
       var tem = ch.querySelector('.urg');
-      if (p && !tem) ch.insertAdjacentHTML('afterbegin', '<span class="dit-chip urg">Urgente · "' + esc(p) + '"</span>');
-      else if (p && tem) tem.textContent = 'Urgente · "' + p + '"';
+      if (p && !tem) ch.insertAdjacentHTML('afterbegin', '<span class="dit-chip urg">Urgência · "' + esc(p) + '"</span>');
+      else if (p && tem) tem.textContent = 'Urgência · "' + p + '"';
       else if (!p && tem) tem.remove();
     });
     raiz.addEventListener('change', function (e) {
@@ -13284,6 +13337,7 @@ document.addEventListener('click', function (e) {
     case 'sair': fecharCamadas(); sair(); break;
     case 'atualizar': fecharCamadas(); recarregar().then(function () { avisar('Lista atualizada'); }); break;
     case 'urgente': marcarUrgente(); break;
+    case 'urgencia': alternarUrgencia(); break; // v1.84
     case 'concluirDet': confirmarConcluir(S.det.id); break;
     case 'reabrir': acaoDetalhe('reabrir', {}, function () { avisar('Tarefa reaberta'); invalidarConcluidas(); if (S.visao === 'concluidas') carregarConcluidas(); }, b, 'Reabrindo…'); break;
     case 'alternarGrupos': alternarGrupos(); break;
