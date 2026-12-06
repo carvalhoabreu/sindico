@@ -311,6 +311,70 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .secao.urg .cartao-titulo,.secao.voce .cartao-titulo{font-weight:600;color:var(--azul)}
 .cartao-meta{font-size:.8125em;color:var(--suave)}
 .selo-sigilo{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--azul);border:1px solid var(--ouro);border-radius:999px;padding:.3em .7em}
+/* ---------- v1.83: piloto Ditar tarefa ---------- */
+.dit-card{display:flex;align-items:center;gap:1em;width:100%;padding:1em 1.1em;border:1.5px solid var(--ouro);border-radius:1.1em;background:#fff;color:var(--azul);text-align:left;cursor:pointer}
+.dit-card:hover{background:var(--creme)}
+.dit-ic{flex:none;width:3.5em;height:3.5em;border-radius:50%;background:var(--azul);display:inline-flex;align-items:center;justify-content:center}
+.dit-ic svg{stroke:var(--ouro);width:1.6em;height:1.6em}
+.dit-tx{display:flex;flex-direction:column;gap:.2em;min-width:0}
+.dit-tx b{font-family:Lora,Georgia,serif;font-size:1.125em}
+.dit-tx small{color:var(--suave);font-size:.8125em;line-height:1.45}
+.dit-piloto{align-self:flex-start;font-size:.6875em;font-weight:600;color:#7A5C22;border:1px solid var(--ouro);border-radius:999px;padding:.1em .6em}
+.dit-ou{display:flex;align-items:center;gap:.6em;color:var(--suave);font-size:.75em}
+.dit-ou::before,.dit-ou::after{content:"";flex:1;height:1px;background:var(--linha)}
+.janela.dit-jan{width:30em}
+.dit{display:flex;flex-direction:column;gap:.9em}
+.dit-ouvir{background:var(--azul);color:#F8F4EC;border-radius:1em;padding:1em 1.1em 1.1em;display:flex;flex-direction:column;gap:.8em;min-height:18em}
+.dit-st{margin:0;font-size:.8125em;color:var(--ouro-claro);display:flex;align-items:center;gap:.5em}
+.dit-pt{width:.55em;height:.55em;border-radius:50%;background:#E07A5F}
+.dit-st.pausa .dit-pt{background:var(--ouro-claro)}
+.dit-txt{margin:0;font-size:1.25em;line-height:1.5;min-height:3em;overflow-wrap:anywhere}
+.dit-txt .dit-parc{color:rgba(248,244,236,.6)}
+.dit-txt .dit-ph{color:rgba(248,244,236,.6);font-size:.85em}
+.dit-urg{display:flex;gap:.6em;align-items:flex-start;border:1px solid #E8B4A4;border-radius:.75em;padding:.6em .75em;font-size:.8125em;line-height:1.45;color:#F8E3DC}
+.dit-urg svg{flex:none;stroke:#F2C6B8}
+.dit-mic-w{display:flex;flex-direction:column;align-items:center;gap:.5em;margin-top:auto}
+.dit-mic{position:relative;width:5.5em;height:5.5em;border-radius:50%;border:none;background:var(--ouro);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dit-mic svg{width:2.2em;height:2.2em;stroke:var(--azul)}
+.dit-mic.ouvindo::before{content:"";position:absolute;inset:-.5em;border-radius:50%;border:2px solid var(--ouro);animation:ditPulso 1.6s ease-out infinite}
+@keyframes ditPulso{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dit-mic.ouvindo::before{animation:none;opacity:.6}}
+.dit-tempo{font-size:.8125em;font-variant-numeric:tabular-nums;color:var(--ouro-claro)}
+.dit-nota{margin:0;font-size:.75em;text-align:center;color:rgba(248,244,236,.8)}
+.dit-rod{display:flex;gap:.6em;flex-wrap:wrap;align-items:center}
+.agw-bt.dit-pr{border-color:var(--ouro)}
+.dit-chips{display:flex;gap:.5em;flex-wrap:wrap}
+.dit-chip{font-size:.75em;font-weight:600;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:.25em .75em}
+.dit-chip.urg{background:#B5523B;border-color:#B5523B;color:#fff}
+.dit-sec{display:flex;justify-content:space-between;gap:.5em;font-size:.8125em;color:var(--suave)}
+.dit-sec b{color:var(--azul)}
+.dit-fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}
+.dit-foto{position:relative;aspect-ratio:1;border-radius:.75em;overflow:hidden;background:var(--creme)}
+.dit-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.dit-foto button{position:absolute;top:.2em;right:.2em;width:2em;height:2em;border-radius:50%;border:none;background:rgba(15,38,70,.75);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dit-foto button svg{stroke:#fff;width:1em;height:1em}
+.dit-add{aspect-ratio:1;border-radius:.75em;border:1.5px dashed var(--ouro);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;color:#7A5C22;font-size:.75em;font-weight:600;cursor:pointer;min-height:44px}
+.dit-add.larga{aspect-ratio:auto;min-height:3em;flex-direction:row;font-size:.875em}
+.dit-add input{position:absolute;width:1px;height:1px;opacity:0}
+.dit-vid{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:3em;padding:0 .4em 0 .9em;border:1px solid var(--linha);border-radius:.75em;font-size:.875em;color:var(--azul)}
+.dit-info{margin:0;display:flex;gap:.6em;align-items:flex-start;font-size:.8125em;line-height:1.45;color:var(--suave);background:var(--creme);border-radius:.75em;padding:.65em .8em}
+.dit-info svg{flex:none;stroke:#7A5C22}
+.dit-ctx{margin:0;font-size:.8125em;color:var(--suave);line-height:1.45}
+.dit-perg{margin:0;font-family:Lora,Georgia,serif;font-size:1.1875em;font-weight:600;color:var(--azul);line-height:1.4}
+.dit-ops{display:flex;gap:.5em;flex-wrap:wrap}
+.dit-op{min-height:max(2.75em,44px);padding:0 1.1em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.875em;cursor:pointer}
+.dit-op:hover{border-color:var(--ouro)}
+.dit-voz.ouvindo{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.dit-voz.ouvindo svg{stroke:#fff}
+.dit-ok{display:flex;align-items:center;gap:.5em;font-weight:600;color:var(--azul)}
+.dit-ok svg{stroke:#7A5C22}
+.dit-tit{margin:0;font-size:1.0625em;font-weight:600;color:var(--azul);line-height:1.4}
+.cartao.k-triagem{border:1.5px dashed var(--ouro);box-shadow:none}
+.selo-triagem{display:inline-flex;align-items:center;gap:.4em;align-self:flex-start;font-size:.75em;font-weight:600;color:#7A5C22;border:1px solid var(--ouro);border-radius:999px;padding:.25em .7em}
+.selo-triagem svg{width:1.05em;height:1.05em;stroke:currentColor}
+.dit-det{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;padding:.75em 1em;border:1.5px dashed var(--ouro);border-radius:.875em;background:#fff;font-size:.875em;color:var(--azul)}
+.dit-det span{flex:1 1 14em}
+.dit-det .agw-bt{flex:0 0 auto}
 .etiqueta{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.3em .7em}
 .concluir{flex:none;width:2.75em;height:2.75em;border-radius:50%;border:2px solid #B8C0D0;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .concluir svg{stroke:#8A93A8}
@@ -2486,7 +2550,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.82';
+var VERSAO_SITE = '1.83';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3860,7 +3924,7 @@ function metaDe(t, semCondo) {
 function cartao(t, agrupado, ord) {
   var k = ord ? (t.urgente ? ' k-urg' : '') : agrupado ? (t.urgente ? ' k-urg' : t.paraVoce ? ' k-voce' : '') : '';
   var pos = ord && t.urgente ? ord.k + 1 : t.posicao;
-  return '<article class="cartao' + k + agdClasse(t) + (S.selId === t.id && !ord ? ' sel' : '') + (ord && S.ordem && S.ordem.brilho === t.id ? ' brilho' : '') + '" data-id="' + esc(t.id) + '">' +
+  return '<article class="cartao' + k + (t.triagem ? ' k-triagem' : '') + agdClasse(t) + (S.selId === t.id && !ord ? ' sel' : '') + (ord && S.ordem && S.ordem.brilho === t.id ? ' brilho' : '') + '" data-id="' + esc(t.id) + '">' +
     (ord ? '' : agdChk(t)) +
     (t.urgente ? '<div class="posicao" aria-label="Urgente ' + pos + '">' + pos + '</div>' : '') +
     (ord ? '<div class="cartao-abrir">' : '<button class="cartao-abrir" data-abrir="' + esc(t.id) + '">') +
@@ -3870,6 +3934,7 @@ function cartao(t, agrupado, ord) {
       '<span class="cartao-meta">' + esc(metaDe(t, agrupado)) + anxInd(t) + '</span>' +
       htmlEtqAssunto(t) + // v1.62
       (t.sigilo ? '<span class="selo-sigilo" title="Ocorrência da equipe: só você vê, porque você relatou">Sigilo · só você vê</span>' : '') + // v1.65
+      htmlSeloTriagem(t) + // v1.83
       (t.etiqueta ? '<span class="etiqueta">' + esc(t.etiqueta) + '</span>' : '') +
       (t.nNovos ? '<span class="selo-novo">Novo follow-up' + (t.nNovos > 1 ? ' · ' + t.nNovos : '') + '</span>' : '') + // v1.56 (SUG-0020)
     agdSeloHtml(t) + // v1.58: visita marcada
@@ -5778,6 +5843,7 @@ function desenharDetalhe() {
     (t.tituloUnidade && !t.portaria && (pode.descricao || t.responderMorador) ? htmlRespMorador(t.responderMorador, 'data-acao="respMorador"', !pode.descricao) : '') +
     '</div>';
 
+  h += htmlDitadoDet(t); // v1.83: em triagem / pendência / desfazer
   h += htmlRotaDet(t); // v1.36 (C2)
   if (t.compra) h += htmlCompra(t);
   if (t.pedido) h += htmlPedido(t);
@@ -6810,6 +6876,7 @@ function sinoItens(comLidos) {
       t: t ? t.titulo : a.tarefa, s: (t && t.condo ? nomeCondo(t.condo) + ' · ' : '') + (NOMES_ALERTA[a.tipo] || a.tipo), h: '',
       acao: { rotulo: 'Abrir tarefa', attr: 'data-alerta="' + esc(a.tarefa) + '"' } });
   });
+  dtSinoItens(out, oc, comLidos); // v1.83
   return out;
 }
 function desenharSino() {
@@ -6858,6 +6925,8 @@ function abrirSino() {
       var md = e.target.closest('[data-sn-modo]');
       if (md) { sinoLimpar(md.getAttribute('data-sn-modo')); return; }
       if (op && !op.hidden) { op.hidden = true; var bt = raiz.querySelector('[data-sn-limpar]'); if (bt) bt.setAttribute('aria-expanded', 'false'); }
+      var bd = e.target.closest('[data-ditado]'); // v1.83
+      if (bd) { fecharCamadas(); abrirDitadoSino(bd.getAttribute('data-ditado')); return; }
       var b = e.target.closest('[data-alerta]');
       if (b) { fecharCamadas(); abrirTarefa(b.getAttribute('data-alerta')); return; }
       var p = e.target.closest('[data-aviso-acao]');
@@ -6872,6 +6941,7 @@ function abrirSino() {
   S.sinoLista.forEach(function (i) {
     if (i.pede || i.lido) return;
     i.fonte.lido = true;
+    if (i.via === 'dt') { dtMarcarVisto(i.id); return; } // v1.83: lido fica no aparelho
     (i.via === 'av' ? idsAv : idsAl).push(i.id);
   });
   if (idsAv.length || idsAl.length) {
@@ -6893,7 +6963,7 @@ function sinoLimpar(modo) {
   S.sinoLista = lista.filter(function (i) { return chaves.indexOf(i.k) < 0; });
   desenharSino(); sinoRedesenhar();
   var idsAv = [], idsAl = [];
-  alvo.forEach(function (i) { if (i.lido) return; (i.via === 'av' ? idsAv : idsAl).push(i.id); });
+  alvo.forEach(function (i) { if (i.lido) return; if (i.via === 'dt') { if (!i.pede) dtMarcarVisto(i.id); return; } (i.via === 'av' ? idsAv : idsAl).push(i.id); });
   if (sinoDesfazer) { sinoDesfazer.fechar(); }
   var tm = setTimeout(function () {
     sinoDesfazer = null;
@@ -8871,6 +8941,7 @@ function abrirNova(opcoes) {
       var descAntes = raiz.querySelector('#novaDesc') ? raiz.querySelector('#novaDesc').value : (opcoes.descricao || '');
       var descOn = comUnid || (raiz.querySelector('#novaChaveDesc') ? raiz.querySelector('#novaChaveDesc').getAttribute('aria-checked') === 'true' : !!opcoes.descricao);
       raiz.querySelector('#novaCorpo').innerHTML =
+        htmlDitarNova(c, cat) + // v1.83 (piloto Ditar tarefa)
         (cat.interna && u.master ? '<p class="nova-nota"><b>Interna.</b> Só os perfis que você habilitou veem.' + (cat.unidade ? ' Avisos mostram só condomínio e unidade.' : '') + '</p>' : '') +
         htmlOrigemNova(cat, S.nova) +
         htmlUnidadeNova(cat, S.nova, !!c.umaTorre, c.rotulos) +
@@ -8989,6 +9060,7 @@ function abrirNova(opcoes) {
         avisar(novosC.length + (novosC.length === 1 ? ' produto organizado' : ' produtos organizados') + (nf ? ' · ' + nf + (nf === 1 ? ' sem quantidade' : ' sem quantidade') : ''), !!nf);
         return;
       }
+      if (e.target.closest('[data-acao-nova="ditar"]')) { abrirDitado(condoAtual()); return; } // v1.83
       if (e.target.closest('[data-acao-nova="maisItem"]')) {
         guardarItens(); S.nova.itens.push(novoItemCompra()); montarCompra();
         var ult = raiz.querySelectorAll('[data-cp="item"]'); if (ult.length) ult[ult.length - 1].focus();
@@ -9055,6 +9127,311 @@ function abrirNova(opcoes) {
       else if (catAtual().fluxo === FLX.PEDIDO) continuarPedidoNova(raiz, condoAtual());
       else if (catAtual().fluxo === FLX.ROTEIRO) criarInspecaoNova(raiz, condoAtual());
       else criarTarefa(raiz, condoAtual(), false, opcoes, catAtual().nome);
+    });
+  });
+}
+/* ================= Ditar tarefa (v1.83, piloto · motor 0.66.0) ================= */
+/* Quem tem a ação "Ditar tarefa" fala o pedido; a tarefa nasce na hora "Em triagem" e a equipe (agente, de hora em hora)
+   ajusta título, local e responsável e confirma, ou faz UMA pergunta no sininho. Só o texto vai para o motor; o áudio não. */
+var DIT_IC = {
+  mic: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  amp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 5 10 7 10 10s-10 5-10 10M17 2c0 5-10 7-10 10"/></svg>',
+  alerta: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  relogio: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  desfazer: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+};
+var DIT_MAX_FOTOS = 10;
+function dtRegras() { return (S.dados && S.dados.regras && S.dados.regras.ditado) || null; }
+function dtLista() { return (S.dados && S.dados.ditados) || []; }
+function dtDe(id) {
+  var d = dtLista().filter(function (x) { return x.id === id; })[0];
+  if (!d && S.det && S.det.ditado && S.det.ditado.id === id) d = Object.assign({ titulo: S.det.titulo }, S.det.ditado);
+  return d || null;
+}
+function dtCurto(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
+/** Mesma regra do motor: primeira palavra de urgência (sem acento, sem caixa, palavra inteira). */
+function dtPalavra(txt) {
+  var R = dtRegras(); if (!R || !R.palavras) return '';
+  var s = ' ' + semAcento(txt).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  for (var i = 0; i < R.palavras.length; i++) {
+    var p = semAcento(R.palavras[i]).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (p && s.indexOf(' ' + p + ' ') >= 0) return R.palavras[i];
+  }
+  return '';
+}
+function htmlDitarNova(c, cat) {
+  var R = dtRegras();
+  if (!R || !c || !c.ditar || !cat || cat.nome !== R.categoria || !temMicro()) return '';
+  return '<button type="button" class="dit-card" data-acao-nova="ditar"><span class="dit-ic">' + DIT_IC.mic + '</span>' +
+    '<span class="dit-tx"><b>Ditar tarefa</b><span class="dit-piloto">Piloto</span><small>Fale o que precisa. A equipe organiza título, local, prioridade e responsável.</small></span></button>' +
+    '<div class="dit-ou">ou preencher o formulário</div>';
+}
+function htmlSeloTriagem(t) {
+  if (!t || !t.triagem) return '';
+  var minha = t.triagem === 'Pendência' && dtLista().some(function (d) { return d.tarefa === t.id && d.status === 'Pendência'; });
+  return '<span class="selo-triagem">' + DIT_IC.amp + (minha ? 'Pendência · responda no sininho' : 'Em triagem') + '</span>';
+}
+function htmlDitadoDet(t) {
+  var d = t && t.ditado;
+  if (!t || (!t.triagem && !d)) return '';
+  if (d && d.status === 'Pendência' && d.pergunta && (d.meu || (S.dados.usuario || {}).master))
+    return '<div class="dit-det"><span><b>Pendência:</b> ' + esc(d.pergunta) + '</span><button class="agw-bt dit-pr" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.mic + 'Responder</button></div>';
+  if (t.triagem) return '<div class="dit-det"><span><b>Em triagem.</b> A equipe confirma título, local e responsável ' + esc((d && d.rodadaTxt) || 'na próxima rodada') + '.</span></div>';
+  if (d && d.status === 'Confirmada') return '<div class="dit-det"><span>Aberta por ditado · confirmada' + (d.confirmadoPor ? ' por ' + esc(d.confirmadoPor) : '') + '.</span>' +
+    (d.podeDesfazer ? '<button class="agw-bt" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.desfazer + 'Desfazer</button>' : '') + '</div>';
+  return '';
+}
+
+/* ---------- tela de ditado ---------- */
+function abrirDitado(condo) {
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var D = { condo: condo, etapa: Rec ? 'ouvir' : 'revisar', final: '', parcial: '', fotos: [], video: null, seg: 0, rec: null, ouvindo: false, intervalo: null };
+  var parar = function () { D.ouvindo = false; if (D.rec) { try { D.rec.stop(); } catch (e) {} } };
+  abrirJanela('Ditar tarefa', nomeCondo(condo), '<div class="jan-corpo dit" id="ditCorpo"></div>', 'centro dit-jan', function (raiz) {
+    var corpo = raiz.querySelector('#ditCorpo');
+    var vivo = function () { return document.body.contains(raiz); };
+    var texto = function () { return (D.final + (D.parcial ? ' ' + D.parcial : '')).replace(/\s+/g, ' ').trim(); };
+    var tempo = function () { var s = D.seg; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+    var urgHtml = function (txt) {
+      var p = dtPalavra(txt);
+      return p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": a tarefa nasce <b>Urgente</b> e o aviso sai na hora.</span></div>' : '';
+    };
+    var pintarTexto = function () {
+      var el = corpo.querySelector('.dit-txt'); if (!el) return;
+      el.innerHTML = D.final || D.parcial ? esc(D.final) + (D.parcial ? ' <span class="dit-parc">' + esc(D.parcial) + '</span>' : '')
+        : '<span class="dit-ph">Ex.: a torneira do vestiário da piscina está vazando desde ontem</span>';
+      corpo.querySelector('#ditUrg').innerHTML = urgHtml(texto());
+      var st = corpo.querySelector('.dit-st');
+      st.classList.toggle('pausa', !D.ouvindo);
+      st.lastChild.textContent = D.ouvindo ? 'Ouvindo… fale com calma' : (D.final ? 'Pausado · toque no microfone para continuar' : 'Toque no microfone e fale');
+      var mic = corpo.querySelector('.dit-mic');
+      mic.classList.toggle('ouvindo', D.ouvindo); mic.setAttribute('aria-label', D.ouvindo ? 'Pausar' : 'Continuar ditando');
+      corpo.querySelector('.dit-tempo').textContent = tempo();
+    };
+    var ouvir = function () {
+      if (!Rec || D.ouvindo) return;
+      var rec = new Rec();
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1; // sem continuous: no Android o modo contínuo repete trechos; reinicia sozinho no onend
+      D.rec = rec; D.ouvindo = true;
+      rec.onresult = function (e) {
+        if (!vivo()) { parar(); return; }
+        var parcial = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var tx = e.results[i][0].transcript;
+          if (e.results[i].isFinal) D.final = (D.final + ' ' + tx).replace(/\s+/g, ' ').trim().slice(0, 2000);
+          else parcial += tx;
+        }
+        D.parcial = parcial.trim();
+        pintarTexto();
+      };
+      rec.onerror = function (e) {
+        if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { D.ouvindo = false; avisar('Libere o microfone para o app nas permissões do navegador.', true); }
+      };
+      rec.onend = function () {
+        D.rec = null;
+        if (D.parcial) { D.final = (D.final + ' ' + D.parcial).trim().slice(0, 2000); D.parcial = ''; }
+        if (D.ouvindo && vivo() && D.etapa === 'ouvir') { D.ouvindo = false; ouvir(); return; } // o navegador para no silêncio: continua ouvindo
+        D.ouvindo = false;
+        if (vivo() && D.etapa === 'ouvir') pintarTexto();
+      };
+      try { rec.start(); } catch (e) { D.ouvindo = false; }
+      if (!D.intervalo) D.intervalo = setInterval(function () {
+        if (!vivo()) { parar(); clearInterval(D.intervalo); return; }
+        if (D.ouvindo) { D.seg++; var tm = corpo.querySelector('.dit-tempo'); if (tm) tm.textContent = tempo(); }
+      }, 1000);
+      pintarTexto();
+    };
+    var htmlFotos = function () {
+      return D.fotos.map(function (f, k) {
+        return '<div class="dit-foto"><img alt="Foto do antes ' + (k + 1) + '" src="' + f.url + '"><button type="button" data-dit-tirar="' + k + '" aria-label="Tirar a foto ' + (k + 1) + '">' + DIT_IC.x + '</button></div>';
+      }).join('') + (D.fotos.length < DIT_MAX_FOTOS ? '<label class="dit-add">' + IC.mais + 'Foto<input type="file" accept="image/*" multiple data-dit-arq="foto"></label>' : '');
+    };
+    var desenhar = function () {
+      if (D.etapa === 'ouvir') {
+        corpo.innerHTML = '<div class="dit-ouvir"><p class="dit-st"><span class="dit-pt" aria-hidden="true"></span><span></span></p>' +
+          '<p class="dit-txt" aria-live="polite"></p><div id="ditUrg"></div>' +
+          '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span>' +
+          '<p class="dit-nota">Toque no microfone para pausar · só o texto é guardado, o áudio não</p></div></div>' +
+          '<div class="dit-rod"><button type="button" class="agw-bt" data-dit="cancelar">Cancelar</button><button type="button" class="agw-bt dit-pr" data-dit="revisar">Terminei · revisar</button></div>';
+        pintarTexto();
+        return;
+      }
+      var txt = texto(), p = dtPalavra(txt), R = dtRegras() || {}, V = regrasVideo();
+      corpo.innerHTML =
+        '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="ditTexto">' + (Rec ? 'O que você disse (pode corrigir)' : 'O que precisa e onde') + '</label>' +
+        '<div class="desc-wrap"><textarea class="campo" id="ditTexto" rows="5" maxlength="2000" placeholder="Ex.: a torneira do vestiário da piscina está vazando desde ontem">' + esc(txt) + '</textarea>' +
+        (Rec ? '<button type="button" class="mic mic-desc" id="ditMicMais" aria-label="Ditar mais">' + IC.mic + '</button>' : '') + '</div></div>' +
+        '<div class="dit-chips" id="ditChips">' + (p ? '<span class="dit-chip urg">Urgente · "' + esc(p) + '"</span>' : '') + '<span class="dit-chip">' + esc(R.categoria || 'Manutenção') + '</span></div>' +
+        '<div class="dit-sec"><span><b>Fotos do antes</b> · opcional</span><span>' + D.fotos.length + ' de ' + DIT_MAX_FOTOS + '</span></div>' +
+        '<div class="dit-fotos" id="ditFotos">' + htmlFotos() + '</div>' +
+        (V.pode ? '<div class="dit-sec"><span><b>Vídeo</b> · opcional · até ' + Math.round(V.maxSeg / 60 * 10) / 10 + ' min</span></div>' +
+          (D.video ? '<div class="dit-vid"><span>' + esc(dtCurto(D.video.name || 'vídeo', 32)) + '</span><button type="button" class="agw-bt" data-dit="tirarVideo">Tirar</button></div>'
+            : '<label class="dit-add larga">' + IC.mais + 'Gravar ou escolher vídeo<input type="file" accept="video/*" data-dit-arq="video"></label>') : '') +
+        '<p class="dit-info">' + DIT_IC.relogio + '<span>A tarefa nasce agora. Na próxima rodada da equipe (de hora em hora no expediente) o título, o local e o responsável são ajustados e a tarefa é confirmada.</span></p>' +
+        '<span class="erro-txt" id="ditErro" role="alert" hidden></span>' +
+        '<div class="dit-rod">' + (Rec ? '<button type="button" class="agw-bt" data-dit="denovo">Ditar de novo</button>' : '') +
+        '<button type="button" class="agw-bt dit-pr" data-dit="enviar">Abrir tarefa</button></div>';
+      var ta = corpo.querySelector('#ditTexto');
+      ajustarAltura(ta);
+      var mm = corpo.querySelector('#ditMicMais'); if (mm) ligarMicrofone(mm, ta, { max: 2000, rot: 'Ditar mais' });
+      if (!Rec && faixa() === 'computador') ta.focus();
+    };
+    var lerTexto = function () { var ta = corpo.querySelector('#ditTexto'); if (ta) { D.final = ta.value; D.parcial = ''; } };
+    var enviar = function (bt) {
+      lerTexto();
+      var txt = texto(), er = corpo.querySelector('#ditErro');
+      if (txt.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 8) { er.textContent = 'Dite um pouco mais: o que precisa e onde.'; er.hidden = false; return; }
+      var arqs = D.fotos.map(function (f) { return f.file; }).concat(D.video ? [D.video] : []);
+      bt.disabled = true; er.hidden = true;
+      api('tarefas.ditar', { condo: D.condo, texto: txt, anexos: arqs.length }).then(function (r) {
+        bt.disabled = false;
+        if (!r.ok) { er.textContent = r.codigo === 'REDE' ? 'Sem internet. O texto continua aqui: tente de novo.' : r.mensagem; er.hidden = false; return; }
+        guardarLocal('ultimoCondo', D.condo);
+        D.fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} });
+        fecharCamadas();
+        var id = r.tarefa && r.tarefa.id;
+        arqs.forEach(function (f) { enviarAnexo(id, f, 'Antes', { origem: 'ditado' }); });
+        var quando = r.ditado && r.ditado.rodadaTxt ? ' · confirmação ' + r.ditado.rodadaTxt : '';
+        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgente e aviso enviado' : 'Tarefa aberta') + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
+        if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 7200);
+        if (S.condo !== 'todos' && S.condo !== D.condo) S.condo = D.condo;
+        recarregar();
+      });
+    };
+    raiz.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dit]');
+      var tf = e.target.closest('[data-dit-tirar]');
+      if (tf) { var k = Number(tf.getAttribute('data-dit-tirar')); try { URL.revokeObjectURL(D.fotos[k].url); } catch (x) {} D.fotos.splice(k, 1); lerTexto(); desenhar(); return; }
+      if (!b) return;
+      var a = b.getAttribute('data-dit');
+      if (a === 'mic') { if (D.ouvindo) { parar(); pintarTexto(); } else ouvir(); }
+      else if (a === 'cancelar') { parar(); fecharCamadas(); }
+      else if (a === 'revisar') { parar(); if (D.parcial) { D.final = (D.final + ' ' + D.parcial).trim(); D.parcial = ''; } D.etapa = 'revisar'; desenhar(); }
+      else if (a === 'denovo') { D.final = ''; D.parcial = ''; D.seg = 0; D.etapa = 'ouvir'; desenhar(); ouvir(); }
+      else if (a === 'tirarVideo') { D.video = null; lerTexto(); desenhar(); }
+      else if (a === 'enviar') enviar(b);
+    });
+    raiz.addEventListener('input', function (e) {
+      if (e.target.id !== 'ditTexto') return;
+      ajustarAltura(e.target);
+      var p = dtPalavra(e.target.value), ch = corpo.querySelector('#ditChips');
+      var tem = ch.querySelector('.urg');
+      if (p && !tem) ch.insertAdjacentHTML('afterbegin', '<span class="dit-chip urg">Urgente · "' + esc(p) + '"</span>');
+      else if (p && tem) tem.textContent = 'Urgente · "' + p + '"';
+      else if (!p && tem) tem.remove();
+    });
+    raiz.addEventListener('change', function (e) {
+      var tipo = e.target.getAttribute && e.target.getAttribute('data-dit-arq'); if (!tipo) return;
+      var fs = Array.prototype.slice.call(e.target.files || []);
+      lerTexto();
+      if (tipo === 'foto') {
+        var cabe = DIT_MAX_FOTOS - D.fotos.length;
+        fs.filter(function (f) { return /^image\//.test(f.type || '') || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name || ''); }).slice(0, cabe).forEach(function (f) { D.fotos.push({ file: f, url: URL.createObjectURL(f) }); });
+        if (fs.length > cabe) avisar('Até ' + DIT_MAX_FOTOS + ' fotos do antes.', true);
+      } else if (fs[0]) {
+        var V = regrasVideo();
+        if (fs[0].size > V.maxMB * 1048576) avisar('O vídeo passa de ' + V.maxMB + ' MB. Grave um trecho mais curto.', true);
+        else D.video = fs[0];
+      }
+      desenhar();
+    });
+    desenhar();
+    if (D.etapa === 'ouvir') ouvir();
+  });
+}
+
+/* ---------- sininho: pendência (responder) e confirmada (desfazer) ---------- */
+function dtVistos() { try { return JSON.parse(lerLocal('dtVistos') || '{}') || {}; } catch (e) { return {}; } }
+function dtMarcarVisto(k) {
+  var m = dtVistos(); m[k] = Date.now();
+  var ks = Object.keys(m); if (ks.length > 200) ks.sort(function (x, y) { return m[x] - m[y]; }).slice(0, ks.length - 200).forEach(function (x) { delete m[x]; });
+  guardarLocal('dtVistos', JSON.stringify(m));
+}
+function dtSinoItens(out, oc, comLidos) {
+  var vistos = dtVistos();
+  dtLista().forEach(function (d) {
+    if (d.status === 'Pendência' && d.pergunta) {
+      var k = 'd:' + d.id; if (oc[k]) return;
+      out.push({ k: k, via: 'dt', id: k, fonte: {}, lido: false, pede: true, urg: false, t: d.pergunta,
+        s: nomeCondo(d.condo) + ' · você ditou: "' + dtCurto(d.texto, 60) + '"', h: '', acao: { rotulo: 'Responder', attr: 'data-ditado="' + esc(d.id) + '"' } });
+    } else if (d.status === 'Confirmada') {
+      var k2 = 'c:' + d.id; if (oc[k2]) return;
+      var lido = !!vistos[k2]; if (!comLidos && lido) return;
+      out.push({ k: k2, via: 'dt', id: k2, fonte: {}, lido: lido, pede: false, urg: false, t: 'Tarefa confirmada: ' + (d.titulo || d.tarefa),
+        s: nomeCondo(d.condo) + (d.confirmadoPor ? ' · por ' + d.confirmadoPor : ''), h: haQuanto(d.confirmadoEm),
+        acao: d.podeDesfazer ? { rotulo: 'Ver ou desfazer', attr: 'data-ditado="' + esc(d.id) + '"' } : { rotulo: 'Abrir tarefa', attr: 'data-alerta="' + esc(d.tarefa) + '"' } });
+    }
+  });
+}
+function abrirDitadoSino(id) {
+  var d = dtDe(id);
+  if (!d) { avisar('Este aviso já foi resolvido.'); recarregar(); return; }
+  if (d.status === 'Pendência' && d.pergunta) dtJanelaResponder(d);
+  else if (d.status === 'Confirmada') dtJanelaConfirmada(d);
+  else abrirTarefa(d.tarefa);
+}
+function dtJanelaResponder(d) {
+  var h = '<div class="jan-corpo dit">' +
+    (d.texto ? '<p class="dit-ctx">Você ditou: "' + esc(dtCurto(d.texto, 160)) + '"</p>' : '') +
+    '<p class="dit-perg">' + esc(d.pergunta) + '</p>' +
+    ((d.opcoes || []).length ? '<div class="dit-ops">' + d.opcoes.map(function (o) { return '<button type="button" class="dit-op" data-dit-op="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>' : '') +
+    '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="dtResp">Ou responda com suas palavras</label>' +
+    '<textarea class="campo" id="dtResp" rows="2" maxlength="500"></textarea></div>' +
+    (temMicro() ? '<button type="button" class="agw-bt dit-voz" id="dtVoz">' + DIT_IC.mic + 'Responder por voz</button>' : '') +
+    '<p class="dit-ctx">A tarefa já está aberta e segue em triagem até você responder. A equipe pergunta só uma vez.</p>' +
+    '<span class="erro-txt" id="dtErro" role="alert" hidden></span>' +
+    '<div class="dit-rod"><button type="button" class="agw-bt" data-dt="abrir">Abrir tarefa</button><button type="button" class="agw-bt dit-pr" data-dt="enviar">Enviar resposta</button></div></div>';
+  abrirJanela('A equipe precisa de uma informação', nomeCondo(d.condo), h, 'centro dit-jan', function (raiz) {
+    var ta = raiz.querySelector('#dtResp');
+    var voz = raiz.querySelector('#dtVoz'); if (voz) ligarMicrofone(voz, ta, { max: 500, rot: 'Responder por voz' });
+    var enviar = function (txt, bt) {
+      var er = raiz.querySelector('#dtErro');
+      if (!String(txt || '').trim()) { er.textContent = 'Toque numa opção ou escreva a resposta.'; er.hidden = false; return; }
+      if (bt) bt.disabled = true;
+      api('tarefas.ditadoResponder', { id: d.id, resposta: txt }).then(function (r) {
+        if (bt) bt.disabled = false;
+        if (!r.ok) { er.textContent = r.mensagem; er.hidden = false; return; }
+        fecharCamadas();
+        avisar('Resposta enviada · a equipe confirma ' + ((r.ditado && r.ditado.rodadaTxt) || 'na próxima rodada'));
+        recarregar();
+      });
+    };
+    raiz.addEventListener('click', function (e) {
+      var op = e.target.closest('[data-dit-op]'); if (op) { enviar(op.getAttribute('data-dit-op'), op); return; }
+      var b = e.target.closest('[data-dt]'); if (!b) return;
+      if (b.getAttribute('data-dt') === 'abrir') { fecharCamadas(); abrirTarefa(d.tarefa); }
+      else enviar(ta.value, b);
+    });
+  });
+}
+function dtJanelaConfirmada(d) {
+  var h = '<div class="jan-corpo dit"><div class="dit-ok">' + DIT_IC.ok + 'Tarefa confirmada</div>' +
+    '<p class="dit-tit">' + esc(d.titulo || d.tarefa) + '</p>' +
+    '<p class="dit-ctx">' + esc(nomeCondo(d.condo)) + (d.confirmadoPor ? ' · confirmada por ' + esc(d.confirmadoPor) : '') + (d.confirmadoEm ? ' · ' + esc(haQuanto(d.confirmadoEm)) : '') + '</p>' +
+    (d.texto ? '<p class="dit-ctx">Você ditou: "' + esc(dtCurto(d.texto, 160)) + '"</p>' : '') +
+    (d.podeDesfazer ? '<p class="dit-info">' + DIT_IC.relogio + '<span id="dtInfo">Desfazer cancela a tarefa e avisa a empresa. Vale até a empresa começar.</span></p>'
+      : '<p class="dit-info">' + DIT_IC.relogio + '<span>A empresa já começou esta tarefa. Para mudar algo, abra a tarefa e escreva um follow-up.</span></p>') +
+    '<span class="erro-txt" id="dtErro" role="alert" hidden></span>' +
+    '<div class="dit-rod"><button type="button" class="agw-bt" data-dt="abrir">Corrigir na tarefa</button>' +
+    (d.podeDesfazer ? '<button type="button" class="agw-bt dit-pr" data-dt="desfazer">' + DIT_IC.desfazer + '<span>Desfazer</span></button>' : '') + '</div></div>';
+  abrirJanela('Ditado confirmado', nomeCondo(d.condo), h, 'centro dit-jan', function (raiz) {
+    var armado = false;
+    raiz.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dt]'); if (!b) return;
+      if (b.getAttribute('data-dt') === 'abrir') { fecharCamadas(); abrirTarefa(d.tarefa); return; }
+      if (!armado) { armado = true; b.querySelector('span').textContent = 'Confirmar: cancelar a tarefa'; raiz.querySelector('#dtInfo').textContent = 'Toque de novo para cancelar a tarefa e avisar a empresa.'; return; }
+      b.disabled = true;
+      api('tarefas.ditadoDesfazer', { id: d.id }).then(function (r) {
+        b.disabled = false;
+        var er = raiz.querySelector('#dtErro');
+        if (!r.ok) { er.textContent = r.mensagem; er.hidden = false; return; }
+        fecharCamadas();
+        avisar(r.semMudanca ? 'Já estava desfeita' : 'Tarefa cancelada · a empresa foi avisada');
+        if (S.det && S.det.id === d.tarefa) abrirTarefa(d.tarefa, true);
+        recarregar();
+      });
     });
   });
 }
@@ -12893,6 +13270,7 @@ document.addEventListener('click', function (e) {
     case 'relatorios': fecharCamadas(); abrirRelatorios(); break; // v1.28 (6.4)
     case 'agenda': fecharCamadas(); ir('agenda'); break; // v1.59
     case 'agJanela': agwAbrir(); break; // v1.79: Agenda da equipe em janela
+    case 'dtAbrir': abrirDitadoSino(b.getAttribute('data-dt')); break; // v1.83
     case 'guia': fecharCamadas(); abrirGuia(); break;
     case 'fecharFaixaGuia': guardarLocal('faixaGuiaFechada', hojeLocal()); desenharFaixaGuia(); break;
     case 'pedidos': fecharCamadas(); abrirPedidos(); break;
