@@ -2446,7 +2446,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.80';
+var VERSAO_SITE = '1.81';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3728,7 +3728,7 @@ function desenharCondos() {
   };
   var h = '', ativos = '';
   if (condos.length > 1) h += sel('condo', 'Condomínio', S.condo === 'todos' ? 'Todos' : nomeCondo(S.condo), S.condo !== 'todos', 'Condomínio');
-  if (!conc && empresasDaCat().length >= 2) h += sel('emp', 'Empresa', filtroEmpAtivo() ? S.filtroEmp : 'Todas', filtroEmpAtivo(), 'Empresa');
+  if (!conc && empresasDaCat().length >= 2) h += sel('emp', 'Empresa', filtroEmpAtivo() ? rotEmpFiltro(S.filtroEmp) : 'Todas', filtroEmpAtivo(), 'Empresa');
   if (bfPrecisaMais()) {
     var temAgd = htmlFiltroAgd() !== '', porAss = modoAssunto(), nAt = (temAgd && S.filtroAgd ? 1 : 0) + (porAss ? 1 : 0);
     h += '<button type="button" class="bf-ic' + (nAt ? ' ativo' : '') + '" data-bf="mais" aria-haspopup="dialog" aria-label="Mais filtros' + (nAt ? ' (' + nAt + (nAt === 1 ? ' ativo' : ' ativos') + ')' : '') + '" title="Mais filtros">' + BF_IC + (nAt ? '<span class="bf-n" aria-hidden="true">' + nAt + '</span>' : '') + '</button>';
@@ -3754,7 +3754,7 @@ function abrirFiltro(tipo) {
   } else if (tipo === 'emp') {
     titulo = 'Empresa';
     var h2 = op('data-fil-emp', '', 'Todas as empresas', !filtroEmpAtivo());
-    empresasDaCat().forEach(function (e) { h2 += op('data-fil-emp', e, e, S.filtroEmp === e); });
+    empresasDaCat().forEach(function (e) { h2 += op('data-fil-emp', e, rotEmpFiltro(e), S.filtroEmp === e); });
     corpo = '<div class="jan-corpo bf-lista">' + h2 + '</div>';
   } else {
     titulo = 'Mais filtros';
@@ -3787,7 +3787,7 @@ function htmlFiltroEmp0() {
   if (es.length < 2) return '';
   if (S.filtroEmp && es.indexOf(S.filtroEmp) < 0) S.filtroEmp = '';
   return '<div class="fil-emp" role="group" aria-label="Filtrar por empresa"><span class="rot-campo">Empresa</span><div class="chips-linha">' +
-    [''].concat(es).map(function (e) { return '<button type="button" class="chip-op" data-fil-emp="' + esc(e) + '" aria-pressed="' + ((S.filtroEmp || '') === e) + '">' + (e ? esc(e) : 'Todas') + '</button>'; }).join('') + '</div></div>';
+    [''].concat(es).map(function (e) { return '<button type="button" class="chip-op" data-fil-emp="' + esc(e) + '" aria-pressed="' + ((S.filtroEmp || '') === e) + '">' + (e ? esc(rotEmpFiltro(e)) : 'Todas') + '</button>'; }).join('') + '</div></div>';
 }
 function variasEmpresas() {
   var set = {};
@@ -3804,7 +3804,7 @@ function metaDe(t, semCondo) {
   else {
     if (!comFaixa && temCategoria(t)) partes.push(t.categoria);
     if (textoUnidade(t)) partes.push(textoUnidade(t));
-    if (!t.assuntoNome && variasEmpresas()) partes.push(t.empresa);
+    if (!t.assuntoNome && variasEmpresas()) partes.push(rotEmpT(t));
   }
   if (t.programada) partes.push('Programada ' + (t.programada.compTxt || '')); // v1.27 (6.3): selo
   if (t.soAcompanha) partes.push('você acompanha');
@@ -4223,7 +4223,7 @@ function linhaConc(t) {
   var meta = [];
   if (S.condo === 'todos' && S.conc.agrupar !== 'condo') meta.push(nomeCondo(t.condo));
   if (temCategoria(t)) meta.push(t.categoria);
-  if (S.conc.agrupar !== 'empresa') meta.push(t.empresa);
+  if (S.conc.agrupar !== 'empresa') meta.push(rotEmpT(t));
   meta.push(String(t.concluidoPor || '—').split(' ')[0] + ', ' + horaSP(new Date(t.concluidoEm)));
   return '<article class="linha-conc' + (S.selId === t.id ? ' sel' : '') + '" data-idconc="' + esc(t.id) + '">' +
     '<span class="ok-conc" aria-hidden="true">' + IC.checkOuro + '</span>' +
@@ -4254,7 +4254,7 @@ function desenharConcluidas() {
     if (!r.itens.length) html += '<p class="vazio">' + (c.busca ? 'Nada encontrado com “' + esc(c.busca) + '” neste período.' : 'Nenhuma tarefa concluída' + (faixaAtiva() && S.cat ? ' em ' + esc(S.cat) : '') + ' neste período.') + '</p>';
     var grupos = [], idx = {};
     r.itens.forEach(function (t) {
-      var k = c.agrupar === 'condo' ? nomeCondo(t.condo) : c.agrupar === 'empresa' ? t.empresa : diaSP(new Date(t.concluidoEm));
+      var k = c.agrupar === 'condo' ? nomeCondo(t.condo) : c.agrupar === 'empresa' ? rotEmp(t.empresa, S.condo) : diaSP(new Date(t.concluidoEm));
       if (!(k in idx)) { idx[k] = grupos.length; grupos.push({ k: k, rot: c.agrupar === 'data' ? rotuloDia(t.concluidoEm) : k, itens: [] }); }
       grupos[idx[k]].itens.push(t);
     });
@@ -5303,7 +5303,7 @@ function htmlListaCompartilhar(q) {
   return h;
 }
 function itemCompartilhar(t) {
-  return '<button type="button" class="comp-item" data-compt="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><small>' + esc(t.id + ' · ' + t.empresa) +
+  return '<button type="button" class="comp-item" data-compt="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><small>' + esc(t.id + ' · ' + rotEmpT(t)) +
     contagemAnexos(t) + '</small></button>';
 }
 function contagemAnexos(t) {
@@ -5717,9 +5717,9 @@ function desenharDetalhe() {
     '<div class="pilulas">' +
     (t.urgente ? '<span class="pilula urg">Urgente ' + t.posicao + '</span>' : '') +
     (t.etiqueta ? '<span class="pilula atraso">' + esc(t.etiqueta) + '</span>' : '') +
-    '<span class="pilula forte">' + (imgDaEmpresa(t.empresa) ? '<img class="emp-mini" src="' + esc(imgDaEmpresa(t.empresa)) + '" alt="">' : '') + esc(t.empresa) + '</span>' +
+    '<span class="pilula forte">' + (imgDaEmpresa(t.empresa) ? '<img class="emp-mini" src="' + esc(imgDaEmpresa(t.empresa)) + '" alt="">' : '') + esc(rotEmpT(t)) + '</span>' +
     (temCategoria(t) || faixaAtiva() || t.assuntoNome ? '<span class="pilula">' + esc(t.categoria + (t.assuntoNome ? ' › ' + t.assuntoNome : '')) + '</span>' : '') +
-    '<span class="pilula">' + esc(t.paraVoce ? 'Direcionada a você' : t.direcionadoNome === 'Equipe' || /^Equipe de /.test(t.direcionadoNome) ? t.direcionadoNome : 'Para ' + t.direcionadoNome) + '</span>' +
+    '<span class="pilula">' + esc(t.paraVoce ? 'Direcionada a você' : t.direcionadoNome === 'Equipe' || /^Equipe de /.test(t.direcionadoNome) ? t.direcionadoNome : (/^Condom[ií]nio /.test(t.direcionadoNome) ? 'Para o ' : 'Para ') + t.direcionadoNome) + '</span>' +
     '<span class="pilula">Criada por ' + esc(t.criadoPor) + ' · ' + esc(quando(t.criadoEm)) + '</span>' +
     (!pend ? '<span class="pilula forte">Concluída por ' + esc(t.concluidoPor) + ' · ' + esc(quando(t.concluidoEm)) + '</span>' : '') +
     (t.desfecho ? '<span class="pilula forte">Desfecho: ' + esc(t.desfecho) + '</span>' : '') +
@@ -5751,12 +5751,12 @@ function desenharDetalhe() {
   var gDir = '', gEmp = '';
   if (pode.direcionar) {
     gDir = '<div><label class="rotulo" for="selDir">Direcionada para</label><select class="campo" id="selDir">' +
-      opcoesDirecionar(t.pessoas, t.direcionado, t.empresa) +
+      opcoesDirecionar(t.pessoas, t.direcionado, t.empresa, t.condo) +
       '</select></div>';
   }
   if (pode.trocarEmpresa && (t.empresasDoCondo || []).length > 1) {
     gEmp = '<div><label class="rotulo" for="selEmp">Empresa</label><select class="campo" id="selEmp">' +
-      t.empresasDoCondo.map(function (e) { return '<option' + (e === t.empresa ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select></div>';
+      t.empresasDoCondo.map(function (e) { return '<option value="' + esc(e) + '"' + (e === t.empresa ? ' selected' : '') + '>' + esc(rotEmp(e, t.condo)) + '</option>'; }).join('') + '</select></div>';
   }
   var gCondo = '';
   if (pode.trocarCondominio && (t.condosParaTrocar || []).length > 1) {
@@ -5978,13 +5978,13 @@ function desenharFaixaSol() {
   var s = S.portal && S.portal.solicitacoes;
   if (!s || !s.aguardando) { el.innerHTML = ''; return; }
   el.innerHTML = '<div class="faixa-guia faixa-sol" role="region" aria-label="Solicitações aguardando resposta"><span class="ico">' + IC.sino + '</span>' +
-    '<span class="tx"><b>' + s.aguardando + (s.aguardando === 1 ? ' solicitação aguarda' : ' solicitações aguardam') + ' sua resposta</b>Pedidos da Carvalho & Abreu</span>' +
+    '<span class="tx"><b>' + s.aguardando + (s.aguardando === 1 ? ' solicitação aguarda' : ' solicitações aguardam') + ' sua resposta</b>Pedidos dos condomínios</span>' +
     '<button class="bt" data-sol="ir">Responder</button></div>';
 }
 function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
   var casa = emp === 'CARVALHO & ABREU';
-  moduloTela(casa ? 'Solicitações para você' : 'Solicitações para a ' + nomeEmpresaCurto(emp), casa ? 'Pedidos da Carvalho & Abreu' : 'Gestor · Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
+  moduloTela(casa ? 'Solicitações para você' : 'Solicitações para a ' + nomeEmpresaCurto(emp), casa ? 'Pedidos dos condomínios' : 'Gestor · Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
     raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-solm-tx'); if (k) { SOLM.texto[k] = e.target.value; ajustarAltura(e.target); } });
     solmCarregar();
   });
@@ -6010,7 +6010,7 @@ function solmDesenhar() {
   if (!ls.length) h += '<p class="vazio">Nada aguardando a sua resposta.</p>';
   ls.forEach(function (s) {
     var ab = SOLM.aberta === s.id, anx = SOLM.anexos[s.id] || [];
-    h += '<div class="sol-caixa"><div class="sol-cab"><b>' + esc(s.condo) + '</b><span class="sol-prazo' + (s.atrasada ? ' atraso' : '') + '">' + (s.atrasada ? 'venceu ' : 'até ') + esc(solData(s.prazo)) + '</span></div>' +
+    h += '<div class="sol-caixa"><div class="sol-cab"><b>' + esc(s.de ? 'Pedido do ' + s.de : s.condo) + '</b><span class="sol-prazo' + (s.atrasada ? ' atraso' : '') + '">' + (s.atrasada ? 'venceu ' : 'até ') + esc(solData(s.prazo)) + '</span></div>' +
       '<p class="sol-tx">' + esc(s.texto) + '</p>' +
       (s.anexos.length ? '<div class="sol-anx">' + s.anexos.map(function (a) { return '<button class="obs-chip" data-sol="baixar" data-sol-anx-id="' + esc(a.id) + '" data-sol-nome="' + esc(a.nome) + '" data-sol-tipo="' + esc(a.tipo) + '">' + IC.clipP + '<span>' + esc(a.nome) + '</span></button>'; }).join('') + '</div>' : '') +
       (s.direta ? '<small class="sol-meta">Pedido direto para você</small>' : '') +
@@ -6162,7 +6162,7 @@ function pinDesenharPedir() {
   }
   h += '<label class="rotulo" for="pinData">' + (direto ? 'Data da inspeção' : 'Data sugerida') + '</label><input class="campo" type="date" id="pinData" min="' + esc(r.hoje) + '" value="' + esc(PINP.data) + '">';
   if (direto) {
-    h += '<span class="rotulo">Quem executa</span><div class="chips-linha sol-chips">' + (r.destinos.length ? r.destinos.map(function (d) { return chip(nomeEmpresaCurto(d.empresa), 'emp:' + d.empresa, PINP.empresa === d.empresa); }).join('') : '<p class="dica-campo sol-nota">Nenhuma empresa executa Inspeção neste condomínio.</p>') + '</div>';
+    h += '<span class="rotulo">Quem executa</span><div class="chips-linha sol-chips">' + (r.destinos.length ? r.destinos.map(function (d) { return chip(ehCasa(d.empresa) ? rotEmp(d.empresa, (tarefaPorId(PINP.id) || S.det || {}).condo) : nomeEmpresaCurto(d.empresa), 'emp:' + d.empresa, PINP.empresa === d.empresa); }).join('') : '<p class="dica-campo sol-nota">Nenhuma empresa executa Inspeção neste condomínio.</p>') + '</div>';
   } else h += '<p class="dica-campo sol-nota">Este pedido vai para o Master ou Supervisor aprovar. Enquanto isso o prazo da tarefa fica pausado.</p>';
   h += '<span class="erro-txt" id="pinErro" role="alert"' + (PINP.erro ? '' : ' hidden') + '>' + esc(PINP.erro) + '</span>' +
     '<div class="sol-bts"><button class="bt-sol ouro" data-pin="enviar"><span>' + (direto ? 'Pedir inspeção' : 'Enviar pedido') + '</span></button><button class="bt-sol" data-acao="fecharJan">Cancelar</button></div>';
@@ -6270,7 +6270,7 @@ function desenharFaixaPin() {
   var p = S.portal && S.portal.pedidosInspecao;
   if (!p || !p.aguardando) { el.innerHTML = ''; return; }
   el.innerHTML = '<div class="pin-faixa" role="region" aria-label="Pedidos de inspeção aguardando aprovação">' + p.itens.map(function (x) {
-    return '<div class="pin-item"><b>Pedido de inspeção · ' + esc(x.condo) + '</b><small>' + esc(x.titulo || x.idTarefa) + ' · de ' + esc(String(x.por).split(' ')[0]) + (x.empresa ? ' (' + esc(nomeEmpresaCurto(x.empresa)) + ')' : '') + '</small>' +
+    return '<div class="pin-item"><b>Pedido de inspeção · ' + esc(x.condo) + '</b><small>' + esc(x.titulo || x.idTarefa) + ' · de ' + esc(String(x.por).split(' ')[0]) + (x.empresa && !ehCasa(x.empresa) ? ' (' + esc(nomeEmpresaCurto(x.empresa)) + ')' : '') + '</small>' +
       '<small>' + esc(x.motivo) + '</small><div class="pin-bts"><button class="bt-sol ouro" data-pin="aprovar" data-pin-ped="' + esc(x.id) + '">' + (PINC.conf === x.id ? 'Toque de novo para aprovar' : 'Aprovar') + '</button>' +
       '<button class="bt-sol" data-pin="recusar" data-pin-ped="' + esc(x.id) + '">Recusar</button></div></div>';
   }).join('') + (p.aguardando > p.itens.length ? '<small class="sol-meta">e mais ' + (p.aguardando - p.itens.length) + ' pedido(s) nas tarefas</small>' : '') + '</div>';
@@ -6463,7 +6463,7 @@ function trocarCondominio(cod) {
   if (emps.indexOf(t.empresa) >= 0) { enviar(t.empresa); return; }
   if (emps.length === 1) { enviar(emps[0]); return; }
   if (!emps.length) { avisar('Nenhuma empresa atende ' + c.nome + ' no app.', true); desenharDetalhe(); return; }
-  var h = '<div class="jan-corpo"><p class="desc">A empresa ' + esc(t.empresa) + ' não atende ' + esc(c.nome) + '. Escolha a empresa da tarefa lá:</p>' +
+  var h = '<div class="jan-corpo"><p class="desc">A empresa ' + esc(rotEmpT(t)) + ' não atende ' + esc(c.nome) + '. Escolha a empresa da tarefa lá:</p>' +
     '<label class="rot-campo" for="trocaEmp">Empresa</label><select class="campo" id="trocaEmp">' +
     emps.map(function (e) { return '<option>' + esc(e) + '</option>'; }).join('') + '</select>' +
     '<div class="jan-rodape"><button class="bt claro" type="button" data-acao="fecharJan">Cancelar</button><button class="bt" type="button" id="trocaOk">Mover tarefa</button></div></div>';
@@ -6566,19 +6566,21 @@ function folhaConclusao(t, seg, texto) {
     });
   });
 }
-function opcoesDirecionar(pessoas, sel, empresa) {
+function opcoesDirecionar(pessoas, sel, empresa, cod) {
   pessoas = pessoas || [];
   var op = function (p) { return '<option value="' + esc(p.email) + '"' + (p.email === sel ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; };
   var equipe = pessoas.filter(function (p) { return p.grupo !== 'casa'; }), casa = pessoas.filter(function (p) { return p.grupo === 'casa'; });
-  var oculto = sel === 'casa' ? '<option value="casa" selected disabled>Carvalho &amp; Abreu</option>' : '';
+  var casaRot = esc(rotEmp('CARVALHO & ABREU', cod)); // v1.81: a casa aparece como o condomínio
+  var oculto = sel === 'casa' ? '<option value="casa" selected disabled>' + casaRot + '</option>' : '';
   var eq = '<option value="Equipe">Equipe (todos veem)</option>' + equipe.map(op).join('');
   if (!casa.length && !oculto) return eq;
-  return '<optgroup label="' + esc(empresa || 'Equipe') + '">' + eq + '</optgroup><optgroup label="Carvalho &amp; Abreu">' + oculto + casa.map(op).join('') + '</optgroup>';
+  if (ehCasa(empresa)) return '<optgroup label="' + casaRot + '">' + eq + casa.map(op).join('') + oculto + '</optgroup>';
+  return '<optgroup label="' + esc(empresa || 'Equipe') + '">' + eq + '</optgroup><optgroup label="' + casaRot + '">' + oculto + casa.map(op).join('') + '</optgroup>';
 }
 function origemParaVoce(t) {
   var u = (S.dados && S.dados.usuario) || {};
   if (!t.empresa || !u.empresa || t.empresa === u.empresa || !t.criadoPor || t.criadoPor === u.nome) return '';
-  return 'enviada por ' + primeiroNome(t.criadoPor) + ' · ' + t.empresa;
+  return 'enviada por ' + primeiroNome(t.criadoPor) + ' · ' + rotEmpT(t);
 }
 function compartilhar(id) {
   var t = tarefaPorId(id); if (!t) return;
@@ -6721,7 +6723,7 @@ function marcarUrgente() {
 }
 
 function escolherUrgente(t, r) {
-  var h = '<div class="jan-corpo"><p style="margin:0">Já existem ' + r.limite + ' urgentes neste condomínio para ' + esc(t.empresa) + '. Qual delas sai das urgentes?</p>' +
+  var h = '<div class="jan-corpo"><p style="margin:0">Já existem ' + r.limite + ' urgentes neste condomínio para ' + esc(rotEmpT(t)) + '. Qual delas sai das urgentes?</p>' +
     r.urgentes.map(function (x) { return '<button class="opcao" data-substituir="' + esc(x.id) + '">' + x.posicao + '. ' + esc(x.titulo) + '</button>'; }).join('') +
     '<p class="cartao-meta" style="margin:0">A que sair vai para o topo da lista normal.</p></div>';
   abrirJanela('Escolha qual sai', 'Limite de urgentes', h, 'centro', function (raiz) {
@@ -7213,6 +7215,13 @@ function atualizarPortal() {
 
 /* ================= Convidar pessoas ================= */
 function ehCasa(apelido) { return String(apelido || '').toUpperCase() === 'CARVALHO & ABREU'; }
+/* v1.81 (postos locais, parte 1): a casa aparece como o condomínio da tarefa, para todos. Só exibição: o valor gravado e os filtros usam a empresa real.
+   O motor 0.64.0 manda o rótulo pronto (empresaRotulo, direcionadoNome, nomes das pessoas); aqui só o que não vem do motor. */
+function rotCasaCondo(cod) { var n = String(nomeCondo(cod) || '').trim(); if (!n) return 'Condomínio'; return /^(condom[ií]nio|residencial|edif[ií]cio)\b/i.test(n) ? n : 'Condomínio ' + n; }
+function rotEmp(emp, cod, rot) { if (rot) return rot; if (!ehCasa(emp)) return emp || ''; return cod && cod !== 'todos' ? rotCasaCondo(cod) : 'Condomínio'; }
+function rotEmpT(t) { return t ? rotEmp(t.empresa, t.condo, t.empresaRotulo) : ''; }
+function rotEmpFiltro(e) { return rotEmp(e, S.condo); }
+function rotCasaDaTarefa(id) { var t = (id && tarefaPorId(id)) || S.det; return t && t.condo ? 'o ' + rotCasaCondo(t.condo) : 'o condomínio'; }
 function listaNomes(arr) {
   arr = arr || [];
   if (arr.length <= 1) return arr.join('');
@@ -9042,7 +9051,7 @@ function insEnviarFila(id) {
     insFilaGravar(f);
     var erros = (r.erros || []).filter(function (e) { return !(/foto/i.test(e.mensagem) && insFotosPendentes(id, e.ordem)); });
     if (erros.length) avisar(erros[0].mensagem + (erros.length > 1 ? ' (+' + (erros.length - 1) + ')' : ''), true);
-    if ((r.geradas || []).length) avisar(r.geradas.length === 1 ? 'Apontamento salvo · tarefa ' + r.geradas[0] + ' criada para a Carvalho & Abreu' : r.geradas.length + ' apontamentos salvos · tarefas criadas para a Carvalho & Abreu');
+    if ((r.geradas || []).length) avisar(r.geradas.length === 1 ? 'Apontamento salvo · tarefa ' + r.geradas[0] + ' criada para ' + rotCasaDaTarefa(id) : r.geradas.length + ' apontamentos salvos · tarefas criadas para ' + rotCasaDaTarefa(id));
     if (S.det && S.det.id === id && r.inspecao) {
       S.det.inspecao = r.inspecao;
       insAplicarFila(S.det);
@@ -9092,7 +9101,7 @@ function htmlGeradas(ins) {
   return '<div class="cp-caixa"><span class="rotulo">Apontamentos e tarefas geradas</span>' + ins.geradas.map(function (g) {
     var it = ins.itens.filter(function (x) { return x.ordem === g.ordem; })[0] || {};
     return '<button class="ins-ger" data-abrir="' + esc(g.id) + '"><span><b>' + esc(it.nota || g.item) + '</b><small>' + esc((g.grupo ? g.grupo + ' · ' : '') + 'item ' + g.ordem +
-      (g.fotos ? ' · ' + g.fotos + (g.fotos === 1 ? ' foto' : ' fotos') : '') + ' · Manutenção para Carvalho & Abreu') + '</small></span><span class="ins-id">' + esc(g.id) + '</span></button>';
+      (g.fotos ? ' · ' + g.fotos + (g.fotos === 1 ? ' foto' : ' fotos') : '') + ' · Manutenção para ' + rotCasaDaTarefa()) + '</small></span><span class="ins-id">' + esc(g.id) + '</span></button>';
   }).join('') + '</div>';
 }
 function htmlInspecao(t) {
@@ -9130,7 +9139,7 @@ function proximoSemResposta(ins, desde) {
 }
 function htmlDaInspecao(t) {
   var h = '';
-  if (t.soAcompanha) h += '<div class="cp-aviso"><span><b>Você acompanha esta tarefa.</b> Ela nasceu da sua inspeção; a Carvalho & Abreu faz a triagem e direciona.</span></div>';
+  if (t.soAcompanha) h += '<div class="cp-aviso"><span><b>Você acompanha esta tarefa.</b> Ela nasceu da sua inspeção; ' + esc(rotCasaDaTarefa(t.id)) + ' faz a triagem e direciona.</span></div>';
   var di = t.daInspecao;
   if (di) h += '<button class="ins-volta" data-abrir="' + esc(di.id) + '">' + ICO_CAT.inspecao + '<span>Apontamento da inspeção <b>' + esc(di.id) + '</b>' +
     (di.titulo ? ' · ' + esc(di.titulo) : '') + (di.ordem ? '<small>Item ' + di.ordem + (di.grupo ? ' · ' + esc(di.grupo) : '') + ' · ' + esc(di.item) + '</small>' : '') + '</span>' + IC.chevD + '</button>';
@@ -9200,7 +9209,7 @@ function insDesenhar() {
       '<textarea class="campo" id="insNota" rows="3" maxlength="1000" placeholder="O que foi encontrado">' + esc(a.nota || '') + '</textarea>' +
       '<span class="rot-campo">Fotos' + (obrigFoto ? ' (obrigatória' : ' (opcional') + ' · ' + fa.n + ' de ' + (R.fotosPorItem || 5) + ')</span>' +
       htmlFotosItem(it.ordem, true, R.fotosPorItem || 5) +
-      '<div class="ins-ao-salvar"><b>Ao salvar</b><span>Nasce uma tarefa de <b>Manutenção</b> para a <b>Carvalho & Abreu</b>, com prazo de ' + (R.prazoApont || 7) + (R.prazoApont === 1 ? ' dia' : ' dias') + '. Ela leva as fotos, a nota, o item e o link de volta para esta inspeção.</span>' +
+      '<div class="ins-ao-salvar"><b>Ao salvar</b><span>Nasce uma tarefa de <b>Manutenção</b> para <b>' + esc(rotCasaDaTarefa()) + '</b>, com prazo de ' + (R.prazoApont || 7) + (R.prazoApont === 1 ? ' dia' : ' dias') + '. Ela leva as fotos, a nota, o item e o link de volta para esta inspeção.</span>' +
       '<small>Quem inspecionou continua vendo a tarefa, sem poder agir. A casa faz a triagem e direciona.</small></div>' +
       '<span class="erro-txt" id="insErro" role="alert" hidden></span>' +
       '<div class="jan-rodape ins-rod"><button class="bt claro" data-ins="cancelarApont">Voltar</button><button class="bt" data-ins="salvarApont">Salvar apontamento</button></div>';
@@ -9338,7 +9347,7 @@ function montarInspecaoNova(raiz, cod) {
       '<span class="dica-campo">' + rot.nItens + (rot.nItens === 1 ? ' item' : ' itens') + (rot.nFoto ? ' · ' + rot.nFoto + (rot.nFoto === 1 ? ' pede foto' : ' pedem foto') : '') + '</span></div>' +
     '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="insData">Data da inspeção</label><input class="campo" type="date" id="insData" min="' + esc(op.hoje) + '" value="' + esc(n.insData) + '"></div>' +
     (op.destinos.length ? '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="insEmp">Empresa que executa</label><select class="campo" id="insEmp">' +
-      op.destinos.map(function (x) { return '<option' + (x.empresa === n.insEmp ? ' selected' : '') + '>' + esc(x.empresa) + '</option>'; }).join('') + '</select></div>' +
+      op.destinos.map(function (x) { return '<option value="' + esc(x.empresa) + '"' + (x.empresa === n.insEmp ? ' selected' : '') + '>' + esc(rotEmp(x.empresa, n.condo)) + '</option>'; }).join('') + '</select></div>' +
     '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="insDir">Responsável · opcional</label><select class="campo" id="insDir"><option value="Equipe">Qualquer pessoa da empresa</option>' +
       dest.pessoas.map(function (p) { return '<option value="' + esc(p.email) + '"' + (p.email === n.insDir ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('') + '</select>' +
       '<span class="dica-campo">Só aparecem empresas e pessoas que têm a categoria Inspeção.</span></div>'
@@ -9541,7 +9550,7 @@ function relDesenhar() {
 }
 function relLinhaInspecao(x) {
   var g = S.rel.gerando[x.id];
-  var sub = (x.apontamentos ? (x.apontamentos === 1 ? '1 apontamento' : x.apontamentos + ' apontamentos') : 'Sem apontamentos') + ' · ' + x.empresa +
+  var sub = (x.apontamentos ? (x.apontamentos === 1 ? '1 apontamento' : x.apontamentos + ' apontamentos') : 'Sem apontamentos') + ' · ' + rotEmp(x.empresa, x.condo) +
     (S.rel.condo === 'todos' ? ' · ' + nomeCondo(x.condo).toUpperCase() : '');
   var acoes = g ? '<span class="rel-gerando" role="status">' + esc(g) + '</span>'
     : x.pdf ? '<button type="button" class="bt claro peq" data-rel="baixar" data-id="' + esc(x.id) + '">Baixar PDF</button>' +
@@ -9751,7 +9760,7 @@ function prgDepois(iso, per, aCada, diaBase) {
 }
 function prgSub(p) {
   return p.periodicidade + (p.periodicidade === 'A cada N dias' && p.aCada ? ' (' + p.aCada + ')' : '') + ' · ' +
-    (p.tipo === 'Roteiro' ? 'com roteiro ' + p.roteiro : 'simples') + ' · ' + (p.ativa ? p.empresa : 'pausada');
+    (p.tipo === 'Roteiro' ? 'com roteiro ' + p.roteiro : 'simples') + ' · ' + (p.ativa ? rotEmp(p.empresa, p.condo) : 'pausada');
 }
 function prgDesenhar() {
   var el = document.getElementById('prgCorpo'); if (!el || !S.prg) return;
@@ -9824,7 +9833,7 @@ function prgDesenharEd(el) {
   if (ed.periodicidade === 'A cada N dias') h += '<label class="rot-campo" for="prgACada">A cada quantos dias</label><input class="campo" id="prgACada" type="number" inputmode="numeric" min="1" max="730" value="' + esc(ed.aCada) + '"' + dis + '>';
   h += '<div class="linha-campos"><label style="flex:1"><span class="rot-campo">Próxima data</span><input class="campo" type="date" id="prgProx" min="' + esc(ed.proximaOriginal && ed.proximaOriginal < hoje ? ed.proximaOriginal : hoje) + '" value="' + esc(ed.proxima) + '"' + dis + '></label>' +
     '<label style="flex:1"><span class="rot-campo">Antecedência (dias)</span><input class="campo" type="number" inputmode="numeric" min="0" max="30" id="prgAnt" placeholder="padrão ' + d.antecedenciaPadrao + '" value="' + esc(ed.antecedencia) + '"' + dis + '></label></div>';
-  h += '<label class="rot-campo" for="prgEmp">Empresa</label>' + (dest.length ? '<select class="campo" id="prgEmp"' + dis + '>' + dest.map(function (x) { return opt(x.empresa, x.empresa, x.empresa === ed.empresa); }).join('') + '</select>'
+  h += '<label class="rot-campo" for="prgEmp">Empresa</label>' + (dest.length ? '<select class="campo" id="prgEmp"' + dis + '>' + dest.map(function (x) { return opt(x.empresa, rotEmp(x.empresa, ed.condo), x.empresa === ed.empresa); }).join('') + '</select>'
     : '<p class="nova-nota">Nenhuma empresa ' + (ed.tipo === 'Roteiro' ? 'executa Inspeção' : 'recebe Manutenção') + ' neste condomínio.</p>');
   h += '<label class="rot-campo" for="prgResp">Responsável · opcional</label><select class="campo" id="prgResp"' + dis + '>' + opt('', 'Quem tiver acesso (Equipe)', !ed.responsavel) +
     pessoas.map(function (p) { return opt(p.email, p.nome || p.email, p.email === ed.responsavel); }).join('') + '</select>';
@@ -10162,7 +10171,7 @@ function abrirMudarCategoria() {
     if (pv) {
       var linhas = [];
       if (pv.semAcesso.length) linhas.push('Está com <b>' + esc(pv.semAcesso[0].nome) + '</b>, que não usa ' + esc(pv.para) + '. Ela passa para <b>você</b> como responsável e sai da lista dele.');
-      if (pv.trocaEmpresa.length) linhas.push('A ' + esc(pv.trocaEmpresa[0].empresa) + ' não atua em ' + esc(pv.para) + ': a tarefa passa para a Carvalho & Abreu' + (t.urgente ? ' e sai das urgentes' : '') + '.');
+      if (pv.trocaEmpresa.length) linhas.push('A ' + esc(pv.trocaEmpresa[0].empresa) + ' não atua em ' + esc(pv.para) + ': a tarefa volta para o ' + esc(rotCasaCondo(t.condo)) + (t.urgente ? ' e sai das urgentes' : '') + '.');
       if (!MC.assunto && t.assunto) linhas.push('O assunto é escolhido de novo (fica em branco se você não escolher).');
       if (linhas.length) h += '<div class="caixa-aviso">' + linhas.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
     }
@@ -10410,7 +10419,7 @@ function ctHtmlMover() {
         '<p>' + [pv.abertas ? pv.abertas + (pv.abertas === 1 ? ' aberta' : ' abertas') : '', pv.concluidas ? pv.concluidas + (pv.concluidas === 1 ? ' concluída' : ' concluídas') : ''].filter(Boolean).join(' e ') + ', em ' + pv.condos + (pv.condos === 1 ? ' condomínio' : ' condomínios') + '.</p>' +
         '<p>Nada se perde: follow-ups, fotos, anexos e prazos continuam iguais. Cada tarefa ganha uma linha no follow-up: “Categoria: ' + esc(pv.de.join(', ')) + ' → ' + esc(pv.para) + '”.</p>' +
         (pv.semAcesso.length ? '<p>' + pv.semAcesso.length + (pv.semAcesso.length === 1 ? ' tarefa está com ' : ' tarefas estão com ') + '<b>' + esc(pv.semAcesso.map(function (x) { return x.nome; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ')) + '</b>, que não usa ' + esc(pv.para) + ': passa' + (pv.semAcesso.length === 1 ? '' : 'm') + ' para <b>você</b> como responsável.</p>' : '') +
-        (pv.trocaEmpresa.length ? '<p>' + pv.trocaEmpresa.length + (pv.trocaEmpresa.length === 1 ? ' tarefa é' : ' tarefas são') + ' de empresa que não atua em ' + esc(pv.para) + ': passa' + (pv.trocaEmpresa.length === 1 ? '' : 'm') + ' para a Carvalho & Abreu.</p>' : '') +
+        (pv.trocaEmpresa.length ? '<p>' + pv.trocaEmpresa.length + (pv.trocaEmpresa.length === 1 ? ' tarefa é' : ' tarefas são') + ' de empresa que não atua em ' + esc(pv.para) + ': passa' + (pv.trocaEmpresa.length === 1 ? '' : 'm') + ' para o condomínio da tarefa.</p>' : '') +
         (pv.assuntoEmBranco ? '<p>O assunto de ' + pv.assuntoEmBranco + (pv.assuntoEmBranco === 1 ? ' tarefa fica' : ' tarefas fica') + ' em branco para você classificar.</p>' : '') +
         (pv.semMudanca ? '<p>' + pv.semMudanca + ' já estão assim e ficam como estão.</p>' : '') +
         '<div class="ct-bts"><button class="bt claro" data-ct-acao="cancelarLote">Cancelar</button><button class="bt" data-ct-acao="moverLote"' + (pv.total ? '' : ' disabled') + '>Mover ' + pv.total + (pv.total === 1 ? ' tarefa' : ' tarefas') + '</button></div></div>';
@@ -12271,7 +12280,7 @@ function agwResumoHtml() {
   var h = '<div class="agw-res"><button type="button" class="agw-seta" data-agw="voltar" aria-label="Voltar para a lista">' + IC.voltar + '</button>' +
     '<h3>' + esc(v.condoNome || nomeCondo(v.condo)) + '</h3>' +
     '<dl><dt>Quando</dt><dd>' + esc(agRotulo(v.dia) + ', ' + v.hora + ' às ' + v.fim) + '</dd>' +
-    '<dt>Quem vai</dt><dd>' + esc(v.responsavelNome || v.responsavel) + ' · ' + esc(v.empresa) + '</dd>' +
+    '<dt>Quem vai</dt><dd>' + esc(v.responsavelNome || v.responsavel) + ' · ' + esc(rotEmp(v.empresa, v.condo)) + '</dd>' +
     '<dt>Situação</dt><dd>' + esc(v.status) + (urg ? ' · <span class="agw-urg">Urgente</span>' : '') + '</dd>' +
     (v.observacao ? '<dt>Recado</dt><dd>' + esc(v.observacao) + '</dd>' : '') + '</dl></div>' +
     '<div class="agw-lista"><b>' + (tars.length === 1 ? 'Tarefa da visita' : 'Tarefas da visita') + '</b>' + tars.map(function (x) {
