@@ -2297,6 +2297,45 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .emp-tipos .chip-op,.emp-cats .chip-op{min-height:44px}
 .emp-cats .chip-op[aria-pressed="true"],.emp-tipos .chip-op[aria-pressed="true"]{background:#FBF3E3;border-color:var(--ouro);color:var(--azul)}
 @media (prefers-reduced-motion:reduce){.bt-sol,.sol-chip{transition:none}}
+/* ---------- v1.82: postos locais, casa × cobertura ("Atuando em", troca, cobertura agendada) ---------- */
+#faixaAtu:empty{display:none}
+#faixaAtu{display:flex;flex-direction:column;gap:.6em;margin:0 0 .6em}
+.atu-sel{display:flex;flex-direction:column;gap:.5em;width:100%;padding:.6em .9em;border:1.5px solid var(--linha);border-radius:.9em;background:#fff;color:var(--azul);text-align:left;font:inherit;cursor:pointer}
+.atu-sel.cob{border:2px solid var(--ouro)}
+.atu-l1{display:flex;align-items:center;gap:.65em;min-height:2.25em}
+.atu-l1 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.05em}
+.atu-l1 small{font-size:.6875em;font-weight:600;color:var(--suave)}
+.atu-l1 b{font-size:.9375em;line-height:1.25;overflow-wrap:anywhere}
+.atu-tag{flex:none;font-size:.6875em;font-weight:700;border-radius:999px;padding:.25em .7em;white-space:nowrap;background:var(--creme2);color:var(--azul)}
+.atu-tag.cob{border:1px solid var(--ouro);background:var(--ouro-fundo)}
+.atu-l2{display:flex;align-items:center;gap:.4em;border-top:1px solid var(--linha2);padding-top:.5em;font-size:.75em;color:var(--suave2)}
+.atu-aviso{display:flex;align-items:center;gap:.5em;min-height:44px;padding:0 .8em;border-radius:.75em;border:0;background:var(--creme2);color:var(--suave2);font:inherit;font-size:.8125em;text-align:left;cursor:pointer;width:100%}
+.atu-aviso span{flex:1}
+.atu-aviso b{color:var(--azul);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px}
+.atu-ops{display:flex;flex-direction:column;gap:.5em}
+.atu-op{display:flex;align-items:center;gap:.75em;width:100%;min-height:3.6em;padding:.5em .9em;border:1.5px solid var(--linha);border-radius:.9em;background:#fff;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
+.atu-op[aria-checked="true"]{border:2px solid var(--azul)}
+.atu-op .rd{flex:none;width:1.35em;height:1.35em;border-radius:50%;border:2px solid #C9C0AE;box-sizing:border-box}
+.atu-op[aria-checked="true"] .rd{border:.42em solid var(--azul)}
+.atu-op .tx{flex:1;display:flex;flex-direction:column;gap:.1em}.atu-op small{font-size:.75em;color:var(--suave)}
+.atu-nota{display:flex;gap:.6em;align-items:flex-start;background:var(--creme);border-radius:.75em;padding:.6em .75em;font-size:.8125em;color:var(--suave2);line-height:1.45;margin:0}
+.atu-bts{display:flex;gap:.6em}.atu-bts .bt{flex:1;min-height:48px}
+.atu-bloco{display:flex;flex-direction:column;gap:.6em;border:1px solid var(--linha);border-radius:1em;padding:.8em .9em;background:#fff}
+.atu-agora{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-size:.875em;color:var(--azul);font-weight:600}
+.atu-ag{display:flex;flex-direction:column;gap:.25em;background:var(--creme);border-radius:.75em;padding:.55em .75em}
+.atu-ag .l1{display:flex;align-items:center;gap:.5em}.atu-ag .l1 b{flex:1;font-size:.875em;color:var(--azul)}
+.atu-ag small{font-size:.75em;color:var(--suave)}
+.atu-form{display:flex;flex-direction:column;gap:.6em;border-top:1px solid var(--linha2);padding-top:.7em}
+.atu-datas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+.atu-form label{display:flex;flex-direction:column;gap:.3em;font-size:.75em;font-weight:700;color:var(--azul)}
+.atu-form input,.atu-form select{min-height:48px;box-sizing:border-box;padding:0 .7em;border:1.5px solid var(--linha);border-radius:.75em;background:#fff;font:500 16px Inter,system-ui,sans-serif;color:var(--texto);width:100%}
+.atu-chips{display:flex;flex-wrap:wrap;gap:.4em}
+.atu-chips button{min-height:44px;padding:0 .9em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-weight:600;font-size:.8125em}
+.atu-chips button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.atu-res{display:flex;gap:.6em;align-items:flex-start;background:var(--ouro-fundo);border-radius:.75em;padding:.6em .75em;font-size:.8125em;color:var(--suave2);line-height:1.45;margin:0}
+.atu-hist{display:flex;flex-direction:column;gap:.3em}
+.atu-hist div{display:flex;gap:.6em;font-size:.75em;color:var(--suave2);line-height:1.4}.atu-hist b{flex:none;width:6.2em;color:var(--suave);font-weight:600}
+.ges-casa{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin-top:.5em;font-size:.8125em;color:var(--suave2)}
 </style>
 </head>
 <body>
@@ -2396,6 +2435,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
         </button>
         <button class="bt-link rl-link rl-desk" type="button" data-acao="relLista" id="btRelLista"><span>Relatório</span></button>
       </div>
+      <div id="faixaAtu"></div>
       <div id="faixaGuia"></div>
       <div id="faixaSol"></div>
       <div id="faixaPin"></div>
@@ -2446,7 +2486,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.81';
+var VERSAO_SITE = '1.82';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3638,6 +3678,7 @@ function desenhar() {
   desenharCondos();
   desenharLista();
   try { rotSincronizar(); } catch (e) {} // v1.80: roteiro do funcionário
+  try { atuDesenhar(); } catch (e) {} // v1.82: Atuando em (posto com cobertura)
   if (S.selId && !S.det) abrirTarefa(S.selId, true);
   if (ler('abrirT')) abrirLinkDireto();
   if (!S.filaCarregada) { S.filaCarregada = true; carregarFila(); } else processarFila();
@@ -5356,7 +5397,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('portal.inicio portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('portal.inicio portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
@@ -6568,7 +6609,7 @@ function folhaConclusao(t, seg, texto) {
 }
 function opcoesDirecionar(pessoas, sel, empresa, cod) {
   pessoas = pessoas || [];
-  var op = function (p) { return '<option value="' + esc(p.email) + '"' + (p.email === sel ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; };
+  var op = function (p) { return '<option value="' + esc(p.email) + '"' + (p.email === sel ? ' selected' : '') + '>' + esc(p.nome + (p.nota ? ' (' + p.nota + ')' : '')) + '</option>'; }; // v1.82: nota da cobertura
   var equipe = pessoas.filter(function (p) { return p.grupo !== 'casa'; }), casa = pessoas.filter(function (p) { return p.grupo === 'casa'; });
   var casaRot = esc(rotEmp('CARVALHO & ABREU', cod)); // v1.81: a casa aparece como o condomínio
   var oculto = sel === 'casa' ? '<option value="casa" selected disabled>' + casaRot + '</option>' : '';
@@ -7615,12 +7656,24 @@ function htmlPostoPessoa(f, em) {
   if (!G.dados.posto || !G.dados.posto.ligado) return '';
   var cods = em.condos.filter(function (c) { return f.papeis[c]; });
   f.postos = (f.postos || []).filter(function (c) { return f.papeis[c]; });
+  var cob = !!G.dados.posto.cobertura; // v1.82: casa × cobertura (motor 0.65.0)
   var h = '<span class="rotulo">Posto no condomínio</span>' +
-    '<p class="dica-campo">Marque onde a pessoa trabalha fixo (zelador, portaria, administração local). Ela passa a aparecer em “Direcionada para” nas tarefas de todas as empresas desse condomínio, inclusive da Carvalho &amp; Abreu.</p>';
+    '<p class="dica-campo">Marque onde a pessoa trabalha fixo (zelador, portaria, administração local). Ela passa a aparecer em “Direcionada para” nas tarefas de todas as empresas desse condomínio, inclusive da Carvalho &amp; Abreu.' +
+    (cob ? ' Com mais de um, escolha a casa (posto fixo); os outros são cobertura para férias e folgas, e a pessoa atua em um por vez.' : '') + '</p>';
   if (!cods.length) return h + '<p class="dica-campo">Dê acesso a um condomínio acima para marcar o posto.</p>';
-  return h + '<div class="pills">' + cods.map(function (c) {
-    return '<button class="pill" data-gf-posto="' + esc(c) + '" aria-pressed="' + (f.postos.indexOf(c) >= 0) + '">' + esc(gesCondoNome(c)) + '</button>';
+  h += '<div class="pills">' + cods.map(function (c) {
+    var k = f.postos.indexOf(c);
+    return '<button class="pill" data-gf-posto="' + esc(c) + '" aria-pressed="' + (k >= 0) + '">' + esc(gesCondoNome(c)) + (cob && f.postos.length > 1 && k >= 0 ? (k === 0 ? ' · casa' : ' · cobertura') : '') + '</button>';
   }).join('') + '</div>';
+  if (cob && f.postos.length > 1) {
+    h += '<div class="ges-casa"><span>Casa (posto fixo):</span>' + f.postos.map(function (c, k) {
+      return '<button class="pill" data-gf-casa="' + esc(c) + '" aria-pressed="' + (k === 0) + '">' + esc(gesCondoNome(c)) + '</button>';
+    }).join('') + '</div>';
+    var u0 = em && f.email ? (G.dados.usuarios || []).filter(function (x) { return x.email === f.email; })[0] : null;
+    if (u0 && (u0.postos || []).length > 1) h += atuBlocoVazio(u0.email);
+    else h += '<p class="dica-campo">Salve as alterações para agendar cobertura.</p>';
+  }
+  return h;
 }
 function rodapeFicha(f, u) {
   var h = '';
@@ -7763,6 +7816,11 @@ function cliqueGestao(ev) {
     var ip = f.postos.indexOf(a);
     if (ip >= 0) f.postos.splice(ip, 1); else f.postos.push(a);
     gesMarcarMudou(); return;
+  }
+  if ((a = b.getAttribute('data-gf-casa'))) { // v1.82: a casa vai para o primeiro lugar
+    var ic = f.postos.indexOf(a);
+    if (ic > 0) { f.postos.splice(ic, 1); f.postos.unshift(a); gesMarcarMudou(); }
+    return;
   }
   if ((a = b.getAttribute('data-gf-cd'))) {
     var i = f.condos.indexOf(a);
@@ -7928,7 +7986,8 @@ function salvarPessoaGestao(bt) {
   umaVez('gesPessoa:' + (f.email || 'novo'), bt, f.novo ? 'Cadastrando…' : 'Salvando…', function () {
     return api('portal.salvarUsuario', { email: f.email, novo: f.novo, nome: f.novo ? f.nome : '', empresa: f.empresa, perfil: f.perfil,
       atividade: f.atividade, modulos: mods, papeis: f.papeis,
-      postos: G.dados.posto && G.dados.posto.ligado ? (f.postos || []).filter(function (c) { return f.papeis[c]; }) : undefined }); // v1.74
+      postos: G.dados.posto && G.dados.posto.ligado ? (f.postos || []).filter(function (c) { return f.papeis[c]; }) : undefined, // v1.74
+      postoCasa: G.dados.posto && G.dados.posto.cobertura ? ((f.postos || []).filter(function (c) { return f.papeis[c]; })[0] || '') : undefined }); // v1.82
   }).then(function (r) {
     if (!r.ok) return gesErro(r.mensagem);
     avisar(r.novo ? 'Acesso liberado para ' + f.nome.trim() : 'Cadastro atualizado');
@@ -8094,6 +8153,7 @@ function desenharEquipeFicha() {
   if (gestorAlvo) h += '<p class="dica-campo">É gestor: vê todos os condomínios da empresa. Marque só para direcionar tarefas.</p>';
   h += eqCondosHtml(f.papeis);
   h += '<p class="dica-campo" style="margin:0">Operador vê e conclui as tarefas. Líder também organiza a fila e marca urgente.</p>';
+  if (m && m.status === 'Ativo' && (m.postos || []).length > 1) h += '<span class="rotulo">Cobertura</span>' + atuBlocoVazio(m.email); // v1.82
   h += '<div class="alerta-ouro">' + (m ? (m.status === 'Ativo' ? 'A mudança vai para o síndico aprovar. Até lá, vale o acesso atual.' : 'A reativação vai para o síndico aprovar.')
     : 'O cadastro vai para o síndico aprovar. Quando for aprovado, a pessoa recebe um e-mail e você vê o aviso no sininho.') + '</div>';
   h += '<div class="entrada-msg" id="eqErro" role="alert" hidden></div>';
@@ -14718,6 +14778,167 @@ setInterval(function () { nvVerificar(false); }, 600000);
 setTimeout(function () { nvVerificar(false); }, 8000);
 
 iniciar();
+/* ================= v1.82: postos locais, casa × cobertura =================
+   O posto atua em um condomínio por vez. A faixa "Atuando em" (Tarefas e roteiro) mostra onde ele está e as tarefas
+   do outro condomínio; a troca pelo app é confirmada numa folha. O síndico (Configurações › Pessoas) e o gestor da
+   empresa (Minha equipe) agendam a cobertura com data de fim; o motor volta sozinho para a casa. Só aparece com motor 0.65.0. */
+var ATU = { fichas: {}, form: null, conf: '' };
+var ATU_PIN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A46A" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+var ATU_CAL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9C7A3C" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+var ATU_INFO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
+var ATU_SETA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2" aria-hidden="true" style="flex:none"><path d="m6 9 6 6 6-6"/></svg>';
+var ATU_SEM = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
+function atuDm(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
+function atuSemDm(iso) { if (!iso) return ''; var d = new Date(iso + 'T12:00:00Z'); return ATU_SEM[d.getUTCDay()] + ', ' + atuDm(iso); }
+function atuDados() { var a = S.dados && S.dados.atuacao; return a && a.opcoes && a.opcoes.length > 1 ? a : null; }
+function atuOp(a, cod) { return a.opcoes.filter(function (o) { return o.codigo === cod; })[0] || null; }
+function atuQtd(n) { return n === 1 ? '1 tarefa' : n + ' tarefas'; }
+function atuDesenhar() {
+  var el = $('faixaAtu'); if (!el) return;
+  var a = atuDados();
+  if (!a) { el.innerHTML = ''; return; }
+  var at = atuOp(a, a.ativo) || a.opcoes[0], casa = atuOp(a, a.casa) || a.opcoes[0], cob = at.tipo === 'cobertura';
+  var l2 = '';
+  if (a.origem === 'cobertura' && a.ate) l2 = 'Até ' + atuSemDm(a.ate) + ' · volta ao ' + casa.nome + ' dia ' + atuDm(a.volta).slice(0, 2) + (a.por ? ' · agendada por ' + a.por : '');
+  else if (a.origem === 'troca' && a.ativo !== a.casa) l2 = a.ate ? 'Até o fim do dia · depois volta ao ' + casa.nome : 'Até você trocar de volta';
+  var h = '<button class="atu-sel' + (cob ? ' cob' : '') + '" data-atu-abrir="" aria-label="Atuando em ' + esc(at.rotulo) + '. Tocar para trocar">' +
+    '<span class="atu-l1">' + ATU_PIN + '<span class="tx"><small>Atuando em</small><b>' + esc(at.rotulo) + '</b></span>' +
+    '<span class="atu-tag' + (cob ? ' cob' : '') + '">' + (cob ? 'Cobertura' : 'Posto fixo') + '</span>' + ATU_SETA + '</span>' +
+    (l2 ? '<span class="atu-l2">' + ATU_CAL + esc(l2) + '</span>' : '') + '</button>';
+  a.opcoes.forEach(function (o) {
+    if (o.codigo === a.ativo || !o.n) return;
+    h += '<button class="atu-aviso" data-atu-abrir="' + esc(o.codigo) + '">' + ATU_INFO + '<span>' + esc(atuQtd(o.n) + ' no ' + o.nome) + '</span><b>Trocar</b></button>';
+  });
+  el.innerHTML = h;
+}
+function atuAbrirTroca(pre) {
+  var a = atuDados(); if (!a) return;
+  ATU.escolha = pre && atuOp(a, pre) ? pre : (a.opcoes.filter(function (o) { return o.codigo !== a.ativo; })[0] || a.opcoes[0]).codigo;
+  abrirJanela('Onde você está atuando agora?', 'Você vê as tarefas, recebe pedidos e abre ocorrências só no condomínio escolhido.', '<div class="jan-corpo" id="atuJan"></div>', 'centro', function () { atuDesenharTroca(); });
+}
+function atuDesenharTroca() {
+  var a = atuDados(), raiz = $('atuJan'); if (!a || !raiz) return;
+  var esc1 = atuOp(a, ATU.escolha), casa = atuOp(a, a.casa);
+  var h = '<div class="atu-ops" role="radiogroup">' + a.opcoes.map(function (o) {
+    var sub = o.codigo === a.ativo ? 'Onde você está agora' : (o.n ? (o.n === 1 ? '1 tarefa aberta' : o.n + ' tarefas abertas') : 'Nenhuma tarefa aberta');
+    return '<button class="atu-op" role="radio" aria-checked="' + (o.codigo === ATU.escolha) + '" data-atu-esc="' + esc(o.codigo) + '"><span class="rd"></span>' +
+      '<span class="tx"><b>' + esc(o.rotulo) + '</b><small>' + esc(sub) + '</small></span><span class="atu-tag' + (o.tipo === 'cobertura' ? ' cob' : '') + '">' + (o.tipo === 'casa' ? 'Posto fixo' : 'Cobertura') + '</span></button>';
+  }).join('') + '</div>';
+  var mesmo = ATU.escolha === a.ativo;
+  if (!mesmo) h += '<p class="atu-nota">' + ATU_CAL + '<span>' + (ATU.escolha === a.casa ? 'Você volta para o ' + esc(casa.nome) + '. ' : (a.fimDoDia ? 'Hoje, à meia-noite, você volta sozinho para o <b>' + esc(casa.nome) + '</b>. ' : 'Vale até você trocar de volta. ')) + 'A troca fica registrada no histórico.</span></p>';
+  h += '<div class="entrada-msg" id="atuErro" role="alert" hidden></div><div class="atu-bts"><button class="bt claro" data-acao="fecharJan">Cancelar</button>' +
+    '<button class="bt ouro" id="atuTrocar"' + (mesmo ? ' disabled' : '') + '>' + (mesmo ? 'Você já está aqui' : 'Trocar para ' + esc(esc1 ? esc1.nome : '')) + '</button></div>';
+  raiz.innerHTML = h;
+}
+function atuTrocar(bt) {
+  var a = atuDados(); if (!a) return;
+  var cod = ATU.escolha, op = atuOp(a, cod);
+  gravar('portal.postosTrocar', { cod: cod }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) { var e = $('atuErro'); if (e) { e.textContent = r.mensagem || 'Não foi possível trocar.'; e.hidden = false; } return; }
+    fecharCamadas();
+    avisar('Agora você está atuando no ' + (op ? op.nome : cod));
+    recarregar();
+  });
+}
+/* ---------- bloco de cobertura (ficha do síndico e Minha equipe) ---------- */
+function atuBlocoVazio(email) {
+  setTimeout(function () { atuCarregar(email); }, 0);
+  return '<div class="atu-bloco" data-atu-bloco="' + esc(email) + '"><p class="dica-campo" style="margin:0">Carregando a cobertura…</p></div>';
+}
+function atuCarregar(email, forcar) {
+  var el = document.querySelector('[data-atu-bloco="' + (window.CSS && CSS.escape ? CSS.escape(email) : email) + '"]'); if (!el) return;
+  if (ATU.fichas[email] && !forcar) { atuDesenharBloco(email); return; }
+  api('portal.postosFicha', { email: email }).then(function (r) {
+    if (!r.ok) { el.innerHTML = '<p class="dica-campo" style="margin:0">' + esc(r.mensagem || 'Não foi possível carregar a cobertura.') + '</p>'; return; }
+    ATU.fichas[email] = r; atuDesenharBloco(email);
+  });
+}
+function atuDesenharBloco(email) {
+  var el = document.querySelector('[data-atu-bloco="' + (window.CSS && CSS.escape ? CSS.escape(email) : email) + '"]'), f = ATU.fichas[email];
+  if (!el || !f) return;
+  if (!f.ligado) { el.innerHTML = '<p class="dica-campo" style="margin:0">A cobertura ainda não está ligada.</p>'; return; }
+  var at = f.atuacao, h = '<div class="atu-agora"><span>Atuando agora</span><span class="atu-tag' + (at && at.ativo !== f.casa.cod ? ' cob' : '') + '">' +
+    esc(at ? at.nome + (at.ativo !== f.casa.cod ? (at.ate ? ' · até ' + atuDm(at.ate) : '') : ' · casa') : '') + '</span></div>';
+  (f.agendadas || []).forEach(function (g) {
+    var conf = ATU.conf === g.id;
+    h += '<div class="atu-ag"><div class="l1"><b>' + esc(atuDm(g.de) + ' → ' + atuDm(g.ate) + ' · ' + g.nome) + '</b>' +
+      (f.podeAgendar ? '<button class="bt-link" data-atu-canc="' + esc(g.id) + '" data-atu-email="' + esc(email) + '">' + (conf ? 'Confirmar' : 'Cancelar') + '</button>' : '') + '</div>' +
+      '<small>' + esc((g.motivo ? g.motivo + ' · ' : '') + (g.vigente ? 'em curso · ' : '') + 'volta ao ' + f.casa.nome + ' dia ' + atuDm(g.volta)) + '</small></div>';
+  });
+  if (f.podeAgendar) {
+    var fm = ATU.form && ATU.form.email === email ? ATU.form : null;
+    if (!fm) h += '<button class="bt ouro" data-atu-novo="' + esc(email) + '" style="min-height:48px">' + ATU_CAL + ' Agendar cobertura</button>';
+    else {
+      h += '<div class="atu-form">' +
+        '<label>Condomínio<select data-atu-campo="cod">' + f.coberturas.map(function (c) { return '<option value="' + esc(c.cod) + '"' + (c.cod === fm.cod ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select></label>' +
+        '<div class="atu-datas"><label>De<input type="date" data-atu-campo="de" min="' + esc(f.hoje) + '" value="' + esc(fm.de) + '"></label>' +
+        '<label>Até (inclusive)<input type="date" data-atu-campo="ate" min="' + esc(fm.de || f.hoje) + '" value="' + esc(fm.ate) + '"></label></div>' +
+        '<label>Motivo (opcional)</label><div class="atu-chips">' + ['Férias', 'Folga', 'Atestado', 'Outro'].map(function (m) {
+          return '<button type="button" data-atu-mot="' + m + '" aria-pressed="' + (fm.tipo === m) + '">' + m + '</button>'; }).join('') + '</div>' +
+        '<input type="text" data-atu-campo="det" maxlength="60" placeholder="Detalhe (ex.: férias do Danilo)" value="' + esc(fm.det) + '" aria-label="Detalhe do motivo">' +
+        atuResumoHtml(f, fm) +
+        '<div class="entrada-msg" id="atuFormErro" role="alert" hidden></div>' +
+        '<div class="atu-bts"><button class="bt claro" data-atu-fechar="' + esc(email) + '">Cancelar</button><button class="bt ouro" data-atu-agendar="' + esc(email) + '">Agendar</button></div></div>';
+    }
+  }
+  if ((f.historico || []).length) h += '<span class="rotulo" style="margin-top:.2em">Histórico de atuação</span><div class="atu-hist">' +
+    f.historico.slice(0, 6).map(function (x) { return '<div><b>' + esc(x.em) + '</b><span>' + esc(x.texto) + '</span></div>'; }).join('') + '</div>';
+  el.innerHTML = h;
+}
+function atuResumoHtml(f, fm) {
+  var c = f.coberturas.filter(function (x) { return x.cod === fm.cod; })[0];
+  if (!fm.de || !fm.ate || !c) return '<p class="atu-res">Escolha as datas. No dia seguinte ao fim, a pessoa volta sozinha para o ' + esc(f.casa.nome) + '.</p>';
+  if (fm.ate < fm.de) return '<p class="atu-res">A data de fim vem antes do início.</p>';
+  return '<p class="atu-res"><span>De <b>' + esc(atuDm(fm.de)) + ' a ' + esc(atuDm(fm.ate)) + '</b>, ' + esc(primeiroNome(f.nome)) + ' atua no <b>' + esc(c.nome) + '</b>. No dia <b>' +
+    esc(atuDm(agdMais(fm.ate, 1))) + '</b> volta sozinho para o ' + esc(f.casa.nome) + '. Ele recebe um aviso no app.</span></p>';
+}
+function atuAgendar(email, bt) {
+  var f = ATU.fichas[email], fm = ATU.form; if (!f || !fm) return;
+  var erro = function (m) { var e = $('atuFormErro'); if (e) { e.textContent = m; e.hidden = false; } };
+  if (!fm.de || !fm.ate) return erro('Escolha as datas de início e de fim.');
+  if (fm.ate < fm.de) return erro('A data de fim vem antes do início.');
+  var motivo = [fm.tipo && fm.tipo !== 'Outro' ? fm.tipo : '', fm.det].filter(Boolean).join(' · ') || (fm.tipo || '');
+  gravar('portal.postosAgendar', { email: email, cod: fm.cod, de: fm.de, ate: fm.ate, motivo: motivo }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) return erro(r.mensagem || 'Não foi possível agendar.');
+    ATU.form = null; avisar('Cobertura agendada'); atuCarregar(email, true);
+  });
+}
+function atuCancelar(id, email, bt) {
+  if (ATU.conf !== id) { ATU.conf = id; atuDesenharBloco(email); return; }
+  ATU.conf = '';
+  gravar('portal.postosCancelar', { id: id }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) { avisar(r.mensagem, true); atuDesenharBloco(email); return; }
+    avisar('Cobertura cancelada'); atuCarregar(email, true);
+  });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-atu-abrir],[data-atu-esc],#atuTrocar,[data-atu-novo],[data-atu-fechar],[data-atu-agendar],[data-atu-canc],[data-atu-mot]');
+  if (!b) return;
+  var a;
+  if (b.hasAttribute('data-atu-abrir')) { atuAbrirTroca(b.getAttribute('data-atu-abrir')); return; }
+  if ((a = b.getAttribute('data-atu-esc'))) { ATU.escolha = a; atuDesenharTroca(); return; }
+  if (b.id === 'atuTrocar') { atuTrocar(b); return; }
+  if ((a = b.getAttribute('data-atu-novo'))) {
+    var f = ATU.fichas[a]; if (!f) return;
+    ATU.form = { email: a, cod: (f.coberturas[0] || {}).cod || '', de: '', ate: '', tipo: '', det: '' }; atuDesenharBloco(a); return;
+  }
+  if ((a = b.getAttribute('data-atu-fechar'))) { ATU.form = null; atuDesenharBloco(a); return; }
+  if ((a = b.getAttribute('data-atu-agendar'))) { atuAgendar(a, b); return; }
+  if ((a = b.getAttribute('data-atu-canc'))) { atuCancelar(a, b.getAttribute('data-atu-email'), b); return; }
+  if ((a = b.getAttribute('data-atu-mot')) && ATU.form) { ATU.form.tipo = ATU.form.tipo === a ? '' : a; atuDesenharBloco(ATU.form.email); return; }
+});
+document.addEventListener('change', function (e) {
+  var c = e.target.getAttribute && e.target.getAttribute('data-atu-campo'); if (!c || !ATU.form) return;
+  ATU.form[c] = e.target.value;
+  if (c !== 'det') atuDesenharBloco(ATU.form.email);
+});
+document.addEventListener('input', function (e) {
+  var c = e.target.getAttribute && e.target.getAttribute('data-atu-campo'); if (c === 'det' && ATU.form) ATU.form.det = e.target.value;
+});
+
 })();
 </script>
 </body>
