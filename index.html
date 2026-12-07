@@ -654,6 +654,24 @@ button.obs-auto:hover{background:var(--creme)}
 .chm-bt,.chm-rapida,.chm-p,.chm-rodape .bt,.chm-perg .bt,.chm-perg .mic{min-height:44px}
 .chm-perg .mic,.chm-chip.sel button{min-width:44px;min-height:44px}
 .sn-it.chm .sn-t::before{content:"Para você";display:inline-block;margin-right:.5em;font-size:.75em;font-weight:600;color:#7A5A1E;border:1px solid var(--ouro);border-radius:999px;padding:.05em .6em;vertical-align:.1em}
+/* v1.89: avisos desta tarefa, pergunta sem resposta (fase 3) */
+.avs-sw .avs-ic{width:1.35em;height:1.35em;stroke:var(--azul);flex:none}
+.avs-sw[aria-checked="true"]{border-color:var(--ouro);background:#FFFCF6}
+.avs-sw{min-height:44px}
+.avs-linha{display:flex;align-items:center;gap:.5em;margin:0;font-size:.8125em;color:var(--suave)}
+.avs-linha svg{width:1.1em;height:1.1em;stroke:currentColor;flex:none}
+.obs{scroll-margin:5em}
+.obs.foco .obs-caixa{box-shadow:0 0 0 4px var(--ouro-fundo)}
+@media (prefers-reduced-motion:no-preference){.obs .obs-caixa{transition:box-shadow .2s ease}}
+.obs.perg.atr .obs-caixa{border-color:var(--vinho)}
+.obs-chm .resp-ag.atr{color:var(--vinho);background:var(--vinho-fundo);border-radius:.4em;padding:0 .4em;font-weight:600}
+.sn-pt.semr{background:#fff;border:2px solid var(--vinho);width:.6em;height:.6em;margin-top:.5em}
+.sn-tag{display:inline-block;margin-right:.5em;font-size:.75em;font-weight:600;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.05em .6em;vertical-align:.1em}
+.sn-it.semr.visto .sn-t{font-weight:500}
+.cf-parte{display:flex;flex-direction:column;gap:.1em;margin:1em 0 .4em}
+.cf-parte:first-child{margin-top:.2em}
+.cf-parte-t{font-size:.875em;font-weight:600;color:var(--azul)}
+.cf-parte-d{font-size:.75em;color:var(--suave)}
 .vis-niveis,.vis-mods{display:flex;flex-direction:column;gap:.55em}
 .vis-op{display:flex;align-items:center;gap:.8em;width:100%;min-height:4em;padding:.7em .95em;border:1px solid var(--linha2);border-radius:1em;background:#fff;color:var(--azul);text-align:left;font:inherit;cursor:pointer}
 .vis-op[aria-checked="true"]{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro)}
@@ -2683,7 +2701,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.88';
+var VERSAO_SITE = '1.89';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5890,6 +5908,7 @@ function abrirTarefa(id, silencioso) {
     if (r.tarefa.inspecao && insFilaN(id)) insEnviarFila(id); // v1.27: respostas guardadas sem sinal
     lerAlertasDa(id);
     chmIrPergunta(id); // v1.86
+    srIrPergunta(id); // v1.89
     if (S.abrirAnexarDepois === id) { S.abrirAnexarDepois = null; abrirAnexar('Depois'); }
   });
 }
@@ -6069,6 +6088,7 @@ function desenharDetalhe() {
   h += htmlContato(t); // v1.57 (SUG-0014 etapa 2)
   h += '<div id="blocoAnexos">' + htmlAnexos(t) + '</div>';
   h += '<div class="bloco" style="gap:.75em"><span class="rotulo">Follow-up</span>';
+  h += avsHtml(t, pend); // v1.89: "Avisos desta tarefa"
   h += chmCaixas(t); // v1.86: perguntas para quem abriu, no topo do follow-up
   var obs = t.observacoes || [];
   if (!obs.length) h += '<span class="cartao-meta">Nenhum follow-up ainda.</span>';
@@ -6095,7 +6115,7 @@ function desenharDetalhe() {
         : '<div class="obs-auto">' + (/^Excluiu/.test(o.texto) ? IC.lixoP : IC.clipP) + '<span>' + frase + '</span><time>' + esc(quando(o.em)) + '</time></div>';
       return;
     }
-    h += '<div class="obs' + (o.excluida ? ' excluida' : '') + (o.nova ? ' nova' : '') + (o.pergunta && !o.excluida ? ' perg' : '') + '" data-obs="' + esc(o.id) + '"><div class="avatar" aria-hidden="true">' + esc(iniciais(o.autor)) + '</div>' +
+    h += '<div class="obs' + (o.excluida ? ' excluida' : '') + (o.nova ? ' nova' : '') + (o.pergunta && !o.excluida ? ' perg' + (o.pergunta.atrasada && !o.pergunta.respondida ? ' atr' : '') : '') + '" data-obs="' + esc(o.id) + '"><div class="avatar" aria-hidden="true">' + esc(iniciais(o.autor)) + '</div>' +
       '<div class="obs-caixa"><span class="obs-autor">' + esc(o.autor) + ' · ' + esc(quando(o.em)) + (o.nova ? '<b class="obs-novo">Novo</b>' : '') + '</span>' +
       chmRespondeA(o, obs) + // v1.86
       '<span class="obs-texto">' + esc(o.texto) + '</span>' +
@@ -7082,7 +7102,12 @@ function chmMarcas(o) {
   var nomes = o.chamados.map(function (c) { return c.voce ? '<b class="voce">você</b>' : '<b>' + esc(c.nome) + '</b>'; });
   var p = o.pergunta || {};
   return '<span class="obs-chm"><span>Chamou ' + solListaE(nomes) + '</span>' +
-    (p.respondida ? '<span class="resp-ok">· Respondida por ' + esc(p.respondidaPor) + '</span>' : '<span class="resp-ag">· Aguardando resposta</span>') + '</span>';
+    (p.respondida ? '<span class="resp-ok">· Respondida por ' + esc(p.respondidaPor) + '</span>' : chmEspera(p)) + '</span>';
+}
+/** v1.89: "Aguardando resposta há N h" (pergunta.horas do motor 0.70.0+); destaque quando passou do prazo (pergunta.atrasada). */
+function chmEspera(p) {
+  if (typeof p.horas !== 'number') return '<span class="resp-ag">· Aguardando resposta</span>';
+  return '<span class="resp-ag' + (p.atrasada ? ' atr' : '') + '">' + (p.atrasada ? '' : '· ') + 'Aguardando resposta ' + esc(srHa(p.horas)) + (p.atrasada ? ' · passou do prazo' : '') + '</span>';
 }
 /** Na resposta: a que pergunta responde. */
 function chmRespondeA(o, obs) {
@@ -7215,7 +7240,7 @@ function chmTirarPergunta(idTarefa, idObs) {
   if (S.det && S.det.id === idTarefa) S.det.perguntas = (S.det.perguntas || []).filter(function (p) { return p.id !== idObs; });
   if (S.dados && S.dados.andamentos) {
     var n0 = S.dados.andamentos.length;
-    S.dados.andamentos = S.dados.andamentos.filter(function (a) { return !(a.chamado && a.tarefa === idTarefa && ((a.pergunta && a.pergunta.id) === idObs || (a.acao && a.acao.obs) === idObs)); });
+    S.dados.andamentos = S.dados.andamentos.filter(function (a) { return !((a.chamado || a.semResposta) && a.tarefa === idTarefa && ((a.pergunta && a.pergunta.id) === idObs || (a.acao && a.acao.obs) === idObs)); });
     if (S.dados.andamentos.length !== n0) desenharSino();
   }
 }
@@ -7236,6 +7261,66 @@ function chmIrPergunta(id) {
   var o = ir.obs ? document.querySelector('#detalhe [data-obs="' + ir.obs + '"]') : null;
   if (o) try { o.scrollIntoView({ block: 'center' }); } catch (e) {}
   if (ir.obs) avisar('Esta pergunta já foi respondida.');
+}
+
+/* ================= v1.89: Avisos desta tarefa + Pergunta sem resposta (follow-up que avisa, fase 3; motor 0.70.0+) =================
+   Quem só enxerga a tarefa liga ou desliga os avisos dela (tarefas.avisos, escrita com idCliente); quem participa vê só a linha
+   informativa. "Pergunta sem resposta" (andamentos com semResposta) vai para quem perguntou e o síndico depois do prazo:
+   desenho próprio, "Ver pergunta" abre a tarefa na pergunta e marca como visto; sai do sininho só com a resposta. */
+var AVS_SINO = '<svg class="avs-ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+function srHa(h) {
+  h = Math.max(0, Math.floor(Number(h) || 0));
+  return h < 1 ? 'há menos de 1 h' : h < 48 ? 'há ' + h + ' h' : 'há ' + Math.floor(h / 24) + ' dias';
+}
+function avsHtml(t, pend) {
+  if (!t || !pend) return '';
+  if (t.avisosMotivo === 'envolvido') return '<p class="avs-linha" id="avsBloco">' + AVS_SINO + '<span>Você recebe os avisos desta tarefa.</span></p>';
+  if (!(t.pode && t.pode.avisos)) return '';
+  var on = !!t.avisosLigados;
+  return '<button type="button" class="vis-sw avs-sw" id="avsBloco" role="switch" aria-checked="' + on + '" data-avs="' + (on ? 'desligar' : 'ligar') + '">' + AVS_SINO +
+    '<span class="tx"><b>Avisos desta tarefa</b><small>' + (on ? 'Ligado: os andamentos desta tarefa chegam no seu sininho.' : 'Ligue para receber no sininho os andamentos desta tarefa.') + '</small></span>' +
+    '<span class="pf-sw" aria-hidden="true" aria-checked="' + on + '"></span></button>';
+}
+function avsClique(b) {
+  var t = S.det; if (!t) return;
+  var id = t.id, ligar = b.getAttribute('data-avs') === 'ligar';
+  api('tarefas.avisos', { id: id, ligar: ligar }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) { avisar(r.mensagem, true); return; }
+    if (S.det && S.det.id === id) {
+      S.det.avisosLigados = !!r.avisosLigados; S.det.avisosMotivo = r.avisosLigados ? 'ligou' : '';
+      var el = $('avsBloco'); if (el) el.outerHTML = avsHtml(S.det, true);
+    }
+    if (!r.avisosLigados) andTirar(id); // o motor tira o aviso de andamento desta tarefa
+    avisar(r.avisosLigados ? 'Avisos ligados para esta tarefa' : 'Avisos desligados para esta tarefa');
+  });
+}
+/** Sininho "Ver pergunta": marca como vista (o item continua até a resposta) e abre a tarefa na pergunta. */
+function abrirSemResposta(idTarefa, idObs, idPsr) {
+  var it = ((S.dados && S.dados.andamentos) || []).filter(function (a) { return a.id === idPsr; })[0];
+  if (it && !it.lido && idPsr) { it.lido = true; desenharSino(); api('tarefas.lerAlertas', { ids: [idPsr] }); }
+  S.irSemResp = { t: idTarefa, obs: idObs };
+  abrirTarefa(idTarefa);
+}
+function srIrPergunta(id) {
+  var ir = S.irSemResp; if (!ir || ir.t !== id) return;
+  S.irSemResp = null;
+  var o = ((S.det && S.det.observacoes) || []).filter(function (x) { return x.id === ir.obs; })[0];
+  var el = ir.obs ? document.querySelector('#detalhe [data-obs="' + ir.obs + '"]') : null;
+  if (el) {
+    try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
+    el.classList.add('foco'); setTimeout(function () { el.classList.remove('foco'); }, 1600);
+  }
+  if (!o || o.excluida || (o.pergunta && o.pergunta.respondida)) {
+    srTirar(id, ir.obs);
+    avisar(o && !o.excluida ? 'Esta pergunta já foi respondida.' : 'Esta pergunta não está mais no follow-up.');
+  }
+}
+function srTirar(idTarefa, idObs) {
+  if (!S.dados || !S.dados.andamentos) return;
+  var n0 = S.dados.andamentos.length;
+  S.dados.andamentos = S.dados.andamentos.filter(function (a) { return !(a.semResposta && a.tarefa === idTarefa && (a.pergunta && a.pergunta.id) === idObs); });
+  if (S.dados.andamentos.length !== n0) desenharSino();
 }
 
 /* ================= Sininho (v1.32) ================= */
@@ -7272,6 +7357,17 @@ function sinoItens(comLidos) {
   // v1.85: avisos de andamento (motor 0.67.0), já agrupados por tarefa; saem ao abrir a tarefa
   ((S.dados && S.dados.andamentos) || []).forEach(function (a) {
     var k = 'n:' + a.id + ':' + (a.em || ''), t = porId[a.tarefa];
+    if (a.semResposta) { // v1.89 (motor 0.70.0): fica listada até a resposta, mesmo depois de vista
+      if (oc[k]) return;
+      var sq = a.pergunta || {}, sc = (a.chamados && a.chamados.length ? a.chamados : String(a.autor || '').split(/,\s*/)).filter(Boolean);
+      var squem = sc.length > 2 ? sc.slice(0, 2).join(', ') + ' e mais ' + (sc.length - 2) : sc.join(' e ');
+      var spv = a.previa || sq.texto || '';
+      out.push({ k: k, via: 'an', id: a.id, fonte: a, lido: !!a.lido, pede: true, sr: true, urg: false, tag: 'Sem resposta ' + srHa(a.horas),
+        t: t ? t.titulo : 'Tarefa ' + a.tarefa,
+        s: (t && t.condo ? nomeCondo(t.condo) + ' · ' : '') + (a.minha ? 'Sua pergunta para ' + (squem || 'a equipe') : (a.perguntou || 'Alguém') + ' perguntou a ' + (squem || 'alguém')) + (spv ? ': “' + spv + '”' : ''), h: '',
+        acao: { rotulo: (a.acao && a.acao.rotulo) || 'Ver pergunta', attr: 'data-semresp="' + esc(a.tarefa) + '|' + esc(sq.id || (a.acao && a.acao.obs) || '') + '|' + esc(a.id) + '"' } });
+      return;
+    }
     if (oc[k] || (!comLidos && a.lido)) return;
     if (a.chamado) { // v1.86 (motor 0.69.0): pergunta para a pessoa; sai quando alguém responde
       var pq = a.pergunta || {}, pr = a.previa || pq.texto || '';
@@ -7296,16 +7392,16 @@ function desenharSino() {
   $('btSino').setAttribute('aria-label', n ? 'Avisos: ' + n + ' novos' : 'Avisos');
 }
 function sinoLinha(i) {
-  var corpo = '<span class="sn-pt' + (i.urg ? ' urg' : i.and ? ' and' : (i.pede ? ' pede' : '')) + '" aria-hidden="true"></span>' +
-    '<div class="sn-cx"><div class="sn-t">' + esc(i.t) + '</div>' + (i.s ? '<div class="sn-s">' + esc(i.s) + '</div>' : '') +
+  var corpo = '<span class="sn-pt' + (i.sr ? ' semr' : i.urg ? ' urg' : i.and ? ' and' : (i.pede ? ' pede' : '')) + '" aria-hidden="true"></span>' +
+    '<div class="sn-cx"><div class="sn-t">' + (i.tag ? '<span class="sn-tag">' + esc(i.tag) + '</span>' : '') + esc(i.t) + '</div>' + (i.s ? '<div class="sn-s">' + esc(i.s) + '</div>' : '') +
     (i.acao ? '<span class="sn-a">' + esc(i.acao.rotulo) + SN_SETA + '</span>' : '') + '</div>' +
     (i.h ? '<span class="sn-h">' + esc(i.h) + '</span>' : '');
-  return i.acao ? '<div class="sn-it' + (i.chm ? ' chm' : '') + '" role="button" tabindex="0" ' + i.acao.attr + '>' + corpo + '</div>' : '<div class="sn-it">' + corpo + '</div>';
+  return i.acao ? '<div class="sn-it' + (i.chm ? ' chm' : i.sr ? ' semr' + (i.lido ? ' visto' : '') : '') + '" role="button" tabindex="0" ' + i.acao.attr + '>' + corpo + '</div>' : '<div class="sn-it">' + corpo + '</div>';
 }
 function sinoCorpo() {
   var l = S.sinoLista || [];
   if (!l.length) return '<div class="sn-vazio">' + IC.sino + '<div class="sn-v1">Tudo em dia</div>Os avisos novos aparecem aqui.</div>';
-  var pede = l.filter(function (i) { return i.pede && !i.and; }).sort(function (x, y) { return ((y.chm ? 2 : 0) + (y.urg ? 1 : 0)) - ((x.chm ? 2 : 0) + (x.urg ? 1 : 0)); }), info = l.filter(function (i) { return !i.pede; }); // v1.86: perguntas primeiro
+  var pede = l.filter(function (i) { return i.pede && !i.and; }).sort(function (x, y) { return ((y.chm ? 4 : 0) + (y.sr ? 2 : 0) + (y.urg ? 1 : 0)) - ((x.chm ? 4 : 0) + (x.sr ? 2 : 0) + (x.urg ? 1 : 0)); }), info = l.filter(function (i) { return !i.pede; }); // v1.86: perguntas primeiro
   var and = l.filter(function (i) { return i.and; }); // v1.85
   var h = '';
   if (pede.length) h += '<div class="sn-sec">PRECISAM DE VOCÊ</div>' + pede.map(sinoLinha).join('');
@@ -7339,6 +7435,8 @@ function abrirSino() {
       if (op && !op.hidden) { op.hidden = true; var bt = raiz.querySelector('[data-sn-limpar]'); if (bt) bt.setAttribute('aria-expanded', 'false'); }
       var bd = e.target.closest('[data-ditado]'); // v1.83
       if (bd) { fecharCamadas(); abrirDitadoSino(bd.getAttribute('data-ditado')); return; }
+      var bsr = e.target.closest('[data-semresp]'); // v1.89
+      if (bsr) { fecharCamadas(); var ps3 = bsr.getAttribute('data-semresp').split('|'); abrirSemResposta(ps3[0], ps3[1], ps3[2]); return; }
       var brs = e.target.closest('[data-responder]'); // v1.86
       if (brs) { fecharCamadas(); var pr2 = brs.getAttribute('data-responder').split('|'); abrirPergunta(pr2[0], pr2[1]); return; }
       var ba = e.target.closest('[data-andamento]'); // v1.85
@@ -7435,7 +7533,7 @@ function executarAviso(tipo, ref) {
 function andTirar(idTarefa) {
   if (!S.dados || !S.dados.andamentos) return;
   var antes = S.dados.andamentos.length;
-  S.dados.andamentos = S.dados.andamentos.filter(function (a) { return a.tarefa !== idTarefa || a.chamado; }); // v1.86: a pergunta fica até ser respondida
+  S.dados.andamentos = S.dados.andamentos.filter(function (a) { return a.tarefa !== idTarefa || a.chamado || a.semResposta; }); // v1.86/v1.89: pergunta e "sem resposta" ficam até a resposta
   if (S.dados.andamentos.length !== antes) desenharSino();
 }
 function abrirAndamento(idTarefa) { andTirar(idTarefa); S.irAndamento = idTarefa; abrirTarefa(idTarefa); }
@@ -8935,15 +9033,44 @@ function cfHtmlCab(titulo) {
 function cfHtmlGrupo(g) {
   var h = cfHtmlCab(g.nome);
   g.secoes.forEach(function (s) {
-    h += '<span class="rotulo">' + esc(s.nome) + '</span><div class="cf-sec">' + s.itens.map(cfHtmlItem).join('') + '</div>';
+    h += '<span class="rotulo">' + esc(s.nome) + '</span>' + cfSecaoHtml(s); // v1.89: agrupada por parte quando der
   });
   if (g.id === 'tarefas') h += '<p class="dica-campo cf-nota">Quem pode criar, ordenar, ver concluídas e usar cada categoria fica em <button class="cf-inline" data-acao="perfis">Perfis de acesso</button>. Categorias e assuntos: <button class="cf-inline" data-ct-ir="categorias">Categorias e assuntos</button>.</p>';
   return h;
 }
+/* v1.89: seção com parâmetros de várias partes (pela chave) aparece agrupada, com rótulo curto. A busca continua pelo nome inteiro. */
+var CF_PARTES = [
+  { re: /^VIS_/, nome: 'Quem enxerga a tarefa' },
+  { re: /^AND_/, nome: 'Avisos de andamento' },
+  { re: /^CHM_/, nome: 'Chamar alguém' },
+  { re: /^LMB_EMAIL/, nome: 'E-mail de segurança', dep: 'Vale com “Chamar alguém” ligado.' },
+  { re: /^LMB_LEMBRETE/, nome: 'Lembrete de pergunta sem resposta', dep: 'Vale com “Chamar alguém” ligado.' },
+  { re: /^LMB_ESCADA/, nome: 'Pergunta sem resposta', dep: 'Vale com “Chamar alguém” ligado.' },
+  { re: /^LMB_AVISOS/, nome: 'Avisos desta tarefa', dep: 'Vale com “Avisar os envolvidos no sininho” ligado.' },
+  { re: /^LMB_SELO/, nome: 'Selo de agente' }];
+var CF_ROT = { LMB_EMAIL_TEXTO: 'Frase do e-mail' };
+function cfParte(i) { for (var k = 0; k < CF_PARTES.length; k++) if (CF_PARTES[k].re.test(String(i.chave || ''))) return k; return -1; }
+function cfRotCurto(i) {
+  if (CF_ROT[i.chave]) return CF_ROT[i.chave];
+  var n = String(i.nome).replace(/^Andamentos\s*-\s*/i, ''), c = n.indexOf(': ');
+  if (c > 0) n = n.slice(c + 2);
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+function cfSecaoHtml(s) {
+  var ps = s.itens.map(cfParte), partes = [];
+  ps.forEach(function (p) { if (partes.indexOf(p) < 0) partes.push(p); });
+  if (partes.length < 3 || partes.indexOf(-1) >= 0) return '<div class="cf-sec">' + s.itens.map(function (i) { return cfHtmlItem(i); }).join('') + '</div>';
+  partes.sort(function (a, b) { return a - b; });
+  return partes.map(function (p) {
+    var P = CF_PARTES[p];
+    return '<div class="cf-parte"><span class="cf-parte-t">' + esc(P.nome) + '</span>' + (P.dep ? '<small class="cf-parte-d">' + esc(P.dep) + '</small>' : '') + '</div>' +
+      '<div class="cf-sec">' + s.itens.filter(function (i, k) { return ps[k] === p; }).map(function (i) { i.rotulo = cfRotCurto(i); return cfHtmlItem(i); }).join('') + '</div>';
+  }).join('');
+}
 function cfHtmlItem(i) {
   var mudou = cfMudou(i), v = cfValor(i), id = 'cf_' + i.chave.replace(/[^A-Za-z0-9_]/g, '_');
   var h = '<div class="cf-item' + (mudou ? ' mudou' : '') + (i.noApp !== 'Editável' ? ' ro' : '') + '">' +
-    '<div class="cf-tx"><label for="' + id + '"><b>' + esc(i.nome) + '</b></label>' +
+    '<div class="cf-tx"><label for="' + id + '"><b>' + esc(i.rotulo || i.nome) + '</b></label>' +
     (mudou ? '<span class="pf-tag">era ' + esc(i.valor || '—') + '</span>' : '') +
     (i.semUso ? '<span class="cf-sem">ainda não usado pelo app</span>' : '') +
     (i.descricao ? '<small>' + esc(i.descricao) + '</small>' : '') + '</div>';
@@ -8995,6 +9122,10 @@ function cfHtmlItem(i) {
       break;
     }
     default:
+      if (i.formato === 'texto' && String(v).length > 60) { // v1.89: frase longa (ex.: texto de e-mail) em várias linhas
+        h += '<textarea class="cf-in cf-area" id="' + id + '" ' + c + ' rows="3" maxlength="' + (i.maxTexto || 200) + '">' + esc(v) + '</textarea>';
+        break;
+      }
       h += '<input class="cf-in" id="' + id + '" ' + c + ' type="' + (i.formato === 'link' ? 'url' : 'text') + '" value="' + esc(v) + '"' + (i.maxTexto ? ' maxlength="' + i.maxTexto + '"' : '') + '>';
   }
   return h + '</div>';
@@ -13821,6 +13952,7 @@ document.addEventListener('click', function (e) {
   var slb = e.target.closest('[data-sol]'); if (slb && !slb.disabled) { e.preventDefault(); solClique(slb); return; } // v1.70 (Ocorrências, etapa 3)
   var pnb = e.target.closest('[data-pin]'); if (pnb && !pnb.disabled) { e.preventDefault(); pinClique(pnb); return; } // v1.71
   var chb = e.target.closest('[data-chm]'); if (chb && !chb.disabled) { e.preventDefault(); chmClique(chb); return; } // v1.86
+  var avb = e.target.closest('[data-avs]'); if (avb && !avb.disabled) { e.preventDefault(); avsClique(avb); return; } // v1.89
   if (agdSel.on) { var cs = e.target.closest('.cartao'); if (cs && !e.target.closest('.concluir, [data-compartilhar], [data-rota]')) { e.preventDefault(); agdAlternar(cs.getAttribute('data-id')); return; } }
   var aab = e.target.closest('[data-agd]'); if (aab) { e.preventDefault(); if (aab.getAttribute('data-agd') !== 'confirmar') { agdAcao(aab); return; } }
   var sh = e.target.closest('[data-compartilhar]');
