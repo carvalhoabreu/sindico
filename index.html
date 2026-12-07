@@ -1585,6 +1585,15 @@ a.bt{text-decoration:none}
 .rs-venc .dir{text-align:right}.rs-venc .dir small{color:#B3261E}
 @media (max-width:640px){.rs-grade3{grid-template-columns:1fr}.rs-barra{grid-template-columns:1fr auto}.rs-barra .rb-trilho{grid-column:1/-1;order:3}.rs-filtros .campo{flex:1 1 100%}}
 .rs-chips{display:flex;flex-wrap:wrap;gap:.5em}
+.rs-vis{display:flex;gap:.25em;background:#fff;border:1px solid var(--linha2);border-radius:999px;padding:.25em;align-self:flex-start;margin:0 0 .75em;max-width:100%}
+.rs-vis button{min-height:44px;padding:0 1.1em;border-radius:999px;border:0;background:transparent;color:var(--azul);font-weight:600;font-size:.9em;font-family:inherit}
+.rs-vis button[aria-pressed="true"]{background:var(--azul);color:#fff}
+.rs-pt{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.6em;vertical-align:baseline}
+.rs-lucro{margin:0;font-size:.875em;color:var(--suave)}.rs-lucro b{color:var(--azul)}
+.rs-venc .dir small.rs-ok{color:#1F7A4F}
+.rs-vis+.rs-chips .chip,.rs-chips .chip{min-height:44px}
+.rs-venc .dir b{white-space:nowrap}
+@media (max-width:767px){.rs-vis{display:flex;width:100%}.rs-vis button{flex:1;padding:0 .5em}.rs-grade3.nums.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-grade3.nums.rec .rs-num:first-child{grid-column:1/-1}.rs-grade3.nums.rec .rs-num b{white-space:nowrap}}
 .rs-chip{min-height:2.75em;padding:0 1em;border-radius:999px;font-size:.875em;font-weight:600;background:#fff;color:var(--azul);border:2px solid var(--linha)}
 .rs-chip[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
 .rs-seg{display:inline-flex;background:var(--creme2);border-radius:.75em;padding:.25em;gap:.25em;align-self:flex-start}
@@ -2782,7 +2791,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.92';
+var VERSAO_SITE = '1.93';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5780,7 +5789,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -15369,7 +15378,7 @@ function rsNovoDesl() { return { motivo: 'FATURADO', sel: {}, modo: 'cad', forn:
 function abrirRessarcimentos(aba) { ir('ressarcimentos', { arg: aba }); } // v1.30: módulo integrado (?m=ressarcimentos); só mudou a forma de abrir
 function rsMontar(aba) {
   if (!(S.portal && S.portal.usuario && S.portal.usuario.master) || !temRess()) return;
-  RS = { aba: aba || 'inicio', f: { condo: '', tipo: '' }, pn: null, cfg: null, rev: null, acomp: null, verAcomp: 'abertos', aberto: null, confTodos: false, baixa: null,
+  RS = { aba: aba || 'inicio', f: { condo: '', tipo: '' }, pn: null, cfg: null, rev: null, acomp: null, verAcomp: 'abertos', aberto: null, confTodos: false, baixa: null, vis: 'ress', rec: null, recMes: '',
     nf: rsNovaNF(), d: rsNovoDesl(), imp: RS_IMP || (RS_IMP = rsNovaImp()), ocupado: '', entradaInfo: false };
   moduloTela('Ressarcimentos', 'Carregando…', '<div class="rs" id="rs"><p class="vazio">Carregando…</p></div>', function (raiz) {
     raiz.addEventListener('click', cliqueRess);
@@ -15414,7 +15423,9 @@ function rsDesenhar() {
   var el = $('rs'); if (!el || !RS || !RS.cfg) return;
   var raiz = el.closest('.janela'), n = rsBadge();
   raiz.querySelector('.jan-cab small').textContent = n ? (n === 1 ? '1 aguardando sua aprovação' : n + ' aguardando sua aprovação') : 'Notas, deslocamentos e reembolsos';
-  var h = '<div class="rs-topo"><div class="abas" role="tablist" aria-label="Seções do módulo">' + RS_ABAS.map(function (a) {
+  var h = rsHtmlVis();
+  if (RS.vis === 'rec') { el.innerHTML = h + rsHtmlReceitas(); return; }   // v1.92: honorários e serviços
+  h += '<div class="rs-topo"><div class="abas" role="tablist" aria-label="Seções do módulo">' + RS_ABAS.map(function (a) {
     return '<button role="tab" data-rsaba="' + a.id + '" aria-selected="' + (RS.aba === a.id) + '">' + a.rot + (a.id === 'rev' && n ? ' (' + n + ')' : '') + '</button>';
   }).join('') + '</div></div>';
   if (RS.ocupado) h += '<div class="rs-ocupado" role="status"><b>' + esc(RS.ocupado) + '</b><span>Pode levar até 1 minuto por condomínio. Não feche esta janela.</span></div>';
@@ -15977,6 +15988,66 @@ function rsHtmlAcomp() {
 /* ---------- Painel e filtro global (v1.29, fase 1): o motor manda tudo numa leitura; filtro e soma no aparelho ---------- */
 var RS_TIPOS = [{ id: '', rot: 'Todos' }, { id: 'COMPRA', rot: 'Compras' }, { id: 'DESLOCAMENTO', rot: 'Deslocamentos' }, { id: 'IMPRESSÃO', rot: 'Impressões' }];
 var RS_COR = { COMPRA: '#14305C', DESLOCAMENTO: '#D9A81E', 'IMPRESSÃO': '#9AA3B2' };
+/* ---------- v1.92: visão Honorários e serviços (motor 0.72.0, ressarcimentos.receitas) ----------
+   Honorário e serviço são receita da empresa: ficam fora do painel, do acompanhamento e do batimento de Ressarcimentos. */
+var RS_REC = { HONORARIO: { rot: 'Honorários', cor: '#2B5BA8', vazio: 'Nenhum honorário neste mês.' }, SERVICO: { rot: 'Serviços', cor: '#7A5C27', vazio: 'Nenhum serviço lançado neste mês.' } };
+function rsHtmlVis() {
+  return '<div class="rs-vis" role="group" aria-label="Visão do módulo">' +
+    '<button data-rsvis="ress" aria-pressed="' + (RS.vis !== 'rec') + '">Ressarcimentos</button>' +
+    '<button data-rsvis="rec" aria-pressed="' + (RS.vis === 'rec') + '">Honorários e serviços</button></div>';
+}
+function rsIrVis(v) {
+  RS.vis = v === 'rec' ? 'rec' : 'ress'; RS.aberto = null; RS.baixa = null;
+  if (RS.vis === 'rec') { rsDesenhar(); rsCarregarReceitas(); } else rsIrAba(RS.aba);   // voltar recarrega os dados de Ressarcimentos
+  var c = $('rs'); if (c) c.scrollTop = 0;
+}
+function rsCarregarReceitas() {
+  return api('ressarcimentos.receitas').then(function (r) {
+    if (!RS) return;
+    RS.rec = r.ok ? r : { erro: r.mensagem };
+    if (RS.vis === 'rec' && $('rs')) rsDesenhar();
+  });
+}
+function rsMesRot(m) { var p = String(m).split('-'); return p[1] + '/' + p[0]; }
+function rsHtmlReceitas() {
+  var a = RS.rec;
+  if (!a) return '<p class="vazio">Carregando…</p>';
+  if (a.erro) return '<p class="vazio">' + esc(a.erro) + '</p>';
+  var meses = {}; a.itens.forEach(function (l) { meses[String(l.data).slice(0, 7)] = 1; });
+  var lista = Object.keys(meses).sort().reverse();
+  if (!lista.length) return '<p class="vazio">Nenhum honorário ou serviço lançado ainda.</p>';
+  if (!RS.recMes || !meses[RS.recMes]) RS.recMes = lista[0];
+  var h = '<nav class="rs-chips" aria-label="Mês">' + lista.map(function (m) {
+    return '<button class="chip" data-rsmes="' + esc(m) + '" aria-pressed="' + (RS.recMes === m) + '">' + esc(rsMesRot(m)) + '</button>';
+  }).join('') + '</nav>';
+  var ordem = ['HONORARIO', 'SERVICO'].concat((a.tipos || []).filter(function (t) { return !RS_REC[t]; }));
+  ordem.forEach(function (t) {
+    var inf = RS_REC[t] || { rot: t.charAt(0) + t.slice(1).toLowerCase(), cor: '#9AA3B2', vazio: 'Nada neste mês.' };
+    var its = a.itens.filter(function (l) { return l.tipo === t && String(l.data).slice(0, 7) === RS.recMes; });
+    h += '<div class="rs-cx"><h2 class="rs-h2"><span class="rs-pt" style="background:' + inf.cor + '"></span>' + esc(inf.rot) + '</h2>';
+    if (!its.length) { h += '<p class="vazio">' + esc(inf.vazio) + '</p></div>'; return; }
+    var tot = 0, rec = 0, nRec = 0, custo = 0, temCusto = false;
+    its.forEach(function (l) {
+      tot += l.valor;
+      if (l.situacao === 'CONCLUÍDO') { rec += l.valor; nRec++; }
+      if (l.custo != null) { custo += l.custo; temCusto = true; }
+    });
+    var abr = tot - rec;
+    h += '<div class="rs-grade3 nums rec">' +
+      '<div class="rs-num"><span class="rotulo">Total</span><b>' + rsMoeda(tot) + '</b><small>' + its.length + (its.length === 1 ? ' lançamento' : ' lançamentos') + '</small></div>' +
+      '<div class="rs-num"><span class="rotulo">Recebido</span><b class="verde">' + rsMoeda(rec) + '</b><small>' + nRec + ' de ' + its.length + '</small></div>' +
+      '<div class="rs-num"><span class="rotulo">A receber</span><b>' + rsMoeda(abr) + '</b><small>' + (its.length - nRec) + (its.length - nRec === 1 ? ' item' : ' itens') + '</small></div></div>';
+    if (temCusto) h += '<p class="rs-lucro">Custo ' + esc(rsMoeda(custo)) + ' · Lucro <b>' + esc(rsMoeda(tot - custo)) + '</b></p>';
+    its.sort(function (x, y) { return rsNomeCondo(x.codigo) < rsNomeCondo(y.codigo) ? -1 : 1; });
+    h += its.map(function (l) {
+      var ok = l.situacao === 'CONCLUÍDO';
+      return '<div class="rs-venc"><span><b>' + esc(rsNomeCondo(l.codigo)) + '</b><small>' + esc([l.descricao, l.numDoc].filter(Boolean).join(' · ')) + '</small></span>' +
+        '<span class="dir"><b>' + esc(rsMoeda(l.valor)) + '</b><small class="' + (ok ? 'rs-ok' : '') + '">' + (ok ? 'Recebido' + (l.recebidoEm ? ' em ' + esc(rsData(l.recebidoEm)) : '') : 'A receber') + '</small></span></div>';
+    }).join('') + '</div>';
+  });
+  return h;
+}
+
 function rsPassaFiltro(l) {
   var f = RS.f; if (!f) return true;
   if (f.condo && l.codigo !== f.condo) return false;
@@ -16055,6 +16126,8 @@ function rsComp(i) {
 }
 function cliqueRess(ev) {
   var b = ev.target.closest('button'); if (!b || !RS || b.disabled) return;
+  if (b.hasAttribute('data-rsvis')) { if (!RS.ocupado && !RS.imp.salvando) rsIrVis(b.getAttribute('data-rsvis')); return; } // v1.92
+  if (b.hasAttribute('data-rsmes')) { RS.recMes = b.getAttribute('data-rsmes'); rsDesenhar(); return; } // v1.92
   if (b.hasAttribute('data-rsaba')) { if (!RS.ocupado && !RS.imp.salvando) rsIrAba(b.getAttribute('data-rsaba')); return; }
   if (b.hasAttribute('data-rsimp')) { rsImpClique(b); return; } // v1.31
   if (b.hasAttribute('data-rsop')) {
