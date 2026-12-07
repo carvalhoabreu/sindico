@@ -375,6 +375,35 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .dit-det{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;padding:.75em 1em;border:1.5px dashed var(--ouro);border-radius:.875em;background:#fff;font-size:.875em;color:var(--azul)}
 .dit-det span{flex:1 1 14em}
 .dit-det .agw-bt{flex:0 0 auto}
+/* ---------- v1.88: Ditar tarefa v3 (só ditar) ---------- */
+.dit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dit-ta{width:100%;box-sizing:border-box;min-height:6.5em;max-height:14em;resize:none;border:none;outline:none;background:transparent;color:#F8F4EC;font:inherit;font-size:1.25em;line-height:1.5;padding:0}
+.dit-ta::placeholder{color:rgba(248,244,236,.55);font-size:.85em}
+.dit-ta:not([readonly]){background:rgba(248,244,236,.08);border-radius:.6em;padding:.4em .55em;box-shadow:0 0 0 1px var(--ouro)}
+.dit-parc-l{margin:0;min-height:1.4em;font-size:1em;line-height:1.45;color:rgba(248,244,236,.6)}
+.dit-dica{margin:0;font-size:.75em;color:rgba(248,244,236,.75)}
+.dit-condo{display:flex;flex-direction:column;gap:.6em;border:1px solid var(--ouro);border-radius:.85em;padding:.75em .85em}
+.dit-condo p{margin:0;font-weight:600}
+.dit-condo .dit-op{background:transparent;color:#F8F4EC;border-color:rgba(248,244,236,.45)}
+.dit-condo .dit-op:hover{border-color:var(--ouro)}
+.dit-acoes{display:flex;gap:.6em;width:100%}
+.dit-acoes .dit-cam{flex:0 0 auto;width:4em;min-height:max(3.25em,44px);border-radius:999px;border:1px solid rgba(248,244,236,.4);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:#F8F4EC}
+.dit-acoes .dit-cam svg{stroke:currentColor}
+.dit-acoes .dit-cam input{position:absolute;width:1px;height:1px;opacity:0}
+.dit-acoes .dit-env{flex:1;min-height:max(3.25em,44px);border-radius:999px;border:1.5px solid var(--ouro);background:transparent;color:#F8F4EC;font-weight:600;font-size:1em;display:inline-flex;align-items:center;justify-content:center;gap:.5em;cursor:pointer}
+.dit-acoes .dit-env svg{stroke:var(--ouro)}
+.dit-acoes .dit-env:disabled{opacity:.6}
+.dit-mini{display:flex;gap:.4em;flex-wrap:wrap;width:100%}
+.dit-mini span{position:relative;width:3.25em;height:3.25em;border-radius:.6em;overflow:hidden;background:rgba(248,244,236,.15);display:inline-flex;align-items:center;justify-content:center;font-size:.6875em;color:#F8F4EC}
+.dit-mini img{width:100%;height:100%;object-fit:cover}
+.dit-mini button{position:absolute;top:.1em;right:.1em;width:1.6em;height:1.6em;border-radius:50%;border:none;background:rgba(15,38,70,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dit-mini button svg{stroke:#fff;width:.9em;height:.9em}
+.dit-link{min-height:44px;border:none;background:transparent;color:var(--ouro-claro);font-size:.8125em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.dit-erro{margin:0;font-size:.8125em;color:#F2C6B8}
+.dit-rec{width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:.45em}
+.dit-rec .selo-triagem{align-self:flex-start}
+.dit-rec .dit-rec-t{margin:0;font-weight:600;line-height:1.4}
+.dit-rec .dit-rec-s{margin:0;font-size:.8125em;color:var(--suave);line-height:1.45}
 .etiqueta{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--vinho);background:var(--vinho-fundo);border-radius:999px;padding:.3em .7em}
 .concluir{flex:none;width:2.75em;height:2.75em;border-radius:50%;border:2px solid #B8C0D0;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .concluir svg{stroke:#8A93A8}
@@ -2654,7 +2683,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.86';
+var VERSAO_SITE = '1.88';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4125,6 +4154,10 @@ function desenharListaPorAssunto(vis) {
 
 function desenharLista() {
   if (S.visao === 'concluidas') { carregarConcluidas(); return; }
+  desenharListaBase();
+  dtSecaoRecebidos(); // v1.88: ditados ainda sem tarefa
+}
+function desenharListaBase() {
   desenharCondos(); // v1.77: a barra de filtros acompanha categoria, empresa e agenda
   var vis = tarefasVisiveis();
   if (modoAssunto() && !S.ordem) { desenharListaPorAssunto(vis); return; } // v1.62
@@ -9341,7 +9374,6 @@ function abrirNova(opcoes) {
       var descAntes = raiz.querySelector('#novaDesc') ? raiz.querySelector('#novaDesc').value : (opcoes.descricao || '');
       var descOn = comUnid || (raiz.querySelector('#novaChaveDesc') ? raiz.querySelector('#novaChaveDesc').getAttribute('aria-checked') === 'true' : !!opcoes.descricao);
       raiz.querySelector('#novaCorpo').innerHTML =
-        htmlDitarNova(c, cat) + // v1.83 (piloto Ditar tarefa)
         (cat.interna && u.master ? '<p class="nova-nota"><b>Interna.</b> Só os perfis que você habilitou veem.' + (cat.unidade ? ' Avisos mostram só condomínio e unidade.' : '') + '</p>' : '') +
         htmlOrigemNova(cat, S.nova) +
         htmlUnidadeNova(cat, S.nova, !!c.umaTorre, c.rotulos) +
@@ -9584,162 +9616,178 @@ function htmlDitadoDet(t) {
   return '';
 }
 
-/* ---------- tela de ditado ---------- */
-function abrirDitado(condo) {
+/* ---------- tela de ditado (v1.88: só ditar, sem condomínio) ---------- */
+/** O Nova vira ditado para quem tem a ação, com voz no navegador, e só quando a faixa/categoria em vista é a do piloto. */
+function dtPodeDitar() {
+  var R = dtRegras();
+  if (!R || !temMicro() || !(S.dados.condos || []).some(function (c) { return c.ditar; })) return false;
+  var cat = faixaAtiva() ? S.cat : null;
+  return !cat || cat === R.categoria;
+}
+function abrirDitado() {
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var D = { condo: condo, etapa: Rec ? 'ouvir' : 'revisar', final: '', parcial: '', fotos: [], video: null, seg: 0, rec: null, ouvindo: false, intervalo: null };
+  if (!Rec) { abrirNova(); return; }
+  var D = { texto: '', parcial: '', arqs: [], seg: 0, rec: null, ouvindo: false, intervalo: null, enviando: false };
   var parar = function () { D.ouvindo = false; if (D.rec) { try { D.rec.stop(); } catch (e) {} } };
-  abrirJanela('Ditar tarefa', nomeCondo(condo), '<div class="jan-corpo dit" id="ditCorpo"></div>', 'centro dit-jan', function (raiz) {
-    var corpo = raiz.querySelector('#ditCorpo');
+  var h = '<div class="jan-corpo dit"><div class="dit-ouvir">' +
+    '<p class="dit-st"><span class="dit-pt" aria-hidden="true"></span><span></span></p>' +
+    '<label class="dit-sr" for="ditTa">O que você disse</label>' +
+    '<textarea class="dit-ta" id="ditTa" rows="4" maxlength="2000" readonly placeholder="Ex.: no Max Clube o portão da garagem está demorando para abrir"></textarea>' +
+    '<p class="dit-parc-l" id="ditParc" aria-live="polite"></p>' +
+    '<p class="dit-dica">Toque no texto para corrigir uma palavra.</p>' +
+    '<div id="ditUrg"></div><div id="ditCondo"></div><p class="dit-erro" id="ditErro" role="alert" hidden></p>' +
+    '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span></div>' +
+    '<div class="dit-mini" id="ditMini"></div>' +
+    '<div class="dit-acoes"><label class="dit-cam" aria-label="Anexar foto ou vídeo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" multiple data-dit-arq="1"></label>' +
+    '<button type="button" class="dit-env" data-dit="enviar">Enviar<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>' +
+    '<button type="button" class="dit-link" data-dit="form">Prefiro preencher o formulário</button>' +
+    '</div></div>';
+  abrirJanela('Diga o que precisa', 'Onde é e o que está acontecendo', h, 'centro dit-jan', function (raiz) {
     var vivo = function () { return document.body.contains(raiz); };
-    var texto = function () { return (D.final + (D.parcial ? ' ' + D.parcial : '')).replace(/\s+/g, ' ').trim(); };
-    var tempo = function () { var s = D.seg; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
-    var urgHtml = function (txt) {
-      var p = dtPalavra(txt);
-      return p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": a tarefa nasce como <b>Urgência</b> e o aviso sai na hora.</span></div>' : '';
-    };
-    var pintarTexto = function () {
-      var el = corpo.querySelector('.dit-txt'); if (!el) return;
-      el.innerHTML = D.final || D.parcial ? esc(D.final) + (D.parcial ? ' <span class="dit-parc">' + esc(D.parcial) + '</span>' : '')
-        : '<span class="dit-ph">Ex.: a torneira do vestiário da piscina está vazando desde ontem</span>';
-      corpo.querySelector('#ditUrg').innerHTML = urgHtml(texto());
-      var st = corpo.querySelector('.dit-st');
+    var ta = raiz.querySelector('#ditTa'), er = raiz.querySelector('#ditErro');
+    var tempo = function () { return Math.floor(D.seg / 60) + ':' + ('0' + (D.seg % 60)).slice(-2); };
+    var junta = function () { return (ta.value + (D.parcial ? ' ' + D.parcial : '')).replace(/\s+/g, ' ').trim(); };
+    var pintar = function () {
+      raiz.querySelector('#ditParc').textContent = D.parcial;
+      var p = dtPalavra(junta());
+      raiz.querySelector('#ditUrg').innerHTML = p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": vai como <b>Urgência</b> e o aviso sai na hora.</span></div>' : '';
+      var st = raiz.querySelector('.dit-st');
       st.classList.toggle('pausa', !D.ouvindo);
-      st.lastChild.textContent = D.ouvindo ? 'Ouvindo… fale com calma' : (D.final ? 'Pausado · toque no microfone para continuar' : 'Toque no microfone e fale');
-      var mic = corpo.querySelector('.dit-mic');
+      st.lastChild.textContent = D.ouvindo ? 'Ouvindo…' : (ta.value ? 'Pausado · toque no microfone para continuar' : 'Toque no microfone e fale');
+      var mic = raiz.querySelector('.dit-mic');
       mic.classList.toggle('ouvindo', D.ouvindo); mic.setAttribute('aria-label', D.ouvindo ? 'Pausar' : 'Continuar ditando');
-      corpo.querySelector('.dit-tempo').textContent = tempo();
+      raiz.querySelector('.dit-tempo').textContent = tempo();
+    };
+    var miniaturas = function () {
+      raiz.querySelector('#ditMini').innerHTML = D.arqs.map(function (a, k) {
+        return '<span>' + (a.url ? '<img alt="Anexo ' + (k + 1) + '" src="' + a.url + '">' : 'vídeo') + '<button type="button" data-dit-tirar="' + k + '" aria-label="Tirar o anexo ' + (k + 1) + '">' + DIT_IC.x + '</button></span>';
+      }).join('');
     };
     var ouvir = function () {
-      if (!Rec || D.ouvindo) return;
+      if (D.ouvindo || D.enviando) return;
+      ta.readOnly = true;
       var rec = new Rec();
-      rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1; // sem continuous: no Android o modo contínuo repete trechos; reinicia sozinho no onend
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1; // reinicia sozinho no onend
       D.rec = rec; D.ouvindo = true;
       rec.onresult = function (e) {
         if (!vivo()) { parar(); return; }
         var parcial = '';
         for (var i = e.resultIndex; i < e.results.length; i++) {
           var tx = e.results[i][0].transcript;
-          if (e.results[i].isFinal) D.final = (D.final + ' ' + tx).replace(/\s+/g, ' ').trim().slice(0, 2000);
+          if (e.results[i].isFinal) ta.value = (ta.value + ' ' + tx).replace(/\s+/g, ' ').trim().slice(0, 2000);
           else parcial += tx;
         }
         D.parcial = parcial.trim();
-        pintarTexto();
+        ajustarAltura(ta); pintar();
       };
       rec.onerror = function (e) {
         if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { D.ouvindo = false; avisar('Libere o microfone para o app nas permissões do navegador.', true); }
       };
       rec.onend = function () {
         D.rec = null;
-        if (D.parcial) { D.final = (D.final + ' ' + D.parcial).trim().slice(0, 2000); D.parcial = ''; }
-        if (D.ouvindo && vivo() && D.etapa === 'ouvir') { D.ouvindo = false; ouvir(); return; } // o navegador para no silêncio: continua ouvindo
+        if (D.parcial) { ta.value = (ta.value + ' ' + D.parcial).trim().slice(0, 2000); D.parcial = ''; }
+        if (D.ouvindo && vivo()) { D.ouvindo = false; ouvir(); return; }
         D.ouvindo = false;
-        if (vivo() && D.etapa === 'ouvir') pintarTexto();
+        if (vivo()) pintar();
       };
       try { rec.start(); } catch (e) { D.ouvindo = false; }
       if (!D.intervalo) D.intervalo = setInterval(function () {
         if (!vivo()) { parar(); clearInterval(D.intervalo); return; }
-        if (D.ouvindo) { D.seg++; var tm = corpo.querySelector('.dit-tempo'); if (tm) tm.textContent = tempo(); }
+        if (D.ouvindo) { D.seg++; var tm = raiz.querySelector('.dit-tempo'); if (tm) tm.textContent = tempo(); }
       }, 1000);
-      pintarTexto();
+      pintar();
     };
-    var htmlFotos = function () {
-      return D.fotos.map(function (f, k) {
-        return '<div class="dit-foto"><img alt="Foto do antes ' + (k + 1) + '" src="' + f.url + '"><button type="button" data-dit-tirar="' + k + '" aria-label="Tirar a foto ' + (k + 1) + '">' + DIT_IC.x + '</button></div>';
-      }).join('') + (D.fotos.length < DIT_MAX_FOTOS ? '<label class="dit-add">' + IC.mais + 'Foto<input type="file" accept="image/*" multiple data-dit-arq="foto"></label>' : '');
-    };
-    var desenhar = function () {
-      if (D.etapa === 'ouvir') {
-        corpo.innerHTML = '<div class="dit-ouvir"><p class="dit-st"><span class="dit-pt" aria-hidden="true"></span><span></span></p>' +
-          '<p class="dit-txt" aria-live="polite"></p><div id="ditUrg"></div>' +
-          '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span>' +
-          '<p class="dit-nota">Toque no microfone para pausar · só o texto é guardado, o áudio não</p></div></div>' +
-          '<div class="dit-rod"><button type="button" class="agw-bt" data-dit="cancelar">Cancelar</button><button type="button" class="agw-bt dit-pr" data-dit="revisar">Terminei · revisar</button></div>';
-        pintarTexto();
-        return;
-      }
-      var txt = texto(), p = dtPalavra(txt), R = dtRegras() || {}, V = regrasVideo();
-      corpo.innerHTML =
-        '<div class="bloco" style="gap:.4em"><label class="rot-campo" for="ditTexto">' + (Rec ? 'O que você disse (pode corrigir)' : 'O que precisa e onde') + '</label>' +
-        '<div class="desc-wrap"><textarea class="campo" id="ditTexto" rows="5" maxlength="2000" placeholder="Ex.: a torneira do vestiário da piscina está vazando desde ontem">' + esc(txt) + '</textarea>' +
-        (Rec ? '<button type="button" class="mic mic-desc" id="ditMicMais" aria-label="Ditar mais">' + IC.mic + '</button>' : '') + '</div></div>' +
-        '<div class="dit-chips" id="ditChips">' + (p ? '<span class="dit-chip urg">Urgência · "' + esc(p) + '"</span>' : '') + '<span class="dit-chip">' + esc(R.categoria || 'Manutenção') + '</span></div>' +
-        '<div class="dit-sec"><span><b>Fotos do antes</b> · opcional</span><span>' + D.fotos.length + ' de ' + DIT_MAX_FOTOS + '</span></div>' +
-        '<div class="dit-fotos" id="ditFotos">' + htmlFotos() + '</div>' +
-        (V.pode ? '<div class="dit-sec"><span><b>Vídeo</b> · opcional · até ' + Math.round(V.maxSeg / 60 * 10) / 10 + ' min</span></div>' +
-          (D.video ? '<div class="dit-vid"><span>' + esc(dtCurto(D.video.name || 'vídeo', 32)) + '</span><button type="button" class="agw-bt" data-dit="tirarVideo">Tirar</button></div>'
-            : '<label class="dit-add larga">' + IC.mais + 'Gravar ou escolher vídeo<input type="file" accept="video/*" data-dit-arq="video"></label>') : '') +
-        '<p class="dit-info">' + DIT_IC.relogio + '<span>A tarefa nasce agora. Na próxima rodada da equipe (de hora em hora no expediente) o título, o local e o responsável são ajustados e a tarefa é confirmada.</span></p>' +
-        '<span class="erro-txt" id="ditErro" role="alert" hidden></span>' +
-        '<div class="dit-rod">' + (Rec ? '<button type="button" class="agw-bt" data-dit="denovo">Ditar de novo</button>' : '') +
-        '<button type="button" class="agw-bt dit-pr" data-dit="enviar">Abrir tarefa</button></div>';
-      var ta = corpo.querySelector('#ditTexto');
-      ajustarAltura(ta);
-      var mm = corpo.querySelector('#ditMicMais'); if (mm) ligarMicrofone(mm, ta, { max: 2000, rot: 'Ditar mais' });
-      if (!Rec && faixa() === 'computador') ta.focus();
-    };
-    var lerTexto = function () { var ta = corpo.querySelector('#ditTexto'); if (ta) { D.final = ta.value; D.parcial = ''; } };
-    var enviar = function (bt) {
-      lerTexto();
-      var txt = texto(), er = corpo.querySelector('#ditErro');
-      if (txt.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 8) { er.textContent = 'Dite um pouco mais: o que precisa e onde.'; er.hidden = false; return; }
-      var arqs = D.fotos.map(function (f) { return f.file; }).concat(D.video ? [D.video] : []);
-      bt.disabled = true; er.hidden = true;
-      api('tarefas.ditar', { condo: D.condo, texto: txt, anexos: arqs.length }).then(function (r) {
-        bt.disabled = false;
+    var enviar = function (bt, condo) {
+      parar();
+      var txt = junta();
+      ta.value = txt; D.parcial = '';
+      if (txt.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 8) { er.textContent = 'Dite um pouco mais: o que precisa e onde.'; er.hidden = false; pintar(); return; }
+      er.hidden = true; D.enviando = true;
+      var bEnv = raiz.querySelector('[data-dit="enviar"]'); bEnv.disabled = true;
+      var dados = { texto: txt, anexos: D.arqs.length };
+      if (condo) dados.condo = condo;
+      api('tarefas.ditar', dados).then(function (r) {
+        D.enviando = false; bEnv.disabled = false;
+        if (!r.ok && r.codigo === 'PRECISA_CONDO') {
+          // os mais usados primeiro (tarefas abertas que a pessoa vê), 4 à vista e o resto em "Outros…"
+          var uso = {}; (S.dados.tarefas || []).forEach(function (x) { uso[x.condo] = (uso[x.condo] || 0) + 1; });
+          var ops = (r.opcoes || []).slice().sort(function (a, b) { return (uso[b] || 0) - (uso[a] || 0) || cmpNome(nomeCondo(a), nomeCondo(b)); });
+          var bt = function (k, oculto) { return '<button type="button" class="dit-op"' + (oculto ? ' hidden data-dit-mais="1"' : '') + ' data-dit-condo="' + esc(k) + '">' + esc(nomeCondo(k)) + '</button>'; };
+          raiz.querySelector('#ditCondo').innerHTML = '<div class="dit-condo"><p>' + esc(r.mensagem) + '</p><div class="dit-ops">' +
+            ops.map(function (k, n) { return bt(k, n >= 4); }).join('') +
+            (ops.length > 4 ? '<button type="button" class="dit-op" data-dit="maisCondos">Outros…</button>' : '') + '</div></div>';
+          var b1 = raiz.querySelector('[data-dit-condo]'); if (b1) b1.focus();
+          return;
+        }
         if (!r.ok) { er.textContent = r.codigo === 'REDE' ? 'Sem internet. O texto continua aqui: tente de novo.' : r.mensagem; er.hidden = false; return; }
-        guardarLocal('ultimoCondo', D.condo);
-        D.fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} });
+        D.arqs.forEach(function (a) { try { if (a.url) URL.revokeObjectURL(a.url); } catch (e) {} });
         fecharCamadas();
-        var id = r.tarefa && r.tarefa.id;
-        arqs.forEach(function (f) { enviarAnexo(id, f, 'Antes', { origem: 'ditado' }); });
-        var quando = r.ditado && r.ditado.rodadaTxt ? ' · confirmação ' + r.ditado.rodadaTxt : '';
-        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência e aviso enviado' : 'Tarefa aberta') + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
-        if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 7200);
-        if (S.condo !== 'todos' && S.condo !== D.condo) S.condo = D.condo;
+        if (r.tarefa && r.tarefa.id) {
+          var id = r.tarefa.id;
+          D.arqs.forEach(function (a) { enviarAnexo(id, a.file, 'Antes', { origem: 'ditado' }); });
+          var quando = r.ditado && r.ditado.rodadaTxt ? ' · confirmação ' + r.ditado.rodadaTxt : '';
+          avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência e aviso enviado' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
+          if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 7200);
+        } else {
+          avisar('Recebido. A equipe organiza e abre a tarefa' + (r.ditado && r.ditado.rodadaTxt ? ' (' + r.ditado.rodadaTxt + ')' : '') + '.');
+        }
         recarregar();
       });
     };
     raiz.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dit]');
       var tf = e.target.closest('[data-dit-tirar]');
-      if (tf) { var k = Number(tf.getAttribute('data-dit-tirar')); try { URL.revokeObjectURL(D.fotos[k].url); } catch (x) {} D.fotos.splice(k, 1); lerTexto(); desenhar(); return; }
-      if (!b) return;
+      if (tf) { var k = Number(tf.getAttribute('data-dit-tirar')); try { if (D.arqs[k].url) URL.revokeObjectURL(D.arqs[k].url); } catch (x) {} D.arqs.splice(k, 1); miniaturas(); return; }
+      var bc = e.target.closest('[data-dit-condo]'); if (bc) { enviar(bc, bc.getAttribute('data-dit-condo')); return; }
+      if (e.target === ta && ta.readOnly) { parar(); ta.readOnly = false; ta.focus(); pintar(); return; }
+      var b = e.target.closest('[data-dit]'); if (!b) return;
       var a = b.getAttribute('data-dit');
-      if (a === 'mic') { if (D.ouvindo) { parar(); pintarTexto(); } else ouvir(); }
-      else if (a === 'cancelar') { parar(); fecharCamadas(); }
-      else if (a === 'revisar') { parar(); if (D.parcial) { D.final = (D.final + ' ' + D.parcial).trim(); D.parcial = ''; } D.etapa = 'revisar'; desenhar(); }
-      else if (a === 'denovo') { D.final = ''; D.parcial = ''; D.seg = 0; D.etapa = 'ouvir'; desenhar(); ouvir(); }
-      else if (a === 'tirarVideo') { D.video = null; lerTexto(); desenhar(); }
+      if (a === 'mic') { if (D.ouvindo) { parar(); pintar(); } else ouvir(); }
       else if (a === 'enviar') enviar(b);
+      else if (a === 'form') { parar(); fecharCamadas(); abrirNova(); }
+      else if (a === 'maisCondos') { raiz.querySelectorAll('[data-dit-mais]').forEach(function (x) { x.hidden = false; }); b.remove(); }
     });
-    raiz.addEventListener('input', function (e) {
-      if (e.target.id !== 'ditTexto') return;
-      ajustarAltura(e.target);
-      var p = dtPalavra(e.target.value), ch = corpo.querySelector('#ditChips');
-      var tem = ch.querySelector('.urg');
-      if (p && !tem) ch.insertAdjacentHTML('afterbegin', '<span class="dit-chip urg">Urgência · "' + esc(p) + '"</span>');
-      else if (p && tem) tem.textContent = 'Urgência · "' + p + '"';
-      else if (!p && tem) tem.remove();
-    });
+    raiz.addEventListener('input', function (e) { if (e.target === ta) { ajustarAltura(ta); raiz.querySelector('#ditCondo').innerHTML = ''; pintar(); } });
     raiz.addEventListener('change', function (e) {
-      var tipo = e.target.getAttribute && e.target.getAttribute('data-dit-arq'); if (!tipo) return;
-      var fs = Array.prototype.slice.call(e.target.files || []);
-      lerTexto();
-      if (tipo === 'foto') {
-        var cabe = DIT_MAX_FOTOS - D.fotos.length;
-        fs.filter(function (f) { return /^image\//.test(f.type || '') || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name || ''); }).slice(0, cabe).forEach(function (f) { D.fotos.push({ file: f, url: URL.createObjectURL(f) }); });
-        if (fs.length > cabe) avisar('Até ' + DIT_MAX_FOTOS + ' fotos do antes.', true);
-      } else if (fs[0]) {
-        var V = regrasVideo();
-        if (fs[0].size > V.maxMB * 1048576) avisar('O vídeo passa de ' + V.maxMB + ' MB. Grave um trecho mais curto.', true);
-        else D.video = fs[0];
-      }
-      desenhar();
+      if (!e.target.getAttribute || !e.target.getAttribute('data-dit-arq')) return;
+      var fs = Array.prototype.slice.call(e.target.files || []), V = regrasVideo();
+      var fotos = D.arqs.filter(function (a) { return a.url; }).length, temVid = D.arqs.some(function (a) { return !a.url; });
+      fs.forEach(function (f) {
+        if (/^video\//.test(f.type || '')) {
+          if (!V.pode) avisar('Vídeo não liberado para o seu perfil.', true);
+          else if (temVid) avisar('Um vídeo por ditado.', true);
+          else if (f.size > V.maxMB * 1048576) avisar('O vídeo passa de ' + V.maxMB + ' MB. Grave um trecho mais curto.', true);
+          else { D.arqs.push({ file: f }); temVid = true; }
+        } else if (fotos < DIT_MAX_FOTOS) { D.arqs.push({ file: f, url: URL.createObjectURL(f) }); fotos++; }
+        else avisar('Até ' + DIT_MAX_FOTOS + ' fotos.', true);
+      });
+      e.target.value = '';
+      raiz.querySelector('#ditCondo').innerHTML = '';
+      miniaturas();
     });
-    desenhar();
-    if (D.etapa === 'ouvir') ouvir();
+    pintar();
+    ouvir();
   });
+}
+/** Ditado "Recebido" (ainda sem tarefa): o que foi dito e quando a equipe abre a tarefa. */
+function dtJanelaRecebido(d) {
+  var h = '<div class="jan-corpo dit"><p class="dit-ctx">Você ditou:</p><p class="dit-tit">"' + esc(d.texto || '') + '"</p>' +
+    '<p class="dit-info">' + DIT_IC.relogio + '<span>A equipe identifica o condomínio, o local e o responsável e abre a tarefa ' + esc(d.rodadaTxt || 'na próxima rodada') + '. Se tiver dúvida, pergunta no sininho.</span></p></div>';
+  abrirJanela('Ditado com a equipe', 'Recebido', h, 'centro dit-jan');
+}
+/** Seção "Ditados com a equipe" no topo da lista (só quem ditou; ainda sem tarefa). */
+function dtSecaoRecebidos() {
+  var R = dtRegras(); if (!R) return;
+  var cat = faixaAtiva() ? S.cat : null; if (cat && cat !== R.categoria) return;
+  var lista = dtLista().filter(function (d) { return d.semTarefa && (d.status === 'Em triagem' || d.status === 'Pendência'); });
+  if (!lista.length || !$('lista')) return;
+  var html = '<section class="secao"><h2>Ditados com a equipe</h2>' + lista.map(function (d) {
+    var pend = d.status === 'Pendência';
+    return '<button type="button" class="cartao k-triagem dit-rec" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' +
+      '<span class="selo-triagem">' + DIT_IC.amp + (pend ? 'Pendência · responda no sininho' : 'Recebido · em triagem') + '</span>' +
+      '<p class="dit-rec-t">"' + esc(dtCurto(d.texto, 110)) + '"</p>' +
+      '<p class="dit-rec-s">' + (pend ? esc(d.pergunta || '') : 'A equipe identifica o condomínio e abre a tarefa ' + esc(d.rodadaTxt || 'na próxima rodada')) + '</p></button>';
+  }).join('') + '</section>';
+  $('lista').insertAdjacentHTML('afterbegin', html);
 }
 
 /* ---------- sininho: pendência (responder) e confirmada (desfazer) ---------- */
@@ -9755,7 +9803,7 @@ function dtSinoItens(out, oc, comLidos) {
     if (d.status === 'Pendência' && d.pergunta) {
       var k = 'd:' + d.id; if (oc[k]) return;
       out.push({ k: k, via: 'dt', id: k, fonte: {}, lido: false, pede: true, urg: false, t: d.pergunta,
-        s: nomeCondo(d.condo) + ' · você ditou: "' + dtCurto(d.texto, 60) + '"', h: '', acao: { rotulo: 'Responder', attr: 'data-ditado="' + esc(d.id) + '"' } });
+        s: (d.condo ? nomeCondo(d.condo) + ' · você ditou: "' : 'Seu ditado: "') + dtCurto(d.texto, 60) + '"', h: '', acao: { rotulo: 'Responder', attr: 'data-ditado="' + esc(d.id) + '"' } });
     } else if (d.status === 'Confirmada') {
       var k2 = 'c:' + d.id; if (oc[k2]) return;
       var lido = !!vistos[k2]; if (!comLidos && lido) return;
@@ -9770,6 +9818,7 @@ function abrirDitadoSino(id) {
   if (!d) { avisar('Este aviso já foi resolvido.'); recarregar(); return; }
   if (d.status === 'Pendência' && d.pergunta) dtJanelaResponder(d);
   else if (d.status === 'Confirmada') dtJanelaConfirmada(d);
+  else if (!d.tarefa) dtJanelaRecebido(d); // v1.88
   else abrirTarefa(d.tarefa);
 }
 function dtJanelaResponder(d) {
@@ -9782,7 +9831,7 @@ function dtJanelaResponder(d) {
     (temMicro() ? '<button type="button" class="agw-bt dit-voz" id="dtVoz">' + DIT_IC.mic + 'Responder por voz</button>' : '') +
     '<p class="dit-ctx">A tarefa já está aberta e segue em triagem até você responder. A equipe pergunta só uma vez.</p>' +
     '<span class="erro-txt" id="dtErro" role="alert" hidden></span>' +
-    '<div class="dit-rod"><button type="button" class="agw-bt" data-dt="abrir">Abrir tarefa</button><button type="button" class="agw-bt dit-pr" data-dt="enviar">Enviar resposta</button></div></div>';
+    '<div class="dit-rod">' + (d.tarefa ? '<button type="button" class="agw-bt" data-dt="abrir">Abrir tarefa</button>' : '') + '<button type="button" class="agw-bt dit-pr" data-dt="enviar">Enviar resposta</button></div></div>';
   abrirJanela('A equipe precisa de uma informação', nomeCondo(d.condo), h, 'centro dit-jan', function (raiz) {
     var ta = raiz.querySelector('#dtResp');
     var voz = raiz.querySelector('#dtVoz'); if (voz) ligarMicrofone(voz, ta, { max: 500, rot: 'Responder por voz' });
@@ -9794,7 +9843,7 @@ function dtJanelaResponder(d) {
         if (bt) bt.disabled = false;
         if (!r.ok) { er.textContent = r.mensagem; er.hidden = false; return; }
         fecharCamadas();
-        avisar('Resposta enviada · a equipe confirma ' + ((r.ditado && r.ditado.rodadaTxt) || 'na próxima rodada'));
+        avisar((r.tarefa ? 'Tarefa aberta no ' + nomeCondo(r.ditado && r.ditado.condo) + ' · a equipe confirma ' : 'Resposta enviada · a equipe confirma ') + ((r.ditado && r.ditado.rodadaTxt) || 'na próxima rodada'));
         recarregar();
       });
     };
@@ -13845,7 +13894,7 @@ document.addEventListener('click', function (e) {
     case 'trocarConta': trocarConta(); break;
     case 'verificarPedido': verificarPedido(b); break;
     case 'fecharDet': fecharDetalhe(); break;
-    case 'nova': abrirNova(); break;
+    case 'nova': if (dtPodeDitar()) abrirDitado(); else abrirNova(); break; // v1.88: Nova = ditar (piloto)
     case 'mudarCat': abrirMudarCategoria(); break;
     case 'sugerir': abrirSugestao(); break;
     case 'topo': if (modAtual !== 'tarefas') { ir('tarefas'); break; } fecharDetalhe(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
