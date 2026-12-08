@@ -424,6 +424,18 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .dit-acoes .dit-vidbt svg{stroke:var(--ouro);width:1.25em;height:1.25em}
 .dit-novo{margin:0;font-size:.75em;line-height:1.45;color:rgba(248,244,236,.82);text-align:center}
 .dit-novo b{color:var(--ouro-claro)}
+/* v1.94: Vídeo da galeria */
+.dit-acoes.dit-gal{gap:.5em}
+.dit-acoes.dit-gal .dit-cam{width:3.25em}
+.dit-acoes.dit-gal .dit-vidbt{flex-direction:column;justify-content:center;gap:.1em;padding:.2em .7em;font-size:.75em;min-width:4.6em}
+.dit-acoes.dit-gal .dit-vidbt svg{width:1.6em;height:1.6em}
+.comp-vid{width:100%;display:flex;align-items:center;gap:.75em;text-align:left;min-height:3.5em;padding:.6em .9em;border-radius:.875em;border:1.5px solid var(--ouro);background:#FFF;color:var(--azul);cursor:pointer;font:inherit}
+.comp-vid:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.comp-vid .comp-vid-ic{flex:none;width:2.4em;height:2.4em;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center}
+.comp-vid .comp-vid-ic svg{stroke:var(--ouro);width:1.25em;height:1.25em}
+.comp-vid b{display:block;font-size:.9375em}
+.comp-vid small{display:block;font-size:.75em;color:var(--suave2);margin-top:.1em}
+.comp-ou{margin:.1em 0 -.2em;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave2);text-align:center}
 .vt .grav-palco{overflow:hidden}
 .vt .grav-palco video{width:100%;height:100%;object-fit:cover}
 .vt-fala{margin:.6em 1em 0;background:rgba(15,38,70,.9);border:1px solid rgba(201,164,106,.4);border-radius:.875em;padding:.55em .85em;min-height:3.4em}
@@ -2791,7 +2803,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.93';
+var VERSAO_SITE = '1.94';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5676,11 +5688,14 @@ function abrirCompartilhado() {
   var txt = textoCompartilhado(c);
   var soFotos = fs.length && fs.every(function (f) { return /^image\//.test(f.type); });
   S.compEtapa = soFotos ? 'Antes' : 'Documento';
+  var vidComp = vtPode() && fs.some(ehVideoArq); // v1.94
   var miniaturas = fs.slice(0, 4).map(function (f) {
     return /^image\//.test(f.type) ? '<img src="' + URL.createObjectURL(f) + '" alt="">' : ehVideoArq(f) ? '<span class="comp-doc">' + IC.video + '<small>' + esc(f.name) + '</small></span>' : '<span class="comp-doc">' + IC.doc + '<small>' + esc(f.name) + '</small></span>';
   }).join('') + (fs.length > 4 ? '<span class="comp-mais">+' + (fs.length - 4) + '</span>' : '');
   var h = '<div class="jan-corpo comp">' +
     (fs.length ? '<div class="comp-recebidos">' + miniaturas + '</div>' : '') +
+    (vidComp ? '<button type="button" class="comp-vid" data-compvid=""><span class="comp-vid-ic">' + VT_IC.video + '</span><span><b>Nova manutenção pelo vídeo</b><small>A equipe monta a tarefa com as fotos do vídeo</small></span></button>' +
+      '<p class="comp-ou">ou anexe a uma tarefa</p>' : '') +
     (txt ? '<div class="comp-msg"><p>' + esc(txt.length > 280 ? txt.slice(0, 280) + '…' : txt) + '</p>' +
       '<label class="comp-check"><input type="checkbox" id="compSalvarMsg"' + (fs.length ? ' checked' : ' checked') + '> Salvar a mensagem como follow-up</label></div>' : '') +
     (fs.length ? (soFotos
@@ -5703,6 +5718,7 @@ function abrirCompartilhado() {
         Array.prototype.forEach.call(raiz.querySelectorAll('[data-competapa]'), function (b) { b.setAttribute('aria-pressed', String(b === et)); });
         return;
       }
+      if (e.target.closest('[data-compvid]')) { vtDoCompartilhado(); return; } // v1.94
       var tt = e.target.closest('[data-compt]');
       if (tt) { aplicarCompartilhado(tt.getAttribute('data-compt'), raiz); return; }
       var nv = e.target.closest('[data-compnova]');
@@ -5757,6 +5773,14 @@ function aplicarCompartilhado(idTarefa, raiz) {
       if (!fs.length) avisar(r.ok ? 'Mensagem salva no follow-up' : r.mensagem, !r.ok);
     });
   } else enviarArquivos('');
+}
+/** v1.94: o vídeo recebido vira manutenção pela Tarefa por vídeo (fotos no celular, a equipe monta). Um vídeo por vez. */
+function vtDoCompartilhado() {
+  var c = S.comp; if (!c) return;
+  var fs = arquivosCompartilhados(c), f = vtPrimeiroVideo(fs); if (!f) return;
+  var txt = textoCompartilhado(c);
+  S.comp = null; compApagar(); fecharCamadas(); S.compAberto = false;
+  vtDaGaleria(f, 'compartilhado', txt ? txt.slice(0, 2000) : '');
 }
 function novaPeloCompartilhado(busca, raiz) {
   var c = S.comp; if (!c) return;
@@ -9957,10 +9981,11 @@ function abrirDitado() {
     '<div id="ditUrg"></div><div id="ditCondo"></div><p class="dit-erro" id="ditErro" role="alert" hidden></p>' +
     '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span></div>' +
     '<div class="dit-mini" id="ditMini"></div>' +
-    '<div class="dit-acoes"><label class="dit-cam" aria-label="Anexar foto ou vídeo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" multiple data-dit-arq="1"></label>' +
-    (vtPode() ? '<button type="button" class="dit-vidbt" data-dit="video" aria-label="Gravar vídeo da tarefa">' + VT_IC.video + '<span>Vídeo</span></button>' : '') + // v1.92
+    '<div class="dit-acoes' + (vtPode() ? ' dit-gal' : '') + '"><label class="dit-cam" aria-label="Anexar foto ou vídeo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" multiple data-dit-arq="1"></label>' +
+    (vtPode() ? '<button type="button" class="dit-vidbt" data-dit="video" aria-label="Gravar vídeo da tarefa">' + VT_IC.video + '<span>Vídeo</span></button>' +
+      '<button type="button" class="dit-vidbt" data-dit="galeria" aria-label="Escolher vídeo da galeria">' + VT_IC.galeria + '<span>Galeria</span></button>' : '') + // v1.92 + v1.94
     '<button type="button" class="dit-env" data-dit="enviar">Enviar<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>' +
-    (vtPode() ? '<p class="dit-novo"><b>Novo:</b> vídeo de até ' + durTxt(vtRegras().duracao) + '. Narre o que está mostrando.</p>' : '') + // v1.92
+    (vtPode() ? '<p class="dit-novo"><b>Novo:</b> grave até ' + durTxt(vtRegras().duracao) + ' ou escolha um vídeo da galeria de até ' + durTxt(vtGaleriaMax()) + '.</p>' : '') + // v1.94
     '<button type="button" class="dit-link" data-dit="form">Prefiro preencher o formulário</button>' +
     '</div></div>';
   abrirJanela('Diga o que precisa', vtPode() ? 'Ou grave um vídeo mostrando' : 'Onde é e o que está acontecendo', h, 'centro dit-jan', function (raiz) {
@@ -10066,6 +10091,14 @@ function abrirDitado() {
       else if (a === 'enviar') enviar(b);
       else if (a === 'form') { parar(); fecharCamadas(); abrirNova(); }
       else if (a === 'video') { parar(); var txv = junta(); D.arqs.forEach(function (x) { try { if (x.url) URL.revokeObjectURL(x.url); } catch (y) {} }); fecharCamadas(); abrirVideoTarefa(txv); } // v1.92
+      else if (a === 'galeria') { // v1.94: direto ao seletor, sem abrir a câmera; cancelar o seletor deixa o ditado como estava
+        parar(); pintar();
+        escolherArquivos('videogal', function (fs) {
+          var fv = vtPrimeiroVideo(fs); if (!fv) return;
+          var txg = junta(); D.arqs.forEach(function (x) { try { if (x.url) URL.revokeObjectURL(x.url); } catch (y) {} });
+          fecharCamadas(); vtDaGaleria(fv, 'galeria', txg);
+        });
+      }
       else if (a === 'maisCondos') { raiz.querySelectorAll('[data-dit-mais]').forEach(function (x) { x.hidden = false; }); b.remove(); }
     });
     raiz.addEventListener('input', function (e) { if (e.target === ta) { ajustarAltura(ta); raiz.querySelector('#ditCondo').innerHTML = ''; pintar(); } });
@@ -10102,6 +10135,15 @@ var VT_QUADROS = 12, VT_LADO = 1600;
 function vtRegras() { return (S.dados && S.dados.regras && S.dados.regras.videoTarefa) || null; }
 function vtCondos() { return ((S.dados && S.dados.condos) || []).filter(function (c) { return c.video; }).map(function (c) { return c.codigo; }); }
 function vtPode() { return !!vtRegras() && vtCondos().length > 0 && !!window.HTMLCanvasElement; }
+/** v1.94: limite da galeria e do compartilhado (motor 0.74.0: parâmetro, padrão 180 s; motor anterior: o mesmo da câmera). */
+function vtGaleriaMax() { var R = vtRegras() || {}; return Math.max(R.duracao || 60, R.galeria || 0); }
+/** Um vídeo por vez: devolve o primeiro vídeo da lista e avisa se veio mais de um arquivo. */
+function vtPrimeiroVideo(fs) {
+  var vs = (fs || []).filter(ehVideoArq), f = vs[0];
+  if (!f) { if ((fs || []).length) avisar('Escolha um vídeo.', true); return null; }
+  if (fs.length > 1) setTimeout(function () { avisar(vs.length > 1 ? 'Um vídeo por vez: usei o primeiro.' : 'Só o vídeo vira manutenção; os outros arquivos ficaram de fora.'); }, 400);
+  return f;
+}
 /** n itens espalhados por igual (o primeiro e o último entram). */
 function vtEspalhar(lista, n) {
   if (lista.length <= n) return lista.slice();
@@ -10126,22 +10168,28 @@ function vtFoto(v, seg) {
     }, 'image/jpeg', 0.78);
   });
 }
-/** Galeria: tira as 12 fotos procurando os pontos do vídeo (só os primeiros N s, o limite do parâmetro). */
-function vtFotosDoArquivo(file, maxSeg) {
+/** Galeria e compartilhado: tira as 12 fotos espalhadas pelo vídeo inteiro (até maxSeg, o limite do parâmetro).
+ *  v1.94: aoAvancar(k, n) a cada foto; vídeo longo tem até 90 s para as fotos (passou disso, segue com as que saíram). */
+function vtFotosDoArquivo(file, maxSeg, aoAvancar) {
   return new Promise(function (ok, falha) {
-    var u = URL.createObjectURL(file), v = document.createElement('video'), fim = false;
+    var u = URL.createObjectURL(file), v = document.createElement('video'), fim = false, fotos = [], dur = 0;
     var sair = function (r, e) { if (fim) return; fim = true; try { v.pause(); v.removeAttribute('src'); v.load(); } catch (x) {} URL.revokeObjectURL(u); if (e) falha(e); else ok(r); };
-    var tm = setTimeout(function () { sair(null, { mensagem: 'Não deu para abrir este vídeo aqui. Grave pelo botão vermelho.' }); }, 20000);
+    var MSG = 'Não deu para abrir este vídeo aqui. Tente outro vídeo ou grave pelo botão Vídeo.';
+    var tm = setTimeout(function () { sair(null, { mensagem: MSG }); }, 20000);
     v.muted = true; v.playsInline = true; v.preload = 'auto';
-    v.onerror = function () { clearTimeout(tm); sair(null, { mensagem: 'Não deu para abrir este vídeo aqui. Grave pelo botão vermelho.' }); };
+    v.onerror = function () { clearTimeout(tm); sair(null, { mensagem: MSG }); };
     v.onloadedmetadata = function () {
-      var dur = isFinite(v.duration) ? v.duration : 0;
-      if (!dur) { clearTimeout(tm); sair(null, { mensagem: 'Não deu para ler a duração deste vídeo. Grave pelo botão vermelho.' }); return; }
+      dur = isFinite(v.duration) ? v.duration : 0;
+      if (!dur) { clearTimeout(tm); sair(null, { mensagem: 'Não deu para ler a duração deste vídeo. Tente outro vídeo ou grave pelo botão Vídeo.' }); return; }
       var lim = Math.min(dur, maxSeg), pontos = [];
       for (var k = 0; k < VT_QUADROS; k++) pontos.push(Math.min(lim - 0.05, lim * (k + 0.5) / VT_QUADROS));
-      var fotos = [], i = 0;
+      var i = 0;
+      var pronto = function () { clearTimeout(tm); sair({ fotos: fotos.filter(Boolean), dur: Math.round(dur), cortado: dur > maxSeg + 1 }); };
+      clearTimeout(tm); tm = setTimeout(pronto, 90000);
       var proxima = function () {
-        if (i >= pontos.length) { clearTimeout(tm); sair({ fotos: fotos.filter(Boolean), dur: Math.round(dur), cortado: dur > maxSeg + 1 }); return; }
+        if (fim) return;
+        if (aoAvancar) { try { aoAvancar(Math.min(i, pontos.length), pontos.length); } catch (x) {} }
+        if (i >= pontos.length) { pronto(); return; }
         var alvo = Math.max(0, pontos[i]), passou = false;
         var t2 = setTimeout(function () { if (!passou) { passou = true; i++; proxima(); } }, 4000);
         v.onseeked = function () {
@@ -10155,22 +10203,31 @@ function vtFotosDoArquivo(file, maxSeg) {
     v.src = u;
   });
 }
+/** v1.94: vídeo da galeria ou compartilhado → tira as fotos (com progresso) → Conferir. fonte: 'galeria' | 'compartilhado'.
+ *  Fechar a janela "Um instante" no meio desiste (as fotos que saíram são descartadas). */
+function vtDaGaleria(f, fonte, texto) {
+  var R = vtRegras(); if (!R || !f) return;
+  var lim = vtGaleriaMax(), raizP = null;
+  var h0 = '<div class="jan-corpo vt-prep"><i class="anx-gira" aria-hidden="true"></i><span id="vtPrepTx" aria-live="polite">Tirando as fotos do vídeo…</span></div>';
+  abrirJanela(fonte === 'compartilhado' ? 'Vídeo compartilhado' : 'Vídeo da galeria', 'Um instante', h0, 'centro vt-jan', function (raiz) { raizP = raiz; });
+  var vivo = function () { return raizP && document.body.contains(raizP); };
+  vtFotosDoArquivo(f, lim, function (k, n) { var s = vivo() && raizP.querySelector('#vtPrepTx'); if (s) s.textContent = 'Tirando as fotos do vídeo… ' + k + ' de ' + n; }).then(function (r) {
+    if (!vivo()) { r.fotos.forEach(function (x) { try { URL.revokeObjectURL(x.url); } catch (e) {} }); return; }
+    if (!r.fotos.length) throw { mensagem: 'Não saiu nenhuma foto deste vídeo. Tente outro vídeo ou grave pelo botão Vídeo.' };
+    fecharCamadas();
+    vtConferir({ texto: texto || '', fotos: r.fotos, seg: Math.max(1, Math.min(r.dur, lim)), lim: lim, cortado: r.cortado, arquivo: R.guardar && !r.cortado ? f : null, galeria: true, fonte: fonte === 'compartilhado' ? 'compartilhado' : 'galeria' });
+  }).catch(function (e) { if (!vivo()) return; fecharCamadas(); avisar((e && e.mensagem) || 'Não deu para abrir este vídeo.', true); });
+}
 /** Gravador: mostre e fale. A fala vira texto ao vivo; 1 foto por segundo do próprio preview; nada de vídeo sobe (salvo o parâmetro). */
 function abrirVideoTarefa(textoInicial) {
   var R = vtRegras(); if (!R) return;
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var V = { texto: String(textoInicial || '').trim(), parcial: '', fotos: [], t0: 0, seg: 0, gravando: false, ouvindo: false, rec: null, frente: false, stream: null, tick: null, cap: null, mr: null, partes: [], arquivo: null, fechado: false };
-  var galeria = function () {
+  var galeria = function () { // v1.94: mesmo caminho do botão Galeria do Nova (vídeo inteiro até o limite da galeria)
     escolherArquivos('videogal', function (fs) {
-      var f = fs[0]; if (!f) return;
+      var f = vtPrimeiroVideo(fs); if (!f) return;
       fechar();
-      var h0 = '<div class="jan-corpo vt-prep"><i class="anx-gira" aria-hidden="true"></i><span>Tirando as fotos do vídeo…</span></div>';
-      abrirJanela('Vídeo da galeria', 'Um instante', h0, 'centro vt-jan');
-      vtFotosDoArquivo(f, R.duracao).then(function (r) {
-        if (!r.fotos.length) throw { mensagem: 'Não saiu nenhuma foto deste vídeo. Grave pelo botão vermelho.' };
-        fecharCamadas();
-        vtConferir({ texto: V.texto, fotos: r.fotos, seg: Math.min(r.dur, R.duracao), cortado: r.cortado, arquivo: R.guardar && !r.cortado ? f : null, galeria: true });
-      }).catch(function (e) { fecharCamadas(); avisar((e && e.mensagem) || 'Não deu para abrir este vídeo.', true); });
+      vtDaGaleria(f, 'galeria', V.texto);
     });
   };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { avisar('Este aparelho não grava pelo app: escolha um vídeo da galeria.'); galeria(); return; }
@@ -10305,8 +10362,8 @@ function vtConferir(V) {
   var h = '<div class="jan-corpo vt-conf">' +
     '<span class="vt-rot">' + V.fotos.length + ' fotos tiradas do vídeo</span>' +
     '<div class="vt-grade" id="vtGrade">' + grade() + '</div>' +
-    '<p class="vt-nota">' + VT_IC.cadeado + '<span>' + (V.arquivo ? 'Vão as fotos, o texto e o vídeo (Configurações: guardar vídeo original).' : 'Só as fotos e o texto são enviados. O vídeo fica no seu celular.') + (V.cortado ? ' Só os primeiros ' + durTxt(R.duracao) + ' viraram fotos.' : '') + '</span></p>' +
-    '<label class="vt-rot" for="vtTa">O que você falou</label>' +
+    '<p class="vt-nota">' + VT_IC.cadeado + '<span>' + (V.arquivo ? 'Vão as fotos, o texto e o vídeo (Configurações: guardar vídeo original).' : 'Só as fotos e o texto são enviados. O vídeo fica no seu celular.') + (V.cortado ? ' Só os primeiros ' + durTxt(V.lim || R.duracao) + ' viraram fotos.' : '') + '</span></p>' +
+    '<label class="vt-rot" for="vtTa">' + (V.galeria ? 'Conte o que o vídeo mostra' : 'O que você falou') + '</label>' +
     '<div class="vt-ta-w"><textarea id="vtTa" rows="3" maxlength="2000"' + (Rec ? ' data-mic="1"' : '') + ' placeholder="Diga ou escreva o que o vídeo mostra e onde é">' + esc(V.texto || '') + '</textarea>' +
     (Rec ? '<button type="button" class="vt-voz" data-vt="voz" aria-label="Ditar o texto">' + DIT_IC.mic + '</button>' : '') + '</div>' +
     '<div id="vtUrg"></div>' +
@@ -10315,7 +10372,7 @@ function vtConferir(V) {
       (ops.length > 4 ? '<button type="button" class="dit-op" data-vt="maisCondos">Outros…</button>' : '') + '</div>' : '') +
     '<p class="vt-lgpd">' + VT_IC.olho + '<span>Evite filmar rostos e placas. A equipe escolhe ' + (R.escolher || 2) + ' fotos para a tarefa e as demais são apagadas.</span></p>' +
     '<p class="dit-erro" id="vtErro" role="alert" hidden style="color:var(--vinho)"></p>' +
-    '<div class="vt-acoes"><button type="button" class="bt claro" data-vt="refazer">Gravar de novo</button><button type="button" class="bt" data-vt="enviar"><span>Enviar</span></button></div></div>';
+    '<div class="vt-acoes"><button type="button" class="bt claro" data-vt="refazer">' + (V.galeria ? 'Escolher outro' : 'Gravar de novo') + '</button><button type="button" class="bt" data-vt="enviar"><span>Enviar</span></button></div></div>';
   var liberar = function () { V.fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} }); };
   abrirJanela('Conferir e enviar', 'Vídeo de ' + durTxt(V.seg) + ' · a equipe faz o resto', h, 'centro vt-jan', function (raiz) {
     var ta = raiz.querySelector('#vtTa'), er = raiz.querySelector('#vtErro'), rec = null, ouvindo = false;
@@ -10335,6 +10392,7 @@ function vtConferir(V) {
       er.hidden = true;
       var dados = { texto: ta.value.trim(), quadros: V.fotos.length, duracao: V.seg };
       if (escolha) dados.condo = escolha;
+      if (V.fonte) dados.fonte = V.fonte; // v1.94 (motor 0.74.0 grava em FONTE DO VÍDEO; sem fonte = câmera)
       gravar('tarefas.video', dados).then(function (r) {
         if (r.ignorado) return;
         if (!r.ok && r.codigo === 'PRECISA_CONDO') { er.textContent = 'Escolha o condomínio.'; er.hidden = false; return; }
@@ -10357,11 +10415,16 @@ function vtConferir(V) {
       if (a === 'mais') { abertas = true; raiz.querySelector('#vtGrade').innerHTML = grade(); }
       else if (a === 'maisCondos') { raiz.querySelectorAll('[data-vt-mais]').forEach(function (x) { x.hidden = false; }); b.remove(); }
       else if (a === 'voz') ditar();
+      else if (a === 'refazer' && V.galeria) { // v1.94: outro vídeo da galeria; cancelar o seletor deixa o Conferir como estava
+        pararVoz();
+        escolherArquivos('videogal', function (fs) { var fo = vtPrimeiroVideo(fs); if (!fo) return; var txo = ta.value; liberar(); fecharCamadas(); vtDaGaleria(fo, 'galeria', txo); });
+      }
       else if (a === 'refazer') { pararVoz(); var tx = ta.value; liberar(); fecharCamadas(); abrirVideoTarefa(tx); }
       else if (a === 'enviar') enviar();
     });
     ta.addEventListener('input', urg);
     urg();
+    if (V.galeria && Rec && !ta.value.trim()) setTimeout(function () { if (document.body.contains(raiz) && !ouvindo) ditar(); }, 350); // v1.94: já ouvindo
   });
 }
 /** As fotos sobem uma de cada vez pela fila de anexos (sem sinal, ficam no aparelho e vão depois). Não aparecem até a escolha. */
