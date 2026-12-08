@@ -2803,7 +2803,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.94';
+var VERSAO_SITE = '1.96';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6157,6 +6157,8 @@ function htmlContato(t) {
 function htmlSoAcompanha(t, pend) {
   if (!t || !t.outraEmpresa) return '';
   var pode = t.pode || {};
+  if (t.viaPosto) return '<div class="caixa-acomp">' + VIS_OLHO + '<span><b>Você acompanha esta tarefa pelo posto.</b> O posto do condomínio a enxerga, e você é o gestor da empresa dele ou o Líder do condomínio. Quem cuida dela: ' + esc(rotEmpT(t)) + '. ' + // v1.95
+    (!pend ? 'Já foi concluída.' : pode.observar ? 'Você pode escrever no follow-up; concluir e mudar ficam com quem é da tarefa.' : 'Só leitura: concluir, mudar e escrever ficam com quem é da tarefa.') + '</span></div>';
   return '<div class="caixa-acomp">' + VIS_OLHO + '<span><b>Você acompanha esta tarefa.</b> Quem cuida dela: ' + esc(rotEmpT(t)) + '. ' +
     (!pend ? 'Já foi concluída.' : pode.observar ? 'Você pode escrever no follow-up; concluir e mudar ficam com quem é da tarefa.' : 'Só leitura: concluir, mudar e escrever ficam com quem é da tarefa.') + '</span></div>';
 }
@@ -12185,6 +12187,10 @@ function visHtml(ref) {
     var pv = visPreviaDe(ap, cod, f);
     h += '<div class="vis-prev" aria-live="polite">' + (pv ? visPreviaTxt(pv, curto) : 'Calculando quantas tarefas ela passa a acompanhar…') + '</div>';
   }
+  if (v.viaPostoLigada) { // v1.96: gestor da empresa do posto e Líder veem o que o posto vê (chave por empresa × condomínio)
+    var vp = c.viaPosto !== false;
+    h += '<button class="vis-sw" role="switch" data-vis-viaposto aria-checked="' + vp + '"><span class="tx"><b>Gestor e Líder veem o que o posto vê</b><small>O gestor da ' + esc(curto) + ' e o Líder do condomínio acompanham as tarefas que o posto da ' + esc(curto) + ' enxerga. Ocorrências ficam sempre fora. Vale ao tocar.</small></span><span class="pf-sw" aria-hidden="true" aria-checked="' + vp + '"></span></button>';
+  }
   h += '<p class="dica-campo cf-nota">Enxergar não é ser avisado: só quem está envolvido na tarefa recebe aviso. Cada mudança fica registrada com quem alterou e quando.</p>';
   var mud = visMudou(f, c), rep = CF.visRep && CF.visRep.k === ref ? CF.visRep : null;
   h += '<span class="erro-txt" id="visErro" role="alert" hidden></span>';
@@ -12214,6 +12220,19 @@ function visClique(b) {
   if ((a = b.getAttribute('data-vis-nivel'))) { f.nivel = a; desenharCfg(); return true; }
   if ((a = b.getAttribute('data-vis-cat'))) { var i = f.cats.indexOf(a); if (i >= 0) f.cats.splice(i, 1); else f.cats.push(a); desenharCfg(); return true; }
   if (b.hasAttribute('data-vis-escreve')) { f.escreve = !f.escreve; desenharCfg(); return true; }
+  if (b.hasAttribute('data-vis-viaposto')) { // v1.96: grava na hora, só esta chave
+    var c0 = visCondo(ap, cod), novo = !(c0 && c0.viaPosto !== false);
+    umaVez('vis:viaposto:' + ap, b, 'Salvando…', function () { return api('portal.salvarViaPosto', { empresa: ap, condos: [cod], ligado: novo }); }).then(function (r) {
+      if (!r || r.ignorado) return;
+      if (!r.ok) { visErro(r.mensagem || 'Não deu para salvar agora.'); return; }
+      if (CF.vis && CF.vis[ap] && r.condos) CF.vis[ap].condos = r.condos;
+      var e0 = visEmp(ap); if (e0 && r.condos) e0.visibilidade = r.condos;
+      avisar(novo ? 'Gestor e Líder passam a ver o que o posto vê' : 'Gestor e Líder voltam a ver só o que já viam');
+      desenharCfg();
+      visCarregar(ap, true);
+    });
+    return true;
+  }
   if (b.hasAttribute('data-vis-desc')) { delete CF.form['vis:' + ref]; CF.visRep = null; desenharCfg(); return true; }
   if (b.hasAttribute('data-vis-rep')) { var sel = {}; visOutros(ap, cod).forEach(function (o) { sel[o.codigo] = true; }); CF.visRep = { k: ref, sel: sel }; desenharCfg(); return true; }
   if ((a = b.getAttribute('data-vis-repc'))) { if (CF.visRep) CF.visRep.sel[a] = !CF.visRep.sel[a]; desenharCfg(); return true; }
