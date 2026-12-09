@@ -2807,7 +2807,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.97';
+var VERSAO_SITE = '1.98';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -2958,10 +2958,185 @@ var IC = {
 
 /* ================= Comunicação com o motor ================= */
 function chamar(corpo) {
-  return fetch(MOTOR, { method: 'POST', body: JSON.stringify(corpo), redirect: 'follow' })
-    .then(function (r) { return r.json(); })
-    .catch(function () { return { ok: false, codigo: 'REDE', mensagem: 'Sem conexão. Confira a internet e tente de novo.' }; });
+  var t0 = dspAgora(), lote = null, envio = corpo; // v1.98: log de desempenho (sem viagem extra: o lote vai junto)
+  try { if (corpo && corpo.fn === 'api' && corpo.sessao) { lote = dspLote(); if (lote) { envio = {}; for (var k in corpo) envio[k] = corpo[k]; envio._m = lote.ev; } } } catch (e) { lote = null; envio = corpo; }
+  return fetch(MOTOR, { method: 'POST', body: JSON.stringify(envio), redirect: 'follow' })
+    .then(function (r) { return r.text(); })
+    .then(function (txt) { var r = JSON.parse(txt); dspChamada(corpo, t0, txt.length, r, lote); return r; })
+    .catch(function () { dspChamada(corpo, t0, 0, null, lote); return { ok: false, codigo: 'REDE', mensagem: 'Sem conexão. Confira a internet e tente de novo.' }; });
 }
+/* ================= v1.98: log de desempenho (Etapa 1 do plano de desempenho: MEDIR) =================
+   Mede cada abertura e recarga sem mudar nada na tela: toque→casca (primeira pintura), toque→dados (lista desenhada),
+   nº de chamadas, bytes, cache do navegador, rede (effectiveType, rtt, downlink, saveData), faixa, sistema e navegador
+   em classe genérica, versão do site e módulo. Perfil e empresa o motor põe (não vêm do aparelho). Nada de conteúdo,
+   e-mail, IP ou localização. As métricas vão junto da próxima chamada (_m) ou por sendBeacon ao sair; a fila fica no
+   aparelho (teto de 200) até o motor confirmar (_mOk). Aberturas que passam de 15 s, falham ou são abandonadas contam. */
+var DSP = { fila: null, voando: {}, ativas: [], abertura: null, proximo: null, CHAVE: 'dspFila', CHAVE_AB: 'dspAberta', MAX: 200, LOTE: 30, LENTO: 15000 };
+function dspAgora() { try { return performance.now(); } catch (e) { return 0; } }
+function dspId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function dspLerFila() {
+  if (DSP.fila) return DSP.fila;
+  try { DSP.fila = JSON.parse(localStorage.getItem(DSP.CHAVE) || '[]'); } catch (e) { DSP.fila = []; }
+  if (!Array.isArray(DSP.fila)) DSP.fila = [];
+  return DSP.fila;
+}
+function dspSalvarFila() { try { localStorage.setItem(DSP.CHAVE, JSON.stringify(DSP.fila || [])); } catch (e) {} }
+function dspGuardar(ev) {
+  var f = dspLerFila();
+  for (var i = 0; i < f.length; i++) if (f[i].id === ev.id) { f[i] = ev; dspSalvarFila(); return; }
+  f.push(ev); if (f.length > DSP.MAX) f.splice(0, f.length - DSP.MAX);
+  dspSalvarFila();
+}
+/** Até 30 eventos ainda não confirmados (e que não estão em outra chamada a caminho). */
+function dspLote() {
+  if (DSP.semMotor) return null; // motor anterior à 0.78.0 (sem _ms): não reenvia a cada chamada; a fila espera
+  var f = dspLerFila(), ev = [];
+  for (var i = 0; i < f.length && ev.length < DSP.LOTE; i++) if (!DSP.voando[f[i].id]) ev.push(f[i]);
+  if (!ev.length) return null;
+  ev.forEach(function (x) { DSP.voando[x.id] = 1; });
+  return { ev: ev };
+}
+function dspConfirmar(lote, ok) {
+  if (!lote) return;
+  var ids = {}; lote.ev.forEach(function (x) { delete DSP.voando[x.id]; ids[x.id] = 1; });
+  if (!(ok >= lote.ev.length)) return; // o motor não confirmou (motor antigo, sessão vencida, rede): ficam para a próxima
+  DSP.fila = dspLerFila().filter(function (x) { return !ids[x.id]; });
+  dspSalvarFila();
+}
+function dspRede() {
+  try {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) return { rede: 'n/d' };
+    return { rede: c.effectiveType || 'n/d', rtt: typeof c.rtt === 'number' ? c.rtt : '', dl: typeof c.downlink === 'number' ? c.downlink : '', eco: !!c.saveData };
+  } catch (e) { return { rede: 'n/d' }; }
+}
+function dspAparelho() {
+  if (DSP.ap) return DSP.ap;
+  var ua = navigator.userAgent || '', so = 'Outro', nav = 'Outro', inst = false;
+  try {
+    so = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iOS' : /Android/.test(ua) ? 'Android' : /CrOS/.test(ua) ? 'ChromeOS'
+      : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Outro';
+    nav = /SamsungBrowser/.test(ua) ? 'Samsung' : /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /Firefox|FxiOS/.test(ua) ? 'Firefox'
+      : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Outro';
+    inst = !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
+  } catch (e) {}
+  DSP.ap = { so: so, nav: nav, inst: inst };
+  return DSP.ap;
+}
+/** Medição nova (abertura, volta ao app, sincronização ou recarga). */
+function dspNova(ev, t0) {
+  var m = { id: dspId(), ev: ev, t0: t0 == null ? dspAgora() : t0, ts: Date.now(), calls: [], oculto: document.visibilityState === 'hidden', fim: false };
+  DSP.ativas.push(m);
+  return m;
+}
+/** Cada resposta (ou falha) entra nas medições em curso; também confirma o lote _m. */
+function dspChamada(corpo, t0, chars, r, lote) {
+  try {
+    if (lote) dspConfirmar(lote, r && r._mOk);
+    if (r && typeof r._ms !== 'number') DSP.semMotor = true;
+    var acao = String((corpo && (corpo.fn === 'api' ? corpo.acao : corpo.fn)) || '').slice(0, 40);
+    var c = { a: acao, ms: Math.round(dspAgora() - t0), srv: r && typeof r._ms === 'number' ? r._ms : null, by: chars || 0, ok: !!(r && r.ok), cod: r ? (r.ok ? '' : String(r.codigo || 'ERRO')) : 'REDE' };
+    DSP.ativas.forEach(function (m) { if (!m.fim) m.calls.push(c); });
+  } catch (e) {}
+}
+/** Fecha a medição e põe o evento na fila do aparelho. res: ok | lento | falha | abandono | sessao | passou15s */
+function dspFechar(m, res, cod) {
+  if (!m || m.fim) return null;
+  m.fim = true;
+  DSP.ativas = DSP.ativas.filter(function (x) { return x !== m; });
+  try {
+    var cli = Math.round(dspAgora() - m.t0), srv = null, by = 0, det = [];
+    m.calls.forEach(function (c) { if (c.srv != null) srv = Math.max(srv || 0, c.srv); by += c.by; det.push(c.a + ':' + c.ms + '/' + (c.srv == null ? '-' : c.srv) + '/' + c.by + (c.cod ? '/' + c.cod : '')); });
+    if (res === 'ok' && cli > DSP.LENTO) res = 'lento';
+    var ev = { id: m.id, ts: m.ts, ev: m.ev, res: res, cli: cli, srv: srv == null ? '' : srv, ch: m.calls.length, by: by,
+      fx: faixa(), vs: VERSAO_SITE, mod: typeof modAtual === 'string' ? modAtual : '' };
+    var rd = dspRede(), ap = dspAparelho();
+    ev.rede = rd.rede; ev.rtt = rd.rtt; ev.dl = rd.dl; ev.eco = rd.eco; ev.so = ap.so; ev.nav = ap.nav; ev.inst = ap.inst;
+    if (m.ev === 'abrir') {
+      var nv = dspNavegacao();
+      ev.casca = nv.casca; ev.cache = nv.cache; ev.by += nv.by;
+      det.unshift('tipo:' + (nv.cache === 'sim' ? 'repetida' : nv.cache === 'nao' ? 'fria' : 'nd') + (nv.versaoNova ? ',versao-nova' : ''));
+    }
+    if (m.oculto) det.push('oculto');
+    if (cod) det.push('cod:' + cod);
+    ev.det = det.join(';').slice(0, 400);
+    dspGuardar(ev);
+    return ev;
+  } catch (e) { return null; }
+}
+/** Abertura: primeira pintura, cache do navegador e bytes do index.html (Navigation/Paint Timing). */
+function dspNavegacao() {
+  var o = { casca: '', cache: '', by: 0, versaoNova: false };
+  try {
+    var n = performance.getEntriesByType('navigation')[0];
+    if (n) { o.cache = n.transferSize === 0 && n.decodedBodySize > 0 ? 'sim' : 'nao'; o.by = n.transferSize || 0; o.casca = Math.round(n.domContentLoadedEventEnd || 0) || ''; }
+    var p = performance.getEntriesByName('first-contentful-paint')[0];
+    if (p) o.casca = Math.round(p.startTime);
+    var vAnt = null; try { vAnt = localStorage.getItem('dspVersao'); localStorage.setItem('dspVersao', VERSAO_SITE); } catch (e) {}
+    o.versaoNova = vAnt !== VERSAO_SITE;
+  } catch (e) {}
+  return o;
+}
+/** sendBeacon ao sair/fechar (só se houver sessão e algo na fila). Sem resposta: tira da fila o que foi entregue ao navegador. */
+function dspBeacon() {
+  try {
+    if (!S.sessao || !navigator.sendBeacon) return;
+    var f = dspLerFila().filter(function (x) { return !DSP.voando[x.id]; }).slice(0, DSP.LOTE);
+    if (!f.length) return;
+    if (navigator.sendBeacon(MOTOR, JSON.stringify({ fn: 'metricas', sessao: S.sessao, _m: f }))) {
+      var ids = {}; f.forEach(function (x) { ids[x.id] = 1; });
+      DSP.fila = dspLerFila().filter(function (x) { return !ids[x.id]; }); dspSalvarFila();
+    }
+  } catch (e) {}
+}
+/** Recarga (portal + tarefas): a primeira é a abertura; as outras são volta ao app, sincronização ou recarga. */
+function dspInicioRecarga() {
+  try {
+    if (DSP.abertura && !DSP.abertura.fim) return DSP.abertura;
+    var ev = DSP.proximo || 'recarga'; DSP.proximo = null;
+    return dspNova(ev);
+  } catch (e) { return null; }
+}
+function dspFimRecarga(m, rs) {
+  try {
+    if (!m) return;
+    var okT = rs && rs[1] && rs[1].ok;
+    var cod = okT ? '' : (rs && rs[1] ? String(rs[1].codigo || 'ERRO') : 'REDE');
+    if (m === DSP.abertura) { try { localStorage.removeItem(DSP.CHAVE_AB); } catch (e) {} }
+    dspFechar(m, okT ? 'ok' : (cod === 'SESSAO' ? 'sessao' : 'falha'), cod);
+  } catch (e) {}
+}
+/* Início: a abertura começa no toque (início da navegação = 0). Sobra de uma abertura anterior que nem chegou a sair
+   (app morto no meio) entra na fila como "passou15s". Aos 15 s guarda uma cópia; ao sair antes dos dados vira "abandono". */
+(function dspIniciar() {
+  try {
+    var sobra = localStorage.getItem(DSP.CHAVE_AB);
+    if (sobra) { localStorage.removeItem(DSP.CHAVE_AB); var x = JSON.parse(sobra); if (x && x.id) dspGuardar(x); }
+  } catch (e) {}
+  DSP.abertura = dspNova('abrir', 0);
+  DSP.abertura.ts = Date.now() - Math.round(dspAgora());
+  setTimeout(function () {
+    var m = DSP.abertura;
+    if (!m || m.fim) return;
+    try { // cópia provisória: só vale se esta página morrer sem avisar
+      var c = { id: m.id, ts: m.ts, ev: 'abrir', res: 'passou15s', cli: Math.round(dspAgora()), ch: m.calls.length, fx: faixa(), vs: VERSAO_SITE, det: 'provisorio' };
+      var rd = dspRede(), ap = dspAparelho(); c.rede = rd.rede; c.rtt = rd.rtt; c.dl = rd.dl; c.eco = rd.eco; c.so = ap.so; c.nav = ap.nav; c.inst = ap.inst;
+      localStorage.setItem(DSP.CHAVE_AB, JSON.stringify(c));
+    } catch (e) {}
+  }, DSP.LENTO);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    DSP.ativas.forEach(function (m) { m.oculto = true; });
+    dspBeacon();
+  });
+  window.addEventListener('pagehide', function () {
+    try {
+      var m = DSP.abertura;
+      if (m && !m.fim) { dspFechar(m, 'abandono'); try { localStorage.removeItem(DSP.CHAVE_AB); } catch (e) {} }
+    } catch (e) {}
+    dspBeacon();
+  });
+})();
 function api(acao, dados) {
   if (!API_LEITURA[acao] && !API_PROPRIA[acao]) return gravar(acao, dados); // v1.30: toda escrita passa por gravar()
   return chamar({ fn: 'api', sessao: S.sessao, acao: acao, dados: dados || {} }).then(function (r) {
@@ -2975,6 +3150,7 @@ function api(acao, dados) {
 
 /* ================= Entrada (login Google) ================= */
 function mostrarEntrada(msg) {
+  if (DSP.abertura && !DSP.abertura.fim) { try { localStorage.removeItem(DSP.CHAVE_AB); } catch (e) {} dspFechar(DSP.abertura, 'sessao'); } // v1.98
   $('app').hidden = true; $('entrada').hidden = false;
   document.body.classList.remove('com-sel');
   $('entradaTexto').textContent = 'Entre com a sua conta Google cadastrada.';
@@ -3115,6 +3291,7 @@ function trocarConta() {
 
 function sair(msg) {
   if (S.sessao) chamar({ fn: 'api', sessao: S.sessao, acao: 'portal.sair', dados: {} });
+  dspBeacon(); DSP.fila = []; dspSalvarFila(); // v1.98: nada de métrica de uma pessoa fica para a próxima
   S.sessao = null; S.dados = null; S.det = null; S.selId = null; S.roteado = false; S.bd = null; S.bdErro = ''; S.bdCarregando = false; BDS.dec = null; BDS.ad = null; BDS.feitos = {};
   mostrarModulo('tarefas');
   guardar('sessao', null); guardar('google', null); guardarSessaoLocal(null);
@@ -3928,12 +4105,14 @@ var recarregando = false;
 function recarregar() {
   if (recarregando || !S.sessao) return Promise.resolve();
   recarregando = true;
+  var med = dspInicioRecarga(); // v1.98: log de desempenho
   return Promise.all([api('portal.inicio'), api('tarefas.inicio', S.cat ? { categoria: S.cat } : {})]).then(function (rs) {
     recarregando = false;
     if (rs[0] && rs[0].ok) { S.portal = rs[0]; if (!$('app').hidden) desenharPortal(); guardarSessaoLocal(S.sessao, S.google); } // v1.52: renova os 7 dias no uso
     if (rs[1] && rs[1].ok) { S.dados = rs[1]; if ($('app').hidden) abrirApp(); else desenhar(); }
     else if (rs[1]) avisar(rs[1].mensagem, true);
-  }).catch(function () { recarregando = false; });
+    dspFimRecarga(med, rs);
+  }).catch(function (e) { recarregando = false; dspFimRecarga(med, e && e.codigo ? [null, e] : null); });
 }
 
 /* ================= v1.52 (SUG-0018): puxar para atualizar =================
@@ -14775,9 +14954,9 @@ window.addEventListener('resize', function () {
   medirCasca();
 });
 document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'visible' && S.sessao && !$('app').hidden) recarregar();
+  if (document.visibilityState === 'visible' && S.sessao && !$('app').hidden) { if (!recarregando) DSP.proximo = 'voltar'; recarregar(); } // v1.98: motivo para o log
 });
-setInterval(function () { if (document.visibilityState === 'visible' && S.sessao && !$('app').hidden && !S.carregandoDet) recarregar(); }, 120000);
+setInterval(function () { if (document.visibilityState === 'visible' && S.sessao && !$('app').hidden && !S.carregandoDet) { if (!recarregando) DSP.proximo = 'sync'; recarregar(); } }, 120000);
 
 /* ================= Ressarcimentos (v1.20): início, nova NF, deslocamento, revisão e acompanhamento ================= */
 /* Só o master (decisão de 24/11/2026). Regras: skill ressarcimentos-carvalho-abreu e doc de diretrizes.
