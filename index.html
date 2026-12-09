@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Síndico · Carvalho &amp; Abreu</title>
 <script>try{if(localStorage.getItem('lateral')==='recolhida')document.documentElement.setAttribute('data-lateral','recolhida')}catch(e){}</script>
-<meta name="description" content="Portal da Carvalho & Abreu Sindicância Profissional.">
+<meta name="description" content="Portal da Carvalho & Abreu Sindicatura Profissional.">
 <meta name="theme-color" content="#0F2646">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -506,6 +506,10 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .secao.voce .concluir svg{stroke:var(--azul)}
 .vazio{margin:0;padding:1.25em;text-align:center;color:var(--suave);font-size:.9375em;background:#fff;border-radius:1em}
 .carregando{padding:2.5em 1em;text-align:center;color:var(--suave)}
+/* v1.97: passo 4 da Cotação com erro/demora */
+.pd-erro{margin:.5em 0 0;padding:1em 1.1em;border-radius:.75em;border:1.5px solid var(--ouro);background:#FFFDF8;display:flex;flex-direction:column;gap:.5em}
+.pd-erro b{font-size:.9375em;color:var(--azul)}
+.pd-erro p{margin:0;font-size:.875em;line-height:1.45;color:var(--texto)}
 
 
 
@@ -2803,7 +2807,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.96';
+var VERSAO_SITE = '1.97';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4755,7 +4759,7 @@ function relListaHtmlPdf(r, f) {
     esc(filtros.concat([r.total + (r.total === 1 ? ' tarefa' : ' tarefas'), 'Gerado em ' + relListaDia(r.geradoEm)]).join(' · ')) + '</p></header>' +
     '<table><thead><tr><th>Condomínio</th><th>Título</th><th>Categoria</th><th>Empresa</th><th>Situação</th><th>' + (conc ? 'Dias até concluir' : 'Dias em aberto') + '</th><th>' + (conc ? 'Concluída em' : 'Criada em') + '</th></tr></thead><tbody>' + corpo + '</tbody></table>' +
     (r.cortado ? '<footer>Relatório limitado às primeiras ' + r.linhas.length + ' tarefas. Refine os filtros para ver o restante.</footer>' : '') +
-    '<footer>Carvalho &amp; Abreu · Sindicância Profissional</footer></body></html>';
+    '<footer>Carvalho &amp; Abreu · Sindicatura Profissional</footer></body></html>';
 }
 function abrirRelLista() {
   var condos = condosAlfa((S.dados && S.dados.condos) || []);
@@ -12664,7 +12668,8 @@ function desenharPedido() {
     rod = voltar + '<button class="bt" data-acao="pdEmails"' + (n ? '' : ' disabled') + '>Ver e-mail' + (n > 1 ? 's' : '') + (n ? ' · ' + n : '') + '</button>';
   } else if (p.passo === 'email') {
     h += cabPasso('E-mail de cotação', 'Sai do seu Gmail, um por fornecedor. Confira antes de enviar.');
-    if (!p.emails) h += '<div class="carregando">Montando os e-mails…</div>';
+    if (!p.emails && p.erroEmail) h += '<div class="pd-erro" role="alert"><b>Não consegui montar o e-mail</b><p>' + esc(p.erroEmail) + ' Nada foi enviado.</p></div>';
+    else if (!p.emails) h += '<div class="carregando" role="status">Montando os e-mails… pode levar até 20 segundos.</div>';
     else h += p.emails.map(function (e) {
       var ed = p.editando[e.apelido];
       return '<article class="cp-caixa pd-email"><div class="kv"><span>Para</span><b>' + esc(e.razao || e.apelido) + '<br><small style="font-weight:400;color:var(--suave)">' + esc(e.para) + '</small></b></div>' +
@@ -12674,7 +12679,8 @@ function desenharPedido() {
         '<button class="bt-link" data-acao="pdEditar" data-ap="' + esc(e.apelido) + '" style="align-self:flex-start">' + (ed ? 'Pronto' : 'Editar') + '</button></article>';
     }).join('');
     var ne = p.emails ? p.emails.length : 0;
-    rod = voltar + '<button class="bt claro" data-acao="pdSalvar">Salvar sem enviar</button><button class="bt" data-acao="pdEnviar"' + (ne ? '' : ' disabled') + '>Enviar para ' + ne + (ne === 1 ? ' fornecedor' : ' fornecedores') + '</button>';
+    if (!p.emails) rod = voltar + (p.erroEmail ? '<button class="bt" data-acao="pdTentar">Tentar de novo</button>' : '<span></span>');
+    else rod = voltar + '<button class="bt claro" data-acao="pdSalvar">Salvar sem enviar</button><button class="bt" data-acao="pdEnviar"' + (ne ? '' : ' disabled') + '>Enviar para ' + ne + (ne === 1 ? ' fornecedor' : ' fornecedores') + '</button>';
   }
   c.innerHTML = h; r.innerHTML = rod;
   if (p.passo === 'conferir') atualizarConferencia();
@@ -12750,6 +12756,29 @@ function dadosPedido() {
   return { id: p.id, condo: p.condo, tipo: p.tipo, ref: p.ref, itens: itensValidos(),
     fornecedores: Object.keys(p.forn).filter(function (a) { return p.forn[a].on; }).map(function (a) { return { apelido: a, incluirSempre: !p.forn[a].cad && !!p.forn[a].incluirSempre }; }) };
 }
+/* v1.97: monta a prévia dos e-mails da Cotação. Limite de espera de 25 s; resposta atrasada ainda é aceita; resposta de um
+   clique antigo (ou depois de Voltar) é ignorada. O motor só monta o texto: nada é enviado aqui. */
+var PD_ESPERA_MS = 25000;
+function pdMontarEmails() {
+  var p = S.ped; if (!p) return;
+  var tk = p.tkEmail = (p.tkEmail || 0) + 1;
+  p.passo = 'email'; p.emails = null; p.erroEmail = ''; desenharPedido();
+  var atual = function () { return S.ped === p && p.tkEmail === tk && p.passo === 'email' && !p.emails; };
+  var tempo = setTimeout(function () {
+    if (!atual()) return;
+    p.erroEmail = 'O sistema está demorando mais que o normal para montar o e-mail.'; desenharPedido();
+  }, PD_ESPERA_MS);
+  api('tarefas.pedidoPrevia', dadosPedido()).then(function (r) {
+    clearTimeout(tempo);
+    if (!atual()) return;
+    if (!r || !r.ok) { p.erroEmail = (r && r.mensagem) || 'Não consegui montar o e-mail.'; desenharPedido(); return; }
+    p.erroEmail = ''; p.emails = r.emails; p.editando = {}; desenharPedido();
+  }, function () {
+    clearTimeout(tempo);
+    if (!atual()) return;
+    p.erroEmail = 'Sem conexão com o sistema. Confira a internet.'; desenharPedido();
+  });
+}
 function cliquePedido(e) {
   var b = e.target.closest('[data-acao]'); if (!b) return;
   var a = b.getAttribute('data-acao'), p = S.ped;
@@ -12766,14 +12795,7 @@ function cliquePedido(e) {
   if (a === 'pdSempre') { p.incluirSempre = !p.incluirSempre; b.setAttribute('aria-checked', String(p.incluirSempre)); return; }
   if (a === 'pdIncluir') { p.forn[b.getAttribute('data-ap')] = { on: true, cad: false, incluirSempre: !!p.incluirSempre }; desenharPedido(); return; }
   if (a === 'pdEditar') { var ap2 = b.getAttribute('data-ap'); p.editando[ap2] = !p.editando[ap2]; desenharPedido(); return; }
-  if (a === 'pdEmails') {
-    p.passo = 'email'; p.emails = null; desenharPedido();
-    api('tarefas.pedidoPrevia', dadosPedido()).then(function (r) {
-      if (!r.ok) { avisar(r.mensagem, true); p.passo = 'fornecedores'; desenharPedido(); return; }
-      p.emails = r.emails; p.editando = {}; desenharPedido();
-    });
-    return;
-  }
+  if (a === 'pdEmails' || a === 'pdTentar') { pdMontarEmails(); return; }
   if (a === 'pdSalvar') {
     umaVez('pdSalvar', b, 'Salvando…', function () { return api('tarefas.pedidoSalvar', Object.assign(dadosPedido(), { confirmarDuplicada: !!p.dup })); }).then(function (r) {
       if (r.ignorado) return;

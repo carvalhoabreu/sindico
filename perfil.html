@@ -124,7 +124,7 @@ textarea.campo{min-height:9rem;resize:vertical;line-height:1.5}
 </head>
 <body>
 <main class="app" id="app" aria-live="polite">
-  <div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicância Profissional</div></div>
+  <div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicatura Profissional</div></div>
   <div class="corpo"><div class="carregando"><i aria-hidden="true"></i><span>Abrindo o formulário…</span></div></div>
 </main>
 <div class="sr" role="status" id="falar"></div>
@@ -345,7 +345,7 @@ function telaIntro() {
   if (rel) h += '<h1 class="perg" style="font-size:1.75rem;margin-top:.75rem">Estou assumindo o ' + esc(nome) + ' e conto com a sua ajuda</h1>' +
     '<p class="p ajuda">Você conhece a história do condomínio. Responda só o que souber — pode tocar em “Não sei”. No fim, há um espaço para contar o que eu preciso saber.</p>' +
     '<p class="p ajuda">Leva uns ' + minutos() + ' minutos. Dá para parar e continuar depois pelo mesmo link' + (F.validade ? ', que vale até ' + esc(F.validade) : '') + '.</p>' +
-    '<p class="ass">' + esc(c.nome || 'Willian Carvalho') + ' · Síndico Profissional<br>Carvalho &amp; Abreu Sindicância Profissional</p>';
+    '<p class="ass">' + esc(c.nome || 'Willian Carvalho') + ' · Síndico Profissional<br>Carvalho &amp; Abreu Sindicatura Profissional</p>';
   else h += '<h1 class="perg" style="font-size:1.75rem;margin-top:.75rem">Ajude a gente a conhecer o ' + esc(nome) + '</h1>' +
     '<p class="p ajuda">São perguntas rápidas sobre o prédio. Responda só o que souber — pode tocar em “Não sei”.</p>' +
     '<p class="p ajuda">Leva uns ' + minutos() + ' minutos. Dá para parar e continuar depois pelo mesmo link' + (F.validade ? ', que vale até ' + esc(F.validade) : '') + '.</p>';
@@ -466,17 +466,17 @@ function telaFim() {
 function mostrarExpirado(nome) {
   var c = (F && F.contato) || {};
   tela.fase = 'expirado';
-  var h = '<div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicância Profissional</div></div>' +
+  var h = '<div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicatura Profissional</div></div>' +
     '<div class="corpo centro" style="padding-top:2rem"><h1 class="perg">Este link não está mais ativo</h1>' +
     '<p class="ajuda">Por segurança, cada link do Perfil' + (nome ? ' do ' + esc(nome) : ' do condomínio') + ' vale por um período e pode ser desativado pelo síndico.</p>' +
     '<p class="ajuda">Fale com o síndico para receber um novo.</p>' +
     (c.url ? '<a class="bt pri largo wa" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:.5rem">' + IC_WA + ' Falar com o síndico</a>' +
       '<p class="miudo" style="margin-top:.75rem">Abre o WhatsApp com a mensagem pronta:<br>“' + esc(c.mensagem || '') + '”</p>' : '') +
-    '</div><div class="rodape">' + esc(c.nome || 'Willian Carvalho') + ' · ' + esc(c.cargo || 'Síndico Profissional') + '<br>' + esc(c.empresa || 'Carvalho & Abreu Sindicância Profissional') + '</div>';
+    '</div><div class="rodape">' + esc(c.nome || 'Willian Carvalho') + ' · ' + esc(c.cargo || 'Síndico Profissional') + '<br>' + esc(c.empresa || 'Carvalho & Abreu Sindicatura Profissional') + '</div>';
   montar(h);
 }
 function mostrarFalha(msg) {
-  var h = '<div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicância Profissional</div></div>' +
+  var h = '<div class="marca"><img src="logo.png" alt="" width="88" height="88"><div class="n">Carvalho &amp; Abreu</div><div class="s">Sindicatura Profissional</div></div>' +
     '<div class="corpo centro" style="padding-top:2rem"><h1 class="perg">Não foi possível abrir</h1><p class="ajuda">' + esc(msg) + '</p>' +
     '<button class="bt pri largo" data-a="recarregar" style="margin-top:.5rem">Tentar de novo</button></div>';
   montar(h);
