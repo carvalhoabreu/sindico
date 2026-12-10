@@ -1310,6 +1310,107 @@ a.bt[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .pd-pe{display:flex;align-items:center;gap:.5em}.pd-pe:not(:has(.pd-dafoto)):has(.pd-ms:empty){display:none}.pd-pe .pd-ms{flex:1}
 .pd-dafoto{margin-left:auto;flex:none;font-size:.6875em;font-weight:600;color:#7A5C27;background:#F6EEDC;border-radius:.4em;padding:.05em .45em;margin-right:.2em}
 .pd-cobra{display:block;color:#7A5C27!important;font-weight:600}
+/* v1.101: Cotação passo 1 (Digitar · Colar lista · Foto da lista), lista tocável, folha de ajuste e Conferir */
+.pd-etp{list-style:none;margin:0 0 .1em;padding:0;display:flex;align-items:center}
+.pd-etp li{display:flex;align-items:center;flex:1;min-width:0}
+.pd-etp li:last-child{flex:none}
+.pd-etp li:not(:last-child)::after{content:"";flex:1;min-width:.4em;height:1.5px;margin:0 .5em;background:var(--linha)}
+.pd-etp li.feito:not(:last-child)::after{background:var(--ouro)}
+.pd-etp-n{flex:none;width:1.75em;height:1.75em;box-sizing:border-box;border-radius:50%;border:1.5px solid #CFC4AE;display:flex;align-items:center;justify-content:center;font-size:.8125em;font-weight:600;color:var(--suave);background:#fff}
+.pd-etp .feito .pd-etp-n{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.pd-etp .atual .pd-etp-n{background:var(--azul);border-color:var(--azul);color:#fff}
+.pd-etp-r{flex:none;margin-left:.4em;font-size:.78125em;color:var(--suave);white-space:nowrap}
+.pd-etp .atual .pd-etp-r{color:var(--azul);font-weight:600}
+@media (max-width:767px){.pd-etp li:not(.atual) .pd-etp-r{display:none}}
+.pd-p1-grade{display:flex;flex-direction:column;gap:1em}
+.pd-p1-ent,.pd-p1-lista{display:flex;flex-direction:column;gap:.85em;min-width:0}
+.pd-ents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
+.pd-ents.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pd-ent{min-height:4.25em;box-sizing:border-box;padding:.5em .25em;border-radius:.75em;border:1.5px solid #CFC4AE;background:transparent;color:var(--azul);font:inherit;font-size:.875em;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;cursor:pointer;text-align:center}
+.pd-ent svg{width:22px;height:22px;stroke:currentColor}
+.pd-ent[aria-pressed="true"]{border-color:var(--ouro);background:#FBF6EA}
+.pd-ent:hover{border-color:var(--ouro)}
+.pd-painel{background:#fff;border:1px solid var(--linha);border-radius:.875em;padding:.875em;display:flex;flex-direction:column;gap:.6em}
+.pd-painel .linha-campos{display:flex;gap:.5em}.pd-painel .linha-campos .campo{flex:1;min-width:0}
+.pd-colar{width:100%;box-sizing:border-box;min-height:11em;resize:vertical;line-height:1.55;font:inherit}
+.pd-colar-n{font-size:.78125em;color:var(--suave)}
+.pd-bts{display:flex;gap:.5em;flex-wrap:wrap}
+.bt.claro.pd-ouro{border-color:var(--ouro);font-weight:600}
+.pd-jan .pd-painel .bt,.pd-jan .pd-folha .bt,.pd-jan .pd-lst .bt{min-height:44px}
+.pd-faixa{display:flex;gap:.6em;align-items:flex-start;border-radius:.875em;padding:.75em .875em;border:1px solid}
+.pd-faixa>svg{flex:none;margin-top:.15em}
+.pd-faixa>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15em}
+.pd-faixa b{font-size:.875em;color:var(--azul)}
+.pd-faixa span{font-size:.84375em;line-height:1.5}
+.pd-faixa.ambar{background:#FBF1DB;border-color:var(--ouro)}.pd-faixa.ambar span{color:#3E3320}
+.pd-faixa.azul{background:#EAF0F7;border-color:#BFCCDD}.pd-faixa.azul span{color:#2B3A52}.pd-faixa.azul>svg{color:var(--azul)}
+.pd-faixa-x{flex:none;width:44px;height:44px;margin:-.6em -.6em -.6em 0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:.6em}
+.pd-lst{background:#fff;border:1px solid var(--linha);border-radius:.875em;overflow:hidden}
+.pd-lst-cab{display:flex;align-items:center;gap:.6em;padding:.75em .75em .6em}
+.pd-lst-cab b{flex:1;min-width:0;font-size:.9375em;color:var(--azul)}
+.pd-cont{flex:none;font-size:.78125em;font-weight:600;padding:.25em .65em;border-radius:999px;background:var(--creme2);color:var(--azul)}
+.pd-cont.quase{background:#FBF1DB;color:#7A5C27}.pd-cont.cheio{background:#FBE4E0;color:#9B2C2C}
+.pd-barra{height:4px;background:#EFE7D6;margin:0 .75em .5em;border-radius:2px;overflow:hidden}
+.pd-barra i{display:block;height:4px;border-radius:2px;background:var(--azul);transition:width .2s}
+.pd-barra i.quase{background:#C9A46A}.pd-barra i.cheio{background:#B44A4A}
+.pd-vazio{margin:0;border-top:1px solid #EFE7D6;padding:1.4em 1em;text-align:center;font-size:.875em;line-height:1.5;color:var(--suave)}
+.pd-row{border-top:1px solid #EFE7D6}
+.pd-row.semq{background:#FBF4E4}
+.pd-row.fora{opacity:.6;background:var(--creme)}
+.pd-row.novo{animation:pdNovo 1.2s ease-out}
+@keyframes pdNovo{from{background:#F3E6C6}}
+.pd-row-bt{display:flex;align-items:center;gap:.75em;width:100%;min-height:3.5em;box-sizing:border-box;padding:.5em .75em;background:transparent;border:0;text-align:left;font:inherit;color:var(--azul);cursor:pointer}
+.pd-row-bt:hover{background:#FAF6EC}
+.pd-row-q{flex:none;width:4.75em;font-size:.8125em;font-weight:600;line-height:1.25;color:var(--azul);overflow-wrap:anywhere}
+.pd-row.semq .pd-row-q{color:#7A5C27}
+.pd-row-i{flex:1;min-width:0;font-size:.9375em;line-height:1.35;overflow-wrap:anywhere}
+.pd-row-bt>svg{flex:none}
+.pd-row .pd-dafoto{margin:0;background:#E4ECF6;color:var(--azul);font-weight:500;border-radius:999px;padding:.1em .55em}
+.pd-row .pd-ms{display:block;padding:0 .75em .55em 6.25em;font-size:.75em;font-weight:600;color:#7A5C27}
+.pd-row .pd-ms:empty{display:none}
+.pd-row.fora .pd-ms{color:var(--suave)}
+.pd-dica{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .6em;padding:0 .75em .65em}
+.pd-dica span{font-size:.78125em;color:#7A5B24}
+.pd-dica .bt{min-height:44px;padding:0 .9em;font-size:.84375em}
+.pd-lst-pe{border-top:1px solid #EFE7D6;padding:.75em}
+.pd-lst-pe .bt{gap:.4em}
+.pd-fundo{position:absolute;inset:0;z-index:5;background:rgba(15,38,70,.5);display:flex;align-items:flex-end;justify-content:center}
+.pd-fundo.claro{background:rgba(248,244,236,.88);align-items:center}
+.pd-folha{width:100%;max-height:94%;overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:1.25em 1.25em 0 0;padding:1.1em 1.1em 1.25em;display:flex;flex-direction:column;gap:.85em;animation:pdSobe .18s ease-out}
+@keyframes pdSobe{from{transform:translateY(24px);opacity:.4}}
+.pd-folha-cab{display:flex;align-items:center;gap:.5em}
+.pd-folha-cab h2{flex:1;margin:0;font-family:var(--fonte-titulo);letter-spacing:var(--trk-titulo);font-weight:var(--peso-titulo);font-size:1.25em;color:var(--azul);outline:none}
+.pd-folha-x{flex:none;width:44px;height:44px;margin-right:-.5em;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:.6em}
+.pd-folha-x svg{stroke:var(--azul)}
+.pd-folha-txt{margin:0;font-size:.84375em;line-height:1.5;color:var(--suave)}
+.pd-folha-bt{min-height:48px;justify-content:flex-start;gap:.6em;cursor:pointer}
+.pd-ed-l1{display:flex;gap:.6em}
+.pd-ed-l1 label,.pd-ed-i{display:flex;flex-direction:column;gap:.25em}
+.pd-ed-q{flex:none;width:6em}.pd-ed-u{flex:1;min-width:0}
+.pd-ed-erro{font-size:.78125em;color:#9B2C2C;margin-top:-.4em}.pd-ed-erro:empty{display:none}
+.pd-ajustar{border-top:1px solid #EFE7D6;padding-top:.75em;display:flex;flex-direction:column;gap:.75em}
+.pd-ajustar-t{font-size:.78125em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.pd-aj{display:flex;flex-direction:column;gap:.25em;align-items:flex-start}
+.pd-aj small{font-size:.78125em;line-height:1.45;color:var(--suave)}
+.pd-aj .bt{min-height:44px}
+.bt.claro.pd-excluir{border-color:#D7A9A1;color:#9B2C2C;gap:.4em}
+.pd-folha-pe{display:flex;gap:.6em;justify-content:flex-end;padding-top:.25em}
+.pd-lendo{background:#fff;border:1px solid var(--linha);border-radius:1em;padding:1.4em 1.75em;display:flex;flex-direction:column;align-items:center;gap:.5em;box-shadow:0 8px 24px rgba(15,38,70,.12);color:var(--azul)}
+.pd-lendo b{font-size:.9375em}.pd-lendo small{font-size:.78125em;color:var(--suave)}
+.pd-toast-area{position:absolute;left:1em;right:1em;bottom:5.25em;z-index:4;pointer-events:none;display:flex;justify-content:center}
+.pd-toast{pointer-events:auto;width:100%;max-width:28em;box-sizing:border-box;background:var(--azul);color:#F8F4EC;border-radius:.75em;padding:.35em .35em .35em .9em;display:flex;align-items:center;gap:.25em;box-shadow:0 6px 20px rgba(15,38,70,.25);font-size:.875em;animation:pdSobe .18s ease-out}
+.pd-toast span{flex:1;min-width:0;padding:.4em 0}
+.pd-toast button{flex:none;min-height:44px;padding:0 .75em;background:transparent;border:0;color:#E2C58F;font:inherit;font-weight:600;cursor:pointer}
+.pd-toast .pd-toast-x{width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+.pd-toast .pd-toast-x svg{stroke:#F8F4EC}
+@media (prefers-reduced-motion:reduce){.pd-folha,.pd-toast,.pd-row.novo{animation:none}.pd-barra i{transition:none}}
+@media (min-width:768px){.pd-fundo{align-items:center}.pd-folha{width:32.5em;max-width:calc(100% - 2em);border-radius:1.25em}}
+@media (min-width:1024px){
+  .janela.centro.pd-jan{width:48em;height:calc(100vh - 3em);height:calc(100dvh - 3em);max-height:56em}
+  .janela.centro.pd-jan.pd-p1{width:66em}
+  .pd-p1-grade{flex-direction:row;align-items:flex-start;gap:1.5em}
+  .pd-p1-ent{flex:1 1 0}.pd-p1-lista{flex:1.2 1 0}
+}
 .pd-cobrar.sugerido{border-color:#C9A46A;background:#FFFDF8}
 .pd-forn{display:flex;align-items:center;gap:.75em;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--linha);border-radius:.85em;padding:.7em .75em;cursor:pointer}
 .pd-forn[aria-checked="true"]{border-color:var(--azul)}
@@ -2807,7 +2908,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.98';
+var VERSAO_SITE = '1.101';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -9828,7 +9929,7 @@ function condosDaCategoria(nome) {
 function novoItemCompra() { return { item: '', qtd: '1', un: 'un.', link: '' }; }
 /* v1.56 (SUG-0012): organiza o texto colado (uma linha por produto) com o mesmo leitor da Cotação. */
 function itensDeTexto(txt) {
-  return String(txt || '').split(/\r?\n/).map(lerLinhaItem).filter(Boolean).slice(0, 20)
+  return lerLista(txt).slice(0, 20) // v1.101: leitor novo (marcadores, quantidade no fim, linha só de quantidade)
     .map(function (x) { return { item: x.item, qtd: x.qtd, un: x.unidade || 'un.', link: '' }; });
 }
 function itemSemQtd(it) { return !!String(it.item || '').trim() && !(qtdNum(it.qtd) > 0); }
@@ -12659,7 +12760,17 @@ function entradaCat(ev) {
 
 /* ================= Cotação (era "Pedido mensal"; v1.19, renomeada na 1.26): assistente, jornada, comparação e entrega ================= */
 var UNIDADES = ['un.', 'L', 'ml', 'kg', 'g', 'cx', 'pct', 'fardo', 'galão', 'balde', 'rolo', 'saco', 'frasco', 'lata', 'par', 'm'];
-var UN_RE = /^(\d+(?:[.,]\d+)?)\s*(?:x\s*)?(un\.?|und\.?|unid\.?|unidades?|l|lts?|litros?|ml|kg|quilos?|g|gr|cx|caixas?|pct|pcts|pacotes?|fardos?|gal[aã]o|gal[oõ]es|baldes?|rolos?|sacos?|frascos?|latas?|pares?|m|metros?)?\.?\s+(.+)$/i;
+/* v1.101: o leitor conhece unidades de contagem (balde, caixa, "bd"...) e de medida (kg, L, m...). As de medida só
+   valem como quantidade no começo da linha ("5 L Cloromax"); no fim são medida do próprio item ("Cloro 10 kg"). */
+var UN_CONTA = 'un\\.?|und\\.?|unid\\.?|unidades?|cx|caixas?|pct|pcts|pacotes?|fardos?|gal[aã]o|gal[oõ]es|baldes?|bds?|rolos?|rls?|sacos?|scs?|frascos?|frs?|latas?|pares?|p[cç]s?|pe[cç]as?|kits?|dz|d[uú]zias?|resmas?|potes?|garrafas?|bombonas?|tubos?';
+var UN_MEDIDA = 'l|lts?|litros?|ml|kg|quilos?|g|gr|m|metros?';
+var UN_FIM = '(?![A-Za-zÀ-ÿ0-9])'; // fim da unidade: o "l" de "3 lâmpadas" não é litro
+var UN_RE = new RegExp('^(\\d+(?:[.,]\\d+)?)\\s*(?:x\\s*)?(?:((?:' + UN_CONTA + '|' + UN_MEDIDA + '))' + UN_FIM + '\\.?)?(?:\\s*[-–:]\\s*|\\s+)(.+)$', 'i');
+var UN_SO_RE = new RegExp('^(\\d+(?:[.,]\\d+)?)\\s*(?:x\\s*)?(?:((?:' + UN_CONTA + '|' + UN_MEDIDA + '))' + UN_FIM + '\\.?)?$', 'i');
+var UN_FIM_RE = new RegExp('^(.*?[A-Za-zÀ-ÿ].*?)\\s+(\\d+(?:[.,]\\d+)?)\\s*((?:' + UN_CONTA + '))' + UN_FIM + '\\.?$', 'i');
+var UN_PAR_RE = new RegExp('^(.*?[A-Za-zÀ-ÿ].*?)\\s*\\(\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:((?:' + UN_CONTA + '|' + UN_MEDIDA + '))' + UN_FIM + '\\.?)?\\s*\\)$', 'i');
+var UN_MEDIDA_RE = new RegExp('^(?:' + UN_MEDIDA + '|mm|cm|w|v|a|amp|hp|cv|pol|polegadas?|%)' + UN_FIM, 'i');
+var NUM_PALAVRA = { um: 1, uma: 1, dois: 2, duas: 2, 'três': 3, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10 };
 function normUn(u) {
   var x = String(u || '').toLowerCase().replace(/\.$/, '');
   if (!x || /^(un|und|unid|unidade|unidades)$/.test(x)) return 'un.';
@@ -12672,17 +12783,68 @@ function normUn(u) {
   if (/^(gal[aã]o)$/.test(x)) return 'galão';
   if (/^(gal[oõ]es)$/.test(x)) return 'galões';
   if (/^(metro|metros|m)$/.test(x)) return 'm';
+  if (/^bds?$/.test(x)) return 'balde';
+  if (/^rls?$/.test(x)) return 'rolo';
+  if (/^scs?$/.test(x)) return 'saco';
+  if (/^frs?$/.test(x)) return 'frasco';
+  if (/^(p[cç]s?|pe[cç]as?)$/.test(x)) return 'pç';
+  if (/^(dz|d[uú]zias?)$/.test(x)) return 'dz';
   return x;
 }
-/* "5 L Cloromax" → { qtd: '5', unidade: 'L', item: 'Cloromax' }; sem número → qtd vazia (a conferência pede). */
+/* "5 L Cloromax" → { qtd: '5', unidade: 'L', item: 'Cloromax' }; sem número → qtd vazia (a conferência pede).
+   v1.101: tira marcadores ("-", "•", "1.", "2)", "[ ]"), aceita a quantidade no fim ("cloro 3 bd", "cloro x3",
+   "cloro - 3", "cloro (3)") e por extenso no começo ("dois baldes de cloro"). Linha só de quantidade ("3 baldes",
+   "200 g") volta com soQtd, para juntar com o item vizinho (lerLista faz isso sozinha quando não há dúvida). */
 function lerLinhaItem(l) {
-  l = String(l || '').replace(/^[\s\-•*·]+/, '').trim();
-  if (!l) return null;
-  var m = l.match(UN_RE);
-  if (m) return { qtd: m[1].replace('.', ','), unidade: normUn(m[2]), item: m[3].trim() };
-  var m2 = l.match(/^(.+?)\s*[-–:]\s*(\d+(?:[.,]\d+)?)\s*(\S*)$/);
-  if (m2) return { qtd: m2[2], unidade: normUn(m2[3]), item: m2[1].trim() };
+  l = String(l || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  l = l.replace(/^(?:[-–—•*·▪●◦►→✓✔☐☑]+|\[\s?[xX✓]?\s?\]|\d{1,3}[.)](?=\s))\s*/, '').replace(/[\s;,]+$/, '').trim();
+  if (!l || !/[A-Za-zÀ-ÿ0-9]/.test(l)) return null;
+  var pw = l.match(/^([A-Za-zÀ-ÿ]+)\s+(.+)$/);
+  if (pw && NUM_PALAVRA[pw[1].toLowerCase()]) l = NUM_PALAVRA[pw[1].toLowerCase()] + ' ' + pw[2];
+  var limpo = function (s) { return String(s).replace(/^(?:de|do|da|dos|das)\s+/i, '').trim(); };
+  var q = function (n) { return String(n).replace('.', ','); };
+  var m = l.match(UN_SO_RE);
+  if (m) return { qtd: '', unidade: 'un.', item: l, soQtd: { qtd: q(m[1]), unidade: normUn(m[2]) } };
+  m = l.match(UN_RE);
+  if (m && /[A-Za-zÀ-ÿ]/.test(m[3])) return { qtd: q(m[1]), unidade: normUn(m[2]), item: m[2] ? limpo(m[3]) : m[3].trim() };
+  m = l.match(/^(.*?[A-Za-zÀ-ÿ].*?)\s*[-–:=]\s*(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ÿ]*)\.?$/);
+  if (m) return { qtd: q(m[2]), unidade: normUn(m[3]), item: m[1].trim() };
+  m = l.match(/^(.*?[A-Za-zÀ-ÿ].*?)\s+(?:x\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*x)$/i);
+  if (m) return { qtd: q(m[2] || m[3]), unidade: 'un.', item: m[1].trim() };
+  m = l.match(/^(.*?[A-Za-zÀ-ÿ].*?)\s+(?:qtd|qtde|quant|quantidade)\.?\s*:?\s*(\d+(?:[.,]\d+)?)\s*([A-Za-zÀ-ÿ]*)\.?$/i);
+  if (m) return { qtd: q(m[2]), unidade: normUn(m[3]), item: m[1].trim() };
+  m = l.match(UN_PAR_RE);
+  if (m) return { qtd: q(m[2]), unidade: normUn(m[3]), item: m[1].trim() };
+  m = l.match(UN_FIM_RE);
+  if (m) return { qtd: q(m[2]), unidade: normUn(m[3]), item: m[1].trim() };
   return { qtd: '', unidade: 'un.', item: l };
+}
+/* v1.101: lista inteira (colada ou lida da foto). Junta sozinha só o caso sem dúvida: item sem quantidade seguido de
+   uma linha que é só a quantidade ("Cloro granulado" / "3 baldes"), ou o contrário ("3 baldes" / "Cloro granulado"). */
+function organizarLinhas(lista) {
+  var out = [];
+  lista.forEach(function (x) {
+    var ant = out[out.length - 1];
+    if (ant && x.soQtd && !ant.soQtd && !ant.qtd) { ant.qtd = x.soQtd.qtd; ant.unidade = x.soQtd.unidade; return; }
+    if (ant && ant.soQtd && !x.soQtd && !x.qtd) { out[out.length - 1] = { qtd: ant.soQtd.qtd, unidade: ant.soQtd.unidade, item: x.item }; return; }
+    out.push(x);
+  });
+  return out;
+}
+function lerLista(txt) { return organizarLinhas(String(txt || '').split(/\r?\n/).map(lerLinhaItem).filter(Boolean)); }
+/* v1.101: "Peneira com cabo 1 Mangueira 10 m" → ['Peneira com cabo', '1 Mangueira 10 m'] (dois itens grudados).
+   porNumero: achou um número de quantidade no meio (é o que a foto costuma grudar); senão tenta ";", " + " e ", ". */
+function separarItem(txt) {
+  var s = String(txt || '').trim(), re = /\s(\d{1,3})\s*(?:x\s*)?(?=[A-Za-zÀ-ÿ])/g, m;
+  while ((m = re.exec(s))) {
+    var antes = s.slice(0, m.index).trim(), depois = s.slice(m.index + 1).trim();
+    if (!/[A-Za-zÀ-ÿ]{2,}/.test(antes) || UN_MEDIDA_RE.test(s.slice(re.lastIndex))) continue;
+    var b = lerLinhaItem(depois);
+    if (!b || !b.qtd || !/[A-Za-zÀ-ÿ]{3,}/.test(b.item)) continue;
+    return { partes: [antes, depois], porNumero: true };
+  }
+  var m2 = s.match(/^(.*?[A-Za-zÀ-ÿ]{2,}.*?)\s*(?:;|\s\+\s|,\s)\s*(.*?[A-Za-zÀ-ÿ]{3,}.*)$/);
+  return m2 ? { partes: [m2[1].trim(), m2[2].trim()], porNumero: false } : null;
 }
 function nomeCot() { var o = S.pedOp && S.ped && S.pedOp[S.ped.condo]; return (o && o.regras && o.regras.nome) || 'Cotação'; }
 function maxItensCot() { var o = S.pedOp && S.ped && S.pedOp[S.ped.condo]; return (o && o.regras && o.regras.maxItens) || 60; }
@@ -12737,7 +12899,7 @@ function continuarPedidoNova(raiz, cod) {
 
 /* --- Assistente (telas 2 a 5) --- */
 function abrirPedido(est) {
-  S.ped = Object.assign({ id: null, itens: [], forn: null, extras: [], emails: null, editando: {}, passo: 'lista' }, est);
+  S.ped = Object.assign({ id: null, itens: [], forn: null, extras: [], emails: null, editando: {}, passo: 'lista', entrada: 'digitar', colarTxt: '', fotos: [] }, est);
   opcoesPedido(S.ped.condo).then(function (op) {
     if (!op.ok) { avisar(op.mensagem, true); return; }
     if (!S.ped.forn) {
@@ -12745,100 +12907,200 @@ function abrirPedido(est) {
       S.ped.forn = {};
       (t ? t.fornecedores : []).forEach(function (a) { S.ped.forn[a] = { on: true, cad: true }; });
     }
-    abrirJanela(nomeCot(), S.ped.tipo + ' ' + S.ped.ref + ' · ' + nomeCondo(S.ped.condo), '<div class="jan-corpo" id="pdCorpo"></div><div class="pd-rodape" id="pdRodape"></div>', 'centro', function (raiz) {
+    abrirJanela(nomeCot(), S.ped.tipo + ' ' + S.ped.ref + ' · ' + nomeCondo(S.ped.condo),
+      '<div class="jan-corpo" id="pdCorpo"></div><div class="pd-rodape" id="pdRodape"></div><div id="pdCamada"></div><div class="pd-toast-area" id="pdToast" aria-live="polite"></div>', 'centro', function (raiz) {
       raiz.classList.add('pd-jan');
       raiz.addEventListener('click', cliquePedido);
       raiz.addEventListener('keydown', function (e) {
-        if (e.target.id === 'pdEntrada' && e.key === 'Enter') { e.preventDefault(); adicionarLinhas(e.target.value); e.target.value = ''; }
+        if (e.key === 'Escape' && (S.ped.ed || S.ped.fotoMenu)) { e.preventDefault(); e.stopPropagation(); pdFecharFolha(); return; }
+        if (e.target.id === 'pdEntrada' && e.key === 'Enter') { e.preventDefault(); adicionarLinhas(e.target.value); return; }
+        if (S.ped.ed && e.key === 'Enter' && /^pdEd[QUI]$/.test(e.target.id)) { e.preventDefault(); pdSalvarEdicao(); }
       });
       raiz.addEventListener('paste', function (e) {
         if (e.target.id !== 'pdEntrada') return;
         var txt = (e.clipboardData || window.clipboardData).getData('text') || '';
         if (txt.indexOf('\n') < 0) return;
-        e.preventDefault(); adicionarLinhas(txt); e.target.value = '';
+        e.preventDefault(); adicionarLinhas(txt); // v1.101: várias linhas coladas no campo de digitar = mesma coisa que Colar lista
       });
       raiz.addEventListener('change', function (e) {
         if (e.target.getAttribute && e.target.getAttribute('data-pdfoto') && e.target.files && e.target.files[0]) lerFotoLista(e.target.files[0]);
       });
       raiz.addEventListener('input', function (e) {
-        var k = e.target.getAttribute('data-pdk'), c = e.target.getAttribute('data-pdc');
-        if (k !== null && c) { S.ped.itens[Number(k)][c] = e.target.value; if (S.ped.passo === 'conferir' && c === 'qtd') atualizarConferencia(); }
+        var p = S.ped;
+        if (e.target.id === 'pdColar') { p.colarTxt = e.target.value; pdContarColar(); }
+        if (p.ed && /^pdEd[QUI]$/.test(e.target.id)) { p.ed.r[{ pdEdQ: 'qtd', pdEdU: 'unidade', pdEdI: 'item' }[e.target.id]] = e.target.value; p.ed.erro = ''; pdPreviasEdicao(); }
         if (e.target.id === 'pdBusca') desenharBuscaForn();
         var em = e.target.getAttribute('data-pdemail');
-        if (em) { var x = (S.ped.emails || []).filter(function (y) { return y.apelido === em; })[0]; if (x) x.corpo = e.target.value; }
+        if (em) { var x = (p.emails || []).filter(function (y) { return y.apelido === em; })[0]; if (x) x.corpo = e.target.value; }
       });
       desenharPedido();
     });
   });
 }
-function adicionarLinhas(txt, daFoto) {
-  var novos = String(txt || '').split(/\r?\n/).map(lerLinhaItem).filter(Boolean);
+/* v1.101: vaga na lista (o máximo de itens vem de Configurações › Cotação). */
+function pdVaga() { return Math.max(0, maxItensCot() - S.ped.itens.length); }
+function pdLimite(msg) { S.ped.limiteMsg = msg; }
+var PD_LIMITE_ONDE = 'O limite é definido em Configurações › Cotação.';
+/* Digitar: uma linha (ou várias coladas no campo). Sempre acrescenta ao fim. */
+function adicionarLinhas(txt) {
+  var p = S.ped, novos = lerLista(txt);
   if (!novos.length) return 0;
-  if (daFoto) novos.forEach(function (x) { x.daFoto = true; });
-  var max = maxItensCot(), antes = S.ped.itens.length;
-  S.ped.itens = S.ped.itens.concat(novos).slice(0, max);
-  var entrou = S.ped.itens.length - antes;
-  if (daFoto) return entrou;
-  desenharPedido();
-  var f = $('pdEntrada'); if (f) f.focus();
-  if (entrou < novos.length) avisar('Cabem ' + max + ' itens por cotação: ' + (novos.length - entrou) + ' ficaram de fora.', true);
-  else if (novos.length > 1) avisar(novos.length + ' itens separados da lista');
-  return entrou;
+  if (!pdVaga()) { pdLimite('A lista já tem ' + maxItensCot() + ' itens, então o item não entrou. ' + PD_LIMITE_ONDE); desenharPedido(); return 0; }
+  var entram = novos.slice(0, pdVaga());
+  entram.forEach(function (x) { x.origem = 'digitada'; });
+  var antes = p.itens.length;
+  p.itens = p.itens.concat(entram);
+  p.limiteMsg = entram.length < novos.length ? 'Entraram ' + entram.length + ' de ' + novos.length + ' linhas; as outras ficaram de fora. ' + PD_LIMITE_ONDE : '';
+  var f = $('pdEntrada'); if (f) f.value = '';
+  desenharPedido(antes);
+  f = $('pdEntrada'); if (f) f.focus();
+  if (novos.length > 1) pdToast(entram.length + ' itens acrescentados à lista');
+  return entram.length;
 }
-/* v1.26: foto da lista. O aparelho reduz a foto, o motor lê (OCR do Google) e a lista cai em "Conferir". */
+/* v1.101: Colar lista. Separa uma linha por item e ACRESCENTA ao fim (nunca substitui). O que não couber continua na caixa. */
+function pdOrganizar() {
+  var p = S.ped, linhas = String(p.colarTxt || '').split(/\r?\n/).filter(function (l) { return lerLinhaItem(l); });
+  var tudo = lerLista(linhas.join('\n'));
+  if (!tudo.length) return;
+  var vaga = pdVaga(), usa = linhas.length;
+  if (tudo.length > vaga) { usa = 0; while (usa < linhas.length && lerLista(linhas.slice(0, usa + 1).join('\n')).length <= vaga) usa++; }
+  var entram = lerLista(linhas.slice(0, usa).join('\n')), sobram = linhas.slice(usa);
+  entram.forEach(function (x) { x.origem = 'colada'; });
+  var antes = p.itens.length;
+  p.itens = p.itens.concat(entram);
+  p.colarTxt = sobram.map(function (l) { return l.trim(); }).join('\n');
+  if (sobram.length && !entram.length) pdLimite('A lista já tem ' + maxItensCot() + ' itens. Nada foi acrescentado; ' + (sobram.length === 1 ? 'a linha continua' : 'as ' + sobram.length + ' linhas continuam') + ' na caixa para você usar em outra cotação.');
+  else if (sobram.length) pdLimite('Entraram ' + entram.length + ' de ' + (entram.length + sobram.length) + ' linhas. ' + (sobram.length === 1 ? 'A que sobrou continua' : 'As ' + sobram.length + ' que sobraram continuam') + ' na caixa, para usar em outra cotação. ' + PD_LIMITE_ONDE);
+  else { p.limiteMsg = ''; p.entrada = 'digitar'; }
+  desenharPedido(antes);
+  if (entram.length) {
+    var sq = entram.filter(function (x) { return qtdNum(x.qtd) === null; }).length;
+    pdToast(entram.length + (entram.length === 1 ? ' item acrescentado' : ' itens acrescentados') + ' à lista' + (sq ? ' · ' + sq + ' sem quantidade' : ''));
+  }
+}
+function pdContarColar() {
+  var el = $('pdColarN'), n = String(S.ped.colarTxt || '').split(/\r?\n/).filter(function (l) { return lerLinhaItem(l); }).length;
+  if (el) el.textContent = n + (n === 1 ? ' linha na caixa' : ' linhas na caixa');
+  var b = $('pdOrganizarBt'), b2 = $('pdLimparBt'); if (b) b.disabled = !n; if (b2) b2.disabled = !String(S.ped.colarTxt || '').trim();
+}
+/* v1.26: foto da lista. O aparelho reduz a foto, o motor lê (OCR do Google).
+   v1.101: os itens lidos voltam para o passo 1 (nada pula para Conferir) com a faixa "Foto lida"; dá para tirar outra foto. */
 function lerFotoLista(file) {
   var p = S.ped; if (!p || !file) return;
-  if (!/^image\//.test(file.type || '') && !/\.(jpe?g|png|heic|heif|webp)$/i.test(file.name || '')) { avisar('Escolha uma foto da lista.', true); return; }
+  if (!/^image\//.test(file.type || '') && !/\.(jpe?g|png|heic|heif|webp)$/i.test(file.name || '')) { pdToast('Escolha uma foto da lista.'); return; }
+  if (!pdVaga()) { p.fotoMenu = false; pdLimite('A lista já tem ' + maxItensCot() + ' itens, então a foto não foi lida. ' + PD_LIMITE_ONDE); desenharPedido(); return; }
   p.lendoFoto = true; p.fotoMenu = false; desenharPedido();
+  var blobLido = null;
   carregarImagem(file).then(function (img) { return reduzir(img, 1800, 0.85); }).then(function (blob) {
-    p.foto = blob;
+    blobLido = blob;
     return blobParaB64(blob).then(function (b64) { return api('tarefas.pedidoFoto', { dados: b64, tipo: 'image/jpeg', nome: 'lista.jpg' }); });
   }).then(function (r) {
     p.lendoFoto = false;
-    if (!r.ok) { p.foto = null; avisar(r.mensagem, true); desenharPedido(); return; }
-    var n = r.linhas && r.linhas.length ? adicionarLinhas(r.linhas.join('\n'), true) : 0;
-    if (!n) { p.foto = null; avisar('Não consegui ler itens nesta foto. Tente mais de perto, com boa luz, ou digite a lista.', true); desenharPedido(); return; }
-    p.lidosFoto = n;
-    p.passo = 'conferir'; desenharPedido();
+    if (!r.ok) { pdToast(r.mensagem || 'Não consegui ler a foto.'); desenharPedido(); return; }
+    var lidos = lerLista((r.linhas || []).join('\n'));
+    if (!lidos.length) { pdToast('Não consegui ler itens nesta foto. Tente mais de perto, com boa luz, ou digite a lista.'); desenharPedido(); return; }
+    lidos.forEach(function (x) { x.daFoto = true; x.origem = 'foto'; });
+    var entram = lidos.slice(0, pdVaga()), sobram = lidos.slice(entram.length), antes = p.itens.length;
+    p.itens = p.itens.concat(entram);
+    p.fotos.push(blobLido);
+    p.fotoBanner = entram.length; p.fotoNova = true; p.passo = 'lista';
+    if (sobram.length) {
+      p.colarTxt = [String(p.colarTxt || '').trim()].concat(sobram.map(pdTextoLinha)).filter(Boolean).join('\n');
+      p.entrada = 'colar';
+      pdLimite('Entraram ' + entram.length + ' de ' + lidos.length + ' linhas da foto. ' + (sobram.length === 1 ? 'A que sobrou foi' : 'As ' + sobram.length + ' que sobraram foram') + ' para a caixa Colar lista, para usar em outra cotação. ' + PD_LIMITE_ONDE);
+    }
+    desenharPedido(antes);
   }, function () {
-    p.lendoFoto = false; p.foto = null;
-    avisar('Não deu para abrir esta foto. Tente tirar de novo ou escolher outra.', true); desenharPedido();
+    p.lendoFoto = false;
+    pdToast('Não deu para abrir esta foto. Tente tirar de novo ou escolher outra.'); desenharPedido();
   });
 }
-/* Depois de salvar ou enviar: a foto da lista vira anexo comum da tarefa (fila sem sinal incluída). */
+/* Depois de salvar ou enviar: as fotos da lista viram anexos comuns da tarefa (fila sem sinal incluída). */
 function anexarFotoLista(id) {
-  var p = S.ped; if (!p || !p.foto || !id) return;
-  var f; try { f = new File([p.foto], 'Foto da lista.jpg', { type: 'image/jpeg' }); } catch (e) { f = p.foto; f.name = 'Foto da lista.jpg'; }
-  p.foto = null;
-  enviarAnexo(id, f, 'Documento');
+  var p = S.ped; if (!p || !id) return;
+  var fotos = (p.fotos || []).filter(Boolean); p.fotos = [];
+  fotos.forEach(function (b, i) {
+    var nome = 'Foto da lista' + (fotos.length > 1 ? ' ' + (i + 1) : '') + '.jpg', f;
+    try { f = new File([b], nome, { type: 'image/jpeg' }); } catch (e) { f = b; f.name = nome; }
+    enviarAnexo(id, f, 'Documento');
+  });
 }
 function passoNum() { return { lista: 1, conferir: 2, fornecedores: 3, email: 4 }[S.ped.passo] || 1; }
-function cabPasso(titulo, sub) {
-  return '<div class="pd-passo"><span class="pd-num">Passo ' + passoNum() + ' de 4</span><b>' + esc(titulo) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
+/* v1.101: barra dos 4 passos; no celular só o passo atual mostra o nome. */
+function barraPassos() {
+  var n = passoNum();
+  return '<ol class="pd-etp" aria-label="Passo ' + n + ' de 4">' + ['Lista', 'Conferir', 'Fornecedores', 'E-mail'].map(function (nm, k) {
+    var i = k + 1, cls = i < n ? 'feito' : i === n ? 'atual' : '';
+    return '<li class="' + cls + '"' + (i === n ? ' aria-current="step"' : '') + '><span class="pd-etp-n">' + (i < n ? IC.okP : i) + '</span><span class="pd-etp-r">' + nm + '</span></li>';
+  }).join('') + '</ol>';
 }
-function desenharPedido() {
+function cabPasso(titulo, sub, semBarra) {
+  return (semBarra ? '' : barraPassos()) + '<div class="pd-passo"><b>' + esc(titulo) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
+}
+/* v1.101: texto de uma linha para mostrar ("3 baldes · Cloro") e para devolver à caixa. */
+function pdTemQtd(it) { return qtdNum(it.qtd) !== null; }
+function pdQtdTxt(it) { return pdTemQtd(it) ? String(it.qtd).replace('.', ',') + ' ' + (it.unidade || 'un.') : ''; }
+function pdTextoLinha(it) { return (pdTemQtd(it) ? pdQtdTxt(it) + ' ' : '') + it.item; }
+function pdFica(it) { return (pdTemQtd(it) ? pdQtdTxt(it) : 'sem quantidade') + ' · ' + it.item; }
+/* Dicas na própria linha (sugestão do Designer): só para o que a leitura costuma errar.
+   "junta": linha que é só quantidade ("200 g") logo abaixo de um item; na foto, também linha sem quantidade que começa
+   em minúscula ou com "de/com/e" (pedaço do item de cima). "separa": na foto, número de quantidade no meio da linha. */
+function pdDica(k) {
+  var p = S.ped, it = p.itens[k], ant = p.itens[k - 1];
+  if (!it || it.ok) return '';
+  if (ant && (it.soQtd || (it.daFoto && !pdTemQtd(it) && /^(?:[a-zà-ÿ]|(?:de|do|da|dos|das|com|e|p\/|para)\s)/.test(it.item)))) return 'junta';
+  if (it.daFoto) { var sp = separarItem(it.item); if (sp && sp.porNumero) return 'separa'; }
+  return '';
+}
+function pdJuntos(a, b) {
+  var r = { qtd: a.qtd, unidade: a.unidade, item: a.item, daFoto: a.daFoto || b.daFoto, origem: a.origem, ok: true }, ta = pdTemQtd(a), tb = pdTemQtd(b);
+  var j = function (x, y) { return (x + ' ' + y).replace(/\s+/g, ' ').trim(); };
+  if (!ta && a.soQtd) { r.qtd = a.soQtd.qtd; r.unidade = a.soQtd.unidade; r.item = tb ? pdTextoLinha(b) : b.item; return r; }
+  if (!ta && !tb && b.soQtd) { r.qtd = b.soQtd.qtd; r.unidade = b.soQtd.unidade; return r; }
+  if (ta) { r.item = j(a.item, tb ? pdTextoLinha(b) : b.item); return r; }
+  if (tb) { r.qtd = b.qtd; r.unidade = b.unidade; }
+  r.item = j(a.item, b.item);
+  return r;
+}
+function pdSeparados(it) {
+  var sp = separarItem(it.item); if (!sp) return null;
+  var b = lerLinhaItem(sp.partes[1]) || { qtd: '', unidade: 'un.', item: sp.partes[1] };
+  if (b.soQtd) return null;
+  return [{ qtd: it.qtd, unidade: it.unidade, item: sp.partes[0], daFoto: it.daFoto, origem: it.origem, ok: true },
+    { qtd: b.qtd, unidade: pdTemQtd(b) ? b.unidade : 'un.', item: b.item, daFoto: it.daFoto, origem: it.origem, ok: true }];
+}
+function desenharPedido(novosDesde) {
   var c = $('pdCorpo'), r = $('pdRodape'); if (!c) return;
-  var p = S.ped, h = '', rod = '';
+  var p = S.ped, h = '', rod = '', topo = c.scrollTop;
   var voltar = p.passo !== 'lista' ? '<button class="bt claro" data-acao="pdVoltar">Voltar</button>' : '<span></span>';
+  var jan = c.closest('.janela'); if (jan) jan.classList.toggle('pd-p1', p.passo === 'lista');
   if (p.passo === 'lista') {
-    h += cabPasso('Colocar a lista', 'Digite um item e Enter, cole a lista inteira (uma linha por item)' + (fotoCotLigada() ? ' ou tire uma foto dela.' : '.'));
-    h += '<label class="sr" for="pdEntrada">Novo item</label><div class="linha-campos"><input class="campo" id="pdEntrada" autocomplete="off" placeholder="Ex.: 3 baldes Cloro granulado"><button class="bt claro" data-acao="pdAdd">Adicionar</button></div>';
-    if (p.lendoFoto) h += '<div class="pd-foto lendo" role="status">' + IC.relogioP + '<span><b>Lendo a foto…</b><small>Leva alguns segundos.</small></span></div>';
-    else if (fotoCotLigada()) {
-      h += p.fotoMenu
-        ? '<div class="pd-foto-menu" role="group" aria-label="Foto da lista"><span class="rot-campo">Foto da lista · escrita à mão ou impressa</span><div class="pd-foto-bts">' +
-            '<label class="bt claro pd-foto-bt">' + IC.camera + '<span>Tirar foto</span><input type="file" accept="image/*" capture="environment" class="sr" data-pdfoto="1"></label>' +
-            '<label class="bt claro pd-foto-bt">' + IC.imagem + '<span>Da galeria</span><input type="file" accept="image/*" class="sr" data-pdfoto="1"></label></div>' +
-            '<p class="dica-campo" style="margin:0">Os itens lidos entram embaixo dos que já estão na lista. A foto fica anexada à tarefa.</p>' +
-            '<button class="bt-link" data-acao="pdFotoMenu" style="align-self:flex-start">Agora não</button></div>'
-        : '<button class="pd-foto" data-acao="pdFotoMenu">' + IC.cameraP + '<span><b>Foto da lista</b><small>O app lê os itens e você confere</small></span></button>';
+    var foto = fotoCotLigada(), ent = p.entrada === 'colar' ? 'colar' : 'digitar';
+    h += barraPassos() + '<div class="pd-p1-grade"><section class="pd-p1-ent">';
+    h += cabPasso('Colocar a lista', foto ? 'Digite, cole ou fotografe. Você pode misturar as três formas na mesma cotação.' : 'Digite ou cole a lista. Você pode misturar as duas formas na mesma cotação.', true);
+    h += '<div class="pd-ents' + (foto ? '' : ' dois') + '" role="group" aria-label="Como incluir itens">' +
+      '<button class="pd-ent" data-acao="pdEntDigitar" aria-pressed="' + (ent === 'digitar') + '">' + IC.lapis + '<span>Digitar</span></button>' +
+      '<button class="pd-ent" data-acao="pdEntColar" aria-pressed="' + (ent === 'colar') + '">' + IC.copiar + '<span>Colar lista</span></button>' +
+      (foto ? '<button class="pd-ent" data-acao="pdFotoMenu" aria-haspopup="dialog">' + IC.camera + '<span>Foto da lista</span></button>' : '') + '</div>';
+    if (ent === 'colar') {
+      var nl = String(p.colarTxt || '').split(/\r?\n/).filter(function (l) { return lerLinhaItem(l); }).length;
+      h += '<div class="pd-painel"><label class="rot-campo" for="pdColar">Cole a lista, um item por linha</label>' +
+        '<textarea class="campo pd-colar" id="pdColar" rows="8" placeholder="Cole aqui a lista do WhatsApp, do e-mail ou do bloco de notas">' + esc(p.colarTxt || '') + '</textarea>' +
+        '<span class="pd-colar-n" id="pdColarN">' + nl + (nl === 1 ? ' linha na caixa' : ' linhas na caixa') + '</span>' +
+        '<div class="pd-bts"><button class="bt claro pd-ouro" id="pdOrganizarBt" data-acao="pdOrganizar"' + (nl ? '' : ' disabled') + '>Organizar itens</button>' +
+        '<button class="bt claro" id="pdLimparBt" data-acao="pdLimpar"' + (String(p.colarTxt || '').trim() ? '' : ' disabled') + '>Limpar</button></div>' +
+        '<p class="dica-campo" style="margin:0">Linhas vazias, marcadores (-, •, 1.) e espaços a mais somem. Os itens entram no fim da lista; nada é substituído. Linha sem quantidade fica destacada para você completar.</p></div>';
+    } else {
+      h += '<div class="pd-painel"><label class="rot-campo" for="pdEntrada">Item</label><div class="linha-campos"><input class="campo" id="pdEntrada" autocomplete="off" enterkeyhint="done" placeholder="Ex.: 3 baldes Cloro granulado"><button class="bt claro pd-ouro" data-acao="pdAdd">Adicionar</button></div>' +
+        '<p class="dica-campo" style="margin:0">Enter também adiciona. Escreva a quantidade primeiro: “3 baldes Cloro” vira 3 · baldes · Cloro.</p></div>';
     }
-    h += htmlLinhasItens(false);
+    h += htmlLimitePd() + '</section><section class="pd-p1-lista">' + htmlFotoLidaPd() + htmlListaPd(false) + '</section></div>';
     rod = voltar + '<button class="bt" data-acao="pdConferir"' + (p.itens.length ? '' : ' disabled') + '>Conferir lista' + (p.itens.length ? ' · ' + p.itens.length : '') + '</button>';
   } else if (p.passo === 'conferir') {
-    h += cabPasso('Conferir a lista', p.tipo + ' ' + p.ref + ' · ' + nomeCondo(p.condo));
-    if (p.lidosFoto) h += '<div class="pd-foto lida" role="status">' + IC.cameraP + '<span><b>' + p.lidosFoto + (p.lidosFoto === 1 ? ' item lido' : ' itens lidos') + ' da foto</b><small>Confira cada um antes de seguir. A foto vai anexada à tarefa.</small></span></div>';
-    h += '<div id="pdConf"></div>';
+    h += cabPasso('Conferir a lista', 'Veja se cada linha está certa antes de escolher os fornecedores. Toque numa linha para editar, juntar, separar ou excluir.');
+    var bl = p.itens.filter(function (it) { var q = qtdNum(it.qtd); return q === null || q < 0; }).length;
+    if (bl) h += '<div class="pd-faixa ambar" role="alert">' + IC.alertaP + '<div><b>' + (bl === 1 ? '1 item sem quantidade' : bl + ' itens sem quantidade') + '</b><span>Toque na linha destacada e complete. O botão Escolher fornecedores libera quando não houver pendência.</span></div></div>';
+    h += htmlFotoLidaPd() + htmlListaPd(true);
     rod = voltar + '<span class="pd-msg" id="pdMsg"></span><button class="bt" data-acao="pdFornecedores" id="pdSegue">Escolher fornecedores</button>';
   } else if (p.passo === 'fornecedores') {
     h += cabPasso('Para quem cotar', p.tipo + ' ' + p.ref + ' · ' + nomeCondo(p.condo));
@@ -12862,45 +13124,173 @@ function desenharPedido() {
     else rod = voltar + '<button class="bt claro" data-acao="pdSalvar">Salvar sem enviar</button><button class="bt" data-acao="pdEnviar"' + (ne ? '' : ' disabled') + '>Enviar para ' + ne + (ne === 1 ? ' fornecedor' : ' fornecedores') + '</button>';
   }
   c.innerHTML = h; r.innerHTML = rod;
+  c.scrollTop = topo;
+  desenharCamadaPd();
   if (p.passo === 'conferir') atualizarConferencia();
   if (p.passo === 'fornecedores') desenharBuscaForn();
-  if (p.passo === 'lista' && faixa() === 'computador') { var f = $('pdEntrada'); if (f) f.focus(); }
+  if (typeof novosDesde === 'number' && novosDesde < p.itens.length) {
+    var nv = c.querySelector('.pd-row[data-k="' + novosDesde + '"]');
+    // depois da foto, mostra a faixa "Foto lida" (logo acima da lista); nos outros casos, a primeira linha nova
+    var alvo = p.fotoBanner && p.fotoNova ? c.querySelector('.pd-faixa.azul') : nv;
+    p.fotoNova = false;
+    if (nv) nv.classList.add('novo');
+    if (alvo) { try { alvo.scrollIntoView({ block: alvo === nv ? 'nearest' : 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) {} }
+  }
+  if (p.passo === 'lista' && faixa() === 'computador' && !p.ed && !p.fotoMenu && !p.lendoFoto) { var f = $(p.entrada === 'colar' ? 'pdColar' : 'pdEntrada'); if (f && document.activeElement !== f) f.focus({ preventScroll: true }); }
 }
-function htmlLinhasItens(conferir) {
-  var p = S.ped;
-  if (!p.itens.length) return '<p class="cartao-meta" style="margin:0">Nenhum item ainda.</p>';
-  return '<div class="pd-lista">' + p.itens.map(function (it, k) {
-    return '<div class="pd-item" data-k="' + k + '"><div class="pd-ln">' +
-      '<label class="sr" for="pdQ' + k + '">Quantidade</label><input class="campo pd-q" id="pdQ' + k + '" data-pdk="' + k + '" data-pdc="qtd" inputmode="decimal" maxlength="7" placeholder="?" value="' + esc(it.qtd) + '">' +
-      '<label class="sr" for="pdU' + k + '">Unidade</label><input class="campo pd-u" id="pdU' + k + '" data-pdk="' + k + '" data-pdc="unidade" list="pdUnidades" maxlength="20" value="' + esc(it.unidade) + '">' +
-      '<label class="sr" for="pdI' + k + '">Item</label><input class="campo pd-i" id="pdI' + k + '" data-pdk="' + k + '" data-pdc="item" maxlength="120" value="' + esc(it.item) + '">' +
-      '<button class="cp-tirar" data-acao="pdTirar" data-k="' + k + '" aria-label="Tirar ' + esc(it.item) + '">' + IC.x + '</button></div>' +
-      (conferir ? '<div class="pd-pe"><span class="pd-ms" data-ms="' + k + '"></span>' + (it.daFoto ? '<span class="pd-dafoto">da foto</span>' : '') + '</div>' : '') + '</div>';
-  }).join('') + '</div><datalist id="pdUnidades">' + UNIDADES.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>';
+function htmlLimitePd() {
+  var p = S.ped; if (!p.limiteMsg) return '';
+  return '<div class="pd-faixa ambar" role="alert">' + IC.alertaP + '<div><b>Limite de ' + maxItensCot() + ' itens por cotação</b><span>' + esc(p.limiteMsg) + '</span></div>' +
+    '<button class="pd-faixa-x" data-acao="pdFecharLimite" aria-label="Fechar aviso">' + IC.x + '</button></div>';
+}
+function htmlFotoLidaPd() {
+  var p = S.ped; if (!p.fotoBanner) return '';
+  return '<div class="pd-faixa azul" role="status">' + IC.cameraP + '<div><b>Foto lida: ' + p.fotoBanner + (p.fotoBanner === 1 ? ' linha acrescentada' : ' linhas acrescentadas') + '</b>' +
+    '<span>A leitura pode quebrar ou juntar linhas. Toque numa linha para ajustar' + (p.passo === 'lista' ? ', e continue incluindo itens por qualquer das três entradas.' : '.') + ' A foto vai anexada à tarefa.</span></div>' +
+    '<button class="pd-faixa-x" data-acao="pdFecharFoto" aria-label="Fechar aviso">' + IC.x + '</button></div>';
+}
+/* v1.101: lista de itens em linhas tocáveis (passo 1 e Conferir). Tocar abre a folha de ajuste. */
+function htmlListaPd(conferir) {
+  var p = S.ped, max = maxItensCot(), n = p.itens.length;
+  var nivel = n >= max ? 'cheio' : n >= max - 5 ? 'quase' : '';
+  var h = '<div class="pd-lst"><div class="pd-lst-cab"><b>Itens da cotação</b><span class="pd-cont ' + nivel + '">' + n + ' de ' + max + '</span></div>' +
+    '<div class="pd-barra" aria-hidden="true"><i class="' + nivel + '" style="width:' + Math.min(100, Math.round(n / max * 100)) + '%"></i></div>';
+  if (!n) h += '<p class="pd-vazio">' + (fotoCotLigada() ? 'Nenhum item ainda. Digite, cole uma lista ou fotografe.' : 'Nenhum item ainda. Digite ou cole uma lista.') + '</p>';
+  h += p.itens.map(function (it, k) {
+    var tem = pdTemQtd(it), q = qtdNum(it.qtd), dica = pdDica(k), cls = 'pd-row';
+    if (!tem || q < 0) cls += ' semq'; else if (q === 0 && conferir) cls += ' fora';
+    var qt = tem ? pdQtdTxt(it) : 'sem qtd.';
+    return '<div class="' + cls + '" data-k="' + k + '"><button class="pd-row-bt" data-acao="pdEditar1" data-k="' + k + '" aria-label="' + esc((tem ? qt : 'Sem quantidade') + ', ' + it.item + '. Tocar para ajustar') + '">' +
+      '<span class="pd-row-q">' + esc(qt) + '</span><span class="pd-row-i">' + esc(it.item) + '</span>' +
+      (it.daFoto ? '<span class="pd-dafoto">da foto</span>' : '') + IC.chevDir + '</button>' +
+      (conferir ? '<span class="pd-ms" data-ms="' + k + '"></span>' : '') +
+      (dica === 'junta' ? '<div class="pd-dica"><span>' + (it.soQtd ? 'Parece a quantidade do item de cima.' : 'Parece continuação do item de cima.') + '</span><button class="bt claro pd-ouro" data-acao="pdJuntar" data-k="' + k + '">Juntar com o de cima</button></div>' : '') +
+      (dica === 'separa' ? '<div class="pd-dica"><span>Parece haver dois itens nesta linha.</span><button class="bt claro pd-ouro" data-acao="pdSeparar" data-k="' + k + '">Separar</button></div>' : '') +
+      '</div>';
+  }).join('');
+  if (conferir) h += '<div class="pd-lst-pe"><button class="bt claro pd-ouro" data-acao="pdNovo">' + IC.mais + 'Adicionar item</button></div>';
+  return h + '</div>';
 }
 function atualizarConferencia() {
-  var p = S.ped, box = $('pdConf'); if (!box) return;
-  var dentro = [], fora = [];
-  p.itens.forEach(function (it, k) { var q = qtdNum(it.qtd); (q === 0 ? fora : dentro).push(k); });
-  if (!box.getAttribute('data-montado')) {
-    box.setAttribute('data-montado', '1');
-    box.innerHTML = htmlLinhasItens(true) + '<div id="pdFora"></div>';
-  }
-  var bloq = 0, aviso = 0;
+  var p = S.ped, box = $('pdCorpo'); if (!box || p.passo !== 'conferir') return;
+  var dentro = 0, fora = 0, bloq = 0, aviso = 0;
   p.itens.forEach(function (it, k) {
-    var el = box.querySelector('.pd-item[data-k="' + k + '"]'), ms = box.querySelector('[data-ms="' + k + '"]');
-    if (!el) return;
-    var q = qtdNum(it.qtd);
-    el.classList.remove('pd-bl', 'pd-av', 'pd-fo');
-    if (q === 0) { el.classList.add('pd-fo'); ms.innerHTML = 'Fora deste pedido (quantidade 0)'; return; }
-    if (q === null || q < 0) { bloq++; el.classList.add('pd-bl'); ms.innerHTML = 'Falta a quantidade'; return; }
-    if (itemVago(it)) { aviso++; el.classList.add('pd-av'); ms.innerHTML = 'Sem tipo ou marca · pode mandar assim <button class="bt-link" data-acao="pdDetalhar" data-k="' + k + '">Detalhar</button>'; return; }
+    var ms = box.querySelector('[data-ms="' + k + '"]'), q = qtdNum(it.qtd);
+    if (!ms) return;
+    if (q === 0) { fora++; ms.innerHTML = 'Fora deste pedido (quantidade 0)'; return; }
+    dentro++;
+    if (q === null || q < 0) { bloq++; ms.innerHTML = 'Falta a quantidade'; return; }
+    if (itemVago(it)) { aviso++; ms.innerHTML = 'Sem tipo ou marca · pode mandar assim <button class="bt-link" data-acao="pdDetalhar" data-k="' + k + '">Detalhar</button>'; return; }
     ms.innerHTML = '';
   });
-  var n = dentro.length;
   var msg = $('pdMsg'), seg = $('pdSegue');
-  if (msg) msg.textContent = (n + (n === 1 ? ' item' : ' itens')) + (bloq ? ' · ' + bloq + ' sem quantidade' : '') + (aviso ? ' · ' + aviso + (aviso === 1 ? ' aviso' : ' avisos') : '') + (fora.length ? ' · ' + fora.length + ' fora' : '');
-  if (seg) seg.disabled = !!bloq || !n;
+  if (msg) msg.textContent = (dentro + (dentro === 1 ? ' item' : ' itens')) + (bloq ? ' · ' + bloq + ' sem quantidade' : '') + (aviso ? ' · ' + aviso + (aviso === 1 ? ' aviso' : ' avisos') : '') + (fora ? ' · ' + fora + ' fora' : '');
+  if (seg) seg.disabled = !!bloq || !dentro;
+}
+/* --- v1.101: folhas (ajustar item, foto) e aviso com Desfazer, dentro da janela da Cotação --- */
+function desenharCamadaPd() {
+  var cam = $('pdCamada'), p = S.ped; if (!cam) return;
+  if (p.lendoFoto) { cam.innerHTML = '<div class="pd-fundo claro"><div class="pd-lendo" role="status">' + IC.relogioP + '<b>Lendo a foto…</b><small>Depois você volta para a lista.</small></div></div>'; return; }
+  if (p.fotoMenu) {
+    var pc = faixa() === 'computador';
+    cam.innerHTML = '<div class="pd-fundo" data-acao="pdFolhaFechar"><div class="pd-folha" role="dialog" aria-modal="true" aria-labelledby="pdFolhaT">' +
+      '<div class="pd-folha-cab"><h2 id="pdFolhaT" tabindex="-1">Foto da lista</h2><button class="pd-folha-x" data-acao="pdFolhaFechar" aria-label="Fechar">' + IC.fechar + '</button></div>' +
+      '<p class="pd-folha-txt">O app lê as linhas da foto e acrescenta à lista. Depois você volta aqui para ajustar e continuar incluindo itens. Escrita à mão ou impressa.</p>' +
+      '<label class="bt claro pd-ouro pd-folha-bt">' + IC.camera + '<span>' + (pc ? 'Usar a câmera' : 'Tirar foto') + '</span><input type="file" accept="image/*" capture="environment" class="sr" data-pdfoto="1"></label>' +
+      '<label class="bt claro pd-folha-bt">' + IC.imagem + '<span>' + (pc ? 'Escolher arquivo' : 'Da galeria') + '</span><input type="file" accept="image/*" class="sr" data-pdfoto="1"></label>' +
+      '</div></div>';
+    var b0 = cam.querySelector('.pd-folha-x'); if (b0) b0.focus();
+    return;
+  }
+  if (p.ed) {
+    var e = p.ed, novo = e.k === 'novo';
+    cam.innerHTML = '<div class="pd-fundo" data-acao="pdFolhaFechar"><div class="pd-folha" role="dialog" aria-modal="true" aria-labelledby="pdFolhaT">' +
+      '<div class="pd-folha-cab"><h2 id="pdFolhaT" tabindex="-1">' + (novo ? 'Novo item' : 'Ajustar item') + '</h2><button class="pd-folha-x" data-acao="pdFolhaFechar" aria-label="Fechar">' + IC.fechar + '</button></div>' +
+      '<div class="pd-ed-l1"><label class="pd-ed-q"><span class="rot-campo">Quantidade</span><input class="campo" id="pdEdQ" inputmode="decimal" maxlength="7" autocomplete="off" value="' + esc(e.r.qtd) + '"></label>' +
+      '<label class="pd-ed-u"><span class="rot-campo">Unidade</span><input class="campo" id="pdEdU" list="pdUnidades" maxlength="20" autocomplete="off" data-semmic placeholder="un., kg, balde…" value="' + esc(e.r.unidade) + '"></label></div>' +
+      '<label class="pd-ed-i"><span class="rot-campo">Item</span><input class="campo" id="pdEdI" maxlength="120" autocomplete="off" value="' + esc(e.r.item) + '"></label>' +
+      '<span class="pd-ed-erro" id="pdEdErro" role="alert">' + esc(e.erro || '') + '</span>' +
+      (novo ? '' : '<div class="pd-ajustar"><span class="pd-ajustar-t">Ajustar linhas</span>' +
+        '<div class="pd-aj"><button class="bt claro pd-ouro" data-acao="pdEdJuntar" id="pdEdJuntar">Juntar com o de cima</button><small id="pdEdJuntarP"></small></div>' +
+        '<div class="pd-aj"><button class="bt claro pd-ouro" data-acao="pdEdSeparar" id="pdEdSeparar">Separar em dois itens</button><small id="pdEdSepararP"></small></div>' +
+        '<div class="pd-aj"><button class="bt claro pd-excluir" data-acao="pdEdExcluir">' + IC.lixoP + 'Excluir item</button></div></div>') +
+      '<div class="pd-folha-pe"><button class="bt claro" data-acao="pdFolhaFechar">Cancelar</button><button class="bt claro pd-ouro" data-acao="pdEdSalvar">Salvar</button></div>' +
+      '<datalist id="pdUnidades">' + UNIDADES.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist></div></div>';
+    pdPreviasEdicao();
+    // no celular não abre o teclado sozinho (cobriria a folha); no computador já começa na Quantidade
+    var foco = e.foco ? $(e.foco) : faixa() === 'computador' ? $('pdEdQ') : $('pdFolhaT');
+    if (foco) { foco.focus(); if (e.foco === 'pdEdI') foco.setSelectionRange(foco.value.length, foco.value.length); }
+    return;
+  }
+  cam.innerHTML = '';
+}
+function pdRascunho() {
+  var e = S.ped.ed, base = e.k === 'novo' ? {} : S.ped.itens[e.k];
+  return { qtd: String(e.r.qtd || '').trim(), unidade: String(e.r.unidade || '').trim() || 'un.', item: String(e.r.item || '').replace(/\s+/g, ' ').trim(), daFoto: base.daFoto, origem: base.origem || 'digitada', ok: true };
+}
+function pdComRascunho(k) {
+  var o = S.ped.itens[k], d = pdRascunho();
+  d.soQtd = !pdTemQtd(d) && o.soQtd && d.item === o.item ? o.soQtd : null;
+  return d;
+}
+function pdPreviasEdicao() {
+  var p = S.ped, e = p.ed; if (!e || e.k === 'novo') return;
+  var d = pdComRascunho(e.k), ant = p.itens[e.k - 1], sp = pdSeparados(d);
+  var bj = $('pdEdJuntar'), pj = $('pdEdJuntarP'), bs = $('pdEdSeparar'), ps = $('pdEdSepararP');
+  if (bj) { bj.disabled = !ant; pj.textContent = ant ? 'Fica: ' + pdFica(pdJuntos(ant, d)) : 'É o primeiro item da lista.'; }
+  if (bs) { bs.disabled = !sp || !pdVaga(); ps.textContent = sp ? (pdVaga() ? 'Fica: ' + pdFica(sp[0]) + '  e  ' + pdFica(sp[1]) : 'A lista já tem ' + maxItensCot() + ' itens; não há vaga para separar.') : 'Não achei onde separar esta linha. Corrija o texto do item ou exclua.'; }
+}
+function pdAbrirEdicao(k, foco) {
+  var p = S.ped, it = k === 'novo' ? { qtd: '', unidade: 'un.', item: '' } : p.itens[k];
+  if (k === 'novo' && !pdVaga()) { pdToast('A lista já tem ' + maxItensCot() + ' itens. Veja o limite em Configurações › Cotação.'); return; }
+  p.ed = { k: k, r: { qtd: it.qtd || '', unidade: it.unidade || 'un.', item: it.item || '' }, erro: '', foco: foco };
+  desenharCamadaPd();
+}
+function pdFecharFolha() {
+  var p = S.ped, volta = p.ed && typeof p.ed.k === 'number' ? p.ed.k : null, eraFoto = p.fotoMenu;
+  p.ed = null; p.fotoMenu = false; desenharCamadaPd();
+  var alvo = volta !== null ? document.querySelector('#pdCorpo .pd-row-bt[data-k="' + volta + '"]') : eraFoto ? document.querySelector('#pdCorpo [data-acao="pdFotoMenu"]') : null;
+  if (alvo) alvo.focus({ preventScroll: true });
+}
+/* Guarda a lista antes de juntar, separar ou excluir: o aviso traz Desfazer. */
+function pdMudarLista(novaLista, msg) {
+  var p = S.ped, antes = p.itens.slice();
+  p.itens = novaLista; p.ed = null;
+  desenharPedido();
+  pdToast(msg, function () { p.itens = antes; desenharPedido(); pdToast('Desfeito'); });
+}
+function pdSalvarEdicao() {
+  var p = S.ped, e = p.ed; if (!e) return;
+  var d = pdRascunho();
+  if (!d.item) { e.erro = 'Escreva o nome do item.'; var er = $('pdEdErro'); if (er) er.textContent = e.erro; var ii = $('pdEdI'); if (ii) ii.focus(); return; }
+  if (d.qtd && qtdNum(d.qtd) === null) { e.erro = 'A quantidade precisa ser um número (ex.: 3 ou 2,5).'; var er2 = $('pdEdErro'); if (er2) er2.textContent = e.erro; var iq = $('pdEdQ'); if (iq) iq.focus(); return; }
+  if (e.k === 'novo') { var antes = p.itens.length; p.itens = p.itens.concat([d]); p.ed = null; desenharPedido(antes); pdToast('Item acrescentado à lista'); return; }
+  p.itens[e.k] = d; p.ed = null; desenharPedido(); pdFocarLinha(e.k);
+}
+function pdFocarLinha(k) { var b = document.querySelector('#pdCorpo .pd-row-bt[data-k="' + k + '"]'); if (b) b.focus({ preventScroll: true }); }
+function pdJuntarEm(k, comRascunho) {
+  var p = S.ped; if (!(k > 0) || !p.itens[k]) return;
+  var cur = comRascunho ? pdComRascunho(k) : p.itens[k];
+  var nova = p.itens.slice(); nova.splice(k - 1, 2, pdJuntos(p.itens[k - 1], cur));
+  pdMudarLista(nova, 'Linhas juntadas num item só.');
+  pdFocarLinha(k - 1);
+}
+function pdSepararEm(k, comRascunho) {
+  var p = S.ped, it = comRascunho ? pdComRascunho(k) : p.itens[k], sp = it && pdSeparados(it);
+  if (!sp) return;
+  if (!pdVaga()) { pdToast('A lista já tem ' + maxItensCot() + ' itens; não há vaga para separar.'); return; }
+  var nova = p.itens.slice(); nova.splice(k, 1, sp[0], sp[1]);
+  pdMudarLista(nova, 'Linha separada em dois itens.');
+  pdFocarLinha(k + 1);
+}
+var pdToastTimer = null;
+function pdToast(msg, desfazer) {
+  var a = $('pdToast'); if (!a) { avisar(msg); return; }
+  clearTimeout(pdToastTimer);
+  a.innerHTML = '<div class="pd-toast" role="status"><span>' + esc(msg) + '</span>' + (desfazer ? '<button data-acao="pdDesfazer">Desfazer</button>' : '') +
+    '<button class="pd-toast-x" data-acao="pdToastFechar" aria-label="Fechar aviso">' + IC.fechar + '</button></div>';
+  S.ped.desfazer = desfazer || null;
+  pdToastTimer = setTimeout(function () { a.innerHTML = ''; if (S.ped) S.ped.desfazer = null; }, desfazer ? 6500 : 3500);
 }
 function itensValidos() {
   return S.ped.itens.filter(function (it) { return it.item.trim() && qtdNum(it.qtd) > 0; })
@@ -12963,10 +13353,27 @@ function cliquePedido(e) {
   var a = b.getAttribute('data-acao'), p = S.ped;
   if (!/^pd/.test(a)) return;
   e.stopPropagation();
-  if (a === 'pdAdd') { var f = $('pdEntrada'); adicionarLinhas(f.value); f.value = ''; return; }
-  if (a === 'pdFotoMenu') { p.fotoMenu = !p.fotoMenu; desenharPedido(); return; }
-  if (a === 'pdTirar') { p.itens.splice(Number(b.getAttribute('data-k')), 1); if (p.passo === 'conferir') { $('pdConf').removeAttribute('data-montado'); } desenharPedido(); return; }
-  if (a === 'pdDetalhar') { var i = $('pdI' + b.getAttribute('data-k')); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
+  /* v1.101: passo 1 com três entradas, lista tocável, folha de ajuste (juntar, separar, excluir) e Desfazer */
+  if (a === 'pdFolhaFechar') { if (b.classList.contains('pd-fundo') && e.target !== b) return; pdFecharFolha(); return; }
+  if (a === 'pdAdd') { var f = $('pdEntrada'); if (f && f.value.trim()) adicionarLinhas(f.value); else if (f) f.focus(); return; }
+  if (a === 'pdEntDigitar' || a === 'pdEntColar') { p.entrada = a === 'pdEntColar' ? 'colar' : 'digitar'; desenharPedido(); var fc = $(p.entrada === 'colar' ? 'pdColar' : 'pdEntrada'); if (fc) fc.focus(); return; }
+  if (a === 'pdOrganizar') { pdOrganizar(); return; }
+  if (a === 'pdLimpar') { p.colarTxt = ''; var tx = $('pdColar'); if (tx) { tx.value = ''; tx.focus(); } pdContarColar(); return; }
+  if (a === 'pdFotoMenu') { if (!pdVaga()) { pdLimite('A lista já tem ' + maxItensCot() + ' itens, então não cabe outra foto. ' + PD_LIMITE_ONDE); desenharPedido(); return; } p.fotoMenu = true; desenharCamadaPd(); return; }
+  if (a === 'pdEditar1') { pdAbrirEdicao(Number(b.getAttribute('data-k'))); return; }
+  if (a === 'pdNovo') { pdAbrirEdicao('novo'); return; }
+  if (a === 'pdDetalhar') { pdAbrirEdicao(Number(b.getAttribute('data-k')), 'pdEdI'); return; }
+  if (a === 'pdEdSalvar') { pdSalvarEdicao(); return; }
+  if (a === 'pdEdJuntar') { if (p.ed) pdJuntarEm(p.ed.k, true); return; }
+  if (a === 'pdEdSeparar') { if (p.ed) pdSepararEm(p.ed.k, true); return; }
+  if (a === 'pdEdExcluir') { if (!p.ed) return; var lx = p.itens.slice(), tx2 = lx.splice(p.ed.k, 1)[0]; pdMudarLista(lx, 'Item excluído: ' + tx2.item); return; }
+  if (a === 'pdJuntar') { pdJuntarEm(Number(b.getAttribute('data-k'))); return; }
+  if (a === 'pdSeparar') { pdSepararEm(Number(b.getAttribute('data-k'))); return; }
+  if (a === 'pdDesfazer') { var fd = p.desfazer; $('pdToast').innerHTML = ''; p.desfazer = null; if (fd) fd(); return; }
+  if (a === 'pdToastFechar') { $('pdToast').innerHTML = ''; p.desfazer = null; return; }
+  if (a === 'pdFecharLimite') { p.limiteMsg = ''; desenharPedido(); return; }
+  if (a === 'pdFecharFoto') { p.fotoBanner = 0; desenharPedido(); return; }
+  if (a === 'pdTirar') { p.itens.splice(Number(b.getAttribute('data-k')), 1); desenharPedido(); return; }
   if (a === 'pdVoltar') { p.passo = { conferir: 'lista', fornecedores: 'conferir', email: 'fornecedores' }[p.passo] || 'lista'; desenharPedido(); return; }
   if (a === 'pdConferir') { p.passo = 'conferir'; desenharPedido(); return; }
   if (a === 'pdFornecedores') { p.passo = 'fornecedores'; desenharPedido(); return; }
