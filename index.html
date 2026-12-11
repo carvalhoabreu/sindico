@@ -2758,25 +2758,130 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .atu-hist{display:flex;flex-direction:column;gap:.3em}
 .atu-hist div{display:flex;gap:.6em;font-size:.75em;color:var(--suave2);line-height:1.4}.atu-hist b{flex:none;width:6.2em;color:var(--suave);font-weight:600}
 .ges-casa{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin-top:.5em;font-size:.8125em;color:var(--suave2)}
+
+/* ================= v1.103: entrada, código por e-mail e convite (ECO-0040) =================
+   Coluna única no fundo creme (prévias aprovadas em 11/12/2026). Celular: ações presas ao rodapé; a partir de 768 px,
+   coluna de 440 px centralizada. Alvos ≥ 44 px; textos de apoio em #4A5A73 (6,4:1 sobre o creme). */
+#entrada{align-items:stretch;justify-content:center;padding:calc(12px + var(--topo-seg)) 24px calc(16px + var(--baixo-seg));--e2-suave:#4A5A73;--e2-borda:#7A879A;--e2-erro:#A12B2B}
+@media (min-width:390px){#entrada{padding-left:28px;padding-right:28px}}
+.e2{width:100%;max-width:440px;display:flex;flex-direction:column;color:var(--azul)}
+.e2-ini,.e2-extra,.e2-tela{flex:1;display:flex;flex-direction:column;min-width:0}
+.e2-marca{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:44px}
+.e2-marca img{width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ouro);object-fit:contain}
+.e2-nome{margin:14px 0 0;font-size:1.25rem;line-height:1.3;color:var(--azul)}
+.e2-sub{margin:2px 0 0;font-size:.8125rem;line-height:1.4;letter-spacing:.04em;color:var(--e2-suave)}
+.e2-marca.mini{flex-direction:row;text-align:left;gap:12px;margin-top:12px}
+.e2-marca.mini img{width:40px;height:40px}
+.e2-marca.mini .e2-nome{margin:0;font-size:1rem}
+.e2-marca.mini .e2-sub{margin:0;font-size:.75rem;letter-spacing:0}
+.e2-tit{margin:36px 0 0;font-size:1.75rem;line-height:1.2;text-align:center;color:var(--azul)}
+.e2-txt{margin:12px auto 0;max-width:20rem;text-align:center;color:var(--e2-suave);font-size:1rem;line-height:1.5}
+.e2-txt:empty{display:none}
+.e2-baixo{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:stretch}
+.e2-baixo .entrada-msg{margin-bottom:12px;text-align:center}
+.e2-g{display:flex;align-items:center;justify-content:center;min-height:56px}
+.e2-g.pronto{padding:6px;background:#fff;border:1.5px solid var(--ouro);border-radius:14px;box-shadow:0 6px 16px rgba(15,38,70,.08)}
+#botaoGoogle{display:flex;justify-content:center;max-width:100%;overflow:hidden}
+.e2-alt{display:flex;flex-direction:column;align-items:stretch}
+.e2-frase{margin:10px 0 0;font-size:.8125rem;line-height:1.45;color:var(--e2-suave);text-align:center}
+.e2-link,.e2-priv{min-height:44px;min-width:44px;padding:0 16px;background:none;border:0;color:var(--e2-suave);font-size:.875rem;display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:center;text-decoration:underline;text-underline-offset:3px}
+.e2-link.forte{color:var(--azul);font-weight:600}
+.e2-priv{font-size:.8125rem;text-decoration:none;margin-top:4px}
+.e2-alt .e2-link{margin-top:8px}
+.e2-ou{display:flex;align-items:center;gap:12px;margin:18px 0 10px;font-size:.8125rem;line-height:1.4;color:var(--e2-suave)}
+.e2-ou::before,.e2-ou::after{content:"";flex:1;height:1px;background:#D8D0BF}
+.e2-ou.longo{display:block;margin:16px 0 10px;padding-top:14px;border-top:1px solid #D8D0BF;text-align:center}
+.e2-ou.longo::before,.e2-ou.longo::after{content:none}
+.e2-bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:8px 16px;border:1.5px solid var(--ouro);border-radius:14px;background:#fff;color:var(--azul);font-size:1rem;font-weight:600;line-height:1.25;box-shadow:0 6px 16px rgba(15,38,70,.08)}
+.e2-bt:disabled:not(.ocupado){border-color:#D8D0BF;background:#F1ECE1;color:#5F6F86;box-shadow:none;cursor:default}
+.e2-bt.dois{min-height:52px;padding:8px 12px;border:1px solid #C9C1AE;box-shadow:none;font-size:.9375rem;gap:8px}
+.e2-bt.dois svg{flex:none}
+@media (max-width:389px){.e2-bt.dois{font-size:.875rem}}
+.e2-cartao{position:relative;margin-top:20px;border-radius:20px;background:var(--azul);box-shadow:inset 0 0 0 1px rgba(201,164,106,.6),0 10px 24px rgba(15,38,70,.16);padding:22px 22px 24px;display:flex;flex-direction:column}
+.e2-cv-selo{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ouro);display:flex;align-items:center;justify-content:center;color:var(--ouro)}
+.e2-cv-rot{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.e2-cv-tit{margin:10px 0 0;font-size:1.75rem;line-height:1.2;color:#F8F4EC}
+.e2-cv-txt{margin:10px 0 0;font-size:.9375rem;line-height:1.5;color:#D5DBE5}
+.e2-cv-txt b{font-weight:600;color:#F8F4EC}
+.e2-passos{list-style:none;margin:20px 0 0;padding:0 4px;display:flex;flex-direction:column;gap:10px}
+.e2-passos li{display:flex;align-items:center;gap:12px;font-size:.9375rem;line-height:1.35;color:var(--azul)}
+.e2-passos li span{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ouro);display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:600}
+.e2-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.e2-volta{width:44px;height:44px;margin-left:-10px;background:none;border:0;color:var(--azul);display:flex;align-items:center;justify-content:center}
+.e2-passo{font-size:.8125rem;color:var(--e2-suave);white-space:nowrap}
+.e2-selo{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#E9F3EC;color:#1F6B45;font-size:.8125rem;font-weight:600;line-height:1.3}
+.e2-h1{margin:20px 0 0;font-size:1.75rem;line-height:1.2;color:var(--azul)}
+.e2-p{margin:12px 0 0;color:var(--e2-suave);font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+.e2-form{flex:1;display:flex;flex-direction:column}
+.e2-rot{margin:28px 0 8px;font-size:.875rem;font-weight:600;color:var(--azul)}
+.e2-campo{width:100%;height:56px;padding:0 16px;border:1.5px solid var(--e2-borda);border-radius:12px;background:#fff;color:var(--azul);font-size:1rem}
+.e2-campo.erro{border:2px solid var(--e2-erro)}
+.e2-campo:read-only{background:#EFEAE0}
+.e2-dica{margin:12px 0 0;font-size:.875rem;line-height:1.45;color:var(--e2-suave)}
+.e2-msg{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:#FBEDEA;color:var(--e2-erro);font-size:.875rem;line-height:1.45;overflow-wrap:anywhere}
+.e2-msg svg{flex:none;margin-top:1px}
+.e2-msg.ok{background:#E9F3EC;color:#1F6B45}
+.e2-msg:not([hidden]) + .e2-dica{display:none}
+.e2-conta{margin:12px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:.875rem;color:var(--e2-suave)}
+.e2-conta b{color:var(--azul);font-weight:600;overflow-wrap:anywhere}
+.e2-conta .e2-link{padding:0 8px;margin-left:-8px}
+.e2-cx{position:relative;display:flex;gap:8px;margin-top:28px}
+.e2-cx span{flex:1 1 0;min-width:0;height:60px;border:1.5px solid var(--e2-borda);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.625rem;font-weight:600;color:var(--azul)}
+.e2-cx span.tem{border-color:var(--azul)}
+.e2-cx:focus-within span.vez{border:2px solid var(--azul);box-shadow:0 0 0 4px rgba(201,164,106,.35)}
+.e2-cx.erro span{border:2px solid var(--e2-erro);color:var(--e2-erro)}
+.e2-cx.trava span{background:#EFEAE0}
+.e2-cx input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;cursor:text}
+.e2-cx input:focus-visible{outline:none}
+.e2-linha{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;column-gap:8px;margin-top:8px}
+.e2-linha .e2-link{padding:0 12px}
+.e2-espera{min-height:44px;display:inline-flex;align-items:center;font-size:.875rem;color:var(--e2-suave)}
+.e2-centro{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:40px}
+.e2-centro .e2-h1{margin-top:6px}
+.e2-icone{width:64px;height:64px;border-radius:50%;background:var(--azul);box-shadow:inset 0 0 0 1.5px var(--ouro);display:flex;align-items:center;justify-content:center;color:var(--ouro);margin-bottom:20px}
+.e2-icone.claro{background:#fff;color:var(--azul)}
+.e2-dados{width:100%;margin:24px 0 0;padding:4px 16px;border-radius:14px;background:#fff;border:1px solid #D8D0BF;text-align:left;font-size:.875rem;line-height:1.4}
+.e2-dados div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
+.e2-dados div + div{border-top:1px solid #E8E1D2}
+.e2-dados dt{color:var(--e2-suave);white-space:nowrap;flex:none}
+.e2-dados dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere;color:var(--azul)}
+.e2-ajuda{margin:12px auto 0;max-width:20rem;font-size:.8125rem;line-height:1.45;color:var(--e2-suave);text-align:center}
+.e2-ajuda:empty{display:none}
+@media (min-width:768px){
+  #entrada{align-items:center}
+  .e2-ini,.e2-extra,.e2-tela,.e2-form{flex:0 0 auto}
+  .e2-marca{margin-top:0}
+  .e2-marca.mini{margin-top:0}
+  .e2-baixo{margin-top:0}
+  .e2-tit,.e2-h1,.e2-cv-tit{font-size:2rem}
+}
+@media (max-height:620px) and (max-width:767px){.e2-marca{margin-top:16px}.e2-tit{margin-top:20px}.e2-centro{margin-top:16px}.e2-cartao{margin-top:14px;padding:16px 18px 18px}.e2-passos{margin-top:14px;gap:6px}}
 </style>
 </head>
 <body>
 
 <!-- Tela de entrada -->
 <section id="entrada" aria-labelledby="entradaTitulo">
-  <div class="entrada-caixa">
-    <div class="entrada-topo">
-      <img src="logo.png" alt="Logotipo Carvalho &amp; Abreu" width="88" height="88">
-      <h1 id="entradaTitulo" class="serif">Síndico</h1>
-      <p>Carvalho &amp; Abreu</p>
+  <div class="e2">
+    <div class="e2-ini" id="e2Ini">
+      <div class="e2-marca" id="e2Marca">
+        <img id="e2Logo" src="logo.png" alt="" width="72" height="72">
+        <div class="e2-marca-tx">
+          <p class="e2-nome serif" id="e2Nome">Síndico</p>
+          <p class="e2-sub" id="e2Sub">Carvalho &amp; Abreu</p>
+        </div>
+      </div>
+      <div id="e2Conv" hidden></div>
+      <h1 id="entradaTitulo" class="serif e2-tit" hidden>Entrar</h1>
+      <p id="entradaTexto" class="e2-txt">Carregando…</p>
+      <div class="e2-baixo">
+        <div id="entradaMsg" class="entrada-msg" role="alert" hidden></div>
+        <div class="e2-g" id="e2G"><div id="botaoGoogle"></div></div>
+        <div class="e2-alt" id="e2Alt" hidden></div>
+        <a class="e2-priv" href="privacidade.html">Política de privacidade</a>
+      </div>
     </div>
-    <div class="entrada-corpo">
-      <p id="entradaTexto">Carregando…</p>
-      <div id="botaoGoogle"></div>
-      <div id="entradaMsg" class="entrada-msg" role="alert" hidden></div>
-      <div id="entradaExtra" hidden></div>
-    </div>
-    <div class="entrada-rodape"><a href="privacidade.html">Política de privacidade</a></div>
+    <div id="entradaExtra" class="e2-extra" hidden></div>
   </div>
 </section>
 
@@ -2908,7 +3013,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.102';
+var VERSAO_SITE = '1.103';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3249,15 +3354,300 @@ function api(acao, dados) {
   });
 }
 
+/* ================= v1.103: login por código de e-mail e convite (ECO-0040, etapa C) =================
+   Segunda forma de entrar, ao lado do Google. Tudo depende do que o motor devolve em `config`:
+   - loginCodigo.ligado  → aparece o link discreto na entrada (texto do parâmetro) e a frase que recomenda o Google;
+   - loginCodigo.convite → a página aberta por um convite oferece "Confirmar meu e-mail com um código".
+   Sem isso (motor anterior à 0.80.0 ou opção desligada) a tela fica só com o Google.
+   As três portas (codigoPedir, codigoEntrar, codigoPedirAcesso) são escritas SEM sessão: vão direto por chamar(), com o
+   botão travado por umaVez() (o código é de uso único: o segundo envio do mesmo código responde "vencido") e nunca entram
+   na fila sem sinal. As mensagens vêm prontas do motor e são mostradas sempre como texto (textContent ou esc()).
+   O comprovante do convite fica só na memória desta página. Nada daqui é fixo de uma empresa: marca e textos vêm do config. */
+var LC = { tela: '', ctx: 'login', email: '', digitos: 6, enviado: '', pedidoAte: 0, reenvioAte: 0, comp: '', compAte: 0, pedir: null, nome: '', relogio: null };
+var LCI = {
+  volta: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  seta: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  carta: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+  certo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  aviso: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>',
+  relogio: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  cadeado: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'
+};
+function lcCfg() { var c = S.cfg && S.cfg.loginCodigo; return c && c.ligado === true ? c : null; }
+function lcTx(k, padrao) { var c = lcCfg(), t = c && c.textos && c.textos[k]; return t ? String(t) : padrao; }
+function lcConvite() { return ler('convite') || ''; }
+function lcNoConvite() { return !!lcConvite() && !S.catUrl; }
+function lcOferece() { var c = lcCfg(); if (!c) return false; return lcNoConvite() ? c.convite === true : true; }
+function lcNomeApp() { var c = S.cfg || {}; return c.nomeLongo || c.nomeCurto || 'aplicativo'; }
+function lcPararRelogio() { if (LC.relogio) { clearInterval(LC.relogio); LC.relogio = null; } }
+function lcLimpar() { lcPararRelogio(); LC.email = ''; LC.enviado = ''; LC.pedidoAte = 0; LC.reenvioAte = 0; LC.comp = ''; LC.compAte = 0; LC.pedir = null; LC.nome = ''; }
+function lcMsg(el, texto, ok) { // mensagem do motor: sempre como texto
+  if (!el) return;
+  if (!texto) { el.hidden = true; el.textContent = ''; return; }
+  el.className = 'e2-msg' + (ok ? ' ok' : '');
+  el.innerHTML = (ok ? LCI.certo : LCI.aviso) + '<span></span>';
+  el.lastChild.textContent = texto; el.hidden = false;
+}
+
+/* ---- tela inicial: entrada comum ou convite ---- */
+function e2Pintar() {
+  var c = S.cfg || {}, tela = c.tela || {}, conv = lcNoConvite(), oferece = lcOferece();
+  if (c.nomeCurto) $('e2Nome').textContent = c.nomeCurto;
+  if (tela.subtitulo) $('e2Sub').textContent = tela.subtitulo;
+  if (tela.logo && $('e2Logo').getAttribute('src') !== tela.logo) $('e2Logo').src = tela.logo;
+  $('e2Marca').classList.toggle('mini', conv);
+  var cv = $('e2Conv'), tit = $('entradaTitulo'), tx = $('entradaTexto');
+  if (conv) {
+    cv.innerHTML = '<div class="e2-cartao"><span class="e2-cv-selo" aria-hidden="true">' + LCI.carta.replace('width="20" height="20"', 'width="16" height="16"') + '</span>' +
+      '<span class="e2-cv-rot">Convite</span><p class="e2-cv-tit serif" role="heading" aria-level="1">Você recebeu um convite</p>' +
+      '<p class="e2-cv-txt">Com ele, você pede o seu acesso ao <b>' + esc(lcNomeApp()) + '</b> em três passos.</p></div>' +
+      '<ol class="e2-passos"><li><span aria-hidden="true">1</span>Confirme quem é você</li><li><span aria-hidden="true">2</span>Escreva o seu nome</li><li><span aria-hidden="true">3</span>Aguarde a aprovação do acesso</li></ol>';
+    cv.hidden = false; tit.hidden = true; tx.textContent = '';
+  } else {
+    cv.hidden = true; cv.innerHTML = '';
+    tit.textContent = c.nomeCurto ? 'Entrar no ' + c.nomeCurto : 'Entrar'; tit.hidden = false;
+    tx.textContent = tela.boasVindas || 'Entre com a sua conta Google cadastrada.';
+  }
+  var alt = $('e2Alt'), h = '';
+  if (oferece) {
+    var frase = lcTx('recomendaGoogle', '');
+    if (frase) h += '<p class="e2-frase">' + esc(frase) + '</p>';
+    if (conv) {
+      var ori = lcTx('convite', '');
+      if (ori) h += '<p class="e2-ou' + (ori.length > 30 ? ' longo' : '') + '">' + esc(ori) + '</p>';
+      h += '<button type="button" class="e2-bt dois" data-acao="lcAbrir">' + LCI.carta + '<span>Confirmar meu e-mail com um código</span></button>';
+    } else {
+      h += '<button type="button" class="e2-link" data-acao="lcAbrir">' + esc(lcTx('link', 'Quero acessar de outra forma')) + LCI.seta + '</button>';
+    }
+  }
+  alt.innerHTML = h; alt.hidden = !h;
+}
+
+/* ---- navegação entre as telas (o voltar do navegador e do celular volta um passo, sem sair do app) ---- */
+function lcIr(tela) {
+  try { history.pushState({ lc: tela }, ''); } catch (e) {}
+  lcMostrar(tela);
+}
+function lcMostrar(tela) {
+  var agora = Date.now();
+  if (tela === 'email') { lcTelaEmail(); return; }
+  if (tela === 'codigo' && LC.email && LC.pedidoAte > agora) { lcTelaCodigo(); return; }
+  if (tela === 'codigo' && LC.email) { lcTelaEmail(); return; }
+  if (tela === 'nome' && LC.pedir && (LC.pedir.via === 'google' || LC.compAte > agora)) { lcTelaNome(); return; }
+  mostrarEntrada('');
+}
+function lcVoltar() {
+  var st = null; try { st = history.state; } catch (e) {}
+  if (st && st.lc) { history.back(); return; } // o popstate desenha a tela anterior
+  lcMostrar(LC.tela === 'codigo' ? 'email' : '');
+}
+function lcInicio() { if (LC.pedir && LC.pedir.via === 'google') { trocarConta(); return; } mostrarEntrada(''); }
+window.addEventListener('popstate', function (e) {
+  if (S.sessao || $('entrada').hidden) return;
+  var alvo = e.state && e.state.lc;
+  if (!alvo && !LC.tela) return; // já está na tela inicial
+  lcMostrar(alvo || '');
+});
+function lcTopo(passo, selo) {
+  return '<div class="e2-topo">' + (selo ? '<span class="e2-selo">' + LCI.certo + '<span>' + esc(selo) + '</span></span>'
+    : '<button type="button" class="e2-volta" aria-label="Voltar" data-acao="lcVoltar">' + LCI.volta + '</button>') +
+    (passo ? '<span class="e2-passo">' + passo + '</span>' : '') + '</div>';
+}
+
+/* ---- 1) e-mail ---- */
+function lcTelaEmail() {
+  LC.tela = 'email'; lcPararRelogio();
+  var conv = LC.ctx === 'convite', n = (lcCfg() && lcCfg().digitos) || 6;
+  var x = entradaExtra('<div class="e2-tela">' + lcTopo(conv ? 'Passo 1 de 3' : '') +
+    '<h2 class="e2-h1 serif">' + esc(conv ? 'Confirmar meu e-mail' : lcTx('tituloEmail', 'Entrar com código por e-mail')) + '</h2>' +
+    '<p class="e2-p">' + esc(conv ? 'Digite o seu e-mail. Enviaremos um código de ' + n + ' dígitos para confirmar que ele é seu.'
+      : lcTx('introEmail', 'Digite o e-mail do seu cadastro. Enviaremos um código de ' + n + ' dígitos para você entrar.')) + '</p>' +
+    '<form class="e2-form" id="lcFormEmail" novalidate>' +
+    '<label class="e2-rot" for="lcEmail">E-mail</label>' +
+    '<input class="e2-campo" id="lcEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="nome@empresa.com" value="' + esc(LC.email) + '">' +
+    '<div class="e2-msg" id="lcMsg" role="alert" hidden></div>' +
+    '<p class="e2-dica">' + (conv ? 'Use um e-mail que você consiga abrir agora. É nele que chegam o código e, depois, o aviso de acesso liberado.' : 'Use o mesmo e-mail do seu cadastro no aplicativo.') + '</p>' +
+    '<div class="e2-baixo"><button class="e2-bt" type="submit" id="lcEnviar"' + (LC.email ? '' : ' disabled') + '><span>Enviar código</span></button>' +
+    '<button type="button" class="e2-link" data-acao="lcVoltar">Prefiro entrar com Google</button></div>' +
+    '</form></div>');
+  var campo = x.querySelector('#lcEmail'), bt = x.querySelector('#lcEnviar'), msg = x.querySelector('#lcMsg');
+  campo.addEventListener('input', function () { bt.disabled = !campo.value.trim(); campo.classList.remove('erro'); lcMsg(msg, ''); });
+  x.querySelector('#lcFormEmail').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = campo.value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { campo.classList.add('erro'); lcMsg(msg, 'Confira o e-mail: ele precisa ter o formato nome@empresa.com.'); campo.focus(); return; }
+    lcPedir(email, bt, campo, msg);
+  });
+  if (faixa() !== 'celular') { try { campo.focus({ preventScroll: true }); } catch (e2) {} }
+}
+/** Pede o código ao motor. Serve ao primeiro envio e ao reenvio. */
+function lcPedir(email, bt, campo, msg, reenvio) {
+  if (campo) campo.readOnly = true;
+  return umaVez('lcPedir', bt, 'Enviando…', function () {
+    return chamar({ fn: 'codigoPedir', email: email, convite: LC.ctx === 'convite' ? lcConvite() : undefined });
+  }).then(function (r) {
+    if (r.ignorado) return r;
+    if (campo) campo.readOnly = false;
+    var agora = Date.now();
+    if (r.ok) {
+      LC.email = email; LC.digitos = r.digitos || LC.digitos || 6; LC.enviado = r.mensagem || '';
+      LC.pedidoAte = agora + (r.validadeSeg || 600) * 1000; LC.reenvioAte = agora + (r.reenvioSeg || 30) * 1000;
+      if (reenvio) { lcTelaCodigo('Novo código enviado. O anterior deixou de valer.'); } else lcIr('codigo');
+      return r;
+    }
+    if (r.codigo === 'BLOQUEADO') { lcTelaBloqueio(r.mensagem); return r; }
+    if (r.codigo === 'AGUARDE' && !reenvio && email === LC.email && LC.pedidoAte > agora) { // já há um código a caminho para este e-mail
+      if (r.aguardeSeg) LC.reenvioAte = agora + r.aguardeSeg * 1000;
+      lcIr('codigo'); return r;
+    }
+    if (r.codigo === 'AGUARDE' && r.aguardeSeg) LC.reenvioAte = agora + r.aguardeSeg * 1000;
+    if (campo && r.codigo === 'VALIDACAO') campo.classList.add('erro');
+    lcMsg(msg, r.mensagem || 'Algo deu errado. Tente de novo.');
+    return r;
+  });
+}
+
+/* ---- 2) código ---- */
+function lcTelaCodigo(aviso) {
+  LC.tela = 'codigo'; lcPararRelogio();
+  var conv = LC.ctx === 'convite', n = LC.digitos || 6, cx = '';
+  for (var i = 0; i < n; i++) cx += '<span aria-hidden="true"></span>';
+  var x = entradaExtra('<div class="e2-tela">' + lcTopo(conv ? 'Passo 1 de 3' : '') +
+    '<h2 class="e2-h1 serif">' + esc(lcTx('tituloCodigo', 'Digite o código')) + '</h2>' +
+    '<p class="e2-p">' + esc(LC.enviado || lcTx('enviado', '')) + '</p>' +
+    '<p class="e2-conta"><b>' + esc(LC.email) + '</b></p>' +
+    '<form class="e2-form" id="lcFormCod" novalidate>' +
+    '<div class="e2-cx" id="lcCx">' + cx + '<input id="lcCod" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="' + n + '" aria-label="Código de ' + n + ' dígitos"></div>' +
+    '<div class="e2-msg" id="lcMsg" role="alert" hidden></div>' +
+    '<p class="e2-dica">Toque no código sugerido pelo teclado ou digite. Não chegou? Veja a caixa de spam.</p>' +
+    '<div class="e2-baixo"><button class="e2-bt" type="submit" id="lcConf" disabled><span>' + (conv ? 'Confirmar' : 'Entrar') + '</span></button>' +
+    '<div class="e2-linha"><span class="e2-espera" id="lcEspera"></span>' +
+    '<button type="button" class="e2-link forte" id="lcReenv" data-acao="lcReenviar" hidden>Reenviar código</button>' +
+    '<button type="button" class="e2-link" data-acao="lcVoltar">Trocar e-mail</button></div></div>' +
+    '</form></div>');
+  var campo = x.querySelector('#lcCod'), caixa = x.querySelector('#lcCx'), bt = x.querySelector('#lcConf'), msg = x.querySelector('#lcMsg');
+  var casas = caixa.querySelectorAll('span'), modo = 'entrar', rotulo = conv ? 'Confirmar' : 'Entrar';
+  var pintar = function () {
+    var v = campo.value;
+    for (var k = 0; k < casas.length; k++) { casas[k].textContent = v.charAt(k); casas[k].className = (v.charAt(k) ? 'tem' : '') + (k === Math.min(v.length, n - 1) && v.length < n ? ' vez' : ''); }
+    if (modo === 'entrar') bt.disabled = v.length !== n;
+  };
+  var definirModo = function (m) { modo = m; bt.querySelector('span').textContent = m === 'novo' ? 'Pedir novo código' : m === 'repetir' ? 'Tentar de novo' : rotulo; bt.disabled = m === 'entrar' && campo.value.length !== n; };
+  var conferir = function () {
+    var cod = campo.value;
+    if (cod.length !== n) return;
+    campo.readOnly = true; caixa.classList.add('trava'); caixa.classList.remove('erro'); lcMsg(msg, '');
+    umaVez('lcEntrar', bt, 'Verificando…', function () { return chamar({ fn: 'codigoEntrar', email: LC.email, codigo: cod }); }).then(function (r) {
+      if (r.ignorado) return;
+      if (!document.body.contains(campo)) return; // a pessoa saiu desta tela enquanto conferia
+      campo.readOnly = false; caixa.classList.remove('trava');
+      if (r.ok && r.sessao) { var nomeU = (r.usuario && r.usuario.nome) || ''; lcLimpar(); concluirEntrada(r, { foto: '', nome: nomeU }); return; }
+      switch (r.codigo) {
+        case 'PEDIR': LC.comp = r.comprovante || ''; LC.compAte = Date.now() + (r.comprovanteSeg || 900) * 1000; LC.pedir = { via: 'codigo', r: r }; LC.pedidoAte = 0; lcIr('nome'); return;
+        case 'AGUARDANDO': lcLimpar(); mostrarAguardando(r, null, null); return;
+        case 'BLOQUEADO': lcTelaBloqueio(r.mensagem); return;
+        case 'CODIGO': campo.value = ''; pintar(); caixa.classList.add('erro'); definirModo('entrar'); lcMsg(msg, r.mensagem || 'Código incorreto.'); try { campo.focus({ preventScroll: true }); } catch (e) {} return;
+        case 'CODIGO_VENCIDO': campo.value = ''; pintar(); LC.pedidoAte = 0; definirModo('novo'); lcMsg(msg, r.mensagem || 'Este código venceu. Peça um novo código.'); return;
+        case 'REDE': case 'OCUPADO': case 'ERRO': definirModo('repetir'); lcMsg(msg, r.mensagem || 'Algo deu errado. Tente de novo.'); return;
+        case 'RECUSADO': case 'NAO_AUTORIZADO': case 'CONVITE_VENCIDO': case 'CONVITE_INVALIDO': lcLimpar(); tratarSemAcesso(r, null, null); return;
+        default: campo.value = ''; pintar(); definirModo('entrar'); lcMsg(msg, r.mensagem || 'Algo deu errado. Tente de novo.');
+      }
+    });
+  };
+  campo.addEventListener('input', function () {
+    var d = campo.value.replace(/\D/g, '').slice(0, n);
+    if (d !== campo.value) campo.value = d;
+    caixa.classList.remove('erro'); lcMsg(msg, ''); if (modo !== 'entrar') definirModo('entrar');
+    pintar();
+    if (d.length === n) conferir(); // confere sozinho ao completar; o botão é só apoio
+  });
+  x.querySelector('#lcFormCod').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (modo === 'novo') { lcReenviar(bt); return; }
+    conferir();
+  });
+  var espera = x.querySelector('#lcEspera'), reenv = x.querySelector('#lcReenv');
+  var tique = function () {
+    if (!document.body.contains(espera)) { lcPararRelogio(); return; }
+    var falta = Math.ceil((LC.reenvioAte - Date.now()) / 1000);
+    if (falta > 0) { espera.textContent = 'Reenviar código em ' + Math.floor(falta / 60) + ':' + ('0' + (falta % 60)).slice(-2); espera.hidden = false; reenv.hidden = true; }
+    else { espera.hidden = true; reenv.hidden = false; }
+  };
+  tique(); LC.relogio = setInterval(tique, 500);
+  pintar();
+  if (aviso) lcMsg(msg, aviso, true);
+  try { campo.focus({ preventScroll: true }); } catch (e) {}
+}
+function lcReenviar(bt) {
+  if (!LC.email) { lcMostrar('email'); return; }
+  var msg = document.getElementById('lcMsg');
+  lcPedir(LC.email, bt, null, msg, true);
+}
+function lcTelaBloqueio(mensagem) {
+  LC.tela = 'bloqueio'; lcPararRelogio(); LC.pedidoAte = 0;
+  var x = entradaExtra('<div class="e2-tela"><div class="e2-centro"><span class="e2-icone claro" aria-hidden="true">' + LCI.cadeado + '</span>' +
+    '<h2 class="e2-h1 serif">Acesso por código pausado</h2><p class="e2-p" id="lcBloq" role="alert"></p></div>' +
+    '<div class="e2-baixo"><button type="button" class="e2-bt" data-acao="lcInicio"><span>Entrar com Google</span></button>' +
+    '<p class="e2-ajuda">' + esc(lcTx('ajuda', '')) + '</p></div></div>');
+  x.querySelector('#lcBloq').textContent = mensagem || 'Muitas tentativas. Aguarde alguns minutos e peça um novo código.';
+}
+
+/* ---- 3) nome e pedido de acesso (Google ou código: a mesma tela) ---- */
+function lcTelaNome() {
+  var o = LC.pedir; if (!o) { mostrarEntrada(''); return; }
+  LC.tela = 'nome'; lcPararRelogio();
+  var r = o.r || {}, google = o.via === 'google', empresa = r.convite && r.convite.empresa;
+  var x = entradaExtra('<div class="e2-tela">' + lcTopo('Passo 2 de 3', google ? 'Conta Google confirmada' : 'E-mail confirmado') +
+    '<h2 class="e2-h1 serif">Como você se chama?</h2>' +
+    '<p class="e2-p">É o nome que aparece para quem vai aprovar o seu acesso' + (empresa ? ' em ' + esc(empresa) : '') + '.</p>' +
+    '<p class="e2-conta"><span>' + (google ? 'Entrou como' : 'E-mail') + '</span><b>' + esc(r.email || LC.email) + '</b>' +
+      '<button type="button" class="e2-link" data-acao="' + (google ? 'trocarConta' : 'lcInicio') + '">Trocar</button></p>' +
+    '<form class="e2-form" id="formPedir" novalidate>' +
+    '<label class="e2-rot" for="pedNome">Nome completo</label>' +
+    '<input class="e2-campo" id="pedNome" type="text" maxlength="80" autocomplete="name" autocapitalize="words" placeholder="Seu nome e sobrenome" value="' + esc(LC.nome || r.nome || '') + '">' +
+    '<div class="e2-msg" id="pedMsg" role="alert" hidden></div>' +
+    '<p class="e2-dica">Você recebe um aviso por e-mail. Depois, é só entrar com este mesmo e-mail.</p>' +
+    '<div class="e2-baixo"><button class="e2-bt" type="submit" id="btPedir"><span>Enviar pedido</span></button></div>' +
+    '</form></div>');
+  var campo = x.querySelector('#pedNome'), bt = x.querySelector('#btPedir'), msg = x.querySelector('#pedMsg'), denovo = false;
+  var acerta = function () { bt.disabled = !denovo && !campo.value.trim(); };
+  campo.addEventListener('input', function () { LC.nome = campo.value; campo.classList.remove('erro'); if (!denovo) lcMsg(msg, ''); acerta(); });
+  acerta();
+  x.querySelector('#formPedir').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (denovo) { LC.pedir = null; LC.comp = ''; LC.ctx = 'convite'; lcIr('email'); return; } // confirmação vencida: confirma o e-mail de novo (o nome fica guardado)
+    var nome = campo.value.trim();
+    if (nome.length < 3) { campo.classList.add('erro'); lcMsg(msg, 'Escreva o seu nome.'); campo.focus(); return; }
+    lcMsg(msg, ''); campo.readOnly = true;
+    umaVez('pedir', bt, 'Enviando…', function () {
+      return google ? chamar({ fn: 'pedir', token: o.token, convite: lcConvite(), nome: nome })
+        : chamar({ fn: 'codigoPedirAcesso', comprovante: LC.comp, nome: nome });
+    }).then(function (r2) {
+      if (r2.ignorado) return;
+      campo.readOnly = false;
+      if (r2.codigo === 'AGUARDANDO') { guardar('convite', null); lcLimpar(); try { history.replaceState({ lc: 'aguard' }, ''); } catch (e2) {} mostrarAguardando(r2, google ? o.token : null, google ? o.info : null); return; }
+      if (google && (r2.codigo === 'NAO_AUTORIZADO' || r2.codigo === 'SESSAO')) { mostrarEntrada('Entre de novo para enviar o pedido.'); return; }
+      if (!google && r2.codigo === 'CODIGO_VENCIDO') { denovo = true; LC.compAte = 0; bt.querySelector('span').textContent = 'Confirmar e-mail de novo'; acerta(); lcMsg(msg, r2.mensagem || 'A confirmação do e-mail venceu. Confirme de novo.'); return; }
+      if (r2.codigo === 'PEDIR' || r2.codigo === 'VALIDACAO' || r2.codigo === 'REDE' || r2.codigo === 'OCUPADO' || r2.codigo === 'ERRO' || r2.codigo === 'DESLIGADO') {
+        if (r2.codigo === 'VALIDACAO') campo.classList.add('erro');
+        lcMsg(msg, r2.mensagem || 'Algo deu errado. Tente de novo.'); return;
+      }
+      lcLimpar(); tratarSemAcesso(r2, google ? o.token : null, google ? o.info : null);
+    });
+  });
+  if (faixa() !== 'celular' && !campo.value) { try { campo.focus({ preventScroll: true }); } catch (e3) {} }
+}
+
 /* ================= Entrada (login Google) ================= */
 function mostrarEntrada(msg) {
   if (DSP.abertura && !DSP.abertura.fim) { try { localStorage.removeItem(DSP.CHAVE_AB); } catch (e) {} dspFechar(DSP.abertura, 'sessao'); } // v1.98
   $('app').hidden = true; $('entrada').hidden = false;
   document.body.classList.remove('com-sel');
-  $('entradaTexto').textContent = 'Entre com a sua conta Google cadastrada.';
-  $('entradaTexto').hidden = false; $('botaoGoogle').hidden = false;
+  LC.tela = ''; LC.pedir = null; LC.comp = ''; lcPararRelogio(); // v1.103
+  $('e2Ini').hidden = false;
   $('entradaExtra').hidden = true; $('entradaExtra').innerHTML = '';
   S.tokenPendente = null;
+  e2Pintar(); // v1.103: marca e textos vêm do config; convite e código só quando o motor liberar
   var m = $('entradaMsg');
   if (msg) { m.textContent = msg; m.hidden = false; } else m.hidden = true;
   iniciarGoogle();
@@ -3271,9 +3661,11 @@ function iniciarGoogle() {
     client_id: S.cfg.clientId, callback: aoEntrarGoogle, auto_select: true,
     cancel_on_tap_outside: true, use_fedcm_for_prompt: true, ux_mode: 'popup'
   }); }
+  var largG = Math.max(200, Math.min(400, ($('e2G').clientWidth || 300) - 16)); // v1.103
   google.accounts.id.renderButton($('botaoGoogle'), {
-    theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'pt-BR', width: 280
+    theme: 'outline', size: 'large', shape: 'rectangular', text: 'signin_with', logo_alignment: 'center', locale: 'pt-BR', width: largG
   });
+  $('e2G').classList.add('pronto');
   google.accounts.id.prompt();
 }
 
@@ -3315,8 +3707,9 @@ function lerConviteUrl() {
   } catch (e) {}
 }
 function entradaExtra(html) {
-  $('entradaTexto').hidden = true; $('botaoGoogle').hidden = true; $('entradaMsg').hidden = true;
+  $('e2Ini').hidden = true; $('entradaMsg').hidden = true; // v1.103: a tela inicial sai inteira (o botão do Google fica guardado nela)
   var x = $('entradaExtra'); x.innerHTML = html; x.hidden = false;
+  try { window.scrollTo(0, 0); } catch (e) {}
   return x;
 }
 function tratarSemAcesso(r, token, info) {
@@ -3330,48 +3723,31 @@ function avatarDe(info, nome) {
 }
 function mostrarPedir(r, token, info) {
   S.tokenPendente = token;
-  var x = entradaExtra(
-    '<span class="ent-tag">Convite · ' + esc(r.convite && r.convite.empresa) + '</span>' +
-    '<h2 class="ent-tit">Solicitar acesso</h2>' +
-    '<div class="conta-box">' + avatarDe(info, r.nome) + '<span class="tx"><small>Entrou como</small><b>' + esc(r.email) + '</b></span>' +
-      '<button type="button" class="bt-link" data-acao="trocarConta">Trocar</button></div>' +
-    '<form class="ent-form" id="formPedir" novalidate>' +
-      '<label class="rot-campo" for="pedNome">Seu nome</label>' +
-      '<input class="campo" id="pedNome" maxlength="80" autocomplete="name" value="' + esc(r.nome || '') + '">' +
-      '<p style="margin:0;font-size:.8125rem;color:var(--suave)">O responsável confere o seu pedido e libera o acesso. Você recebe um aviso por e-mail.</p>' +
-      '<div class="entrada-msg" id="pedMsg" role="alert" hidden></div>' +
-      '<button class="bt grande" type="submit" id="btPedir">Solicitar acesso</button>' +
-    '</form>');
-  x.querySelector('#formPedir').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nome = x.querySelector('#pedNome').value.trim();
-    var msg = x.querySelector('#pedMsg');
-    if (nome.length < 3) { msg.textContent = 'Escreva o seu nome.'; msg.hidden = false; return; }
-    msg.hidden = true;
-    umaVez('pedir', x.querySelector('#btPedir'), 'Enviando…', function () {
-      return chamar({ fn: 'pedir', token: token, convite: ler('convite') || '', nome: nome });
-    }).then(function (r2) {
-      if (r2.codigo === 'AGUARDANDO') { guardar('convite', null); mostrarAguardando(r2, token, info); return; }
-      if (r2.codigo === 'NAO_AUTORIZADO' || r2.codigo === 'SESSAO') { mostrarEntrada('Entre de novo para enviar o pedido.'); return; }
-      if (r2.codigo === 'PEDIR' || r2.codigo === 'VALIDACAO' || r2.codigo === 'REDE' || r2.codigo === 'OCUPADO' || r2.codigo === 'ERRO') {
-        msg.textContent = r2.mensagem || 'Algo deu errado. Tente de novo.'; msg.hidden = false; return;
-      }
-      tratarSemAcesso(r2, token, info);
-    });
-  });
+  LC.pedir = { via: 'google', token: token, info: info, r: r };
+  lcIr('nome');
 }
 function mostrarAguardando(r, token, info) {
   S.tokenPendente = token; S.googlePendente = info;
+  LC.tela = 'aguard'; LC.pedir = null; LC.comp = ''; lcPararRelogio();
   var p = r.pedido || {};
   var em = p.em ? new Date(p.em) : null;
-  entradaExtra(
-    '<span class="ent-icone">' + IC.relogio + '</span>' +
-    '<h2 class="ent-tit">Pedido enviado</h2>' +
-    '<p>Seu acesso está aguardando aprovação. Assim que for liberado, você recebe um e-mail e já pode entrar por este mesmo link.</p>' +
-    '<div class="ent-dados"><span><b>Empresa:</b> ' + esc(p.empresa) + '</span><span><b>Conta:</b> ' + esc(p.email) + '</span>' +
-      (em ? '<span><b>Enviado em:</b> ' + dataCurta(em) + '/' + new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, year: 'numeric' }).format(em) + ', ' + horaSP(em) + '</span>' : '') + '</div>' +
-    '<button type="button" class="bt claro grande" data-acao="verificarPedido">Verificar de novo</button>' +
-    '<button type="button" class="bt-link" data-acao="trocarConta">Sair desta conta</button>');
+  var quando = em && !isNaN(em) ? new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' }).format(em) + ', ' + horaSP(em) : '';
+  entradaExtra('<div class="e2-tela"><div class="e2-centro">' +
+    '<span class="e2-icone" aria-hidden="true">' + LCI.relogio + '</span>' +
+    '<span class="e2-passo">Passo 3 de 3</span>' +
+    '<h2 class="e2-h1 serif">Pedido enviado</h2>' +
+    '<p class="e2-p">Agora é só aguardar: o responsável confere o pedido e libera o seu acesso.</p>' +
+    '<dl class="e2-dados">' + (p.empresa ? '<div><dt>Empresa</dt><dd>' + esc(p.empresa) + '</dd></div>' : '') +
+      (p.email ? '<div><dt>' + (token ? 'Conta' : 'E-mail') + '</dt><dd>' + esc(p.email) + '</dd></div>' : '') +
+      (quando ? '<div><dt>Enviado em</dt><dd>' + esc(quando) + '</dd></div>' : '') + '</dl>' +
+    '<p class="e2-dica">' + (token ? 'Assim que for liberado, você recebe um e-mail e já pode entrar por este mesmo link.'
+      : 'Assim que for liberado, você recebe um e-mail. Depois é só abrir o aplicativo e entrar com um código enviado a este e-mail.') + '</p>' +
+    '</div><div class="e2-baixo">' +
+    (token ? '<button type="button" class="e2-bt" data-acao="verificarPedido"><span>Verificar de novo</span></button>' +
+        '<button type="button" class="e2-link" data-acao="trocarConta">Sair desta conta</button>'
+      : '<button type="button" class="e2-link" data-acao="lcInicio">Voltar à entrada</button>') +
+    '<p class="e2-ajuda">' + esc(lcTx('ajuda', '')) + '</p>' +
+    '</div></div>');
 }
 function verificarPedido(bt) {
   if (!S.tokenPendente) { mostrarEntrada(); return; }
@@ -15301,6 +15677,10 @@ document.addEventListener('click', function (e) {
     case 'fecharFaixaGuia': guardarLocal('faixaGuiaFechada', hojeLocal()); desenharFaixaGuia(); break;
     case 'pedidos': fecharCamadas(); abrirPedidos(); break;
     case 'trocarConta': trocarConta(); break;
+    case 'lcAbrir': LC.ctx = lcNoConvite() ? 'convite' : 'login'; lcIr('email'); break; // v1.103: login por código de e-mail
+    case 'lcVoltar': lcVoltar(); break;
+    case 'lcInicio': lcInicio(); break;
+    case 'lcReenviar': lcReenviar(b); break;
     case 'verificarPedido': verificarPedido(b); break;
     case 'fecharDet': fecharDetalhe(); break;
     case 'nova': if (dtPodeDitar()) abrirDitado(); else abrirNova(); break; // v1.88: Nova = ditar (piloto)
@@ -17179,7 +17559,7 @@ function iniciar() {
     $('entradaTexto').textContent = 'Abrindo…';
     recarregar(); // a casca abre assim que o portal e as tarefas chegam
   }
-  chamar({ fn: 'config' }).then(function (c) {
+  chamar({ fn: 'config', convite: ler('convite') || undefined }).then(function (c) { // v1.103: com convite, o motor diz se ele aceita o código
     if (!c.ok || !c.clientId) { if (!S.sessao) mostrarEntrada(c.mensagem || S.msgEntrada || 'Não foi possível carregar o aplicativo. Tente de novo em instantes.'); return; }
     S.cfg = c;
     carregarScriptGoogle();
