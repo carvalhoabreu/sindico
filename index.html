@@ -2908,7 +2908,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.101';
+var VERSAO_SITE = '1.102';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -11035,6 +11035,7 @@ function htmlInspecao(t) {
   } else if (ins.etapa !== 'Concluída') {
     h += '<p class="nova-nota">' + (ins.etapa === 'Agendada' ? 'Quem foi designado inicia no dia e responde item a item.' : 'Em andamento com ' + esc(t.direcionadoNome) + '.') + '</p>';
   }
+  if (p.direcionar) h += '<button class="bt claro grande" type="button" data-ins="direcionar">' + IC.pessoas + ' Direcionar a outra empresa</button>'; // v1.102
   h += '<details class="historico ins-lista"><summary>Itens (' + rs.total + ')</summary><ol>' + ins.itens.map(function (it) {
     return '<li><span class="ins-res ' + resClasse(it.resultado) + '">' + esc(it.resultado ? RES_ROT[it.resultado] : '—') + '</span> ' + esc(it.item) +
       (it.grupo ? ' <small>· ' + esc(it.grupo) + '</small>' : '') + (it.nota ? '<br><small>' + esc(it.nota) + '</small>' : '') + (it.pendente ? ' <small>· guardada no aparelho</small>' : '') + '</li>';
@@ -11224,7 +11225,48 @@ document.addEventListener('click', function (e) {
   } else if (a === 'continuar') abrirExecucao();
   else if (a === 'resumo') { abrirExecucao(); S.ins.vista = 'resumo'; insDesenhar(); }
   else if (a === 'enviarFila') insEnviarFila(t.id);
+  else if (a === 'direcionar') abrirInsDirecionar(t);
 });
+/* v1.102: Direcionar a inspeção agendada a outra empresa (só quem tem a ação; hoje o Master) */
+function abrirInsDirecionar(t) {
+  abrirJanela('Direcionar inspeção', nomeCondo(t.condo) + ' · ' + t.id, '<div class="jan-corpo" id="idCorpo"><div class="carregando">Carregando…</div></div>', 'centro', function (raiz) {
+    var corpo = raiz.querySelector('#idCorpo'), sel = { empresa: '', dir: 'Equipe' }, op = null;
+    function desenha() {
+      var h = '<p class="nova-nota">Agora está com <b>' + esc(rotEmp(op.atual.empresa, t.condo)) + '</b>. A empresa nova não recebe aviso; a que sai é avisada só de que a inspeção foi direcionada para outra empresa.</p>';
+      if (op.destinos.length) {
+        h += '<div class="bloco"><label class="rotulo" for="idEmp">Empresa que executa</label><select class="campo" id="idEmp"><option value="">Escolha…</option>' +
+          op.destinos.map(function (d) { return '<option value="' + esc(d.empresa) + '"' + (d.empresa === sel.empresa ? ' selected' : '') + '>' + esc(rotEmp(d.empresa, t.condo)) + (d.empresa === op.atual.empresa ? ' (atual)' : '') + '</option>'; }).join('') + '</select></div>';
+        var dest = op.destinos.filter(function (d) { return d.empresa === sel.empresa; })[0];
+        if (dest) h += '<div class="bloco"><label class="rotulo" for="idDir">Quem executa</label><select class="campo" id="idDir"><option value="Equipe">Equipe de ' + esc(rotEmp(dest.empresa, t.condo)) + '</option>' +
+          dest.pessoas.map(function (p) { return '<option value="' + esc(p.email) + '"' + (p.email === sel.dir ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('') + '</select></div>';
+      }
+      if (op.foraDaLista && op.foraDaLista.length) {
+        h += '<div class="cp-caixa"><span class="rotulo">Empresas fora da lista</span>' + op.foraDaLista.map(function (f) {
+          return '<div class="kv" style="opacity:.7"><span>' + esc(rotEmp(f.empresa, t.condo)) + '</span><b style="font-weight:500">' + esc(f.motivo) + '</b></div>';
+        }).join('') + (op.podeHabilitar ? '<button class="bt-link" type="button" data-acao="configuracoes">Habilitar Inspeção em Configurações › Empresas parceiras</button>' : '') + '</div>';
+      }
+      h += '<p class="erro-txt" id="idErro" hidden></p><button class="bt grande" type="button" id="idOk"' + (sel.empresa ? '' : ' disabled') + '>' +
+        (sel.empresa ? 'Direcionar a ' + esc(rotEmp(sel.empresa, t.condo)) : 'Escolha a empresa') + '</button>';
+      corpo.innerHTML = h;
+    }
+    api('tarefas.insDirOpcoes', { id: t.id }).then(function (r) {
+      if (!r.ok) { corpo.innerHTML = '<p class="erro-txt">' + esc(r.mensagem || 'Não foi possível abrir.') + '</p>'; return; }
+      op = r; sel.empresa = ''; desenha();
+    });
+    raiz.addEventListener('change', function (e) {
+      if (e.target.id === 'idEmp') { sel.empresa = e.target.value; sel.dir = 'Equipe'; desenha(); }
+      else if (e.target.id === 'idDir') sel.dir = e.target.value;
+    });
+    raiz.addEventListener('click', function (e) {
+      var b = e.target.closest('#idOk'); if (!b || !sel.empresa) return;
+      var er = raiz.querySelector('#idErro'); b.disabled = true;
+      api('tarefas.insDirecionar', { id: t.id, empresa: sel.empresa, direcionado: sel.dir }).then(function (r) {
+        if (!r.ok) { b.disabled = false; er.textContent = r.mensagem || 'Não foi possível direcionar.'; er.hidden = false; return; }
+        fecharCamadas(); avisar('Inspeção direcionada a ' + rotEmp(sel.empresa, t.condo)); recarregar(); abrirTarefa(t.id, true);
+      });
+    });
+  });
+}
 
 /* ---------- Nova inspeção (dentro de Nova tarefa) ---------- */
 function montarInspecaoNova(raiz, cod) {
