@@ -3082,7 +3082,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.107';
+var VERSAO_SITE = '1.108';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7636,7 +7636,10 @@ function notMudanca(e) {
   return true;
 }
 /* ---- Visão da parte: ?m=solicitacoes ---- */
-function temSolicitacoes() { var p = S.portal || {}; return !!p.solicitacoes || !!(p.usuario && p.usuario.empresa && p.usuario.empresa !== 'CARVALHO & ABREU'); }
+function temOcoParte() { var p = S.portal || {}; return !!(p.parte && p.parte.ocorrencia); } // v1.108: a ficha da empresa liga Ocorrência (portão único por empresa)
+function temSolicitacoes() { var p = S.portal || {}; return !!p.solicitacoes || temOcoParte(); } // v1.108: só com Ocorrência ligada na ficha (ou pedido ainda aguardando resposta)
+function ocoParteSub() { var n = (S.portal && S.portal.solicitacoes && S.portal.solicitacoes.aguardando) || 0; return n ? (n === 1 ? '1 solicitação aguardando você' : n + ' solicitações aguardando você') : 'Solicitações dos condomínios'; }
+function ocoParteSelo() { var n = (S.portal && S.portal.solicitacoes && S.portal.solicitacoes.aguardando) || 0; return n ? '<span class="selo estatico">' + n + '</span>' : ''; }
 function desenharFaixaSol() {
   var el = $('faixaSol'); if (!el) return;
   var s = S.portal && S.portal.solicitacoes;
@@ -7648,7 +7651,7 @@ function desenharFaixaSol() {
 function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
   var casa = emp === 'CARVALHO & ABREU';
-  moduloTela(casa ? 'Solicitações para você' : 'Solicitações para a ' + nomeEmpresaCurto(emp), casa ? 'Pedidos dos condomínios' : 'Gestor · Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
+  moduloTela(casa ? 'Solicitações para você' : 'Ocorrências', casa ? 'Pedidos dos condomínios' : 'Pedidos para a ' + nomeEmpresaCurto(emp) + ' · Gestor e Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
     raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-solm-tx'); if (k) { SOLM.texto[k] = e.target.value; ajustarAltura(e.target); } });
     solmCarregar();
   });
@@ -9129,11 +9132,12 @@ function htmlMenuPortal() {
         nd ? '<span class="selo estatico">' + nd + '</span>' : '') +
       (g && g.configuracoes ? mpLin('configuracoes', ICO_CFG, 'Configurações', 'Parâmetros gerais e de cada módulo') : '') + '</div>';
   }
-  if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + htmlSubCats(true) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
+  if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + htmlSubCats(true) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
     (agdPlaneja() ? mpLin('agenda', AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#0F2646'), 'Planejar o dia', 'Quem vai a que condomínio, e o que olhar lá') : '') + // v1.59
     (podeProgramadas() ? mpLin('programadas', ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"'), 'Programadas', 'Tarefas que se repetem, geradas sozinhas') : '') +
     (podeRoteiros() ? mpLin('roteiros', ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"'), 'Roteiros', 'Itens das inspeções, por condomínio') : '') +
-    (podeRelatorios() ? mpLin('relatorios', ICO_REL, 'Relatórios', 'Inspeção em PDF e os mensais') : '') + '</div>';
+    (podeRelatorios() ? mpLin('relatorios', ICO_REL, 'Relatórios', 'Inspeção em PDF e os mensais') : '') +
+    (temOcoParte() ? mpLin('solicitacoes', IC.sino.replace('width="18" height="18"', 'width="20" height="20"').replace('#7A5C27', '#0F2646'), 'Ocorrências', ocoParteSub(), ocoParteSelo()) : '') + '</div>'; // v1.108
   if (g) {
     h += '<div class="mp-rot">Gestão</div><div class="mp-lista">';
     if (g.convidar) h += mpLin('convidar', IC.pessoaMais, 'Convidar pessoas', 'Enviar convite pelo WhatsApp');
@@ -9190,11 +9194,12 @@ function desenharLateralGestao() {
   if (eb) eb.innerHTML = emBreve().map(function (m) { return '<div class="lat-breve"><i aria-hidden="true"></i><span>' + esc(m) + '</span></div>'; }).join('');
   var g = S.portal && S.portal.gestao, el = $('latGestao');
   if (!el) return;
-  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + htmlSubCats(false) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
+  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + htmlSubCats(false) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
     (agdPlaneja() ? '<button class="lat-item" data-acao="agenda" data-mod="agenda">' + AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#C9A46A') + '<span style="flex:1">Planejar o dia</span></button>' : '') + // v1.59
     (podeProgramadas() ? '<button class="lat-item" data-acao="programadas">' + ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Programadas</span></button>' : '') +
     (podeRoteiros() ? '<button class="lat-item" data-acao="roteiros">' + ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Roteiros</span></button>' : '') +
-    (podeRelatorios() ? '<button class="lat-item" data-acao="relatorios">' + ICO_REL.replace('currentColor', '#C9A46A') + '<span style="flex:1">Relatórios</span></button>' : '') : '';
+    (podeRelatorios() ? '<button class="lat-item" data-acao="relatorios">' + ICO_REL.replace('currentColor', '#C9A46A') + '<span style="flex:1">Relatórios</span></button>' : '') +
+    (temOcoParte() ? '<button class="lat-item" data-acao="solicitacoes" data-mod="solicitacoes">' + IC.sino.replace('width="18" height="18"', 'width="20" height="20"').replace('#7A5C27', '#C9A46A') + '<span style="flex:1">Ocorrências</span>' + (ocoParteSelo() ? '<span class="cont">' + S.portal.solicitacoes.aguardando + '</span>' : '') + '</button>' : '') : ''; // v1.108
   if (!g) { el.innerHTML = hRot; marcarModulo(); return; }
   var h = hRot + '<span class="lat-titulo" style="padding-top:1.6em">Gestão</span>';
   if (g.convidar) h += '<button class="lat-item" data-acao="convidar">' + IC.pessoaMaisOuro + '<span style="flex:1">Convidar pessoas</span></button>';
@@ -13464,12 +13469,12 @@ function ctHtmlEmpresa(ap) {
   h += htmlImagemEmpresa(e.apelido, true); // v1.56 (SUG-0022): o master troca a de qualquer empresa
   h += '<span class="rotulo">Módulos compartilhados</span><div class="cf-sec"><div class="cf-item ro"><div class="cf-tx"><b>Tarefas</b><small>Ressarcimentos e Evolução do app são só seus.</small></div></div>' + cdCfgEmpresa(e) + '</div>'; // v1.37 (C3)
   // v1.70 (Ocorrências, etapa 3): "Categorias em que participa" em chips, atalho por tipo de empresa e quem responde às solicitações
-  h += '<span class="rotulo">Categorias em que participa</span><div class="chips-linha emp-cats" role="group" aria-label="Categorias em que ' + esc(e.apelido) + ' participa">' + f.map(function (r, k) {
+  h += '<span class="rotulo">O que a empresa acessa em Tarefas</span><div class="chips-linha emp-cats" role="group" aria-label="O que ' + esc(e.apelido) + ' acessa em Tarefas">' + f.map(function (r, k) {
     if (r.emBreve) return '';
     var mudou = JSON.stringify(r) !== JSON.stringify(e.recebe[k]);
     return '<button class="chip-op' + (mudou ? ' mudou' : '') + '" data-emp-sw="' + k + '" aria-pressed="' + r.on + '">' + esc(r.nome) + '</button>';
   }).join('') + '<button class="chip-op" disabled title="Aquisições e Cotação são só da Carvalho & Abreu">Compras · só da casa</button></div>';
-  h += '<p class="dica-campo cf-nota">Só aparece em "Direcionar para" e em "Pedir a uma parte" quem participa da categoria. A casa e a equipe local do condomínio aparecem sempre. Empresa de manutenção não participa de Ocorrência.</p>';
+  h += '<p class="dica-campo cf-nota">A empresa só vê o que estiver ligado aqui: a faixa da categoria, as tarefas e o menu de Ocorrências (nele, só os pedidos enviados a ela). Também só aparece em "Direcionar para" e em "Pedir a uma parte" quem participa da categoria. A casa e a equipe local do condomínio aparecem sempre. Empresa de manutenção não participa de Ocorrência.</p>';
   var tipos = CF.dados.empresaTipos || [], tipoSel = CF.form['empTipo:' + ap] !== undefined ? CF.form['empTipo:' + ap] : (tipos.filter(function (x) { return (e.tipo || '').toLowerCase().indexOf(x.tipo.toLowerCase()) >= 0; })[0] || {}).tipo || '';
   if (tipos.length) h += '<span class="rotulo">Atalho por tipo de empresa</span><div class="chips-linha emp-tipos">' + tipos.map(function (x) {
     return '<button class="chip-op" data-emp-tipo="' + esc(x.tipo) + '" aria-pressed="' + (x.tipo === tipoSel) + '">' + esc(x.tipo) + '</button>';
@@ -16147,6 +16152,7 @@ document.addEventListener('click', function (e) {
     case 'pessoas': fecharCamadas(); abrirGestao(); break;
     case 'evolucao': fecharCamadas(); abrirEvolucao(); break;
     case 'condominios': fecharCamadas(); abrirCondominios(); break; // v1.36
+    case 'solicitacoes': fecharCamadas(); ir('solicitacoes'); break; // v1.108: Ocorrências da parte externa
     case 'bomdia': fecharCamadas(); ir('bomdia'); break; // v1.41
     case 'perfil': fecharCamadas(); abrirPerfil(); break; // v1.36 (P2)
     case 'ressarcimentos': fecharCamadas(); abrirRessarcimentos(); break;
