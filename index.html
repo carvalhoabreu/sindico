@@ -2732,6 +2732,39 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .emp-tipos .chip-op,.emp-cats .chip-op{min-height:44px}
 .emp-cats .chip-op[aria-pressed="true"],.emp-tipos .chip-op[aria-pressed="true"]{background:#FBF3E3;border-color:var(--ouro);color:var(--azul)}
 @media (prefers-reduced-motion:reduce){.bt-sol,.sol-chip{transition:none}}
+/* ================= v1.106 (Ocorrências, notificações 1A): faixa Notificação — tokens do bloco v1.30 ================= */
+.not-bloco{gap:.6em;border-left:3px solid var(--ouro);padding-left:.9em}
+.not-bloco select.campo{min-height:44px}
+.not-cab{display:flex;align-items:baseline;justify-content:space-between;gap:.75em;flex-wrap:wrap}
+.not-cab small,.not-nota{font-size:.8125em;color:var(--suave);margin:0}
+.not-sug{align-self:flex-start;font-size:.75em;font-weight:600;color:var(--verde);background:var(--verde-fundo);border-radius:999px;padding:.15em .7em}
+.not-esteira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}
+@media (max-width:520px){.not-esteira{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.not-deg{border:1px solid var(--linha);border-radius:.875em;padding:.6em .7em;background:#fff;display:flex;flex-direction:column;gap:.2em;min-height:4.75em;min-width:0}
+.not-deg b{font-size:.8125em;color:var(--azul);line-height:1.25}
+.not-deg small{font-size:.75em;color:var(--suave);overflow-wrap:anywhere}
+.not-deg.feito{background:var(--creme)}
+.not-deg.feito b::before{content:"✓ ";color:var(--verde)}
+.not-deg.prox{border:2px solid var(--ouro);background:#FBF3E3}
+.not-deg.prox small{color:var(--texto);font-weight:600}
+.not-deg.multa.prox{border-color:var(--vinho);background:#F6E9E6}
+.not-outras{display:flex;flex-wrap:wrap;gap:.4em}
+.not-outras span{font-size:.75em;color:var(--suave);border:1px dashed var(--linha);border-radius:999px;padding:.25em .75em}
+.not-agravo{display:flex;align-items:flex-start;gap:.7em;min-height:44px;background:var(--creme);border-radius:.875em;padding:.65em .8em;cursor:pointer}
+.not-agravo input{width:1.25em;height:1.25em;margin:.15em 0 0;flex:none;accent-color:var(--vinho)}
+.not-agravo span{display:flex;flex-direction:column;gap:.15em;font-size:.875em;color:var(--azul)}
+.not-agravo small{font-size:.8125em;color:var(--suave)}
+.not-bts{display:flex;gap:.5em}
+@media (max-width:520px){.not-bts{flex-direction:column}}
+.not-bts .bt-sol{flex:1}
+.not-bts .bt-sol:disabled{opacity:.5;cursor:not-allowed}
+.not-min textarea.campo{min-height:3.5em;resize:vertical}
+.not-conf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35em}
+.not-conf li{font-size:.8125em;border-radius:.625em;padding:.45em .7em;background:var(--verde-fundo);color:var(--texto)}
+.not-conf li::before{content:"✓ ";font-weight:700;color:var(--verde)}
+.not-conf li.alerta{background:#F6E9E6}
+.not-conf li.alerta::before{content:"! ";color:var(--vinho)}
+.not-desc{align-self:center;min-height:44px;color:var(--vinho)}
 /* ---------- v1.82: postos locais, casa × cobertura ("Atuando em", troca, cobertura agendada) ---------- */
 #faixaAtu:empty{display:none}
 #faixaAtu{display:flex;flex-direction:column;gap:.6em;margin:0 0 .6em}
@@ -3026,7 +3059,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.105';
+var VERSAO_SITE = '1.106';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6648,7 +6681,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -7186,7 +7219,7 @@ function desenharDetalhe() {
       '<button class="bt claro" data-acao="enviarObs">Enviar</button></div>';
   }
   h += '</div>';
-  h = ocorr ? hTopo + h + hSol + hPin + hExe + hAnx : hTopo + h; // v1.91
+  h = ocorr ? hTopo + h + htmlNotificacao(t) + hSol + hPin + hExe + hAnx : hTopo + h; // v1.91 · v1.106: faixa Notificação depois do follow-up
 
   if (pode.concluir) h += '<button class="bt grande" data-acao="concluirDet">' + IC.checkOuro + ' Marcar como concluída</button>';
   if (t.compra && t.compra.pode && t.compra.pode.receber) h += '<button class="bt grande" data-acao="cpReceber">' + IC.checkOuro + ' Marcar como recebida</button>';
@@ -7204,6 +7237,7 @@ function desenharDetalhe() {
   chmLigarCampos(); // v1.86
   carregarMiniaturas();
   if (S.ins && S.ins.id === t.id) insDesenhar();
+  ajustarNotAlturas(); // v1.106
 }
 
 /* ================= v1.70 (Ocorrências, etapa 3): solicitação à parte externa =================
@@ -7324,6 +7358,149 @@ function solRetirar(b) {
   if (SOLP.confirmaRetirar !== id) { SOLP.confirmaRetirar = id; desenharDetalhe(); return; }
   SOLP.confirmaRetirar = '';
   acaoDetalhe('solRetirar', { sol: id }, function () { avisar('Solicitação trazida de volta'); }, b, 'Trazendo…');
+}
+/* ================= v1.106 (Ocorrências, notificações 1A): faixa Notificação — esteira da unidade e minuta =================
+   A faixa aparece só para a casa com a ação "Preparar notificação" (motor 0.81.0: pode.notificar). A esteira vem por
+   tarefas.notEsteira (leitura); gerar, pedir aos agentes, salvar e descartar passam por gravar(). Os textos que a pessoa
+   digita ficam em NOTF.ed (o detalhe se redesenha sem perder nada). Validação e emissão ficam para a 1B e a 1C. */
+var NOTF = { id: '', dados: null, carregando: false, erro: '', assunto: '', agravo: false, razao: '', conselho: '', aberta: '', ed: {}, confirmaDescartar: '' };
+var NOT_ROT = { fato: 'Fato (o que aconteceu)', prova: 'Prova', regra: 'Regra violada', penalidade: 'Penalidade', resolver: 'Como resolver', defesa: 'Defesa' };
+function notData(iso) { if (!iso) return ''; return new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso)); }
+function notCarregar(t, assunto) {
+  if (!t) return;
+  if (NOTF.id !== t.id) NOTF = { id: t.id, dados: null, carregando: false, erro: '', assunto: '', agravo: false, razao: '', conselho: '', aberta: '', ed: {}, confirmaDescartar: '' };
+  NOTF.carregando = true; NOTF.erro = '';
+  var id = t.id;
+  api('tarefas.notEsteira', assunto ? { id: id, assunto: assunto } : { id: id }).then(function (r) {
+    if (NOTF.id !== id) return;
+    NOTF.carregando = false;
+    if (!r.ok) { NOTF.erro = r.mensagem || 'Não foi possível abrir a esteira.'; notRedesenhar(); return; }
+    NOTF.dados = r; NOTF.assunto = r.assunto || '';
+    var ab = (r.minutas || []).filter(function (m) { return m.status === 'Minuta'; })[0];
+    if (ab && !NOTF.aberta) NOTF.aberta = ab.id;
+    notRedesenhar();
+  }).catch(function () { if (NOTF.id === id) { NOTF.carregando = false; NOTF.erro = 'Sem conexão. Toque para tentar de novo.'; notRedesenhar(); } });
+}
+function notRedesenhar() { var el = $('blocoNot'); if (el && S.det && S.det.id === NOTF.id) el.outerHTML = htmlNotificacao(S.det); ajustarNotAlturas(); }
+function ajustarNotAlturas() { var el = $('blocoNot'); if (el) Array.prototype.forEach.call(el.querySelectorAll('textarea'), function (x) { ajustarAltura(x); }); }
+function htmlNotificacao(t) {
+  if (!t || !(t.pode && t.pode.notificar)) return '';
+  if (NOTF.id !== t.id || (!NOTF.dados && !NOTF.carregando && !NOTF.erro)) { notCarregar(t); }
+  var h = '<div class="bloco not-bloco" id="blocoNot"><div class="not-cab"><span class="rotulo">Notificação</span><small>Os agentes sugerem; você decide.</small></div>';
+  if (NOTF.erro && !NOTF.dados) return h + '<button class="bt-sol" data-not="recarregar">' + esc(NOTF.erro) + '</button></div>';
+  if (!NOTF.dados) return h + '<p class="not-nota">Carregando a esteira da unidade…</p></div>';
+  var r = NOTF.dados;
+  if (r.semUnidade) return h + '<p class="not-nota">Informe a unidade da ocorrência para ver a esteira de notificações.</p></div>';
+  var minutas = r.minutas || [], aberta = minutas.filter(function (m) { return m.status === 'Minuta'; });
+  h += '<label class="rot-campo" for="notAss">Assunto da esteira</label><select class="campo" id="notAss"' + (aberta.length ? ' disabled' : '') + '>' +
+    (r.assunto ? '' : '<option value="">Escolha o assunto</option>') +
+    r.assuntos.map(function (a) { return '<option value="' + esc(a.codigo) + '"' + (a.codigo === r.assunto ? ' selected' : '') + '>' + esc(a.nome) + (a.codigo === r.sugerido ? ' · sugerido' : '') + '</option>'; }).join('') + '</select>';
+  if (r.assunto && r.assunto === r.sugerido) h += '<small class="not-sug">Sugerido pelo relato</small>';
+  if (r.esteira) {
+    var es = r.esteira, sug = NOTF.agravo ? 3 : es.sugerido;
+    h += '<div class="not-esteira" role="list" aria-label="Esteira da unidade ' + esc(r.unidade) + '">' + (r.degraus || []).slice(0, 4).map(function (d, i) {
+      var it = es.itens[i], cls = (it ? ' feito' : '') + (i === sug ? ' prox' : '') + (i === 3 ? ' multa' : '');
+      var info = it ? notData(it.data) + (it.obs ? ' · ' + it.obs : '') : i === sug ? (i === 3 ? 'sugerido · pede o conselho' : 'sugerido agora') : i === 3 ? 'com deliberação do conselho' : '—';
+      return '<div class="not-deg' + cls + '" role="listitem"><b>' + esc(d) + '</b><small>' + esc(info) + '</small></div>';
+    }).join('') + '</div>';
+    if (es.itens.length > 4) h += '<small class="not-nota">E mais ' + (es.itens.length - 4) + ' notificação(ões) neste assunto.</small>';
+    h += '<small class="not-nota">Reinício da esteira: ' + esc(r.reinicio.texto) + (r.reinicio.proximo ? ' (' + esc(notData(r.reinicio.proximo)) + ')' : '') + (r.reinicio.definido ? '' : ' · regra padrão, o condomínio não define') + '.</small>';
+  }
+  if (r.outras && r.outras.length) h += '<span class="rot-campo">Outras esteiras da ' + esc(r.unidade) + '</span><div class="not-outras">' + r.outras.map(function (o) { return '<span>' + esc(o.assunto) + ': ' + o.n + '</span>'; }).join('') + '</div>';
+  if (!aberta.length && r.pendente && r.esteira) {
+    var nomeDeg = (r.degraus || [])[NOTF.agravo ? 3 : r.esteira.sugerido] || '';
+    h += '<label class="not-agravo"><input type="checkbox" id="notAgravo"' + (NOTF.agravo ? ' checked' : '') + '><span><b>Agravo: ir direto à multa</b><small>Pede a razão e o registro da deliberação do conselho.</small></span></label>';
+    if (NOTF.agravo) h += '<label class="rot-campo" for="notRazao">Razão do agravo</label><textarea class="campo" id="notRazao" rows="2" maxlength="600" placeholder="Ex.: risco à segurança dos moradores">' + esc(NOTF.razao) + '</textarea>' +
+      '<label class="rot-campo" for="notConselho">Deliberação do conselho (data e decisão)</label><input class="campo" id="notConselho" maxlength="300" placeholder="Ex.: 11/12/2026 · aprovada por 3 de 3" value="' + esc(NOTF.conselho) + '">';
+    h += '<div class="not-bts"><button class="bt-sol" data-not="pedir">Pedir análise aos agentes</button><button class="bt-sol ouro" data-not="gerar">Gerar ' + esc(nomeDeg.charAt(0).toLowerCase() + nomeDeg.slice(1)) + '</button></div>' +
+      '<p class="not-nota">Gerar monta a minuta na hora pela base do condomínio. A análise dos agentes chega aqui e no sininho.</p>';
+  }
+  minutas.forEach(function (m) { h += htmlNotMinuta(m, r); });
+  return h + '</div>';
+}
+function htmlNotMinuta(m, r) {
+  var aberta = NOTF.aberta === m.id && m.status === 'Minuta', alertas = (m.conferencia || []).filter(function (c) { return !c.ok; }).length;
+  var h = '<div class="sol-caixa not-min"><div class="sol-cab"><b>' + esc(m.degrau) + ' · ' + esc(m.assunto) + '</b><span class="sol-st ' + (m.status === 'Minuta' ? 'ag' : 'ok') + '">' + esc(m.status) + '</span></div>' +
+    '<small class="sol-meta">' + esc(m.id) + (m.agravo ? ' · agravo' : '') + ' · ' + esc(m.atualizadaPor || m.criadaPor) + ', ' + esc(solQuando(m.atualizadaEm || m.criadaEm)) + '</small>';
+  if (m.pedido) h += '<div class="sol-caixa sol-status"><b>Aguardando os agentes · ' + esc(m.pedido.toLowerCase()) + '</b><small>Pedido por ' + esc(String(m.pedidoPor).split(' ')[0]) + ', ' + esc(solQuando(m.pedidoEm)) + '</small></div>';
+  if (m.parecer) h += '<div class="sol-resp"><small>Parecer de ' + esc(m.parecerPor) + ' · ' + esc(solQuando(m.parecerEm)) + '</small><p class="sol-tx">' + esc(m.parecer) + '</p></div>';
+  if (!aberta) {
+    if (m.status === 'Minuta') h += '<small class="sol-meta">' + (alertas ? alertas + (alertas === 1 ? ' ponto para conferir' : ' pontos para conferir') : 'Conferência sem alertas') + '</small><button class="bt-sol" data-not="abrir" data-not-id="' + esc(m.id) + '">Abrir minuta</button>';
+    return h + '</div>';
+  }
+  var ed = NOTF.ed[m.id] || (NOTF.ed[m.id] = { degrau: m.degrau, campos: Object.assign({}, m.campos), conselho: m.conselho, versao: m.versao });
+  h += '<label class="rot-campo" for="notDeg">Degrau</label><select class="campo" id="notDeg">' + (r.degraus || []).map(function (d) { return '<option' + (d === ed.degrau ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>';
+  Object.keys(NOT_ROT).forEach(function (k) {
+    h += '<label class="rot-campo" for="notC_' + k + '">' + esc(NOT_ROT[k]) + '</label><textarea class="campo" id="notC_' + k + '" data-not-campo="' + k + '" rows="2" maxlength="' + (r.maxCampo || 2000) + '">' + esc(ed.campos[k] || '') + '</textarea>';
+  });
+  if (ed.degrau === 'Multa' || m.agravo) h += '<label class="rot-campo" for="notConsMin">Deliberação do conselho (data e decisão)</label><input class="campo" id="notConsMin" maxlength="300" value="' + esc(ed.conselho || '') + '">';
+  h += '<span class="rot-campo">Conferência automática</span><ul class="not-conf">' + (m.conferencia || []).map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'alerta') + '">' + esc(c.texto) + '</li>'; }).join('') + '</ul>' +
+    '<p class="not-nota">A conferência é refeita ao salvar.</p>' +
+    '<div class="not-bts"><button class="bt-sol ouro" data-not="salvar" data-not-id="' + esc(m.id) + '">Salvar minuta</button>' +
+    (m.pedido ? '' : '<button class="bt-sol" data-not="pedirMin" data-not-id="' + esc(m.id) + '">Pedir análise aos agentes</button>') + '</div>' +
+    '<div class="not-bts"><button class="bt-sol" disabled>Enviar para validação · em breve</button><button class="bt-sol" disabled>Decidir e emitir · em breve</button></div>' +
+    '<button class="bt-link not-desc" data-not="descartar" data-not-id="' + esc(m.id) + '">' + (NOTF.confirmaDescartar === m.id ? 'Toque de novo para descartar a minuta' : 'Descartar minuta') + '</button>';
+  return h + '</div>';
+}
+function notResposta(r, msg) {
+  if (!r || r.ignorado) return;
+  if (!r.ok) { if (r.codigo !== 'REDE' && r.codigo !== 'EM_CURSO') avisar(r.mensagem || 'Não foi possível salvar.', true); return; } // REDE: o gravar() já avisa e a nova tentativa leva o mesmo idCliente
+  if (r.minuta) { delete NOTF.ed[r.minuta.id]; NOTF.aberta = r.minuta.id; }
+  if (msg) avisar(msg);
+  notCarregar(S.det, NOTF.assunto);
+}
+function notClique(b) {
+  var a = b.getAttribute('data-not'), t = S.det; if (!t) return;
+  var nid = b.getAttribute('data-not-id') || '';
+  var base = { id: t.id, assunto: NOTF.assunto, agravo: NOTF.agravo, razao: NOTF.razao, conselho: NOTF.conselho };
+  if (a !== 'descartar') NOTF.confirmaDescartar = '';
+  switch (a) {
+    case 'recarregar': NOTF.erro = ''; notCarregar(t, NOTF.assunto); notRedesenhar(); break;
+    case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
+    case 'gerar':
+    case 'pedir': {
+      if (!NOTF.assunto) { avisar('Escolha o assunto da esteira.', true); return; }
+      if (NOTF.agravo && String(NOTF.razao).trim().length < 5) { avisar('Escreva a razão do agravo.', true); if ($('notRazao')) $('notRazao').focus(); return; }
+      var acao = a === 'gerar' ? 'tarefas.notGerar' : 'tarefas.notPedirAgentes';
+      if (a === 'pedir') base.tipo = 'analise';
+      umaVez('not:' + a + ':' + t.id, b, a === 'gerar' ? 'Gerando…' : 'Pedindo…', function () { return api(acao, base); })
+        .then(function (r) { notResposta(r, a === 'gerar' ? 'Minuta pronta para revisar' : 'Pedido enviado aos agentes'); });
+      break;
+    }
+    case 'pedirMin':
+      umaVez('not:pedirMin:' + nid, b, 'Pedindo…', function () { return api('tarefas.notPedirAgentes', { id: t.id, nid: nid, tipo: 'analise' }); })
+        .then(function (r) { notResposta(r, 'Pedido enviado aos agentes'); });
+      break;
+    case 'salvar': {
+      var ed = NOTF.ed[nid]; if (!ed) return;
+      umaVez('not:salvar:' + nid, b, 'Salvando…', function () { return api('tarefas.notSalvar', { id: t.id, nid: nid, versao: ed.versao, degrau: ed.degrau, conselho: ed.conselho, campos: ed.campos }); })
+        .then(function (r) { notResposta(r, r && r.semMudanca ? 'Nada mudou na minuta' : 'Minuta salva'); });
+      break;
+    }
+    case 'descartar':
+      if (NOTF.confirmaDescartar !== nid) { NOTF.confirmaDescartar = nid; notRedesenhar(); return; }
+      NOTF.confirmaDescartar = '';
+      umaVez('not:descartar:' + nid, b, 'Descartando…', function () { return api('tarefas.notDescartar', { id: t.id, nid: nid }); })
+        .then(function (r) { if (r && r.ok) { delete NOTF.ed[nid]; NOTF.aberta = ''; } notResposta(r, 'Minuta descartada'); });
+      break;
+  }
+}
+function notEntrada(e) {
+  var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
+  var ed = NOTF.ed[NOTF.aberta];
+  if (el.id === 'notRazao') NOTF.razao = el.value;
+  else if (el.id === 'notConselho') NOTF.conselho = el.value;
+  else if (el.id === 'notConsMin' && ed) ed.conselho = el.value;
+  else if (el.hasAttribute('data-not-campo') && ed) ed.campos[el.getAttribute('data-not-campo')] = el.value;
+  if (el.tagName === 'TEXTAREA') ajustarAltura(el);
+  return true;
+}
+function notMudanca(e) {
+  var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
+  if (el.id === 'notAss') { NOTF.assunto = el.value; notCarregar(S.det, el.value); return true; }
+  if (el.id === 'notAgravo') { NOTF.agravo = el.checked; notRedesenhar(); if (NOTF.agravo && $('notRazao')) $('notRazao').focus(); return true; }
+  if (el.id === 'notDeg' && NOTF.ed[NOTF.aberta]) { NOTF.ed[NOTF.aberta].degrau = el.value; notRedesenhar(); return true; }
+  return true;
 }
 /* ---- Visão da parte: ?m=solicitacoes ---- */
 function temSolicitacoes() { var p = S.portal || {}; return !!p.solicitacoes || !!(p.usuario && p.usuario.empresa && p.usuario.empresa !== 'CARVALHO & ABREU'); }
@@ -15777,6 +15954,7 @@ document.addEventListener('click', function (e) {
   var avs = e.target.closest('[data-visita]'); if (avs) { e.preventDefault(); agdAbrirVisita(avs.getAttribute('data-visita')); return; } // v1.58
   var agb = e.target.closest('[data-ag]'); if (agb) { e.preventDefault(); agClique(agb); return; } // v1.59
   var slb = e.target.closest('[data-sol]'); if (slb && !slb.disabled) { e.preventDefault(); solClique(slb); return; } // v1.70 (Ocorrências, etapa 3)
+  var ntb = e.target.closest('[data-not]'); if (ntb && !ntb.disabled) { e.preventDefault(); notClique(ntb); return; } // v1.106 (notificações 1A)
   var pnb = e.target.closest('[data-pin]'); if (pnb && !pnb.disabled) { e.preventDefault(); pinClique(pnb); return; } // v1.71
   var chb = e.target.closest('[data-chm]'); if (chb && !chb.disabled) { e.preventDefault(); chmClique(chb); return; } // v1.86
   var avb = e.target.closest('[data-avs]'); if (avb && !avb.disabled) { e.preventDefault(); avsClique(avb); return; } // v1.89
@@ -15920,6 +16098,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
+  if (notMudanca(e)) return; // v1.106
   if (el.id === 'outroCondo' && el.value) { S.condo = el.value; desenharCondos(); desenharLista(); }
   if (el.id === 'cpTipoCot') S.virandoTipo = el.value;
   if (el.id === 'selDir') acaoDetalhe('direcionar', { para: el.value }, function () { avisar('Direcionamento salvo'); }, el);
@@ -15940,6 +16119,7 @@ document.addEventListener('submit', function (e) {
   S.conc.busca = v; carregarConcluidas();
 });
 document.addEventListener('input', function (e) {
+  if (notEntrada(e)) return; // v1.106
   if (e.target.id === 'concBusca' && !e.target.value && S.conc.busca) { S.conc.busca = ''; carregarConcluidas(); }
   if (e.target.id === 'txtObs' && S.det) { S.rascunhoObs[S.det.id] = e.target.value; ajustarAltura(e.target); }
   if (e.target.hasAttribute && e.target.hasAttribute('data-chm-txt')) { S.chmRasc[e.target.getAttribute('data-chm-txt')] = e.target.value; ajustarAltura(e.target); } // v1.86
