@@ -2788,6 +2788,30 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .not-conf li.alerta{background:#F6E9E6}
 .not-conf li.alerta::before{content:"! ";color:var(--vinho)}
 .not-desc{align-self:center;min-height:44px;color:var(--vinho)}
+/* ================= v1.109 (Ocorrências, notificações 1B): validação pela parte e decisão — tokens do bloco v1.30 ================= */
+.not-ops{display:flex;flex-direction:column;gap:.4em}
+.not-op{display:flex;align-items:flex-start;gap:.7em;min-height:44px;border:1px solid var(--linha);border-radius:.875em;padding:.6em .8em;background:#fff;cursor:pointer;margin:0;font-weight:400}
+.not-op:has(input:checked){border-color:var(--ouro);background:#FBF3E3}
+.not-op:has(input:disabled){opacity:.55;cursor:not-allowed}
+.not-op input{width:1.25em;height:1.25em;margin:.15em 0 0;flex:none;accent-color:var(--azul)}
+.not-op span{display:flex;flex-direction:column;gap:.15em;font-size:.875em;color:var(--azul);min-width:0}
+.not-op small{font-size:.8125em;color:var(--suave);overflow-wrap:anywhere}
+.not-val,.not-dec{gap:.55em}
+.not-val input[type=date].campo{min-height:44px}
+.not-dec{border-left:3px solid var(--azul)}
+.not-resp small b{color:var(--azul)}
+.not-resp.rej small b{color:var(--vinho)}
+.not-resp.int small b{color:#8A6516}
+.not-decid small{font-size:.8125em;color:var(--suave)}
+.not-dif{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;margin-top:.5em}
+@media (max-width:520px){.not-dif{grid-template-columns:minmax(0,1fr)}}
+.not-dif>div{font-size:.8125em;border-radius:.625em;padding:.45em .7em;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:.2em}
+.not-dif small{font-size:.75em;color:var(--suave);white-space:normal}
+.not-dif .de{background:#F6E9E6;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.not-dif .para{background:var(--verde-fundo)}
+.not-parte{gap:.45em}
+.not-ro small{font-size:.75em;color:var(--suave);text-transform:uppercase;letter-spacing:.02em}
+.not-ro p{margin:.1em 0 0;font-size:.875em;white-space:pre-wrap;overflow-wrap:anywhere}
 /* ---------- v1.82: postos locais, casa × cobertura ("Atuando em", troca, cobertura agendada) ---------- */
 #faixaAtu:empty{display:none}
 #faixaAtu{display:flex;flex-direction:column;gap:.6em;margin:0 0 .6em}
@@ -3082,7 +3106,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.108';
+var VERSAO_SITE = '1.109';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6814,7 +6838,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -7557,6 +7581,7 @@ function htmlNotMinuta(m, r) {
     '<small class="sol-meta">' + esc(m.id) + (m.agravo ? ' · agravo' : '') + ' · ' + esc(m.atualizadaPor || m.criadaPor) + ', ' + esc(solQuando(m.atualizadaEm || m.criadaEm)) + '</small>';
   if (m.pedido) h += '<div class="sol-caixa sol-status"><b>Aguardando os agentes · ' + esc(m.pedido.toLowerCase()) + '</b><small>Pedido por ' + esc(String(m.pedidoPor).split(' ')[0]) + ', ' + esc(solQuando(m.pedidoEm)) + '</small></div>';
   if (m.parecer) h += '<div class="sol-resp"><small>Parecer de ' + esc(m.parecerPor) + ' · ' + esc(solQuando(m.parecerEm)) + '</small><p class="sol-tx">' + esc(m.parecer) + '</p></div>';
+  h += notValResumo(m); // v1.109
   if (!aberta) {
     if (m.status === 'Minuta') h += '<small class="sol-meta">' + (alertas ? alertas + (alertas === 1 ? ' ponto para conferir' : ' pontos para conferir') : 'Conferência sem alertas') + '</small><button class="bt-sol" data-not="abrir" data-not-id="' + esc(m.id) + '">Abrir minuta</button>';
     return h + '</div>';
@@ -7569,9 +7594,9 @@ function htmlNotMinuta(m, r) {
   if (ed.degrau === 'Multa' || m.agravo) h += '<label class="rot-campo" for="notConsMin">Deliberação do conselho (data e decisão)</label><input class="campo" id="notConsMin" maxlength="300" value="' + esc(ed.conselho || '') + '">';
   h += '<span class="rot-campo">Conferência automática</span><ul class="not-conf">' + (m.conferencia || []).map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'alerta') + '">' + esc(c.texto) + '</li>'; }).join('') + '</ul>' +
     '<p class="not-nota">A conferência é refeita ao salvar.</p>' +
-    '<div class="not-bts"><button class="bt-sol ouro" data-not="salvar" data-not-id="' + esc(m.id) + '">Salvar minuta</button>' +
-    (m.pedido ? '' : '<button class="bt-sol" data-not="pedirMin" data-not-id="' + esc(m.id) + '">Pedir análise aos agentes</button>') + '</div>' +
-    '<div class="not-bts"><button class="bt-sol" disabled>Enviar para validação · em breve</button><button class="bt-sol" disabled>Decidir e emitir · em breve</button></div>' +
+    (notEmVal(m) ? '<p class="not-nota">Em validação: a minuta fica travada até a resposta da parte ou até você trazer de volta.</p>' : '<div class="not-bts"><button class="bt-sol ouro" data-not="salvar" data-not-id="' + esc(m.id) + '">Salvar minuta</button>' +
+    (m.pedido ? '' : '<button class="bt-sol" data-not="pedirMin" data-not-id="' + esc(m.id) + '">Pedir análise aos agentes</button>') + '</div>') +
+    htmlNotVal(m, r) + // v1.109: validação e decisão
     '<button class="bt-link not-desc" data-not="descartar" data-not-id="' + esc(m.id) + '">' + (NOTF.confirmaDescartar === m.id ? 'Toque de novo para descartar a minuta' : 'Descartar minuta') + '</button>';
   return h + '</div>';
 }
@@ -7587,6 +7612,7 @@ function notClique(b) {
   var nid = b.getAttribute('data-not-id') || '';
   var base = { id: t.id, assunto: NOTF.assunto, agravo: NOTF.agravo, razao: NOTF.razao, conselho: NOTF.conselho };
   if (a !== 'descartar') NOTF.confirmaDescartar = '';
+  if (notValClique(a, b, t, nid)) return; // v1.109
   switch (a) {
     case 'recarregar': NOTF.erro = ''; notCarregar(t, NOTF.assunto); notRedesenhar(); break;
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
@@ -7621,6 +7647,7 @@ function notClique(b) {
 function notEntrada(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
   var ed = NOTF.ed[NOTF.aberta];
+  if (notValEntrada(el)) { if (el.tagName === 'TEXTAREA') ajustarAltura(el); return true; } // v1.109
   if (el.id === 'notRazao') NOTF.razao = el.value;
   else if (el.id === 'notConselho') NOTF.conselho = el.value;
   else if (el.id === 'notConsMin' && ed) ed.conselho = el.value;
@@ -7630,10 +7657,190 @@ function notEntrada(e) {
 }
 function notMudanca(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
+  if (notValMudanca(el)) return true; // v1.109
   if (el.id === 'notAss') { NOTF.assunto = el.value; notCarregar(S.det, el.value); return true; }
   if (el.id === 'notAgravo') { NOTF.agravo = el.checked; notRedesenhar(); if (NOTF.agravo && $('notRazao')) $('notRazao').focus(); return true; }
   if (el.id === 'notDeg' && NOTF.ed[NOTF.aberta]) { NOTF.ed[NOTF.aberta].degrau = el.value; notRedesenhar(); return true; }
   return true;
+}
+/* ================= v1.109 (Ocorrências, notificações 1B): validação pela parte e decisão do síndico =================
+   Só conteúdo (os 6 campos); o documento no padrão Carvalho & Abreu sai na 1C. Motor 0.82.0: minuta.validacao.
+   Casa: pedir validação (parte, recado, prazo padrão ou outra data, anexos), trazer de volta, ver a resposta (app ou e-mail
+   lançado pelos agentes) com o antes e o depois, e decidir (emitir, acatar e emitir, não emitir; justificativa quando não segue a parte).
+   Parte (?m=solicitacoes): vê só a minuta e responde aprovar, corrigir, nova versão ou rejeitar. Toda escrita passa por gravar(). */
+var NOTV_TIPOS = [['aprovar', 'Aprovar', 'Pode emitir como está.'], ['alterar', 'Corrigir o texto', 'Edite os campos; o síndico vê o antes e o depois.'],
+  ['nova', 'Enviar nova versão', 'Reescreva os campos ou anexe o documento.'], ['rejeitar', 'Rejeitar', 'Não emitir. Diga o motivo.']];
+function notEmVal(m) { return !!(m && m.validacao && m.validacao.status === 'Aguardando'); }
+function notValEstado(nid) { NOTF.val = NOTF.val || {}; return NOTF.val[nid] || (NOTF.val[nid] = { aberto: false, op: null, carregando: false, parte: '', recado: '', prazo: '', data: '', anexos: {} }); }
+function notDecEstado(nid) { NOTF.dec = NOTF.dec || {}; return NOTF.dec[nid] || (NOTF.dec[nid] = { acao: '', just: '', base: true }); }
+function notSegue(tipo) { return tipo === 'Aprovada' ? 'emitir' : (tipo === 'Alterada' || tipo === 'Nova versão') ? 'acatar' : tipo === 'Rejeitada' ? 'descartar' : ''; }
+function notValResumo(m) {
+  var v = m.validacao; if (!v) return '';
+  var h = '';
+  if (v.sol && v.status === 'Aguardando') h += '<div class="sol-caixa sol-status"><b>Em validação · ' + esc(v.parte) + '</b><small>' + (v.atrasada ? 'Prazo venceu em ' : 'Até ') + esc(solData(v.prazo)) + ' · pedido por ' + esc(String(v.pedidaPor || '').split(' ')[0]) + ', ' + esc(solQuando(v.pedidaEm)) + '</small><small>A parte responde pelo app ou respondendo o e-mail; os agentes lançam a resposta aqui.</small></div>';
+  else if (v.sol && v.status === 'Retirada' && !v.resposta) h += '<small class="sol-meta">Validação com ' + esc(v.parte) + ' trazida de volta sem resposta.</small>';
+  if (v.resposta) {
+    var r = v.resposta, dif = '';
+    if (r.campos) dif = '<div class="not-dif">' + Object.keys(r.campos).map(function (k) {
+      return '<div class="de"><small>' + esc(NOT_ROT[k] || k) + ' · minuta</small>' + esc((m.campos || {})[k] || '') + '</div><div class="para"><small>' + esc(NOT_ROT[k] || k) + ' · proposta da parte</small>' + esc(r.campos[k]) + '</div>';
+    }).join('') + '</div>';
+    h += '<div class="sol-resp not-resp' + (r.tipo === 'Rejeitada' ? ' rej' : r.tipo === 'A interpretar' ? ' int' : '') + '"><small>' + esc(v.parte || 'Parte') + ' · <b>' + esc(r.tipo.toLowerCase()) + '</b> · ' + esc(r.canal === 'E-mail' ? 'por e-mail, lançada por ' + String(r.por).split(' ')[0] : 'pelo aplicativo') + ' · ' + esc(solQuando(r.em)) + '</small>' +
+      (r.texto ? '<p class="sol-tx">' + esc(r.texto) + '</p>' : '') + dif + '</div>';
+  }
+  if (v.decisao) h += '<div class="sol-resp not-decid"><small>Decisão de ' + esc(String(v.decisao.por).split(' ')[0]) + ' · ' + esc(solQuando(v.decisao.em)) + '</small><p class="sol-tx">' + esc(v.decisao.texto) + (v.decisao.justificativa ? '\nJustificativa: ' + esc(v.decisao.justificativa) : '') + '</p></div>';
+  return h;
+}
+function htmlNotVal(m, r) {
+  var v = m.validacao; if (!v) return '';
+  var h = '', st = notValEstado(m.id), d = notDecEstado(m.id), resp = v.resposta, segue = resp ? notSegue(resp.tipo) : '';
+  // validação
+  if (notEmVal(m)) h += '<div class="not-bts"><button class="bt-sol" data-not="valVoltar" data-not-id="' + esc(m.id) + '" data-not-sol="' + esc(v.sol) + '">Trazer de volta sem resposta</button></div>';
+  else if (!resp) {
+    if (!st.aberto) h += '<div class="not-bts"><button class="bt-sol" data-not="valAbrir" data-not-id="' + esc(m.id) + '">Pedir validação ao jurídico ou à administradora</button></div><p class="not-nota">Opcional. Sem validação, você decide direto abaixo.</p>';
+    else if (st.carregando || !st.op) h += '<p class="not-nota">Carregando as partes…</p>';
+    else {
+      var o = st.op, pad = o.prazoPadrao;
+      h += '<div class="sol-caixa not-val"><b>Pedir validação</b>';
+      if (!o.partes.length) h += '<p class="not-nota">Nenhuma empresa parceira (jurídico ou administradora) participa das ocorrências deste condomínio no app.</p>';
+      else {
+        h += '<span class="rot-campo">Quem valida</span><div class="not-ops">' + o.partes.map(function (p) {
+          return '<label class="not-op"><input type="radio" name="notValParte" value="' + esc(p.empresa) + '"' + (st.parte === p.empresa ? ' checked' : '') + (p.respondem.length ? '' : ' disabled') + '><span><b>' + esc(nomeEmpresaCurto(p.empresa)) + (p.tipo ? ' · ' + esc(p.tipo) : '') + '</b><small>' + (p.respondem.length ? 'Responde: ' + esc(p.respondem.join(', ')) : 'Sem Gestor ou Líder no condomínio') + '</small></span></label>';
+        }).join('') + '</div>' +
+          '<label class="rot-campo" for="notValRec">Recado (opcional)</label><textarea class="campo" id="notValRec" rows="2" maxlength="' + (o.maxRecado || 600) + '" placeholder="Ex.: é a 2ª ocorrência da unidade no assunto.">' + esc(st.recado) + '</textarea>' +
+          '<label class="rot-campo" for="notValPrazo">Prazo para responder</label><select class="campo" id="notValPrazo">' + o.prazos.map(function (p) { return '<option value="' + p + '"' + (String(st.prazo || pad) === String(p) ? ' selected' : '') + '>' + p + ' dias úteis' + (p === pad ? ' (padrão do condomínio)' : '') + '</option>'; }).join('') + '<option value="data"' + (st.prazo === 'data' ? ' selected' : '') + '>Outra data…</option></select>' +
+          (st.prazo === 'data' ? '<input class="campo" type="date" id="notValData" aria-label="Data limite para responder" value="' + esc(st.data) + '">' : '');
+        if (o.anexos.length) h += '<span class="rot-campo">Vai junto</span><div class="not-ops">' + o.anexos.map(function (a) { return '<label class="not-op"><input type="checkbox" data-not-val-anx="' + esc(a.id) + '"' + (st.anexos[a.id] ? ' checked' : '') + '><span><b>' + esc(a.nome) + '</b><small>' + esc(a.etapa || '') + '</small></span></label>'; }).join('') + '</div>';
+        h += '<p class="not-nota">A parte vê só a minuta e os anexos marcados; nunca o relato interno nem quem reclamou. O e-mail sai quando você enviar.</p>' +
+          '<div class="not-bts"><button class="bt-sol ouro" data-not="valEnviar" data-not-id="' + esc(m.id) + '">Enviar para validação</button><button class="bt-sol" data-not="valFechar" data-not-id="' + esc(m.id) + '">Cancelar</button></div>';
+      }
+      h += '</div>';
+    }
+  }
+  // decisão
+  var ops = !resp ? [['emitir', 'Emitir', 'Registra a emissão: passa a contar na esteira.'], ['descartar', 'Não emitir', 'A minuta não sai e não conta.']]
+    : resp.tipo === 'Aprovada' ? [['emitir', 'Acatar e emitir', 'Segue a parte.'], ['descartar', 'Não emitir', 'Justifique.']]
+    : (resp.tipo === 'Alterada' || resp.tipo === 'Nova versão') ? (resp.campos ? [['acatar', 'Acatar as alterações e emitir', 'A minuta recebe a proposta da parte.']] : []).concat([['emitir', 'Emitir a minuta como está', resp.campos ? 'Justifique por que não segue a parte.' : 'Confira o anexo da parte antes.'], ['descartar', 'Não emitir', 'Justifique.']])
+    : resp.tipo === 'Rejeitada' ? [['descartar', 'Acatar e não emitir', 'A minuta é descartada.'], ['emitir', 'Emitir mesmo assim', 'Justifique por que não segue a parte.']]
+    : [['emitir', 'Emitir', 'Resposta a interpretar: registre o seu entendimento.'], ['descartar', 'Não emitir', 'Registre o seu entendimento.']];
+  if (!d.acao || !ops.some(function (x) { return x[0] === d.acao; })) d.acao = ops[0][0];
+  var precisa = !!segue && d.acao !== segue;
+  h += '<div class="sol-caixa not-dec"><b>Sua decisão</b>' + (notEmVal(m) ? '<small class="sol-meta">Ainda sem resposta da parte. Se decidir agora, o pedido de validação volta sem resposta.</small>' : '') +
+    '<div class="not-ops">' + ops.map(function (x) { return '<label class="not-op"><input type="radio" name="notDec_' + esc(m.id) + '" data-not-dec="' + x[0] + '"' + (d.acao === x[0] ? ' checked' : '') + '><span><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></span></label>'; }).join('') + '</div>' +
+    '<label class="rot-campo" for="notJust">Justificativa' + (precisa ? ' (obrigatória: você não segue a parte)' : ' (opcional)') + '</label><textarea class="campo" id="notJust" rows="2" maxlength="2000">' + esc(d.just) + '</textarea>' +
+    (resp ? '<label class="not-op"><input type="checkbox" id="notBase"' + (d.base ? ' checked' : '') + '><span><b>Guardar o parecer como base deste condomínio</b><small>Os agentes passam a citar este entendimento em casos parecidos daqui (nunca de outro condomínio).</small></span></label>' : '') +
+    '<div class="not-bts"><button class="bt-sol ouro" data-not="decidir" data-not-id="' + esc(m.id) + '">' + (d.acao === 'descartar' ? 'Registrar: não emitir' : 'Registrar emissão') + '</button></div>' +
+    '<p class="not-nota">Emitida, a notificação passa a contar na esteira da unidade. O documento no padrão da Carvalho &amp; Abreu, o arquivo no Drive e a entrega chegam na próxima etapa.</p></div>';
+  return h;
+}
+function notValClique(a, b, t, nid) {
+  var m = ((NOTF.dados && NOTF.dados.minutas) || []).filter(function (x) { return x.id === nid; })[0];
+  switch (a) {
+    case 'valAbrir': {
+      var st = notValEstado(nid); st.aberto = true;
+      if (!st.op) {
+        st.carregando = true;
+        api('tarefas.notValOpcoes', { id: t.id }).then(function (r) {
+          st.carregando = false;
+          if (!r.ok) { st.aberto = false; avisar(r.mensagem || 'Não foi possível abrir as partes.', true); }
+          else { st.op = r; st.prazo = String(r.prazoPadrao); var aptas = r.partes.filter(function (p) { return p.respondem.length; }); if (aptas.length === 1) st.parte = aptas[0].empresa; }
+          notRedesenhar();
+        }).catch(function () { st.carregando = false; st.aberto = false; avisar('Sem conexão. Tente de novo.', true); notRedesenhar(); });
+      }
+      notRedesenhar(); return true;
+    }
+    case 'valFechar': notValEstado(nid).aberto = false; notRedesenhar(); return true;
+    case 'valEnviar': {
+      var s = notValEstado(nid);
+      if (!s.parte) { avisar('Escolha quem valida.', true); return true; }
+      var dados = { id: t.id, nid: nid, empresa: s.parte, texto: s.recado, anexos: Object.keys(s.anexos).filter(function (k) { return s.anexos[k]; }) };
+      if (s.prazo === 'data') { if (!s.data) { avisar('Escolha a data limite.', true); if ($('notValData')) $('notValData').focus(); return true; } dados.prazoData = s.data; }
+      else dados.prazoDias = Number(s.prazo) || (s.op && s.op.prazoPadrao);
+      umaVez('not:val:' + nid, b, 'Enviando…', function () { return api('tarefas.notPedirValidacao', dados); })
+        .then(function (r) { if (r && r.ok) delete NOTF.val[nid]; notResposta(r, 'Enviada para validação'); });
+      return true;
+    }
+    case 'valVoltar':
+      umaVez('not:valVoltar:' + nid, b, 'Trazendo…', function () { return api('tarefas.solRetirar', { sol: b.getAttribute('data-not-sol') }); })
+        .then(function (r) { notResposta(r, 'Pedido de validação trazido de volta'); });
+      return true;
+    case 'decidir': {
+      var d = notDecEstado(nid), v = m && m.validacao, segue = v && v.resposta ? notSegue(v.resposta.tipo) : '';
+      if (segue && d.acao !== segue && String(d.just).trim().length < 10) { avisar('Escreva a justificativa: você não segue a parte.', true); if ($('notJust')) $('notJust').focus(); return true; }
+      umaVez('not:decidir:' + nid, b, 'Registrando…', function () { return api('tarefas.notDecidir', { id: t.id, nid: nid, acao: d.acao, justificativa: d.just, base: !!(v && v.resposta && d.base), versao: m ? m.versao : undefined }); })
+        .then(function (r) { if (r && r.ok) { delete NOTF.dec[nid]; delete NOTF.ed[nid]; NOTF.aberta = ''; } notResposta(r, r && r.status === 'Emitida' ? 'Emissão registrada · conta na esteira' : 'Registrado: não emitir'); });
+      return true;
+    }
+  }
+  return false;
+}
+function notValEntrada(el) {
+  var nid = NOTF.aberta; if (!nid) return false;
+  if (el.id === 'notValRec') { notValEstado(nid).recado = el.value; return true; }
+  if (el.id === 'notJust') { notDecEstado(nid).just = el.value; return true; }
+  return false;
+}
+function notValMudanca(el) {
+  var nid = NOTF.aberta; if (!nid) return false;
+  if (el.name === 'notValParte') { notValEstado(nid).parte = el.value; return true; }
+  if (el.id === 'notValPrazo') { notValEstado(nid).prazo = el.value; notRedesenhar(); return true; }
+  if (el.id === 'notValData') { notValEstado(nid).data = el.value; return true; }
+  if (el.hasAttribute('data-not-val-anx')) { notValEstado(nid).anexos[el.getAttribute('data-not-val-anx')] = el.checked; return true; }
+  if (el.hasAttribute('data-not-dec')) { notDecEstado(nid).acao = el.getAttribute('data-not-dec'); notRedesenhar(); return true; }
+  if (el.id === 'notBase') { notDecEstado(nid).base = el.checked; return true; }
+  return false;
+}
+/* ---- Parte (?m=solicitacoes): validar a minuta ---- */
+function solmNotEstado(id, s) { SOLM.not = SOLM.not || {}; return SOLM.not[id] || (SOLM.not[id] = { tipo: 'aprovar', campos: Object.assign({}, s.notificacao.campos) }); }
+function solmHtmlNot(s, anx) {
+  var n = s.notificacao, st = solmNotEstado(s.id, s), editar = st.tipo === 'alterar' || st.tipo === 'nova', h = '';
+  h += '<div class="sol-caixa not-parte"><b>' + esc(n.degrau) + ' · ' + esc(n.assunto) + ' · unidade ' + esc(n.unidade) + '</b>';
+  n.rotulos.forEach(function (k) {
+    h += editar ? '<label class="rot-campo" for="solmNc_' + k[0] + '">' + esc(k[1]) + '</label><textarea class="campo" id="solmNc_' + k[0] + '" data-solm-not="' + esc(s.id) + '" data-solm-campo="' + k[0] + '" rows="2" maxlength="' + (n.maxCampo || 2000) + '">' + esc(st.campos[k[0]] || '') + '</textarea>'
+      : '<div class="not-ro"><small>' + esc(k[1]) + '</small><p>' + esc(n.campos[k[0]] || '') + '</p></div>';
+  });
+  h += '</div><span class="rotulo">Sua resposta</span><div class="not-ops">' + NOTV_TIPOS.map(function (x) {
+    return '<label class="not-op"><input type="radio" name="solmNotTipo_' + esc(s.id) + '" data-solm-tipo="' + x[0] + '" data-solm-not="' + esc(s.id) + '"' + (st.tipo === x[0] ? ' checked' : '') + '><span><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></span></label>';
+  }).join('') + '</div>' +
+    '<label class="rotulo" for="solmTx">Parecer' + (st.tipo === 'aprovar' ? ' (opcional)' : '') + '</label><textarea class="campo" id="solmTx" data-solm-tx="' + esc(s.id) + '" rows="3" maxlength="2000" placeholder="' + (st.tipo === 'aprovar' ? 'De acordo.' : 'Explique o que muda e por quê.') + '">' + esc(SOLM.texto[s.id] || '') + '</textarea>';
+  if (st.tipo !== 'aprovar') h += (anx.length ? '<div class="sol-anx">' + anx.map(function (a) { return '<span class="obs-chip">' + IC.clipP + '<span>' + esc(a.nome) + (a.id ? '' : ' · ' + (a.erro ? 'não enviado' : (a.p || 0) + '%')) + '</span></span>'; }).join('') + '</div>' : '') +
+    '<button class="bt-sol" data-sol="anexar" data-sol-id="' + esc(s.id) + '">' + IC.clipP + '<span>' + (st.tipo === 'nova' ? 'Anexar a nova versão' : 'Anexar documento') + '</span></button>';
+  h += '<span class="erro-txt" id="solmErro" role="alert" hidden></span>' +
+    '<button class="bt-sol ouro" data-sol="enviarNot" data-sol-id="' + esc(s.id) + '"><span>Enviar resposta</span></button>' +
+    '<p class="dica-campo sol-nota">A Carvalho &amp; Abreu decide e registra; você recebe só este pedido, nunca a ocorrência.</p>';
+  return h;
+}
+function solmNotEntrada(e) {
+  var el = e.target, id = el.getAttribute && el.getAttribute('data-solm-not'); if (!id) return false;
+  var s = SOLM.dados && SOLM.dados.aguardando.filter(function (x) { return x.id === id; })[0]; if (!s) return true;
+  var st = solmNotEstado(id, s);
+  if (el.hasAttribute('data-solm-tipo')) { st.tipo = el.getAttribute('data-solm-tipo'); solmDesenhar(); return true; }
+  if (el.hasAttribute('data-solm-campo')) { st.campos[el.getAttribute('data-solm-campo')] = el.value; ajustarAltura(el); }
+  return true;
+}
+function solmEnviarNot(b) {
+  var id = b.getAttribute('data-sol-id'), s = SOLM.dados.aguardando.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+  var st = solmNotEstado(id, s), tx = String(SOLM.texto[id] || '').trim(), anx = SOLM.anexos[id] || [];
+  var err = function (m) { var e = $('solmErro'); if (e) { e.textContent = m; e.hidden = false; } };
+  if (anx.some(function (a) { return !a.id && !a.erro; })) return err('Espere o anexo terminar de enviar.');
+  if (st.tipo !== 'aprovar' && tx.length < 10) return err('Escreva o parecer (pelo menos uma frase).');
+  var ids = st.tipo === 'aprovar' ? [] : anx.filter(function (a) { return a.id; }).map(function (a) { return a.id; });
+  var dados = { sol: id, tipo: st.tipo, texto: tx, anexos: ids };
+  if (st.tipo === 'alterar' || st.tipo === 'nova') {
+    var mudou = Object.keys(st.campos).some(function (k) { return String(st.campos[k]).trim() !== String(s.notificacao.campos[k] || '').trim(); });
+    if (!mudou && !ids.length) return err(st.tipo === 'nova' ? 'Reescreva algum campo ou anexe a nova versão.' : 'Corrija algum campo antes de enviar.');
+    dados.campos = st.campos;
+  }
+  umaVez('solNot:' + id, b, 'Enviando…', function () { return api('tarefas.notResponderParte', dados); }).then(function (r) {
+    if (!r || r.ignorado) return;
+    if (!r.ok) { err(r.mensagem || 'Não foi possível enviar.'); return; }
+    SOLM.feitas.unshift({ condo: s.condo, em: new Date().toISOString() });
+    SOLM.dados.aguardando = SOLM.dados.aguardando.filter(function (x) { return x.id !== id; });
+    delete SOLM.texto[id]; delete SOLM.anexos[id]; if (SOLM.not) delete SOLM.not[id];
+    SOLM.aberta = SOLM.dados.aguardando.length === 1 ? SOLM.dados.aguardando[0].id : '';
+    if (S.portal) { var n = SOLM.dados.aguardando.length; S.portal.solicitacoes = n ? { aguardando: n, empresa: SOLM.dados.empresa } : null; desenharFaixaSol(); }
+    avisar('Resposta enviada · atendimento concluído');
+    solmDesenhar();
+  });
 }
 /* ---- Visão da parte: ?m=solicitacoes ---- */
 function temOcoParte() { var p = S.portal || {}; return !!(p.parte && p.parte.ocorrencia); } // v1.108: a ficha da empresa liga Ocorrência (portão único por empresa)
@@ -7652,7 +7859,8 @@ function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
   var casa = emp === 'CARVALHO & ABREU';
   moduloTela(casa ? 'Solicitações para você' : 'Ocorrências', casa ? 'Pedidos dos condomínios' : 'Pedidos para a ' + nomeEmpresaCurto(emp) + ' · Gestor e Líder respondem', '<div class="solm" id="solm"><p class="vazio">Carregando…</p></div>', function (raiz) {
-    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-solm-tx'); if (k) { SOLM.texto[k] = e.target.value; ajustarAltura(e.target); } });
+    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-solm-tx'); if (k) { SOLM.texto[k] = e.target.value; ajustarAltura(e.target); } else if (e.target.hasAttribute('data-solm-campo')) solmNotEntrada(e); });
+    raiz.addEventListener('change', function (e) { if (e.target.hasAttribute('data-solm-tipo')) solmNotEntrada(e); }); // v1.109
     solmCarregar();
   });
 }
@@ -7682,7 +7890,8 @@ function solmDesenhar() {
       (s.anexos.length ? '<div class="sol-anx">' + s.anexos.map(function (a) { return '<button class="obs-chip" data-sol="baixar" data-sol-anx-id="' + esc(a.id) + '" data-sol-nome="' + esc(a.nome) + '" data-sol-tipo="' + esc(a.tipo) + '">' + IC.clipP + '<span>' + esc(a.nome) + '</span></button>'; }).join('') + '</div>' : '') +
       (s.direta ? '<small class="sol-meta">Pedido direto para você</small>' : '') +
       (ab ? '' : '<button class="bt-sol ouro" data-sol="responder" data-sol-id="' + esc(s.id) + '">Responder</button>') + '</div>';
-    if (ab) {
+    if (ab && s.notificacao) h += solmHtmlNot(s, anx); // v1.109: validação de notificação
+    else if (ab) {
       h += '<label class="rotulo" for="solmTx">Sua resposta</label><textarea class="campo" id="solmTx" data-solm-tx="' + esc(s.id) + '" rows="4" maxlength="' + (SOLM.dados.maxTexto || 2000) + '" placeholder="Escreva a resposta…">' + esc(SOLM.texto[s.id] || '') + '</textarea>' +
         (anx.length ? '<div class="sol-anx">' + anx.map(function (a) { return '<span class="obs-chip">' + IC.clipP + '<span>' + esc(a.nome) + (a.id ? '' : ' · ' + (a.erro ? 'não enviado' : (a.p || 0) + '%')) + '</span></span>'; }).join('') + '</div>' : '') +
         '<button class="bt-sol" data-sol="anexar" data-sol-id="' + esc(s.id) + '">' + IC.clipP + '<span>Anexar arquivo</span></button>' +
@@ -7765,6 +7974,7 @@ function solClique(b) {
     case 'responder': SOLM.aberta = b.getAttribute('data-sol-id'); solmDesenhar(); if ($('solmTx')) $('solmTx').focus(); break;
     case 'anexar': solmAnexar(b.getAttribute('data-sol-id')); break;
     case 'enviarResp': solmEnviar(b); break;
+    case 'enviarNot': solmEnviarNot(b); break; // v1.109
     case 'baixar': solmBaixar(b); break;
   }
 }
