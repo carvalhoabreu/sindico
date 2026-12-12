@@ -567,6 +567,7 @@ button.obs-auto:hover{background:var(--creme)}
 .anx-add{width:4.5em;height:4.5em;border-radius:.65em;flex:none;border:1.5px dashed var(--ouro);background:var(--ouro-fundo,#FBF8F2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;font-size:.6875em;font-weight:600;color:#7A5C27;padding:0;cursor:pointer}
 .anx-add.largo{width:auto;flex:1;min-width:12em;max-width:26em;flex-direction:row;gap:.5em;font-size:.875em}
 .anx-add.largo svg{stroke:#7A5C27;width:1.25em;height:1.25em}
+.anx-add.colar{border-style:solid;background:#fff} /* v1.105 (SUG-0035) */
 .anx-arq{display:flex;align-items:center;gap:.75em;min-height:3.25em}
 .anx-arq+.anx-arq{border-top:1px solid var(--linha2);padding-top:.5em}
 .anx-ext{width:2.6em;height:3em;border-radius:.45em;background:var(--creme2);flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.4em;box-sizing:border-box;font-size:.625em;font-weight:800;letter-spacing:.04em;color:#fff}
@@ -3025,7 +3026,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.104';
+var VERSAO_SITE = '1.105';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3147,6 +3148,7 @@ var IC = {
   imagem: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
   video: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>',
   play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  colar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A5C27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 12h6M9 16h4"/></svg>', // v1.105
   mais: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A5C27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   lixo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A2E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>',
   nuvem: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A5C27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></svg>',
@@ -5947,6 +5949,7 @@ function htmlAnexos(t) {
       if (podeFoto && fs.length + es.length < 10) {
         if (e === 'Depois' && !fs.length && !es.length) h += '<button class="anx-add largo" data-anexar="Depois">' + IC.camera + '<span>Adicionar foto do depois</span></button>';
         else h += '<button class="anx-add" data-anexar="' + e + '" aria-label="Adicionar foto ' + ETAPA_ROT[e] + '">' + IC.mais + '<span>Foto</span></button>';
+        if (colarSuporta()) h += '<button class="anx-add colar" data-colar="' + e + '" title="Colar foto (ou Ctrl+V)" aria-label="Colar foto ' + ETAPA_ROT[e] + '">' + IC.colar + '<span>Colar</span></button>'; // v1.105 (SUG-0035)
       }
       h += '</div></div>';
     });
@@ -6296,6 +6299,74 @@ document.addEventListener('drop', function (e) {
   if (!fs.length) { avisar(etapa === 'Documento' ? 'Nenhum arquivo.' : 'Antes e Depois aceitam só fotos.', true); return; }
   var id = S.det.id;
   fs.slice(0, 10).forEach(function (f) { enviarAnexo(id, f, etapa); });
+});
+
+/* ================= v1.105 (SUG-0035): colar foto direto em Antes, Durante e Depois =================
+   Ctrl+V no computador (a etapa é a que está sob o mouse; sem etapa marcada, pergunta) e botão "Colar" onde o navegador
+   deixa ler a área de transferência. Usa o mesmo envio de foto de sempre (enviarAnexo: reduz, fila, idCliente). Motor: nada. */
+var COLAR = { etapa: '', idT: '', ult: 0 };
+function colarSuporta() { try { return !!(navigator.clipboard && typeof navigator.clipboard.read === 'function'); } catch (e) { return false; } }
+function colarPodeAqui() { var t = S.det; return !!(t && t.pode && t.pode.anexar && !t.compra && !$('camadas').querySelector('.janela')); }
+function colarNome(f, i) {
+  var ext = /png/.test(f.type) ? 'png' : /webp/.test(f.type) ? 'webp' : /gif/.test(f.type) ? 'gif' : 'jpg';
+  var nome = 'foto-colada-' + Date.now() + (i ? '-' + (i + 1) : '') + '.' + ext;
+  try { return new File([f], nome, { type: f.type }); } catch (e) { return f; }
+}
+function colarFotos(etapa, arquivos) {
+  var t = S.det; if (!t) return;
+  var imgs = (arquivos || []).filter(function (f) { return f && /^image\//.test(f.type || ''); });
+  if (!imgs.length) { avisar('Não encontrei foto copiada. Copie uma foto e tente de novo.', true); return; }
+  if (Date.now() - COLAR.ult < 700) return; // o mesmo Ctrl+V não entra duas vezes
+  var ocup = (t.anexos || []).filter(function (a) { return !a.item && a.etapa === etapa; }).length + (S.envios[t.id] || []).filter(function (x) { return !x.item && x.etapa === etapa; }).length;
+  var vagas = 10 - ocup;
+  if (vagas <= 0) { avisar('A etapa ' + etapa + ' já tem 10 fotos.', true); return; }
+  COLAR.ult = Date.now();
+  var lote = imgs.slice(0, vagas), id = t.id;
+  lote.forEach(function (f, i) { enviarAnexo(id, colarNome(f, i), etapa); });
+  if (imgs.length > lote.length) avisar('Só cabem 10 fotos em ' + etapa + '. As demais não entraram.', true); // o aviso de cada envio já diz a etapa
+}
+function colarBotao(etapa) {
+  if (!colarPodeAqui()) return;
+  if (!colarSuporta()) { avisar('Este navegador não deixa colar pelo botão. No computador, use Ctrl+V.', true); return; }
+  navigator.clipboard.read().then(function (itens) {
+    var ps = [];
+    itens.forEach(function (it) {
+      var tp = (it.types || []).filter(function (x) { return /^image\//.test(x); })[0];
+      if (tp) ps.push(it.getType(tp).then(function (bl) { return new File([bl], 'colada', { type: tp }); }));
+    });
+    return Promise.all(ps);
+  }).then(function (fs) { colarFotos(etapa, fs); }, function (err) {
+    avisar(err && err.name === 'NotAllowedError' ? 'O navegador não deixou ler o que foi copiado. Permita colar ou use Ctrl+V.' : 'Não consegui colar agora. Tente de novo ou escolha a foto.', true);
+  });
+}
+function colarPerguntar(fs) {
+  var t = S.det; if (!t) return;
+  var h = '<div class="jan-corpo"><p>Em qual etapa colocar ' + (fs.length === 1 ? 'a foto' : 'as ' + fs.length + ' fotos') + '?</p>' +
+    ['Antes', 'Durante', 'Depois'].map(function (e) { return '<button type="button" class="bt claro" style="min-height:44px" data-colaretapa="' + e + '">' + e + '</button>'; }).join('') +
+    '<button type="button" class="bt-link" style="min-height:44px" data-colaretapa="">Cancelar</button></div>';
+  abrirJanela('Colar foto', (t.condo ? nomeCondo(t.condo) + ' · ' : '') + t.id, h, 'centro', function (raiz) {
+    raiz.addEventListener('click', function (ev) {
+      var bt = ev.target.closest('[data-colaretapa]'); if (!bt) return;
+      var e = bt.getAttribute('data-colaretapa'); fecharCamadas();
+      if (e) colarFotos(e, fs);
+    });
+  });
+}
+document.addEventListener('pointerover', function (e) {
+  var z = e.target.closest && e.target.closest('#detalhe .anx-etapa[data-drop]'); if (!z || !S.det) return;
+  COLAR.etapa = z.getAttribute('data-drop'); COLAR.idT = S.det.id;
+});
+document.addEventListener('paste', function (e) {
+  if (!colarPodeAqui()) return;
+  var cd = e.clipboardData; if (!cd) return;
+  var fs = Array.prototype.slice.call(cd.files || []).filter(function (f) { return /^image\//.test(f.type || ''); });
+  if (!fs.length) return;
+  var alvo = e.target, emCampo = alvo && alvo.closest && alvo.closest('input, textarea, [contenteditable="true"]');
+  if (emCampo && cd.getData && cd.getData('text/plain')) return; // texto colado em campo segue como sempre
+  e.preventDefault();
+  var t = S.det;
+  if (ehOcorrT(t)) { colarFotos('Antes', fs); return; } // ocorrência não tem etapas: mesmo caminho do arrastar
+  if (COLAR.idT === t.id && COLAR.etapa) colarFotos(COLAR.etapa, fs); else colarPerguntar(fs);
 });
 
 /* ================= Fila no aparelho e compartilhamento (v1.10) ================= */
@@ -15731,6 +15802,7 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-fil-agd')) { bfFecha(b); S.filtroAgd = b.getAttribute('data-fil-agd'); desenharLista(); return; } // v1.58
   if (b.hasAttribute('data-fil-emp')) { bfFecha(b); S.filtroEmp = b.getAttribute('data-fil-emp'); desenharLista(); return; } // v1.56 (SUG-0021)
   if (b.hasAttribute('data-visao')) { trocarVisao(b.getAttribute('data-visao')); return; }
+  if (b.hasAttribute('data-colar')) { colarBotao(b.getAttribute('data-colar')); return; } // v1.105 (SUG-0035)
   if (b.hasAttribute('data-anexar')) { abrirAnexar(b.getAttribute('data-anexar')); if (b.getAttribute('data-anexar') === 'Documento') { /* folha já abre no documento */ } return; }
   if (b.hasAttribute('data-verfoto')) { abrirFoto(b.getAttribute('data-verfoto')); return; }
   if (b.hasAttribute('data-vervideo')) { abrirVideo(b.getAttribute('data-vervideo')); return; }
