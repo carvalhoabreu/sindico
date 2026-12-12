@@ -656,6 +656,29 @@ button.obs-auto:hover{background:var(--creme)}
 .visor-acao{flex:1;min-height:3em;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.5em}
 .visor-acao.perigo{flex:none;padding:0 1.1em;color:#F2B8B8}
 .visor-acao.confirmar{background:rgba(138,46,46,.5)}
+.visor-acao.mover{border-color:var(--ouro);color:var(--ouro-claro);background:transparent}
+/* v1.107 (SUG-0038): organizar fotos e mover de etapa */
+.anx-cab .bt-link[data-acao=orgFotos][aria-pressed=true]{color:var(--suave)}
+.anx-tile.sel{outline:2px solid var(--ouro);outline-offset:2px}
+.org-painel{display:flex;flex-direction:column;gap:.6em;margin-top:.75em;padding:.75em;border:1px solid var(--linha);border-radius:.9em;background:#fff}
+.org-painel p{margin:0;font-size:.8125em;color:var(--suave)}
+.org-linha{display:flex;gap:.5em;align-items:center}
+.org-seta{width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:1px solid var(--ouro);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.org-seta:disabled{opacity:.35;cursor:default}
+.org-seta svg{width:22px;height:22px}
+.org-mover{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.4em;border-radius:22px;border:1px solid var(--ouro);background:transparent;color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
+.org-pronto{align-self:flex-end}
+.mov-corpo{display:flex;flex-direction:column;gap:.6em;padding:0 1.1em 1.1em}
+.mov-nota{margin:0 0 .2em;font-size:.875em;color:var(--suave2);line-height:1.5}
+.mov-op{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:.6em;text-align:left;padding:0 1em;border-radius:.75em;border:1px solid var(--linha);background:#fff;color:var(--azul);font:inherit;cursor:pointer}
+.mov-op b{display:block;font-size:1em}.mov-op small{display:block;font-size:.8125em;color:var(--suave)}.mov-op em{font-style:normal;font-size:.8125em;color:var(--suave)}
+.mov-op[aria-pressed=true]{border:2px solid var(--ouro)}
+.mov-op:disabled{background:var(--creme2);cursor:default}
+.mov-acoes{display:flex;gap:.6em;margin-top:.3em}
+.mov-acoes button{min-height:48px;border-radius:24px;font:inherit;font-size:.9375em;cursor:pointer}
+.mov-acoes .mov-cancel{flex:1;border:1px solid var(--linha);background:transparent;color:var(--azul)}
+.mov-acoes .mov-ok{flex:2;border:1px solid var(--ouro);background:var(--azul);color:#fff;font-weight:600}
+.mov-acoes .mov-ok:disabled{opacity:.45;cursor:default}
 @media (max-width:767px){.visor-seta{display:none}}
 /* ---------- v1.8: lista por condomínio e Abertas | Concluídas ---------- */
 .cab .bt{margin-left:auto}
@@ -3059,7 +3082,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.106';
+var VERSAO_SITE = '1.107';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3186,6 +3209,7 @@ var IC = {
   lixo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A2E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>',
   nuvem: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A5C27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></svg>',
   compartBranco: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>',
+  mover: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg>',
   setaEsq: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   setaDir: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F2646" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   baixarBranco: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>',
@@ -5965,13 +5989,16 @@ function htmlAnexos(t) {
   if (nAguardando) h += '<div class="anx-fila">' + IC.semSinal + '<span><b>Sem sinal.</b> ' + nAguardando + (nAguardando === 1 ? ' anexo guardado' : ' anexos guardados') + ' no aparelho; ' + (nAguardando === 1 ? 'vai' : 'vão') + ' sozinho' + (nAguardando === 1 ? '' : 's') + ' quando a conexão voltar.</span><button class="bt-link" data-acao="tentarFila">Tentar agora</button></div>';
   if (ehOcorrT(t) && !compra) return h + htmlRegistros(t, ax, env, pode); // v1.91
   if (nFotos || podeFoto) {
-    h += '<section class="bloco anx" aria-label="Fotos"><span class="rotulo">Fotos</span>';
+    var orgPode = podeFoto && nFotos > 0 && !env.length; // v1.107: organizar só com fotos já enviadas e nenhuma na fila
+    if (!orgPode && ORG.on) orgSair(true);
+    h += '<section class="bloco anx" aria-label="Fotos"><div class="anx-cab"><span class="rotulo">Fotos</span>' +
+      (orgPode ? '<button class="bt-link" data-acao="orgFotos" aria-pressed="' + ORG.on + '">' + (ORG.on ? 'Pronto' : 'Organizar') + '</button>' : '') + '</div>';
     ['Antes', 'Durante', 'Depois'].forEach(function (e) {
       var fs = fotosDe(e), es = envDe(e);
       if (e === 'Durante' && !fs.length && !es.length && !podeFoto) return;
       h += '<div class="anx-etapa" data-drop="' + e + '"><div class="anx-rot"><i class="anx-dot' + (e === 'Depois' ? ' d' : e === 'Durante' ? ' m' : '') + '"></i>' + e + ' <small>' + (fs.length + es.length) + '</small></div><div class="anx-faixa">';
       fs.forEach(function (a, i) {
-        h += '<button class="anx-tile" data-verfoto="' + esc(a.id) + '" aria-label="Foto ' + ETAPA_ROT[e] + ' ' + (i + 1) + (a.quadro != null ? ', do vídeo, ' + durTxt(a.quadro) : '') + '">' +
+        h += '<button class="anx-tile' + (ORG.on && ORG.sel === a.id ? ' sel' : '') + '" ' + (ORG.on ? 'data-orgfoto' : 'data-verfoto') + '="' + esc(a.id) + '"' + (ORG.on ? ' aria-pressed="' + (ORG.sel === a.id) + '"' : '') + ' aria-label="Foto ' + ETAPA_ROT[e] + ' ' + (i + 1) + (a.quadro != null ? ', do vídeo, ' + durTxt(a.quadro) : '') + '">' +
           (S.mini[a.id] ? '<img src="' + S.mini[a.id] + '" alt="">' : '<img data-mini="' + esc(a.id) + '" alt="">') +
           (a.quadro != null ? '<span class="anx-dur vt-t">' + durTxt(a.quadro) + '</span>' : '') + '</button>'; // v1.92
       });
@@ -5986,6 +6013,7 @@ function htmlAnexos(t) {
       }
       h += '</div></div>';
     });
+    if (ORG.on) h += htmlOrganizar();
     h += '</section>';
   }
   var RV = regrasVideo();
@@ -6233,6 +6261,7 @@ function desenharVisor() {
     '<div class="visor-base"><div><b>' + esc(a.legenda || (a.etapa === 'Antes' ? 'Antes do serviço' : a.etapa === 'Durante' ? 'Durante o serviço' : 'Depois do serviço')) + '</b>' +
       '<small>' + esc(a.por + ' · ' + quando(a.em) + ' · ' + a.idTarefa) + '</small></div>' +
       '<div class="visor-acoes"><button class="visor-acao" data-visor="baixar">' + IC.baixarBranco + '<span>Baixar</span></button>' +
+      (podeMexerFoto(a) ? '<button class="visor-acao mover" data-visor="mover">' + IC.mover + '<span>Mover</span></button>' : '') +
       (a.podeExcluir ? '<button class="visor-acao perigo" data-visor="excluir" id="visorExcluir">' + IC.lixoClaro + '<span>Excluir</span></button>' : '') + '</div></div></div>';
   $('camadas').innerHTML = h;
   document.body.classList.add('janela-aberta');
@@ -6246,6 +6275,7 @@ function desenharVisor() {
     if (o === 'baixar') baixarArquivo(a).then(function (bl) { salvarBlob(bl, nomeCurtoAnexo(a), false); }, function () { avisar('Não foi possível baixar agora.', true); });
     if (o === 'compartilhar') compartilharFoto(a);
     if (o === 'excluir') confirmarExcluirAnexo(a.id, b);
+    if (o === 'mover') { S.visor = null; document.removeEventListener('keydown', teclaVisor); abrirMoverFoto(a); }
   });
   var x0 = null;
   var area = $('visorFoto');
@@ -6269,6 +6299,109 @@ function compartilharFoto(a) {
       navigator.share({ files: [arq], title: tar, text: tar + ' · foto ' + ETAPA_ROT[a.etapa] }).catch(function () {});
     } else salvarBlob(bl, nomeCurtoAnexo(a), false);
   }, function () { avisar('Não foi possível abrir a foto agora.', true); });
+}
+
+/* ================= v1.107 (SUG-0038): mover a foto de etapa e mudar a posição =================
+   Quem pode anexar à tarefa também corrige a etapa da foto (Antes, Durante, Depois) e a ordem dentro da etapa.
+   Duas portas: o botão Mover na foto aberta, e o modo Organizar no bloco Fotos (selecionar, setas, Mover de etapa).
+   A ordem muda na tela na hora e vai ao motor uma vez só, depois de ~1 s sem mexer (uma linha no follow-up por ajuste).
+   Mover mostra Desfazer por 8 s (volta a foto para a etapa e a posição de origem). Motor 0.82.0; sem ele a ação é recusada. */
+var ETAPAS_FOTO3 = ['Antes', 'Durante', 'Depois'];
+var ORG = { on: false, sel: '', pend: null };
+function podeMexerFoto(a) {
+  var t = S.det;
+  return !!(t && t.pode && t.pode.anexar && !t.compra && !ehOcorrT(t) && a && ETAPAS_FOTO3.indexOf(a.etapa) >= 0 && !a.item && !a.video);
+}
+function fotosDaEtapa(e) { return ((S.det && S.det.anexos) || []).filter(function (a) { return a.etapa === e && !a.item && !a.video; }); }
+function orgSair(mudo) {
+  var p = orgEnviar();
+  ORG.on = false; ORG.sel = '';
+  if (!mudo) desenharAnexos();
+  return p;
+}
+function orgEscolher(id) { ORG.sel = ORG.sel === id ? '' : id; desenharAnexos(); }
+function htmlOrganizar() {
+  var a = ORG.sel ? anexoPorId(ORG.sel) : null;
+  if (!a) return '<div class="org-painel"><p>Toque numa foto para escolher. Depois mude a posição ou leve para outra etapa.</p></div>';
+  var lista = fotosDaEtapa(a.etapa), i = lista.indexOf(a);
+  return '<div class="org-painel"><p>Foto ' + (i + 1) + ' do ' + a.etapa + ' selecionada · mudar a posição</p><div class="org-linha">' +
+    '<button class="org-seta" data-acao="orgEsq" aria-label="Mover para a esquerda"' + (i <= 0 ? ' disabled' : '') + '>' + IC.setaEsq + '</button>' +
+    '<button class="org-seta" data-acao="orgDir" aria-label="Mover para a direita"' + (i >= lista.length - 1 ? ' disabled' : '') + '>' + IC.setaDir + '</button>' +
+    '<button class="org-mover" data-acao="orgEtapa">' + IC.mover + '<span>Mover de etapa</span></button></div></div>';
+}
+function orgSeta(delta) {
+  var a = anexoPorId(ORG.sel); if (!a || !S.det) return;
+  var ax = S.det.anexos, lista = fotosDaEtapa(a.etapa), i = lista.indexOf(a), j = i + delta;
+  if (i < 0 || j < 0 || j >= lista.length) return;
+  if (!ORG.pend) ORG.pend = { id: a.id, idT: S.det.id, antes: ax.slice(), de: i + 1 };
+  var viz = lista[j], ia = ax.indexOf(a), iv = ax.indexOf(viz);
+  ax[ia] = viz; ax[iv] = a;
+  ORG.pend.pos = j + 1;
+  clearTimeout(ORG.pend.t);
+  ORG.pend.t = setTimeout(orgEnviar, 1000);
+  desenharAnexos();
+}
+function orgEnviar() {
+  var p = ORG.pend; if (!p) return Promise.resolve();
+  clearTimeout(p.t); ORG.pend = null;
+  if (p.pos === p.de) return Promise.resolve();
+  return api('tarefas.ordenarAnexo', { id: p.id, pos: p.pos }).then(function (r) {
+    if (r.ignorado) return;
+    var mesma = S.det && S.det.id === p.idT;
+    if (!r.ok) { if (mesma) { S.det.anexos = p.antes; desenharAnexos(); } avisar(r.mensagem || 'Não foi possível salvar a nova ordem.', true); return; }
+    if (!mesma) return;
+    if (r.anexos) S.det.anexos = r.anexos;
+    if (r.observacao) S.det.observacoes = (S.det.observacoes || []).concat([r.observacao]);
+    desenharAnexos(); if (typeof desenharDetalhe === 'function' && r.observacao) desenharDetalhe();
+    avisar('Ordem salva');
+  }, function () { if (S.det && S.det.id === p.idT) { S.det.anexos = p.antes; desenharAnexos(); } avisar('Não foi possível salvar a nova ordem.', true); });
+}
+function orgEtapa() {
+  var a = anexoPorId(ORG.sel); if (!a) return;
+  orgEnviar().then(function () { var b = anexoPorId(a.id); if (b) abrirMoverFoto(b); });
+}
+function abrirMoverFoto(a) {
+  var t = S.det; if (!t || !podeMexerFoto(a)) return;
+  var sub = { Antes: 'Antes do serviço', Durante: 'Obra em andamento', Depois: 'Serviço concluído' };
+  var h = '<div class="mov-corpo"><p class="mov-nota">Escolha a etapa certa. A foto continua nesta tarefa e vai para o fim da etapa escolhida.</p>' +
+    ETAPAS_FOTO3.map(function (e) {
+      var aqui = e === a.etapa, cheia = !aqui && fotosDaEtapa(e).length >= 10;
+      return '<button type="button" class="mov-op" data-dest="' + e + '" aria-pressed="false"' + (aqui || cheia ? ' disabled' : '') + '><span><b>' + e + '</b><small>' + sub[e] + '</small></span><em>' + (aqui ? 'Está aqui' : cheia ? 'Cheia · 10 fotos' : '') + '</em></button>';
+    }).join('') +
+    '<div class="mov-acoes"><button type="button" class="mov-cancel" data-acao="fecharJan">Cancelar</button><button type="button" class="mov-ok" disabled>Mover</button></div></div>';
+  abrirJanela('Mover esta foto', nomeCondo(t.condo) + ' · ' + t.id, h, 'centro', function (raiz) {
+    var dest = '', ok = raiz.querySelector('.mov-ok');
+    raiz.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-dest]');
+      if (d && !d.disabled) {
+        dest = d.getAttribute('data-dest');
+        Array.prototype.forEach.call(raiz.querySelectorAll('[data-dest]'), function (x) { x.setAttribute('aria-pressed', String(x === d)); });
+        ok.disabled = false; ok.textContent = 'Mover para ' + dest;
+        return;
+      }
+      if (e.target.closest('.mov-ok') && dest) moverFotoEtapa(a, dest, ok);
+    });
+  });
+}
+function moverFotoEtapa(a, para, bt, pos, aoFim) {
+  var de = a.etapa, idT = a.idTarefa, posOrigem = fotosDaEtapa(de).indexOf(a) + 1;
+  var dados = { id: a.id, etapa: para }; if (pos) dados.pos = pos;
+  umaVez('moverAnexo:' + a.id, bt, 'Movendo…', function () { return api('tarefas.moverAnexo', dados); }).then(function (r) {
+    if (r.ignorado) return;
+    if (!r.ok) { avisar(r.mensagem || 'Não foi possível mover a foto agora.', true); return; }
+    if (!S.det || S.det.id !== idT) return;
+    if (r.anexos) S.det.anexos = r.anexos;
+    if (r.observacao) S.det.observacoes = (S.det.observacoes || []).concat([r.observacao]);
+    if (!r.igual && !r.repetido) { ajustarContagem(idT, de, -1); ajustarContagem(idT, para, 1); }
+    if (ORG.on) ORG.sel = a.id;
+    fecharCamadas(); S.visor = null;
+    desenharDetalhe();
+    if (aoFim) { avisar('Foto voltou para o ' + para); return; }
+    avisar('Foto movida para o ' + para, false, { rotulo: 'Desfazer', seg: 8, fn: function () {
+      var f = (S.det && S.det.anexos || []).filter(function (x) { return x.id === a.id; })[0];
+      if (f) moverFotoEtapa(f, de, null, posOrigem, true);
+    } });
+  });
 }
 
 /* ---------- Excluir (segundo toque confirma) ---------- */
@@ -15983,6 +16116,7 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-colar')) { colarBotao(b.getAttribute('data-colar')); return; } // v1.105 (SUG-0035)
   if (b.hasAttribute('data-anexar')) { abrirAnexar(b.getAttribute('data-anexar')); if (b.getAttribute('data-anexar') === 'Documento') { /* folha já abre no documento */ } return; }
   if (b.hasAttribute('data-verfoto')) { abrirFoto(b.getAttribute('data-verfoto')); return; }
+  if (b.hasAttribute('data-orgfoto')) { orgEscolher(b.getAttribute('data-orgfoto')); return; } // v1.107 (SUG-0038)
   if (b.hasAttribute('data-vervideo')) { abrirVideo(b.getAttribute('data-vervideo')); return; }
   if (b.hasAttribute('data-baixar')) { abrirDocumento(b.getAttribute('data-baixar')); return; }
   if (b.hasAttribute('data-excluiranx')) { confirmarExcluirAnexo(b.getAttribute('data-excluiranx'), b); return; }
@@ -16053,6 +16187,10 @@ document.addEventListener('click', function (e) {
     case 'alternarGrupos': alternarGrupos(); break;
     case 'inicioTarefas': inicioTarefas(); break;
     case 'clipObs': abrirAnexar('Antes', 'obs'); break;
+    case 'orgFotos': if (ORG.on) orgSair(); else { ORG.on = true; ORG.sel = ''; desenharAnexos(); } break; // v1.107 (SUG-0038)
+    case 'orgEsq': orgSeta(-1); break;
+    case 'orgDir': orgSeta(1); break;
+    case 'orgEtapa': orgEtapa(); break;
     case 'tentarFila': S.avisouFila = false; processarFila(); break;
     case 'tirarClip': if (S.det) { delete S.anexoObs[S.det.id]; desenharDetalhe(); } break;
     case 'concPeriodo': abrirPeriodo(); break;
