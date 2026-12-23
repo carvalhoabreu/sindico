@@ -2117,6 +2117,61 @@ body:has(.rs-ap-jan) #gvLento{display:none} /* o aviso de internet lenta aparece
 .cartao.brilho{border-color:var(--ouro)!important;box-shadow:0 0 0 4px rgba(201,164,106,.45)!important;transition:box-shadow var(--mov) ease,border-color var(--mov) ease}
 @media (max-width:767px){.ordenando .posicao{display:none}.bt-ord{padding:0 .75em}.bt-ord.pronto{min-width:8.75em}.ord-topo .ord-nome{font-size:.75em}}
 @media (prefers-reduced-motion:reduce){.cartao.brilho{transition:none}}
+/* ================= v1.112 (Notificações 1D): painel de notificações (?m=notificacoes) — tokens do bloco v1.30 ================= */
+.np{display:flex;flex-direction:column;overflow-y:auto;flex:1;min-height:0;padding:var(--esp-4) 1.5em var(--esp-6)}
+.np-larg{display:flex;flex-direction:column;gap:var(--esp-4);width:100%;max-width:80em;margin:0 auto}
+.np-filtros{display:flex;flex-wrap:wrap;gap:var(--esp-3);align-items:center}
+.np-filtros .campo{width:auto;min-width:14em;min-height:max(var(--toque),44px)}
+.np-seg{display:inline-flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff}
+.np-seg button{min-height:max(var(--toque),44px);padding:0 1em;border:0;background:none;color:var(--texto);font:inherit;cursor:pointer}
+.np-seg button[aria-pressed="true"]{background:var(--azul);color:#fff;font-weight:600}
+.np-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--esp-3)}
+.np-tile{background:#fff;border:1px solid var(--linha2);border-radius:var(--raio-g);box-shadow:var(--sombra);padding:var(--esp-4)}
+.np-tile b{display:block;font-size:1.875em;line-height:1.1;color:var(--azul);font-weight:700;font-variant-numeric:tabular-nums}
+.np-tile span{font-size:.875em;color:var(--suave);line-height:1.35}
+.np-tile.dest{border:2px solid var(--ouro);background:var(--ouro-fundo)}
+.np-grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--esp-4);align-items:start}
+.np-col{display:flex;flex-direction:column;gap:var(--esp-4)}
+.np-card{background:#fff;border:1px solid var(--linha2);border-radius:var(--raio-g);box-shadow:var(--sombra);padding:var(--esp-5)}
+.np-card h2{margin:0;font-family:var(--fonte-titulo);font-weight:var(--peso-titulo);font-size:1.25em;color:var(--azul);line-height:1.2}
+.np-sub{margin:.25em 0 var(--esp-3);font-size:.875em;color:var(--suave);line-height:1.4}
+.np-pend{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2)}
+.np-pend li{display:flex;flex-wrap:wrap;gap:var(--esp-2) var(--esp-3);align-items:center;border:1px solid var(--linha);border-radius:var(--raio);padding:var(--esp-3)}
+.np-st{font-size:.75em;font-weight:700;border-radius:999px;padding:.15em .75em;white-space:nowrap}
+.np-st.decidir{background:var(--ouro-fundo);color:#7C5E24}.np-st.falhou{background:var(--vinho-fundo);color:var(--vinho)}
+.np-st.validacao,.np-st.agentes,.np-st.aguardando{background:var(--creme2);color:var(--suave2)}
+.np-st.atraso{background:var(--vinho-fundo);color:var(--vinho)}
+.np-pend .tx{flex:1 1 14em}.np-pend .tx b{display:block;font-size:.9375em}.np-pend .tx small{font-size:.8125em;color:var(--suave)}
+.np-pend .bt{min-height:max(var(--toque),44px)}
+.np-vazio{margin:0;font-size:.9375em;color:var(--suave)}
+.np-leg{display:flex;flex-wrap:wrap;gap:var(--esp-4);font-size:.8125em;color:var(--suave);margin-bottom:var(--esp-2)}
+.np-leg i{display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-right:.4em;vertical-align:-.05em}
+.np-graf{position:relative}.np-graf svg{display:block;width:100%;height:auto}
+.np-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:.5em .7em;font-size:.8125em;box-shadow:var(--sombra-alta);white-space:nowrap;z-index:2}
+.np-tip b{display:block;color:var(--azul)}
+.np-tab{width:100%;border-collapse:collapse;font-size:.875em;margin-top:var(--esp-2)}
+.np-tab th,.np-tab td{text-align:left;padding:.4em .5em;border-bottom:1px solid var(--linha2)}
+.np-tab .n{text-align:right;font-variant-numeric:tabular-nums}
+.np-hb{display:grid;gap:var(--esp-2)}
+.np-hb div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2em .5em;font-size:.875em}
+.np-hb i{grid-column:1/-1;height:.5em;background:var(--creme2);border-radius:4px;overflow:hidden}
+.np-hb i::before{content:"";display:block;height:100%;width:var(--p);background:#2F5FB3;border-radius:4px}
+.np-hb em{font-style:normal;color:var(--suave);font-variant-numeric:tabular-nums}
+.np-busca{width:100%;margin-bottom:var(--esp-3);min-height:max(var(--toque),44px)}
+.np-reg{list-style:none;margin:0;padding:0;display:grid;gap:var(--esp-2)}
+.np-reg li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:.25em var(--esp-3);align-items:center;border:1px solid var(--linha);border-radius:var(--raio);padding:var(--esp-3)}
+.np-reg .u{font-weight:700;font-size:1.125em;color:var(--azul)}
+.np-reg .a{font-size:.9375em}.np-reg .a small{display:block;font-size:.75em;color:var(--suave)}
+.np-deg{display:flex;gap:.25em}
+.np-deg span{width:2em;height:2em;border-radius:.5em;border:1px solid var(--linha);display:grid;place-items:center;font-size:.6875em;font-weight:700;color:var(--suave)}
+.np-deg span.f{background:var(--azul2);border-color:var(--azul2);color:#fff}
+.np-deg span.p{border:2px solid var(--ouro);background:var(--ouro-fundo);color:var(--azul)}
+.np-deg span.m.p{border-color:var(--vinho);background:var(--vinho-fundo);color:var(--vinho)}
+.np-nota{margin:var(--esp-3) 0 0;font-size:.75em;color:var(--suave);line-height:1.4}
+.np-mais{margin-top:var(--esp-3)}
+@media (max-width:1100px){.np-grade{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.np{padding:var(--esp-3) .875em var(--esp-6)}.np-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.np-filtros .campo{flex:1 1 100%}
+  .np-reg li{grid-template-columns:3.75em minmax(0,1fr)}.np-reg .np-deg{grid-column:1/-1}}
 /* ================= v1.36 (P2): Perfil dos condomínios (?m=perfil) — tokens do bloco v1.30 ================= */
 .lat-item>svg{flex:none}
 .pc{display:flex;flex-direction:column;overflow-y:auto;flex:1;min-height:0;padding:var(--esp-4) 1.5em var(--esp-6)}
@@ -3111,7 +3166,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.111';
+var VERSAO_SITE = '1.112';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4594,7 +4649,8 @@ var MODULOS = {
   condominios: { pode: function () { return temCondominios(); }, abrir: function (arg) { cdMontar(arg); } }, // v1.36 (C2)
   bomdia: { pode: function () { return temBomDia(); }, abrir: function () { bdMontar(); } }, // v1.41: Bom dia, etapa 1 (só leitura)
   agenda: { pode: function () { return agdPlaneja(); }, abrir: function () { agMontar(); } }, // v1.59: Planejar o dia (Agenda da equipe, etapa 2b)
-  solicitacoes: { pode: function () { return temSolicitacoes(); }, abrir: function () { solmMontar(); } } // v1.70: visão da parte externa (Ocorrências, etapa 3)
+  solicitacoes: { pode: function () { return temSolicitacoes(); }, abrir: function () { solmMontar(); } }, // v1.70: visão da parte externa (Ocorrências, etapa 3)
+  notificacoes: { pode: function () { return temNotPainel(); }, abrir: function () { npMontar(); } } // v1.112: painel de notificações (1D)
 };
 var modAtual = 'tarefas';
 function modDaUrl() {
@@ -6843,7 +6899,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -7899,6 +7955,153 @@ function desenharFaixaSol() {
   el.innerHTML = '<div class="faixa-guia faixa-sol" role="region" aria-label="Solicitações aguardando resposta"><span class="ico">' + IC.sino + '</span>' +
     '<span class="tx"><b>' + s.aguardando + (s.aguardando === 1 ? ' solicitação aguarda' : ' solicitações aguardam') + ' sua resposta</b>Pedidos dos condomínios</span>' +
     '<button class="bt" data-sol="ir">Responder</button></div>';
+}
+/* ================= v1.112 (Notificações 1D): painel de notificações =================
+   Item próprio no menu (?m=notificacoes), só leitura (tarefas.notPainel). Quem vê vem do motor (S.portal.notPainel):
+   o master e quem ele designar por condomínio (aba Notificações - Regras), até a nova matriz de perfis. */
+var ICO_NOTP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg>';
+var NP = { cod: '', periodo: 'ano', q: '', dados: null, carregando: false, tabela: false, todos: false };
+var NP_DEG = ['O', 'A1', 'A2', 'M'], NP_DEG_NOME = { 'Notificação de orientação': 'orientação', 'Advertência 1': '1ª advertência', 'Advertência 2': '2ª advertência', 'Multa': 'multa' };
+var NP_SERIES = [['orientacao', 'Orientação', '#B8862E'], ['advertencia', 'Advertência', '#2F5FB3'], ['multa', 'Multa', '#A03A6E']];
+var NP_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function temNotPainel() { return !!(S.portal && S.portal.notPainel); }
+function npMontar() {
+  moduloTela('Notificações', 'Painel das notificações de ocorrências', '<div class="np" id="np"><div class="np-larg"><p class="np-vazio">Carregando…</p></div></div>', function (raiz) {
+    raiz.addEventListener('click', npClique);
+    raiz.addEventListener('change', function (e) { if (e.target.id === 'npCondo') { NP.cod = e.target.value; npCarregar(); } });
+    raiz.addEventListener('input', function (e) { if (e.target.id === 'npBusca') { NP.q = e.target.value; npDesenharRegua(); } });
+    npCarregar();
+  });
+}
+function npCarregar() {
+  if (NP.carregando) return;
+  NP.carregando = true;
+  api('tarefas.notPainel', { cod: NP.cod, periodo: NP.periodo }).then(function (r) {
+    NP.carregando = false;
+    var el = $('np'); if (!el) return;
+    if (!r.ok) { el.innerHTML = '<div class="np-larg"><p class="np-vazio">' + esc(r.mensagem) + '</p></div>'; return; }
+    NP.dados = r; NP.cod = r.cod; NP.periodo = r.periodo;
+    npDesenhar();
+  }).catch(function () { NP.carregando = false; var el = $('np'); if (el) el.innerHTML = '<div class="np-larg"><p class="np-vazio">Sem conexão. <button class="bt-link" data-np="recarregar">Tentar de novo</button></p></div>'; });
+}
+function npData(iso) { if (!iso) return ''; var d = new Date(iso); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+function npDataAno(iso) { if (!iso) return ''; var d = new Date(iso); return npData(iso) + '/' + d.getFullYear(); }
+function npN(n, um, muitos) { return n + ' ' + (n === 1 ? um : muitos); }
+function npDesenhar() {
+  var d = NP.dados, el = $('np'); if (!el || !d) return;
+  var ativos = d.condos.filter(function (c) { return c.ativo; }), h = '<div class="np-larg">';
+  h += '<div class="np-filtros">';
+  if (d.condos.length > 1 || ativos.length > 1) h += '<select class="campo" id="npCondo" aria-label="Condomínio">' + ativos.map(function (c) { return '<option value="' + esc(c.cod) + '"' + (c.cod === d.cod ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') +
+    '<option value="TODOS"' + (d.cod === 'TODOS' ? ' selected' : '') + '>Todos os condomínios</option></select>';
+  h += '<div class="np-seg" role="group" aria-label="Período">' + Object.keys(d.periodos).map(function (k) { return '<button data-np="periodo" data-np-v="' + k + '" aria-pressed="' + (k === d.periodo) + '">' + esc(k === 'ano' ? String(new Date(d.ate).getFullYear()) : d.periodos[k]) + '</button>'; }).join('') + '</div></div>';
+  var rein = d.reinicio;
+  h += '<section class="np-tiles" aria-label="Resumo">' +
+    '<div class="np-tile"><b>' + d.totais.notificacoes + '</b><span>' + (d.totais.notificacoes === 1 ? 'notificação' : 'notificações') + ' no período</span></div>' +
+    '<div class="np-tile"><b>' + d.totais.unidades + '</b><span>' + (d.totais.unidades === 1 ? 'unidade notificada' : 'unidades notificadas') + '</span></div>' +
+    '<div class="np-tile"><b>' + d.totais.esteiras + '</b><span>' + (d.totais.esteiras === 1 ? 'esteira aberta' : 'esteiras abertas') + ' (unidade + assunto)</span></div>' +
+    (rein && rein.proximo ? '<div class="np-tile dest"><b>' + esc(npData(rein.proximo)) + '</b><span>as esteiras zeram na ' + esc(rein.texto) + '</span></div>'
+      : '<div class="np-tile"><b>' + d.pendencias.length + '</b><span>' + (d.pendencias.length === 1 ? 'item espera' : 'itens esperam') + ' uma ação</span></div>') + '</section>';
+  h += '<div class="np-grade"><div class="np-col">' + npHtmlPend(d) + npHtmlMeses(d) + '</div><div class="np-col">' + npHtmlAssuntos(d) + (d.cod === 'TODOS' ? npHtmlCondos(d) : '') + '</div></div>';
+  h += '<section class="np-card" aria-labelledby="npTReg"><h2 id="npTReg">Régua por unidade</h2><p class="np-sub">Onde cada unidade está em cada assunto e o próximo passo. As mais avançadas primeiro.</p>' +
+    '<input class="campo np-busca" id="npBusca" type="search" placeholder="Buscar unidade ou assunto (ex.: 32A)" aria-label="Buscar unidade ou assunto" value="' + esc(NP.q) + '">' +
+    '<ul class="np-reg" id="npReg"></ul><div id="npRegMais"></div><p class="np-nota">O = orientação · A1 e A2 = advertências · M = multa, com deliberação do conselho. Escuro = já emitido; contorno dourado = próximo passo.</p></section>';
+  el.innerHTML = h + '</div>';
+  npDesenharGrafico(); npDesenharRegua();
+}
+function npHtmlPend(d) {
+  var ROT = { decidir: 'Decidir', validacao: 'Na validação', agentes: 'Com os agentes', falhou: 'Entrega falhou', aguardando: 'Entrega agendada' };
+  var h = '<section class="np-card" aria-labelledby="npTPend"><h2 id="npTPend">Precisa de você</h2><p class="np-sub">O que está parado, do mais antigo para o mais novo.</p>';
+  if (!d.pendencias.length) return h + '<p class="np-vazio">Nada parado agora.</p></section>';
+  var lim = NP.todos ? d.pendencias.length : 6;
+  h += '<ul class="np-pend">' + d.pendencias.slice(0, lim).map(function (p) {
+    var det = p.tipo === 'validacao' ? (p.atrasada ? 'Prazo venceu em ' : 'Prazo até ') + npData(p.prazo)
+      : p.tipo === 'falhou' ? (p.numero ? p.numero + ' · ' : '') + 'o e-mail de entrega não saiu'
+      : p.tipo === 'aguardando' ? (p.numero ? p.numero + ' · ' : '') + 'sai no próximo horário de e-mails'
+      : p.tipo === 'agentes' ? 'Pedido aos agentes desde ' + npData(p.desde) : 'Minuta pronta desde ' + npData(p.desde);
+    var st = p.tipo + (p.atrasada ? ' atraso' : '');
+    return '<li><span class="np-st ' + st + '">' + esc(ROT[p.tipo] || p.tipo) + '</span><div class="tx"><b>' + esc((d.cod === 'TODOS' ? p.cod + ' · ' : '') + p.unidade + ' · ' + p.assunto) + '</b><small>' + esc(det) + '</small></div>' +
+      '<button class="bt' + (p.tipo === 'decidir' || p.tipo === 'falhou' ? ' pri' : '') + '" data-np="abrir" data-np-id="' + esc(p.idTarefa) + '">Abrir ocorrência</button></li>';
+  }).join('') + '</ul>';
+  if (d.pendencias.length > 6) h += '<div class="np-mais"><button class="bt-link" data-np="todosPend">' + (NP.todos ? 'Mostrar menos' : 'Ver todos os ' + d.pendencias.length) + '</button></div>';
+  return h + '</section>';
+}
+function npHtmlMeses(d) {
+  var h = '<section class="np-card" aria-labelledby="npTMes"><h2 id="npTMes">Notificações por mês</h2><p class="np-sub">' + esc(d.cod === 'TODOS' ? 'Todos os condomínios' : (d.condos.filter(function (c) { return c.cod === d.cod; })[0] || {}).nome || d.cod) + '.</p>';
+  if (!d.porMes.length) return h + '<p class="np-vazio">Nenhuma notificação no período.</p></section>';
+  var usadas = NP_SERIES.filter(function (s) { return d.porMes.some(function (m) { return m[s[0]]; }); });
+  if (usadas.length > 1) h += '<div class="np-leg">' + usadas.map(function (s) { return '<span><i style="background:' + s[2] + '"></i>' + s[1] + '</span>'; }).join('') + '</div>';
+  var out = d.porMes.reduce(function (a, m) { return a + m.outros; }, 0);
+  h += '<div class="np-graf" id="npGraf"><div class="np-tip" id="npTip" hidden></div></div>' +
+    '<button class="bt-link" data-np="tabela">' + (NP.tabela ? 'Esconder tabela' : 'Ver em tabela') + '</button>' +
+    (NP.tabela ? '<table class="np-tab"><thead><tr><th>Mês</th>' + NP_SERIES.map(function (s) { return '<th class="n">' + s[1] + '</th>'; }).join('') + '<th class="n">Outros</th></tr></thead><tbody>' +
+      d.porMes.map(function (m) { return '<tr><td>' + npMesNome(m.mes) + '</td>' + NP_SERIES.map(function (s) { return '<td class="n">' + m[s[0]] + '</td>'; }).join('') + '<td class="n">' + m.outros + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
+    (out ? '<p class="np-nota">Fora do gráfico: ' + npN(out, 'comunicado ou resposta à defesa', 'comunicados ou respostas à defesa') + '.</p>' : '');
+  return h + '</section>';
+}
+function npMesNome(k) { var p = String(k).split('-'); return NP_MES[Number(p[1]) - 1] + '/' + p[0]; }
+function npDesenharGrafico() {
+  var g = $('npGraf'), d = NP.dados; if (!g || !d || !d.porMes.length) return;
+  var NS = 'http://www.w3.org/2000/svg', W = Math.max(280, Math.round(g.clientWidth || 640)), H = W < 500 ? 200 : 230, L = 30, B = 26, T = 12; // escala 1:1 com a tela: letras legíveis no celular
+  var tot = d.porMes.map(function (m) { return NP_SERIES.reduce(function (a, s) { return a + m[s[0]]; }, 0); });
+  var mt = Math.max.apply(null, tot), passo = mt > 20 ? 10 : mt > 8 ? 5 : 2, max = Math.max(passo * 2, Math.ceil(mt / passo) * passo);
+  var y = function (v) { return H - B - (v / max) * (H - B - T); };
+  var el = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  var s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Notificações por mês' });
+  g.insertBefore(s, g.firstChild);
+  for (var v = 0; v <= max; v += passo) { el('line', { x1: L, x2: W, y1: y(v), y2: y(v), stroke: '#ECE5D6' }, s); el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5C6680' }, s).textContent = v; }
+  var bw = (W - L) / d.porMes.length, tip = $('npTip');
+  d.porMes.forEach(function (m, i) {
+    var x = L + i * bw + bw * .2, w = Math.min(44, bw * .6), base = 0; x = L + i * bw + (bw - w) / 2;
+    NP_SERIES.forEach(function (sr) {
+      var val = m[sr[0]]; if (!val) return;
+      var topo = y(base + val), alt = y(base) - topo - (base ? 2 : 0);
+      el('rect', { x: x, y: topo, width: w, height: Math.max(1, alt), rx: 3, fill: sr[2] }, s); base += val;
+    });
+    if (d.porMes.length <= 12 || i % 2 === 0) el('text', { x: x + w / 2, y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: '#5C6680' }, s).textContent = NP_MES[Number(m.mes.slice(5)) - 1];
+    var hit = el('rect', { x: L + i * bw, y: T, width: bw, height: H - B - T, fill: 'transparent' }, s);
+    var mostra = function (ev) {
+      tip.hidden = false;
+      tip.innerHTML = '<b>' + npMesNome(m.mes) + '</b>' + NP_SERIES.filter(function (sr) { return m[sr[0]]; }).map(function (sr) { return sr[1] + ': ' + m[sr[0]]; }).join('<br>') + (m.outros ? '<br>Outros: ' + m.outros : '');
+      var r = g.getBoundingClientRect(), cx = ev && ev.clientX ? ev.clientX - r.left : (x + w / 2) / W * r.width;
+      tip.style.left = Math.max(0, Math.min(cx + 12, r.width - 150)) + 'px'; tip.style.top = '0px';
+    };
+    hit.addEventListener('mousemove', mostra); hit.addEventListener('click', mostra);
+    hit.addEventListener('mouseleave', function () { tip.hidden = true; });
+  });
+}
+function npHtmlAssuntos(d) {
+  var h = '<section class="np-card" aria-labelledby="npTAss"><h2 id="npTAss">Assuntos que mais se repetem</h2><p class="np-sub">Bom ponto de partida para um comunicado geral.</p>';
+  if (!d.assuntos.length) return h + '<p class="np-vazio">Nenhum assunto no período.</p></section>';
+  var mx = d.assuntos[0].n;
+  return h + '<div class="np-hb">' + d.assuntos.map(function (a) { return '<div><span>' + esc(a.nome) + '</span><em>' + a.n + '</em><i style="--p:' + Math.round(a.n / mx * 100) + '%"></i></div>'; }).join('') + '</div></section>';
+}
+function npHtmlCondos(d) {
+  return '<section class="np-card" aria-labelledby="npTCond"><h2 id="npTCond">Por condomínio</h2><p class="np-sub">Notificações no período.</p><table class="np-tab"><thead><tr><th>Condomínio</th><th>Situação</th><th class="n">Total</th></tr></thead><tbody>' +
+    d.condos.slice().sort(function (a, b) { return (b.ativo - a.ativo) || (b.total - a.total) || (a.nome < b.nome ? -1 : 1); }).map(function (c) { return '<tr><td>' + esc(c.nome) + '</td><td>' + (c.ativo ? 'Ativo' : 'Não ativado') + '</td><td class="n">' + (c.ativo ? c.total : '—') + '</td></tr>'; }).join('') + '</tbody></table></section>';
+}
+function npDesenharRegua() {
+  var ul = $('npReg'), d = NP.dados; if (!ul || !d) return;
+  var q = String(NP.q || '').toLowerCase().trim();
+  var ls = d.regua.filter(function (e) { return !q || (e.unidade + ' ' + e.assunto + ' ' + e.cod).toLowerCase().indexOf(q) >= 0; });
+  var lim = q || NP.reguaToda ? ls.length : 30;
+  ul.innerHTML = ls.length ? ls.slice(0, lim).map(function (e) {
+    var p = Math.min(e.n, 3);
+    return '<li><span class="u">' + esc(e.unidade) + '</span><span class="a">' + esc(e.assunto) + '<small>' + esc((d.cod === 'TODOS' ? e.cod + ' · ' : '') + 'Última em ' + npData(e.ultima) + ' · próximo: ' + (NP_DEG_NOME[e.proximo] || e.proximo) + (e.zera ? ' · zera em ' + npDataAno(e.zera) : '')) + '</small></span>' +
+      '<span class="np-deg" aria-label="' + esc(npN(e.n, 'notificação conta', 'notificações contam') + ' na esteira') + '">' + NP_DEG.map(function (x, k) { return '<span class="' + (k < e.n ? 'f' : k === p && e.n < 4 ? 'p' : '') + (x === 'M' ? ' m' : '') + '">' + x + '</span>'; }).join('') + '</span></li>';
+  }).join('') : '<li><span class="a">Nada encontrado.</span></li>';
+  var mais = $('npRegMais');
+  if (mais) mais.innerHTML = !q && ls.length > 30 ? '<div class="np-mais"><button class="bt-link" data-np="reguaToda">' + (NP.reguaToda ? 'Mostrar menos' : 'Ver todas as ' + ls.length) + '</button></div>' : '';
+}
+function npClique(e) {
+  var b = e.target.closest('[data-np]'); if (!b) return;
+  switch (b.getAttribute('data-np')) {
+    case 'periodo': NP.periodo = b.getAttribute('data-np-v'); npCarregar(); break;
+    case 'tabela': NP.tabela = !NP.tabela; npDesenhar(); break;
+    case 'todosPend': NP.todos = !NP.todos; npDesenhar(); break;
+    case 'reguaToda': NP.reguaToda = !NP.reguaToda; npDesenharRegua(); break;
+    case 'abrir': abrirTarefa(b.getAttribute('data-np-id')); break;
+    case 'recarregar': npCarregar(); break;
+  }
 }
 function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
@@ -9356,7 +9559,7 @@ function desenharPortal() {
 }
 function temMenuPortal() {
   var p = S.portal || {};
-  return !!p.gestao || (p.modulos || []).length > 1 || podeRoteiros() || podeProgramadas() || podeRelatorios();
+  return !!p.gestao || (p.modulos || []).length > 1 || podeRoteiros() || podeProgramadas() || podeRelatorios() || temNotPainel(); // v1.112
 }
 function mpLin(acao, icone, titulo, sub, direita, desligado) {
   return '<button class="mp-lin" ' + (desligado ? 'disabled' : 'data-acao="' + acao + '"') + '><span class="ico">' + icone + '</span>' +
@@ -9387,7 +9590,8 @@ function htmlMenuPortal() {
         nd ? '<span class="selo estatico">' + nd + '</span>' : '') +
       (g && g.configuracoes ? mpLin('configuracoes', ICO_CFG, 'Configurações', 'Parâmetros gerais e de cada módulo') : '') + '</div>';
   }
-  if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + htmlSubCats(true) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
+  if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte() || temNotPainel()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + htmlSubCats(true) +
+    (temNotPainel() ? mpLin('notificacoes', ICO_NOTP.replace(/currentColor/g, '#0F2646'), 'Notificações', 'Painel das notificações de ocorrências') : '') + // v1.112 // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
     (agdPlaneja() ? mpLin('agenda', AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#0F2646'), 'Planejar o dia', 'Quem vai a que condomínio, e o que olhar lá') : '') + // v1.59
     (podeProgramadas() ? mpLin('programadas', ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"'), 'Programadas', 'Tarefas que se repetem, geradas sozinhas') : '') +
     (podeRoteiros() ? mpLin('roteiros', ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"'), 'Roteiros', 'Itens das inspeções, por condomínio') : '') +
@@ -9449,7 +9653,8 @@ function desenharLateralGestao() {
   if (eb) eb.innerHTML = emBreve().map(function (m) { return '<div class="lat-breve"><i aria-hidden="true"></i><span>' + esc(m) + '</span></div>'; }).join('');
   var g = S.portal && S.portal.gestao, el = $('latGestao');
   if (!el) return;
-  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + htmlSubCats(false) + // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
+  var hRot = podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte() || temNotPainel() ? '<span class="lat-titulo" style="padding-top:1.6em">Tarefas</span>' + htmlSubCats(false) +
+    (temNotPainel() ? '<button class="lat-item" data-acao="notificacoes" data-mod="notificacoes">' + ICO_NOTP.replace(/currentColor/g, '#C9A46A') + '<span style="flex:1">Notificações</span></button>' : '') + // v1.112 // v1.27; v1.28 Relatórios; v1.62 subitens por categoria
     (agdPlaneja() ? '<button class="lat-item" data-acao="agenda" data-mod="agenda">' + AGD_IC.replace('width="14" height="14"', 'width="20" height="20"').replace(/currentColor/g, '#C9A46A') + '<span style="flex:1">Planejar o dia</span></button>' : '') + // v1.59
     (podeProgramadas() ? '<button class="lat-item" data-acao="programadas">' + ICO_CAT.repetir.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Programadas</span></button>' : '') +
     (podeRoteiros() ? '<button class="lat-item" data-acao="roteiros">' + ICO_CAT.inspecao.replace('width="16" height="16"', 'width="20" height="20"').replace('currentColor', '#C9A46A') + '<span style="flex:1">Roteiros</span></button>' : '') +
@@ -16408,6 +16613,7 @@ document.addEventListener('click', function (e) {
     case 'evolucao': fecharCamadas(); abrirEvolucao(); break;
     case 'condominios': fecharCamadas(); abrirCondominios(); break; // v1.36
     case 'solicitacoes': fecharCamadas(); ir('solicitacoes'); break; // v1.108: Ocorrências da parte externa
+    case 'notificacoes': fecharCamadas(); ir('notificacoes'); break; // v1.112: painel de notificações
     case 'bomdia': fecharCamadas(); ir('bomdia'); break; // v1.41
     case 'perfil': fecharCamadas(); abrirPerfil(); break; // v1.36 (P2)
     case 'ressarcimentos': fecharCamadas(); abrirRessarcimentos(); break;
