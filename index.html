@@ -2787,6 +2787,10 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .not-conf li::before{content:"✓ ";font-weight:700;color:var(--verde)}
 .not-conf li.alerta{background:#F6E9E6}
 .not-conf li.alerta::before{content:"! ";color:var(--vinho)}
+.not-conf li.espera{background:#F3EEE3}
+.not-conf li.espera::before{content:"… ";color:var(--suave)}
+.not-doc{margin-top:.6em;display:flex;flex-direction:column;gap:.5em}
+.not-doc .not-num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8125em;letter-spacing:.08em;color:var(--suave2)}
 .not-desc{align-self:center;min-height:44px;color:var(--vinho)}
 .not-agentes{align-self:flex-start;min-height:44px} /* v1.110 */
 /* ================= v1.109 (Ocorrências, notificações 1B): validação pela parte e decisão — tokens do bloco v1.30 ================= */
@@ -3107,7 +3111,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.110';
+var VERSAO_SITE = '1.111';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6839,7 +6843,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -7585,6 +7589,7 @@ function htmlNotMinuta(m, r) {
   if (m.fluxo && m.fluxo.avisoSindicoEm && m.status === 'Minuta' && !notEmVal(m)) h += '<small class="sol-meta">E-mail de validação enviado ao síndico, ' + esc(solQuando(m.fluxo.avisoSindicoEm)) + '. Ele decide aqui ou respondendo o e-mail.</small>'; // v1.110
   if (m.parecer) h += '<div class="sol-resp"><small>Parecer de ' + esc(m.parecerPor) + ' · ' + esc(solQuando(m.parecerEm)) + '</small><p class="sol-tx">' + esc(m.parecer) + '</p></div>';
   h += notValResumo(m); // v1.109
+  if (m.status === 'Emitida' && m.documento) h += htmlNotDoc(m, r); // v1.111: documento (1C)
   if (!aberta) {
     if (m.status === 'Minuta') h += '<small class="sol-meta">' + (alertas ? alertas + (alertas === 1 ? ' ponto para conferir' : ' pontos para conferir') : 'Conferência sem alertas') + '</small><button class="bt-sol" data-not="abrir" data-not-id="' + esc(m.id) + '">Abrir minuta</button>';
     return h + '</div>';
@@ -7603,6 +7608,22 @@ function htmlNotMinuta(m, r) {
     '<button class="bt-link not-desc" data-not="descartar" data-not-id="' + esc(m.id) + '">' + (NOTF.confirmaDescartar === m.id ? 'Toque de novo para descartar a minuta' : 'Descartar minuta') + '</button>';
   return h + '</div>';
 }
+function htmlNotDoc(m, r) { // v1.111: o que aconteceu depois de emitida
+  var d = m.documento, li = [], st = d.status;
+  if (d.pdf) li.push(['', 'PDF salvo na pasta do condomínio']);
+  else li.push(['alerta', 'O PDF ainda não foi gerado']);
+  if (st === 'Enviada') li.push(['', 'Enviada para entrega' + (d.para ? ' a ' + d.para : '') + (d.em ? ', ' + solQuando(d.em) : '')]);
+  else if (st === 'Aguardando horário') li.push(['espera', 'Entrega sai no próximo horário de e-mails']);
+  else if (st === 'Sem entrega') li.push(['', 'Sem entrega por e-mail neste condomínio: o PDF no Drive é a entrega']);
+  else if (st === 'Falhou') li.push(['alerta', 'A entrega não saiu' + (d.obs ? ': ' + d.obs : '')]);
+  else li.push(['espera', 'Entrega ainda não feita']);
+  if (st === 'Enviada' || st === 'Sem entrega') li.push(r && r.pendente ? ['alerta', 'Ocorrência ainda aberta' + (d.obs && /desfecho/.test(d.obs) ? ': ' + d.obs : '')] : ['', 'Ocorrência concluída']);
+  var falta = !d.numero || !d.pdf || st === 'Falhou' || !st;
+  return '<div class="not-doc">' + (d.numero ? '<span class="not-num">' + esc(d.numero) + '</span>' : '') +
+    '<ul class="not-conf">' + li.map(function (x) { return '<li' + (x[0] ? ' class="' + x[0] + '"' : '') + '>' + esc(x[1]) + '</li>'; }).join('') + '</ul>' +
+    '<div class="not-bts">' + (d.pdf ? '<button class="bt-sol ouro" data-not="pdf" data-not-id="' + esc(m.id) + '">Baixar PDF</button>' : '') +
+    '<button class="bt-sol' + (d.pdf ? '' : ' ouro') + '" data-not="reenviar" data-not-id="' + esc(m.id) + '">' + (falta ? (d.pdf ? 'Reenviar entrega' : 'Gerar e entregar') : (NOTF.confirmaReenvio === m.id ? 'Toque de novo para reenviar' : 'Reenviar entrega')) + '</button></div></div>';
+}
 function notResposta(r, msg) {
   if (!r || r.ignorado) return;
   if (!r.ok) { if (r.codigo !== 'REDE' && r.codigo !== 'EM_CURSO') avisar(r.mensagem || 'Não foi possível salvar.', true); return; } // REDE: o gravar() já avisa e a nova tentativa leva o mesmo idCliente
@@ -7615,9 +7636,23 @@ function notClique(b) {
   var nid = b.getAttribute('data-not-id') || '';
   var base = { id: t.id, assunto: NOTF.assunto, agravo: NOTF.agravo, razao: NOTF.razao, conselho: NOTF.conselho };
   if (a !== 'descartar') NOTF.confirmaDescartar = '';
+  if (a !== 'reenviar') NOTF.confirmaReenvio = '';
   if (notValClique(a, b, t, nid)) return; // v1.109
   switch (a) {
     case 'recarregar': NOTF.erro = ''; notCarregar(t, NOTF.assunto); notRedesenhar(); break;
+    case 'pdf': // v1.111
+      umaVez('not:pdf:' + nid, b, 'Baixando…', function () { return api('tarefas.notPdf', { nid: nid }); })
+        .then(function (r) { if (!r || r.ignorado) return; if (!r.ok) { avisar(r.mensagem || 'Não foi possível baixar agora.', true); return; } salvarBlob(b64ParaBlob(r.dados, r.tipo), r.nome, faixa() === 'computador'); });
+      break;
+    case 'reenviar': { // v1.111: com documento e entrega feitos, pede o segundo toque (evita reenviar sem querer)
+      var mm = ((NOTF.dados && NOTF.dados.minutas) || []).filter(function (x) { return x.id === nid; })[0], dd = mm && mm.documento;
+      var ok2 = dd && dd.numero && dd.pdf && (dd.status === 'Enviada' || dd.status === 'Sem entrega' || dd.status === 'Aguardando horário');
+      if (ok2 && NOTF.confirmaReenvio !== nid) { NOTF.confirmaReenvio = nid; notRedesenhar(); return; }
+      NOTF.confirmaReenvio = '';
+      umaVez('not:reenviar:' + nid, b, 'Enviando…', function () { return api('tarefas.notReenviar', { nid: nid }); })
+        .then(function (r) { var dc = r && r.documento; notResposta(r, !dc ? '' : dc.erro ? dc.erro : dc.entrega === 'Enviada' ? 'Entrega enviada' + (dc.concluida ? ' · ocorrência concluída' : '') : dc.entrega === 'Sem entrega' ? 'PDF salvo · sem entrega por e-mail' : 'Entrega: ' + String(dc.entrega || '').toLowerCase()); if (dc && dc.concluida && S.det) recarregarDetalheNot(); });
+      break;
+    }
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
     case 'gerar':
     case 'pedir': {
@@ -7676,6 +7711,12 @@ var NOTV_TIPOS = [['aprovar', 'Aprovar sem ressalvas', 'Pode emitir como está.'
 function notEmVal(m) { return !!(m && m.validacao && m.validacao.status === 'Aguardando'); }
 function notValEstado(nid) { NOTF.val = NOTF.val || {}; return NOTF.val[nid] || (NOTF.val[nid] = { aberto: false, op: null, carregando: false, parte: '', recado: '', prazo: '', data: '', anexos: {} }); }
 function notDecEstado(nid) { NOTF.dec = NOTF.dec || {}; return NOTF.dec[nid] || (NOTF.dec[nid] = { acao: '', just: '', base: true }); }
+function notMsgEmissao(r) { // v1.111
+  var dc = r.documento; if (!dc) return 'Emissão registrada · conta na esteira';
+  if (dc.erro) return 'Emitida · ' + dc.erro;
+  return 'Emitida · ' + dc.numero + (dc.entrega === 'Enviada' ? ' · enviada para entrega' : dc.entrega === 'Aguardando horário' ? ' · entrega no próximo horário' : dc.entrega === 'Falhou' ? ' · a entrega não saiu' : ' · PDF salvo') + (dc.concluida ? ' · ocorrência concluída' : '');
+}
+function recarregarDetalheNot() { try { if (S.det && S.det.id) { abrirTarefa(S.det.id, true); recarregar(); } } catch (e) { /* a esteira já recarrega */ } } // a ocorrência foi concluída: detalhe e lista mudam
 function notSegue(tipo) { return tipo === 'Aprovada' ? 'emitir' : (tipo === 'Alterada' || tipo === 'Nova versão') ? 'acatar' : tipo === 'Rejeitada' ? 'descartar' : ''; }
 function notValResumo(m) {
   var v = m.validacao; if (!v) return '';
@@ -7732,7 +7773,7 @@ function htmlNotVal(m, r) {
     '<label class="rot-campo" for="notJust">Justificativa' + (precisa ? ' (obrigatória: você não segue a parte)' : ' (opcional)') + '</label><textarea class="campo" id="notJust" rows="2" maxlength="2000">' + esc(d.just) + '</textarea>' +
     (resp ? '<label class="not-op"><input type="checkbox" id="notBase"' + (d.base ? ' checked' : '') + '><span><b>Guardar o parecer como base deste condomínio</b><small>Os agentes passam a citar este entendimento em casos parecidos daqui (nunca de outro condomínio).</small></span></label>' : '') +
     '<div class="not-bts"><button class="bt-sol ouro" data-not="decidir" data-not-id="' + esc(m.id) + '">' + (d.acao === 'descartar' ? 'Registrar: não emitir' : 'Registrar emissão') + '</button></div>' +
-    '<p class="not-nota">Emitida, a notificação passa a contar na esteira da unidade. O documento no padrão da Carvalho &amp; Abreu, o arquivo no Drive e a entrega chegam na próxima etapa.</p></div>';
+    '<p class="not-nota">Emitida, a notificação passa a contar na esteira da unidade. O app gera o PDF no padrão da Carvalho &amp; Abreu, guarda na pasta do condomínio, envia para a entrega e conclui a ocorrência.</p></div>'; // v1.111
   return h;
 }
 function notValClique(a, b, t, nid) {
@@ -7770,7 +7811,7 @@ function notValClique(a, b, t, nid) {
       var d = notDecEstado(nid), v = m && m.validacao, segue = v && v.resposta ? notSegue(v.resposta.tipo) : '';
       if (segue && d.acao !== segue && String(d.just).trim().length < 10) { avisar('Escreva a justificativa: você não segue a parte.', true); if ($('notJust')) $('notJust').focus(); return true; }
       umaVez('not:decidir:' + nid, b, 'Registrando…', function () { return api('tarefas.notDecidir', { id: t.id, nid: nid, acao: d.acao, justificativa: d.just, base: !!(v && v.resposta && d.base), versao: m ? m.versao : undefined }); })
-        .then(function (r) { if (r && r.ok) { delete NOTF.dec[nid]; delete NOTF.ed[nid]; NOTF.aberta = ''; } notResposta(r, r && r.status === 'Emitida' ? 'Emissão registrada · conta na esteira' : 'Registrado: não emitir'); });
+        .then(function (r) { if (r && r.ok) { delete NOTF.dec[nid]; delete NOTF.ed[nid]; NOTF.aberta = ''; } notResposta(r, r && r.status === 'Emitida' ? notMsgEmissao(r) : 'Registrado: não emitir'); if (r && r.documento && r.documento.concluida && S.det) recarregarDetalheNot(); });
       return true;
     }
   }
