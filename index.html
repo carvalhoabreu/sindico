@@ -668,6 +668,12 @@ button.obs-auto:hover{background:var(--creme)}
 .org-seta svg{width:22px;height:22px}
 .org-mover{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:.4em;border-radius:22px;border:1px solid var(--ouro);background:transparent;color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
 .org-pronto{align-self:flex-end}
+/* v1.116: ordem e legenda das fotos da ocorrência */
+.anx-num{position:absolute;left:.3em;top:.3em;min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:999px;background:var(--azul);color:#fff;font-size:.75em;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.org-painel .org-leg{color:var(--azul);font-size:.875em;overflow-wrap:anywhere}
+.leg-corpo{display:flex;flex-direction:column;gap:.6em}
+.leg-corpo img{width:100%;max-height:14em;object-fit:contain;border-radius:.65em;background:var(--creme2)}
+.leg-corpo input{width:100%;min-height:48px;font:inherit;font-size:1em;padding:0 .8em;border:1px solid var(--linha);border-radius:.65em;color:var(--azul);background:#fff}
 .mov-corpo{display:flex;flex-direction:column;gap:.6em;padding:0 1.1em 1.1em}
 .mov-nota{margin:0 0 .2em;font-size:.875em;color:var(--suave2);line-height:1.5}
 .mov-op{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:.6em;text-align:left;padding:0 1em;border-radius:.75em;border:1px solid var(--linha);background:#fff;color:var(--azul);font:inherit;cursor:pointer}
@@ -3179,7 +3185,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.115';
+var VERSAO_SITE = '1.116';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5986,6 +5992,10 @@ function enviarAnexo(idTarefa, file, etapa, extra) {
     return { ok: false };
   });
 }
+function avisarSo10(fs) { // v1.116
+  var n = fs.length - 10;
+  if (n > 0) avisar('Vão 10 por vez. ' + (n === 1 ? 'O último arquivo não entrou' : 'Os últimos ' + n + ' arquivos não entraram') + ': envie de novo só o que faltou.', true);
+}
 function tirarEnvio(idTarefa, tmp) {
   S.envios[idTarefa] = (S.envios[idTarefa] || []).filter(function (x) { return x !== tmp; });
 }
@@ -6067,6 +6077,7 @@ function abrirAnexar(etapaInicial, modo) {
         fecharCamadas();
         if (modo === 'obs') { S.anexoObs[idT] = { file: fs[0], etapa: ehVideoArq(fs[0]) ? 'Documento' : et }; desenharDetalhe(); var el = $('txtObs'); if (el) el.focus(); return; }
         fs.slice(0, 10).forEach(function (f) { enviarAnexo(idT, f, et); });
+        avisarSo10(fs);
       });
     });
   });
@@ -6084,7 +6095,8 @@ function htmlAnexos(t) {
   var nFotos = fotosDe('Antes').length + fotosDe('Durante').length + fotosDe('Depois').length + envDe('Antes').length + envDe('Durante').length + envDe('Depois').length;
   var h = '';
   var nAguardando = env.filter(function (x) { return x.estado === 'aguardando'; }).length;
-  if (nAguardando) h += '<div class="anx-fila">' + IC.semSinal + '<span><b>Sem sinal.</b> ' + nAguardando + (nAguardando === 1 ? ' anexo guardado' : ' anexos guardados') + ' no aparelho; ' + (nAguardando === 1 ? 'vai' : 'vão') + ' sozinho' + (nAguardando === 1 ? '' : 's') + ' quando a conexão voltar.</span><button class="bt-link" data-acao="tentarFila">Tentar agora</button></div>';
+  var soOcupado = nAguardando && env.every(function (x) { return x.estado !== 'aguardando' || x.ocupado; });
+  if (nAguardando) h += '<div class="anx-fila">' + IC.semSinal + '<span><b>' + (soOcupado ? 'Sistema ocupado.' : 'Sem sinal.') + '</b> ' + nAguardando + (nAguardando === 1 ? ' anexo guardado' : ' anexos guardados') + ' no aparelho; ' + (nAguardando === 1 ? 'vai' : 'vão') + ' sozinho' + (nAguardando === 1 ? '' : 's') + ' ' + (soOcupado ? 'em instantes' : 'quando a conexão voltar') + '.</span><button class="bt-link" data-acao="tentarFila">Tentar agora</button></div>';
   if (ehOcorrT(t) && !compra) return h + htmlRegistros(t, ax, env, pode); // v1.91
   if (nFotos || podeFoto) {
     var orgPode = podeFoto && nFotos > 0 && !env.length; // v1.107: organizar só com fotos já enviadas e nenhuma na fila
@@ -6170,9 +6182,13 @@ function htmlRegistros(t, ax, env, pode) {
   var n = fotos.length + vids.length + docs.length;
   if (!n && !env.length && !pode) return '';
   var podeVid = pode && RV.pode && vids.length + envV.length < RV.porTarefa;
-  var h = '<section class="bloco anx" aria-label="Registros" data-drop="Registros"><span class="rotulo">Registros' + (n ? ' · ' + n : '') + '</span><div class="anx-faixa">';
+  var orgPode = pode && fotos.length > 0 && !env.length; // v1.116: como nas outras tarefas, só com as fotos já enviadas
+  if (!orgPode && ORG.on) orgSair(true);
+  var h = '<section class="bloco anx" aria-label="Registros" data-drop="Registros"><div class="anx-cab"><span class="rotulo">Registros' + (n ? ' · ' + n : '') + '</span>' +
+    (orgPode ? '<button class="bt-link" data-acao="orgFotos" aria-pressed="' + ORG.on + '">' + (ORG.on ? 'Pronto' : 'Organizar fotos') + '</button>' : '') + '</div><div class="anx-faixa">';
   fotos.forEach(function (a, i) {
-    h += '<button class="anx-tile" data-verfoto="' + esc(a.id) + '" aria-label="Foto ' + (i + 1) + '">' + (S.mini[a.id] ? '<img src="' + S.mini[a.id] + '" alt="">' : '<img data-mini="' + esc(a.id) + '" alt="">') + '</button>';
+    h += '<button class="anx-tile' + (ORG.on && ORG.sel === a.id ? ' sel' : '') + '" ' + (ORG.on ? 'data-orgfoto' : 'data-verfoto') + '="' + esc(a.id) + '"' + (ORG.on ? ' aria-pressed="' + (ORG.sel === a.id) + '"' : '') +
+      ' aria-label="Foto ' + (i + 1) + (a.legenda ? ', ' + esc(a.legenda) : '') + '"' + (a.legenda ? ' title="' + esc(a.legenda) + '"' : '') + '>' + (ORG.on ? '<span class="anx-num" aria-hidden="true">' + (i + 1) + '</span>' : '') + (S.mini[a.id] ? '<img src="' + S.mini[a.id] + '" alt="">' : '<img data-mini="' + esc(a.id) + '" alt="">') + '</button>';
   });
   envF.forEach(function (x) {
     h += '<div class="anx-tile enviando' + (x.estado === 'aguardando' ? ' aguardando' : '') + '" aria-label="' + (x.estado === 'aguardando' ? 'Foto aguardando sinal' : 'Enviando foto') + '">' + (x.url ? '<img src="' + x.url + '" alt="">' : '') +
@@ -6191,7 +6207,7 @@ function htmlRegistros(t, ax, env, pode) {
   if (pode && fotos.length + envF.length < 10) h += '<button class="anx-add" data-anexar="Antes" aria-label="Adicionar foto">' + IC.mais + '<span>Foto</span></button>';
   if (podeVid) h += '<button class="anx-add" data-anexar="Documento" aria-label="Adicionar vídeo">' + IC.mais + '<span>Vídeo</span></button>';
   if (pode) h += '<button class="anx-add" data-anexar="Documento" aria-label="Adicionar arquivo">' + IC.mais + '<span>Arquivo</span></button>';
-  h += '</div>';
+  h += '</div>' + (ORG.on ? htmlOrganizar() : '');
   docs.forEach(function (a) {
     var b = S.baixando[a.id];
     h += '<div class="anx-arq"><span class="anx-ext"><b>' + esc(extAnexo(a)) + '</b></span>' +
@@ -6320,6 +6336,7 @@ function salvarBlob(blob, nome, tentarAbrir) {
 /* ---------- Ver foto em tela cheia ---------- */
 function fotosDaTarefa() {
   var ax = (S.det && S.det.anexos) || [];
+  if (ehOcorrT(S.det)) return fotosDaEtapa(); // v1.116: na ordem da tela e do relatório
   return ax.filter(function (a) { return a.etapa === 'Antes'; }).concat(ax.filter(function (a) { return a.etapa === 'Durante'; }), ax.filter(function (a) { return a.etapa === 'Depois'; }));
 }
 function abrirFoto(id) {
@@ -6346,19 +6363,20 @@ function fecharVisor() { S.visor = null; fecharCamadas(); document.removeEventLi
 function desenharVisor() {
   var v = S.visor; if (!v) return;
   var a = v.lista[v.i];
-  var mesmas = v.lista.filter(function (x) { return x.etapa === a.etapa; });
+  var oco = ehOcorrT(S.det), mesmas = oco ? v.lista : v.lista.filter(function (x) { return x.etapa === a.etapa; }); // v1.116
   var pos = mesmas.indexOf(a) + 1;
   var h = '<div class="visor" role="dialog" aria-modal="true" aria-label="Foto ' + ETAPA_ROT[a.etapa] + '">' +
     '<div class="visor-topo"><button class="visor-bt" data-visor="fechar" aria-label="Fechar">' + IC.fechar + '</button>' +
-      '<span>' + a.etapa + ' · ' + pos + ' de ' + mesmas.length + '</span>' +
+      '<span>' + (oco ? 'Foto' : a.etapa) + ' · ' + pos + ' de ' + mesmas.length + '</span>' +
       '<button class="visor-bt" data-visor="compartilhar" aria-label="Compartilhar foto">' + IC.compartBranco + '</button></div>' +
     '<div class="visor-foto" id="visorFoto"><img id="visorImg" src="' + (S.mini[a.id] || '') + '" alt="Foto ' + ETAPA_ROT[a.etapa] + ' ' + pos + '">' +
       (v.i > 0 ? '<button class="visor-seta esq" data-visor="ant" aria-label="Foto anterior">' + IC.setaEsq + '</button>' : '') +
       (v.i < v.lista.length - 1 ? '<button class="visor-seta dir" data-visor="prox" aria-label="Próxima foto">' + IC.setaDir + '</button>' : '') +
       '<span class="visor-carr" id="visorCarr"><i class="anx-gira"></i></span></div>' +
-    '<div class="visor-base"><div><b>' + esc(a.legenda || (a.etapa === 'Antes' ? 'Antes do serviço' : a.etapa === 'Durante' ? 'Durante o serviço' : 'Depois do serviço')) + '</b>' +
+    '<div class="visor-base"><div><b>' + esc(a.legenda || (oco ? 'Sem legenda' : a.etapa === 'Antes' ? 'Antes do serviço' : a.etapa === 'Durante' ? 'Durante o serviço' : 'Depois do serviço')) + '</b>' +
       '<small>' + esc(a.por + ' · ' + quando(a.em) + ' · ' + a.idTarefa) + '</small></div>' +
       '<div class="visor-acoes"><button class="visor-acao" data-visor="baixar">' + IC.baixarBranco + '<span>Baixar</span></button>' +
+      (podeLegendaFoto(a) ? '<button class="visor-acao mover" data-visor="legenda">' + IC.lapis + '<span>Legenda</span></button>' : '') +
       (podeMexerFoto(a) ? '<button class="visor-acao mover" data-visor="mover">' + IC.mover + '<span>Mover</span></button>' : '') +
       (a.podeExcluir ? '<button class="visor-acao perigo" data-visor="excluir" id="visorExcluir">' + IC.lixoClaro + '<span>Excluir</span></button>' : '') + '</div></div></div>';
   $('camadas').innerHTML = h;
@@ -6373,6 +6391,7 @@ function desenharVisor() {
     if (o === 'baixar') baixarArquivo(a).then(function (bl) { salvarBlob(bl, nomeCurtoAnexo(a), false); }, function () { avisar('Não foi possível baixar agora.', true); });
     if (o === 'compartilhar') compartilharFoto(a);
     if (o === 'excluir') confirmarExcluirAnexo(a.id, b);
+    if (o === 'legenda') abrirLegenda(a, true);
     if (o === 'mover') { S.visor = null; document.removeEventListener('keydown', teclaVisor); abrirMoverFoto(a); }
   });
   var x0 = null;
@@ -6410,7 +6429,39 @@ function podeMexerFoto(a) {
   var t = S.det;
   return !!(t && t.pode && t.pode.anexar && !t.compra && !ehOcorrT(t) && a && ETAPAS_FOTO3.indexOf(a.etapa) >= 0 && !a.item && !a.video);
 }
-function fotosDaEtapa(e) { return ((S.det && S.det.anexos) || []).filter(function (a) { return a.etapa === e && !a.item && !a.video; }); }
+/* v1.116: na ocorrência não há etapas; a posição vale entre todas as fotos, na mesma ordem do relatório da notificação. */
+function podeLegendaFoto(a) {
+  var t = S.det;
+  return !!(t && t.pode && t.pode.anexar && ehOcorrT(t) && a && ETAPAS_FOTO3.indexOf(a.etapa) >= 0 && !a.item && !a.video);
+}
+function abrirLegenda(a, volta) {
+  var t = S.det; if (!t || !podeLegendaFoto(a)) return;
+  var h = '<form class="jan-corpo leg-corpo">' + (S.mini[a.id] ? '<img src="' + S.mini[a.id] + '" alt="">' : '') +
+    '<label class="rot-campo" for="legTxt">Legenda da foto</label><input type="text" id="legTxt" maxlength="120" autocomplete="off" value="' + esc(a.legenda || '') + '">' +
+    '<p class="anx-nota">Sai embaixo da foto no relatório da notificação. Descreva só o que a foto mostra, sem nome de pessoas.</p>' +
+    '<div class="mov-acoes"><button type="button" class="mov-cancel" data-leg="cancelar">Cancelar</button><button type="submit" class="mov-ok">Salvar</button></div></form>';
+  S.visor = null; document.removeEventListener('keydown', teclaVisor);
+  abrirJanela('Legenda', nomeCondo(t.condo) + ' · ' + t.id, h, 'centro', function (raiz) {
+    var fim = function () { fecharCamadas(); if (volta) abrirFoto(a.id); };
+    raiz.querySelector('[data-leg="cancelar"]').addEventListener('click', fim);
+    raiz.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tx = $('legTxt').value.trim();
+      if (tx === (a.legenda || '')) { fim(); return; }
+      umaVez('legendaAnexo:' + a.id, raiz.querySelector('.mov-ok'), 'Salvando…', function () { return api('tarefas.legendaAnexo', { id: a.id, legenda: tx }); }).then(function (r) {
+        if (r.ignorado) return;
+        if (!r.ok) { if (r.codigo !== 'REDE') avisar(r.mensagem || 'Não foi possível salvar a legenda.', true); return; }
+        a.legenda = r.legenda;
+        var b = anexoPorId(a.id); if (b) b.legenda = r.legenda;
+        if (document.body.contains(raiz)) fim();
+        desenharAnexos();
+        avisar(r.legenda ? 'Legenda salva' : 'Legenda removida');
+      }, function () {});
+    });
+    if (faixa() === 'computador') $('legTxt').focus();
+  });
+}
+function fotosDaEtapa(e) { if (ehOcorrT(S.det)) return (S.det.anexos || []).filter(function (a) { return a.etapa !== 'Documento' && !a.item && !a.video; }); return ((S.det && S.det.anexos) || []).filter(function (a) { return a.etapa === e && !a.item && !a.video; }); }
 function orgSair(mudo) {
   var p = orgEnviar();
   ORG.on = false; ORG.sel = '';
@@ -6419,13 +6470,14 @@ function orgSair(mudo) {
 }
 function orgEscolher(id) { ORG.sel = ORG.sel === id ? '' : id; desenharAnexos(); }
 function htmlOrganizar() {
-  var a = ORG.sel ? anexoPorId(ORG.sel) : null;
+  var a = ORG.sel ? anexoPorId(ORG.sel) : null, oco = ehOcorrT(S.det);
+  if (oco && !a) return '<div class="org-painel"><p>As primeiras fotos, nesta ordem, saem no relatório da notificação. Toque numa foto para mudar a posição ou escrever a legenda.</p></div>';
   if (!a) return '<div class="org-painel"><p>Toque numa foto para escolher. Depois mude a posição ou leve para outra etapa.</p></div>';
   var lista = fotosDaEtapa(a.etapa), i = lista.indexOf(a);
-  return '<div class="org-painel"><p>Foto ' + (i + 1) + ' do ' + a.etapa + ' selecionada · mudar a posição</p><div class="org-linha">' +
+  return '<div class="org-painel"><p>Foto ' + (i + 1) + (oco ? ' de ' + lista.length : ' do ' + a.etapa) + ' selecionada · mudar a posição</p>' + (oco ? '<p class="org-leg">' + (a.legenda ? esc(a.legenda) : 'Sem legenda') + '</p>' : '') + '<div class="org-linha">' +
     '<button class="org-seta" data-acao="orgEsq" aria-label="Mover para a esquerda"' + (i <= 0 ? ' disabled' : '') + '>' + IC.setaEsq + '</button>' +
     '<button class="org-seta" data-acao="orgDir" aria-label="Mover para a direita"' + (i >= lista.length - 1 ? ' disabled' : '') + '>' + IC.setaDir + '</button>' +
-    '<button class="org-mover" data-acao="orgEtapa">' + IC.mover + '<span>Mover de etapa</span></button></div></div>';
+    (oco ? '<button class="org-mover" data-acao="orgLegenda">' + IC.lapis + '<span>' + (a.legenda ? 'Mudar legenda' : 'Escrever legenda') + '</span></button></div></div>' : '<button class="org-mover" data-acao="orgEtapa">' + IC.mover + '<span>Mover de etapa</span></button></div></div>');
 }
 function orgSeta(delta) {
   var a = anexoPorId(ORG.sel); if (!a || !S.det) return;
@@ -6557,12 +6609,14 @@ document.addEventListener('drop', function (e) {
     if (!fs.length) { avisar('Nenhum arquivo.', true); return; }
     var idR = S.det.id;
     fs.slice(0, 10).forEach(function (f) { enviarAnexo(idR, f, /^image\//.test(f.type) ? 'Antes' : 'Documento'); });
+    avisarSo10(fs);
     return;
   }
   if (etapa !== 'Documento') fs = fs.filter(function (f) { return /^image\//.test(f.type); });
   if (!fs.length) { avisar(etapa === 'Documento' ? 'Nenhum arquivo.' : 'Antes e Depois aceitam só fotos.', true); return; }
   var id = S.det.id;
   fs.slice(0, 10).forEach(function (f) { enviarAnexo(id, f, etapa); });
+  avisarSo10(fs);
 });
 
 /* ================= v1.105 (SUG-0035): colar foto direto em Antes, Durante e Depois =================
@@ -6670,8 +6724,29 @@ function compApagar() { return idbOp('compartilhado', 'readwrite', function (st)
 
 function novoIdCliente() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
-/* Envia um item da fila. Sem sinal: fica guardado no aparelho e vai sozinho depois. */
+/* v1.116: fotos e arquivos sobem um de cada vez, na ordem em que foram escolhidos. Juntos, disputavam a vez no motor e o último
+   recebia "Muitas ações ao mesmo tempo". O vídeo segue por fora, para não segurar as fotos. */
+var ENV = { vez: Promise.resolve(), voltas: 0, timer: null };
+var ENV_PASSA = { OCUPADO: 1, DRIVE: 1 }; // erros que passam sozinhos: a foto nunca sai da fila por causa deles
+function envNaVez(fn) {
+  var p = ENV.vez.then(fn, fn);
+  ENV.vez = p.catch(function () {});
+  return p;
+}
+function envInsistir(fn, n) {
+  n = n || 0;
+  return fn().then(function (r) {
+    if (!r || r.ok || !ENV_PASSA[r.codigo] || n >= 2) return r;
+    return new Promise(function (ok) { setTimeout(ok, 2000 * (n + 1)); }).then(function () { return envInsistir(fn, n + 1); });
+  });
+}
 function enviarItem(item, tmp) {
+  if (item.video || navigator.onLine === false) return enviarItemJa(item, tmp);
+  tmp.estado = 'navez'; desenharAnexos();
+  return envNaVez(function () { return enviarItemJa(item, tmp); });
+}
+/* Envia um item da fila. Sem sinal: fica guardado no aparelho e vai sozinho depois. */
+function enviarItemJa(item, tmp) {
   if (navigator.onLine === false) { tmp.estado = 'aguardando'; desenharAnexos(); return Promise.resolve({ ok: false, codigo: 'REDE' }); }
   tmp.estado = 'enviando'; desenharAnexos();
   var base = { id: item.idTarefa, etapa: item.etapa, nome: item.nome, tipo: item.tipo, tamanho: item.blob.size,
@@ -6682,11 +6757,13 @@ function enviarItem(item, tmp) {
   return (item.mini ? blobParaB64(item.mini) : Promise.resolve('')).then(function (m64) {
     base.miniatura = m64;
     if (item.blob.size <= ANX_PARTE) {
-      return blobParaB64(item.blob).then(function (b64) { base.dados = b64; return api('tarefas.anexoIniciar', base); });
+      return blobParaB64(item.blob).then(function (b64) { base.dados = b64; return envInsistir(function () { return api('tarefas.anexoIniciar', base); }); });
     }
-    return api('tarefas.anexoIniciar', base).then(function (r) {
-      if (!r.ok || r.anexo) return r;
-      return enviarPartes(r.upload, r.parte || ANX_PARTE, item.blob, tmp);
+    return envInsistir(function () {
+      return api('tarefas.anexoIniciar', base).then(function (r) {
+        if (!r.ok || r.anexo) return r;
+        return enviarPartes(r.upload, r.parte || ANX_PARTE, item.blob, tmp);
+      });
     });
   }).then(function (r) { return tratarRespostaEnvio(item, tmp, r); }, function () { return tratarRespostaEnvio(item, tmp, { ok: false, codigo: 'REDE' }); });
 }
@@ -6698,6 +6775,13 @@ function tratarRespostaEnvio(item, tmp, r) {
     if (!S.avisouFila) { S.avisouFila = true; avisar('Sem sinal: fica guardado no aparelho e vai sozinho quando a conexão voltar.'); }
     return r;
   }
+  if (!r.ok && ENV_PASSA[r.codigo]) { // v1.116: motor ocupado não apaga a foto; ela espera na fila e tenta de novo (até 5 vezes; depois, "Tentar agora" ou ao abrir o app)
+    tmp.estado = 'aguardando'; tmp.progresso = 0; tmp.ocupado = true;
+    desenharAnexos();
+    if (!ENV.timer && ENV.voltas < 5) { ENV.voltas++; ENV.timer = setTimeout(function () { ENV.timer = null; processarFila(); }, 20000); }
+    return { ok: false, codigo: 'REDE', ocupado: true }; // para quem chamou, igual a sem sinal: está guardado
+  }
+  if (r.ok) ENV.voltas = 0;
   filaApagar(item.idCliente);
   tirarEnvio(item.idTarefa, tmp);
   if (item.quadro !== undefined && item.quadro !== null) { if (!r.ok) S.vtFalhas = (S.vtFalhas || 0) + 1; return r; } // v1.92: foto do vídeo (oculta até a equipe escolher): sem aviso por foto
@@ -6730,7 +6814,7 @@ function processarFila() {
       var item = itens[i++];
       var lista = S.envios[item.idTarefa] || (S.envios[item.idTarefa] = []);
       var tmp = lista.filter(function (x) { return x.tmp === item.idCliente; })[0];
-      if (tmp && tmp.estado === 'enviando') { proximo(); return; }
+      if (tmp && tmp.estado !== 'aguardando') { proximo(); return; } // v1.116: preparando, na vez ou enviando já está a caminho
       if (S.vtEnviando && S.vtEnviando[item.idCliente]) { proximo(); return; } // v1.92: foto do vídeo já subindo
       if (!tmp) {
         tmp = { tmp: item.idCliente, etapa: item.etapa, nome: item.nome, progresso: 0, url: item.mini ? URL.createObjectURL(item.mini) : null, estado: 'aguardando', video: !!item.video, duracao: item.duracao || 0, item: item.item || 0 };
@@ -8201,13 +8285,13 @@ function solmAnexar(idSol) {
       var it = { nome: file.name || 'arquivo', p: 0, id: '' };
       lista.push(it); solmDesenhar();
       var ehFoto = /^image\//.test(file.type) && !/gif|svg/.test(file.type);
-      (ehFoto ? prepararFoto(file) : Promise.resolve([file, null])).then(function (par) {
+      (ehFoto ? prepararFoto(file) : Promise.resolve([file, null])).then(function (par) { return envNaVez(function () { // v1.116: um de cada vez
         var blob = par[0], tipo = ehFoto ? 'image/jpeg' : (file.type || 'application/octet-stream');
         if (ehFoto) it.nome = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '.jpg';
         if (blob.size > 25 * 1048576) throw { mensagem: 'O arquivo passa de 25 MB.' };
         var base = { sol: idSol, etapa: 'Documento', nome: it.nome, tipo: tipo, tamanho: blob.size, idCliente: novoIdCliente() };
         var fim = function (r) { if (!r || !r.ok || !r.anexo) throw r || {}; it.id = r.anexo.id; it.p = 100; solmDesenhar(); };
-        if (blob.size <= 4.5 * 1048576) return blobParaB64(blob).then(function (b64) { base.dados = b64; return api('tarefas.anexoIniciar', base); }).then(fim);
+        if (blob.size <= 4.5 * 1048576) return blobParaB64(blob).then(function (b64) { base.dados = b64; return envInsistir(function () { return api('tarefas.anexoIniciar', base); }); }).then(fim);
         return api('tarefas.anexoIniciar', base).then(function (r) {
           if (!r.ok) throw r;
           var tmp = {};
@@ -8219,7 +8303,7 @@ function solmAnexar(idSol) {
           };
           return tentar(0);
         }).then(fim);
-      }).catch(function (e) { it.erro = true; solmDesenhar(); avisar((e && e.mensagem) || 'Não foi possível anexar. Tente de novo.', true); });
+      }); }).catch(function (e) { it.erro = true; solmDesenhar(); avisar((e && e.mensagem) || 'Não foi possível anexar. Tente de novo.', true); });
     });
   });
 }
@@ -16709,6 +16793,7 @@ document.addEventListener('click', function (e) {
     case 'orgFotos': if (ORG.on) orgSair(); else { ORG.on = true; ORG.sel = ''; desenharAnexos(); } break; // v1.107 (SUG-0038)
     case 'orgEsq': orgSeta(-1); break;
     case 'orgDir': orgSeta(1); break;
+    case 'orgLegenda': var aLeg = anexoPorId(ORG.sel); if (aLeg) orgEnviar().then(function () { abrirLegenda(anexoPorId(aLeg.id)); }); break; // v1.116
     case 'orgEtapa': orgEtapa(); break;
     case 'tentarFila': S.avisouFila = false; processarFila(); break;
     case 'tirarClip': if (S.det) { delete S.anexoObs[S.det.id]; desenharDetalhe(); } break;
