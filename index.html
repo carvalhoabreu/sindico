@@ -3179,7 +3179,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.113';
+var VERSAO_SITE = '1.114';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7595,7 +7595,7 @@ function solRetirar(b) {
    tarefas.notEsteira (leitura); gerar, pedir aos agentes, salvar e descartar passam por gravar(). Os textos que a pessoa
    digita ficam em NOTF.ed (o detalhe se redesenha sem perder nada). Validação e emissão ficam para a 1B e a 1C. */
 var NOTF = { id: '', dados: null, carregando: false, erro: '', assunto: '', agravo: false, razao: '', conselho: '', aberta: '', ed: {}, confirmaDescartar: '' };
-var NOT_ROT = { fato: 'Fato (o que aconteceu)', prova: 'Prova', regra: 'Regra violada', penalidade: 'Penalidade', resolver: 'Como resolver', defesa: 'Defesa' };
+var NOT_ROT = { fato: 'O que aconteceu', prova: 'Detalhamento', regra: 'O que diz a regra', penalidade: 'Penalidade', resolver: 'Como resolver', defesa: 'Direito ao contraditório' }; // v1.114: títulos do relatório aprovado
 function notData(iso) { if (!iso) return ''; return new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso)); }
 function notCarregar(t, assunto) {
   if (!t) return;
