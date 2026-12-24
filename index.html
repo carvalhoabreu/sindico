@@ -2509,7 +2509,6 @@ a.bt{text-decoration:none}
 .cc-mapa-bt{flex:none;border-color:var(--ouro)!important;font-size:.8125em!important}
 .cc-mapa{position:relative;height:10.5em;border-radius:.75em;overflow:hidden;border:1px solid var(--linha);background:#E9EEF0}
 .cc-mapa iframe{width:100%;height:100%;border:0;display:block}
-.cc-mapa-link{position:absolute;inset:0}
 .cc-atrib{position:absolute;right:.4em;bottom:.3em;font-size:.6875em;background:rgba(255,255,255,.85);padding:.1em .35em;border-radius:.3em;color:var(--suave2);pointer-events:none}
 .cc-acesso{display:flex;gap:.6em;align-items:flex-start;border:1px solid var(--ouro);border-radius:.875em;padding:.75em .875em;color:#7C5E24}
 .cc-acesso small{display:block;font-size:.75em;font-weight:600}
@@ -3185,7 +3184,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.116';
+var VERSAO_SITE = '1.117';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4244,7 +4243,7 @@ function abrirRota(cod) {
 }
 function appRota() { var a = lerLocal('rotaApp'); return a === 'waze' || a === 'maps' ? a : ''; }
 function abrirComoChegar(r) {
-  var pref = appRota(), alvo = pref === 'waze' ? r.wazeUrl : r.mapsUrl;
+  var pref = appRota();
   var port = r.portaria || {};
   var h = '<div class="jan-corpo cc">' +
     '<div class="cc-end"><div class="cc-end-tx"><b>' + esc(r.nome) + '</b><span>' + esc(r.endereco) + '</span></div>' +
@@ -4262,8 +4261,8 @@ function abrirComoChegar(r) {
     var mostrar = function (abrir) {
       var box = $('ccMapa'), bt = $('ccMapaBt'); if (!box || !bt) return;
       if (abrir && !box.firstChild) {
-        box.innerHTML = '<iframe title="Mapa de ' + esc(r.nome) + '" src="' + esc(r.mapa.embedUrl) + '" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
-          '<a class="cc-mapa-link" href="' + esc(alvo) + '" target="_blank" rel="noopener" aria-label="Abrir a rota no app"></a><span class="cc-atrib">' + esc(r.mapa.atribuicao || '© OpenStreetMap') + '</span>';
+        box.innerHTML = '<iframe title="Mapa de ' + esc(r.nome) + '" src="' + esc(r.mapa.embedUrl) + '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>' +
+          '<span class="cc-atrib">' + esc(r.mapa.atribuicao || '© OpenStreetMap') + '</span>';
       }
       box.hidden = !abrir;
       bt.setAttribute('aria-expanded', abrir ? 'true' : 'false');
