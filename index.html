@@ -2827,6 +2827,19 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .not-deg.prox small{color:var(--texto);font-weight:600}
 .not-deg.multa.prox{border-color:var(--vinho);background:#F6E9E6}
 .not-outras{display:flex;flex-wrap:wrap;gap:.4em}
+/* v1.113: unidade a notificar (bloco Notificação) */
+.not-unid{display:flex;flex-direction:column;gap:var(--esp-2,.5em)}
+.not-unid-sug{display:flex;flex-wrap:wrap;gap:.5em}
+.not-chip{min-height:max(var(--toque,44px),44px);padding:0 1em;border:1px solid var(--ouro);border-radius:999px;background:#fff;color:var(--azul);font:600 .9375em Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.45em;cursor:pointer}
+.not-chip small{font-weight:500;font-size:.75em;color:var(--suave)}
+.not-chip:hover{background:var(--ouro-fundo)}
+.not-chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.not-unid-livre{display:flex;gap:.5em;align-items:stretch}
+.not-unid-livre .campo{flex:1;min-width:0;min-height:max(var(--toque,44px),44px)}
+.not-unid-livre .bt-sol{width:auto;flex:none;padding:0 1em}
+.not-unid-linha{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .75em;font-size:.875em;color:var(--suave)}
+.not-unid-linha b{color:var(--azul);font-size:1.0625em}
+.not-unid-linha .bt-link{min-height:max(var(--toque,44px),44px);display:inline-flex;align-items:center}
 .not-outras span{font-size:.75em;color:var(--suave);border:1px dashed var(--linha);border-radius:999px;padding:.25em .75em}
 .not-agravo{display:flex;align-items:flex-start;gap:.7em;min-height:44px;background:var(--creme);border-radius:.875em;padding:.65em .8em;cursor:pointer}
 .not-agravo input{width:1.25em;height:1.25em;margin:.15em 0 0;flex:none;accent-color:var(--vinho)}
@@ -3166,7 +3179,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.112';
+var VERSAO_SITE = '1.113';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7601,6 +7614,24 @@ function notCarregar(t, assunto) {
 }
 function notRedesenhar() { var el = $('blocoNot'); if (el && S.det && S.det.id === NOTF.id) el.outerHTML = htmlNotificacao(S.det); ajustarNotAlturas(); }
 function ajustarNotAlturas() { var el = $('blocoNot'); if (el) Array.prototype.forEach.call(el.querySelectorAll('textarea'), function (x) { ajustarAltura(x); }); }
+/* v1.113: unidade a notificar — escolha (sugestões + campo livre) e a linha com a unidade escolhida */
+function htmlNotUnidade(r) {
+  var quem = r.unidadeQuemRelata ? '<small class="not-nota">Quem relatou: ' + esc(r.unidadeQuemRelata) + '. A notificação vai para a unidade escolhida aqui.</small>' : '';
+  var sug = (r.sugestoesUnidade || []).filter(function (s) { return s.unidade !== r.unidade; });
+  return '<div class="not-unid"><span class="rot-campo" id="notUnidRot">' + (r.unidade ? 'Trocar a unidade a notificar' : 'Unidade a notificar') + '</span>' +
+    (r.unidade ? '' : '<small class="not-nota">Escolha a unidade que recebe a notificação. Ela pode ser diferente da unidade de quem relatou.</small>') +
+    (sug.length ? '<div class="not-unid-sug" role="group" aria-labelledby="notUnidRot">' + sug.map(function (s) {
+      return '<button class="not-chip" data-not="unid" data-not-u="' + esc(s.unidade) + '">' + esc(s.unidade) + '<small>' + esc(s.origem === 'título' ? 'do título' : s.origem === 'envolvida' ? 'envolvida' : 'quem relata') + '</small></button>'; }).join('') + '</div>' : '') +
+    '<div class="not-unid-livre"><input class="campo" id="notUnid" maxlength="' + (r.maxUnidade || 20) + '" autocomplete="off" autocapitalize="characters" data-semmic placeholder="' + (sug.length ? 'Outra unidade' : 'Ex.: 73A') + '" aria-label="Unidade a notificar" value="' + esc(NOTF.unid || '') + '">' +
+    '<button class="bt-sol ouro" data-not="unidLivre">Usar</button></div>' + quem +
+    (r.unidade ? '<button class="bt-link" data-not="unidCancelar">Manter ' + esc(r.unidade) + '</button>' : '') + '</div>';
+}
+function htmlNotUnidadeLinha(r) {
+  if (!r.sugestoesUnidade) return '';
+  return '<div class="not-unid-linha"><span>Unidade a notificar: <b>' + esc(r.unidade) + '</b></span>' +
+    (r.unidadeQuemRelata && r.unidadeQuemRelata !== r.unidade ? '<span>· quem relatou: ' + esc(r.unidadeQuemRelata) + '</span>' : '') +
+    (r.podeTrocarUnidade ? '<button class="bt-link" data-not="unidTrocar">Trocar</button>' : '') + '</div>';
+}
 function htmlNotificacao(t) {
   if (!t || !(t.pode && t.pode.notificar)) return '';
   if (NOTF.id !== t.id || (!NOTF.dados && !NOTF.carregando && !NOTF.erro)) { notCarregar(t); }
@@ -7608,7 +7639,9 @@ function htmlNotificacao(t) {
   if (NOTF.erro && !NOTF.dados) return h + '<button class="bt-sol" data-not="recarregar">' + esc(NOTF.erro) + '</button></div>';
   if (!NOTF.dados) return h + '<p class="not-nota">Carregando a esteira da unidade…</p></div>';
   var r = NOTF.dados;
-  if (r.semUnidade) return h + '<p class="not-nota">Informe a unidade da ocorrência para ver a esteira de notificações.</p></div>';
+  if (r.semUnidade) return h + (r.sugestoesUnidade ? htmlNotUnidade(r) : '<p class="not-nota">Informe a unidade da ocorrência para ver a esteira de notificações.</p>') + '</div>'; // v1.113
+  if (NOTF.trocandoUnid && r.podeTrocarUnidade) return h + htmlNotUnidade(r) + '</div>'; // v1.113
+  h += htmlNotUnidadeLinha(r); // v1.113
   var minutas = r.minutas || [], aberta = minutas.filter(function (m) { return m.status === 'Minuta'; });
   h += '<label class="rot-campo" for="notAss">Assunto da esteira</label><select class="campo" id="notAss"' + (aberta.length ? ' disabled' : '') + '>' +
     (r.assunto ? '' : '<option value="">Escolha o assunto</option>') +
@@ -7710,6 +7743,15 @@ function notClique(b) {
       break;
     }
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
+    case 'unidTrocar': NOTF.trocandoUnid = true; notRedesenhar(); if ($('notUnid')) $('notUnid').focus(); break; // v1.113
+    case 'unidCancelar': NOTF.trocandoUnid = false; NOTF.unid = ''; notRedesenhar(); break;
+    case 'unid': case 'unidLivre': { // v1.113: grava a unidade a notificar (tarefas.notUnidade)
+      var un = a === 'unid' ? b.getAttribute('data-not-u') : String(NOTF.unid || ($('notUnid') && $('notUnid').value) || '').trim();
+      if (!un || !/\d/.test(un)) { avisar('Escreva a unidade a notificar (ex.: 73A).', true); if ($('notUnid')) $('notUnid').focus(); return; }
+      umaVez('not:unid:' + t.id, b, 'Salvando…', function () { return api('tarefas.notUnidade', { id: t.id, unidade: un }); })
+        .then(function (r) { if (r && r.ok) { NOTF.trocandoUnid = false; NOTF.unid = ''; } notResposta(r, r && r.ok ? (r.semMudanca ? 'A unidade já era ' + r.unidade : 'Unidade a notificar: ' + r.unidade) : ''); });
+      break;
+    }
     case 'gerar':
     case 'pedir': {
       if (!NOTF.assunto) { avisar('Escolha o assunto da esteira.', true); return; }
@@ -7742,6 +7784,7 @@ function notEntrada(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
   var ed = NOTF.ed[NOTF.aberta];
   if (notValEntrada(el)) { if (el.tagName === 'TEXTAREA') ajustarAltura(el); return true; } // v1.109
+  if (el.id === 'notUnid') { NOTF.unid = el.value; return true; } // v1.113
   if (el.id === 'notRazao') NOTF.razao = el.value;
   else if (el.id === 'notConselho') NOTF.conselho = el.value;
   else if (el.id === 'notConsMin' && ed) ed.conselho = el.value;
