@@ -1,0 +1,287 @@
+--- a/index.html
++++ b/index.html
+@@ -2628,6 +2628,12 @@
+ .bf-sec:first-child{margin-top:0}
+ 
+ .fil-emp .chip-op{min-height:44px;white-space:nowrap;flex:none}
++/* v1.118 (SUG-0005 etapa 2): ícones de categoria, escolha Vê/Não vê e filtro de categoria do relatório com toque >= 44 px */
++.cf-chips.ct-icones .chip{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;font-size:1em}
++.cf-sec .chip-op[data-emp-rel]{min-height:44px}
++.rel-cat{display:block;margin:0 0 .9em}
++.rel-cat select.campo{min-height:44px}
++#relCorpo .rel-volta,#relCorpo select.campo,#relCorpo .rel-acoes .bt{min-height:44px}
+ /* v1.58: Agenda da equipe, etapa 2a (lista de tarefas) */
+ .selo-visita{display:inline-flex;align-items:center;gap:.4em;align-self:flex-start;position:relative;font-size:.75em;font-weight:600;color:var(--azul);background:#fff;border:1px solid var(--ouro);border-radius:999px;padding:.25em .75em .25em .55em;cursor:pointer}
+ .selo-visita::after{content:'';position:absolute;inset:-.7em -.3em}
+@@ -3184,7 +3190,7 @@
+ 
+ /* ================= Configuração ================= */
+ var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
+-var VERSAO_SITE = '1.117';
++var VERSAO_SITE = '1.118';
+ var TELAS = [
+   { id: 'auto', rotulo: 'Automático', px: 16 },
+   { id: '1080', rotulo: '1080', px: 15 },
+@@ -5014,9 +5020,10 @@
+   if (condos.length > 1) h += sel('condo', 'Condomínio', S.condo === 'todos' ? 'Todos' : nomeCondo(S.condo), S.condo !== 'todos', 'Condomínio');
+   if (!conc && empresasDaCat().length >= 2) h += sel('emp', 'Empresa', filtroEmpAtivo() ? rotEmpFiltro(S.filtroEmp) : 'Todas', filtroEmpAtivo(), 'Empresa');
+   if (bfPrecisaMais()) {
+-    var temAgd = htmlFiltroAgd() !== '', porAss = modoAssunto(), nAt = (temAgd && S.filtroAgd ? 1 : 0) + (porAss ? 1 : 0);
++    var temAgd = htmlFiltroAgd() !== '', porAss = modoAssunto(), filAss = filtroAssAtivo(), nAt = (temAgd && S.filtroAgd ? 1 : 0) + (porAss ? 1 : 0) + (filAss ? 1 : 0); // v1.118: + filtro por assunto
+     h += '<button type="button" class="bf-ic' + (nAt ? ' ativo' : '') + '" data-bf="mais" aria-haspopup="dialog" aria-label="Mais filtros' + (nAt ? ' (' + nAt + (nAt === 1 ? ' ativo' : ' ativos') + ')' : '') + '" title="Mais filtros">' + BF_IC + (nAt ? '<span class="bf-n" aria-hidden="true">' + nAt + '</span>' : '') + '</button>';
+     if (temAgd && S.filtroAgd) ativos += '<button type="button" class="chip-op on" data-fil-agd="" aria-label="Tirar o filtro: ' + (S.filtroAgd === 'ag' ? 'Agendadas' : 'Sem agendamento') + '">' + (S.filtroAgd === 'ag' ? 'Agendadas' : 'Sem agendamento') + ' <span aria-hidden="true">×</span></button>';
++    if (filAss) { var nAss = (assuntosFiltro().filter(function (a) { return a.cod === S.filtroAss; })[0] || {}).nome || ''; ativos += '<button type="button" class="chip-op on" data-fil-ass="" aria-label="Tirar o filtro de assunto: ' + esc(nAss) + '">' + esc(nAss) + ' <span aria-hidden="true">×</span></button>'; } // v1.118
+     if (porAss) ativos += '<button type="button" class="chip-op on" data-agrupar="condo" aria-label="Tirar o agrupamento por assunto">Por assunto <span aria-hidden="true">×</span></button>';
+   }
+   $('condos').hidden = !h;
+@@ -5044,6 +5051,8 @@
+     titulo = 'Mais filtros';
+     var h3 = '';
+     if (htmlFiltroAgd() !== '') h3 += '<p class="bf-sec">Agenda</p>' + op('data-fil-agd', '', 'Todas', !S.filtroAgd) + op('data-fil-agd', 'ag', 'Agendadas', S.filtroAgd === 'ag') + op('data-fil-agd', 'sem', 'Sem agendamento', S.filtroAgd === 'sem');
++    var asF = assuntosFiltro(); // v1.118 (SUG-0005 etapa 2): filtrar por assunto (só quando há 2 ou mais para escolher)
++    if (asF.length >= 2) { h3 += '<p class="bf-sec">Assunto</p>' + op('data-fil-ass', '', 'Todos os assuntos', !filtroAssAtivo()); asF.forEach(function (a) { h3 += op('data-fil-ass', a.cod, a.nome, S.filtroAss === a.cod, a.n); }); }
+     if (catAssuntos(S.cat).length) h3 += '<p class="bf-sec">Agrupar por</p>' + op('data-agrupar', 'condo', 'Condomínio', !modoAssunto()) + op('data-agrupar', 'assunto', 'Assunto', modoAssunto());
+     corpo = '<div class="jan-corpo bf-lista">' + h3 + '</div>';
+   }
+@@ -5054,6 +5063,7 @@
+   var lista = S.dados.tarefas || [];
+   if (faixaAtiva()) lista = lista.filter(function (t) { return t.categoria === S.cat; });
+   if (filtroEmpAtivo()) lista = lista.filter(function (t) { return t.empresa === S.filtroEmp; }); // v1.56 (SUG-0021)
++  if (filtroAssAtivo()) lista = lista.filter(function (t) { return S.filtroAss === '_sem' ? !t.assunto : t.assunto === S.filtroAss; }); // v1.118 (SUG-0005 etapa 2)
+   if (agdSite() && S.filtroAgd) lista = lista.filter(function (t) { return S.filtroAgd === 'ag' ? !!t.proxVisita : !t.proxVisita; }); // v1.58
+   return S.condo === 'todos' ? lista : lista.filter(function (t) { return t.condo === S.condo; });
+ }
+@@ -5066,6 +5076,20 @@
+ }
+ function filtroEmpAtivo() { return !!S.filtroEmp && empresasDaCat().indexOf(S.filtroEmp) >= 0; }
+ function htmlFiltroEmp() { return ''; } // v1.77: Empresa e Agenda ficam na barra de filtros (desenharCondos)
++/* v1.118 (SUG-0005 etapa 2): filtro por assunto na lista; desde a v1.77 entra em "Mais filtros" (abrirFiltro) e como chip ativo na barra (só quando a categoria aberta tem assuntos; "Sem assunto" no fim). */
++function assuntosFiltro() {
++  if (S.visao === 'concluidas' || !faixaAtiva()) return [];
++  var cats = catAssuntos(S.cat); if (!cats.length) return [];
++  var cont = {}, sem = 0;
++  (S.dados.tarefas || []).forEach(function (t) {
++    if (t.categoria !== S.cat || (S.condo !== 'todos' && t.condo !== S.condo)) return;
++    if (t.assunto) cont[t.assunto] = (cont[t.assunto] || 0) + 1; else sem++;
++  });
++  var out = cats.filter(function (a) { return cont[a.codigo]; }).map(function (a) { return { cod: a.codigo, nome: a.nome, n: cont[a.codigo] }; });
++  if (sem) out.push({ cod: '_sem', nome: 'Sem assunto', n: sem });
++  return out;
++}
++function filtroAssAtivo() { return !!S.filtroAss && assuntosFiltro().some(function (a) { return a.cod === S.filtroAss; }); }
+ function htmlFiltroEmp0() {
+   var es = empresasDaCat();
+   if (es.length < 2) return '';
+@@ -6993,7 +7017,7 @@
+ ('portal.inicio portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
+  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
+- 'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho ' +
++ 'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
+  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
+  'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
+@@ -9689,7 +9713,7 @@
+   else { b.removeAttribute('aria-haspopup'); b.setAttribute('tabindex', '-1'); b.setAttribute('aria-label', 'Síndico'); }
+   desenharLateralGestao();
+   desenharFaixaSol(); // v1.70
+-  desenharFaixaPin(); // v1.71
++  desenharFaixaPin(); // v1.118
+   if (S.dados) desenharSino();
+ }
+ function temMenuPortal() {
+@@ -11375,7 +11399,24 @@
+   ferramenta: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>',
+   predio: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg>',
+   pessoas: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>',
+-  documento: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>'
++  documento: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
++  /* v1.118 (SUG-0005 etapa 2): mais 16 ícones */
++  chave: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg>',
++  cadeado: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 15v2"/></svg>',
++  escudo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.7 12l2.4 2.4 4.3-4.6"/></svg>',
++  moeda: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2 0 3 5.8 1.2 5.8 4.2 0 1.2-1.2 2-2.9 2-1.3 0-2.4-.5-3-1.5M12 6v1.8M12 16.2V18"/></svg>',
++  telefone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.5 20 4 13.5 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>',
++  calendario: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
++  gota: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2s6.5 6.4 6.5 11A6.5 6.5 0 0 1 12 20.7a6.5 6.5 0 0 1-6.5-6.5c0-4.6 6.5-11 6.5-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg>',
++  raio: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg>',
++  arvore: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-6M12 15c-3.6 0-6-2.4-6-5.2 0-1.5.6-2.8 1.7-3.7.2-2.2 2-3.6 4.3-3.6s4.1 1.4 4.3 3.6c1.1.9 1.7 2.2 1.7 3.7 0 2.8-2.4 5.2-6 5.2z"/></svg>',
++  camera: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',
++  carro: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5V12l1.7-4.6A1.5 1.5 0 0 1 7.6 6.5h8.8a1.5 1.5 0 0 1 1.4.9L19.5 12v4.5M3.5 12h17M4.5 16.5h15v2h-3v-2M7.5 18.5v-2"/><circle cx="7.8" cy="14.2" r=".6"/><circle cx="16.2" cy="14.2" r=".6"/></svg>',
++  relogio: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>',
++  megafone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2.5l6.5 4V5L7.5 9H5a1 1 0 0 0-1 1zM17.5 9.5a4 4 0 0 1 0 5M7.5 15l1.2 4.5"/></svg>',
++  balanca: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5.5 7.5h13M5.5 7.5L3 14a3 3 0 0 0 5 0zM18.5 7.5L16 14a3 3 0 0 0 5 0z"/></svg>',
++  bandeira: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 5h11.5l-2.5 3.8 2.5 3.7H5.5"/></svg>',
++  casa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>'
+ };
+ function catalogoDaTela() {
+   var d = S.dados || {};
+@@ -12908,6 +12949,7 @@
+ function podeRelatorios() { var u = (S.dados && S.dados.usuario) || {}; return !!(u.acoes && u.acoes.relatorios); }
+ var ICO_REL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+ var ICO_PDF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>';
++var REL_TIPO_ASSUNTO = { id: 'assunto', titulo: 'Relatório por assunto', sub: 'Abertas, concluídas e atrasadas por assunto da categoria', tag: 'Tela', ico: ICO_REL }; // v1.118 (SUG-0005 etapa 2)
+ var REL_TIPOS = [
+   { id: 'inspecao', titulo: 'Relatório da inspeção', sub: 'PDF na marca, com fotos e apontamentos', tag: 'PDF', ico: ICO_PDF },
+   { id: 'resumo', titulo: 'Resumo mensal do condomínio', sub: 'Abertas, concluídas e atrasadas por categoria', tag: 'Tela', ico: ICO_REL },
+@@ -12919,7 +12961,7 @@
+   abrirJanela('Relatórios', 'Tarefas › Relatórios', '<div class="jan-corpo" id="relCorpo"><div class="carregando">Carregando…</div></div>', 'centro', function (raiz) {
+     raiz.addEventListener('click', relClique);
+     raiz.addEventListener('change', relMudou);
+-    S.rel = { vista: 'inicio', condo: S.condo && S.condo !== 'todos' ? S.condo : 'todos', comp: '', gerando: {} };
++    S.rel = { vista: 'inicio', cat: '', condo: S.condo && S.condo !== 'todos' ? S.condo : 'todos', comp: '', gerando: {} };
+     relCarregarInicio();
+   });
+ }
+@@ -12944,20 +12986,21 @@
+     r.competencias.map(function (c) { return opt(c.comp, c.txt, c.comp === S.rel.comp); }).join('') + '</select></label>' +
+     '<label style="flex:1.6"><span class="rot-campo">Condomínio</span><select class="campo" id="relCondo">' +
+     (r.condos.length > 1 ? opt('todos', 'Todos os condomínios', S.rel.condo === 'todos') : '') +
+-    r.condos.map(function (c) { return opt(c.codigo, c.nome, c.codigo === S.rel.condo); }).join('') + '</select></label></div>';
++    r.condos.map(function (c) { return opt(c.codigo, c.nome, c.codigo === S.rel.condo); }).join('') + '</select></label></div>' +
++    (S.rel.vista === 'assunto' && (r.assuntoCats || []).length > 1 ? '<label class="rel-cat"><span class="rot-campo">Categoria</span><select class="campo" id="relCat">' + r.assuntoCats.map(function (c) { return opt(c.codigo, c.nome, c.codigo === S.rel.cat); }).join('') + '</select></label>' : '');
+ }
+ function relDesenhar() {
+   var el = relCorpo(); if (!el || !S.rel || !S.rel.ini) return;
+   if (S.rel.vista !== 'inicio') { relDesenharMensal(el); return; }
+   var r = S.rel.ini, compTxt = r.compTxt;
+-  var h = relFiltros() + '<div class="mp-lista">' + REL_TIPOS.map(function (t) {
++  var h = relFiltros() + '<div class="mp-lista">' + REL_TIPOS.concat((r.assuntoCats || []).length ? [REL_TIPO_ASSUNTO] : []).map(function (t) {
+     return '<button class="mp-lin" data-rel="tipo" data-tipo="' + t.id + '"><span class="ico">' + t.ico + '</span><span class="tx"><b>' + esc(t.titulo) + '</b><small>' + esc(t.sub) + '</small></span>' +
+       '<span class="prg-tag ' + (t.tag === 'PDF' ? 'b' : 'z') + '">' + t.tag + '</span>' + IC.chevD + '</button>';
+   }).join('') + '</div>';
+   h += '<span class="rotulo" id="relInsRot">Inspeções concluídas em ' + esc(compTxt) + '</span>';
+   h += r.inspecoes.length ? '<div class="rel-ins-lista">' + r.inspecoes.map(relLinhaInspecao).join('') + '</div>'
+     : '<p class="vazio">Nenhuma inspeção concluída em ' + esc(compTxt) + (S.rel.condo !== 'todos' ? ' no ' + esc(nomeCondo(S.rel.condo)) : '') + '.</p>';
+-  h += '<p class="nova-nota">Os três relatórios mensais abrem em tela, com “Copiar texto” e PDF. O título sempre leva a competência MM/AAAA.' +
++  h += '<p class="nova-nota">Os relatórios mensais abrem em tela, com “Copiar texto” e PDF. O título sempre leva a competência MM/AAAA.' +
+     (r.param.fechamento ? ' Até o dia ' + r.param.fechamento + ' a tela abre no mês anterior.' : '') + '</p>';
+   el.innerHTML = h;
+ }
+@@ -12976,6 +13019,7 @@
+   var el = e.target; if (!S.rel) return;
+   if (el.id === 'relComp') S.rel.comp = el.value;
+   else if (el.id === 'relCondo') S.rel.condo = el.value;
++  else if (el.id === 'relCat') S.rel.cat = el.value; // v1.118
+   else return;
+   if (S.rel.vista === 'inicio') relCarregarInicio(); else relAbrirMensal(S.rel.vista);
+ }
+@@ -13036,14 +13080,15 @@
+     avisar((e && e.mensagem) || 'Não foi possível baixar agora.', true);
+   });
+ }
+-var REL_ACAO = { resumo: 'tarefas.relResumo', cumprimento: 'tarefas.relCumprimento', desempenho: 'tarefas.relDesempenho' };
++var REL_ACAO = { resumo: 'tarefas.relResumo', cumprimento: 'tarefas.relCumprimento', desempenho: 'tarefas.relDesempenho', assunto: 'tarefas.relAssunto' };
+ function relAbrirMensal(tipo) {
+   S.rel.vista = tipo; S.rel.dados = null;
+   var el = relCorpo(); if (!el) return;
+   el.innerHTML = '<button type="button" class="rel-volta" data-rel="voltar">' + IC.setaEsq + ' Relatórios</button>' + relFiltros() + '<div class="carregando">Carregando…</div>';
+-  api(REL_ACAO[tipo], { comp: S.rel.comp, condo: S.rel.condo }).then(function (r) {
++  api(REL_ACAO[tipo], { comp: S.rel.comp, condo: S.rel.condo, categoria: tipo === 'assunto' ? (S.rel.cat || '') : undefined }).then(function (r) {
+     if (!S.rel || S.rel.vista !== tipo) return;
+     if (!r.ok) { el.querySelector('.carregando').outerHTML = '<p class="erro-txt">' + esc(r.mensagem) + '</p>'; return; }
++    if (tipo === 'assunto' && r.categoria) S.rel.cat = r.categoria.codigo;
+     S.rel.dados = r; relDesenhar();
+   });
+ }
+@@ -13080,6 +13125,15 @@
+     }).join('') + (d.nAtrasadas > d.atrasadas.length ? '<p class="vazio">e mais ' + (d.nAtrasadas - d.atrasadas.length) + '.</p>' : '') + '</div>';
+     h += '<p class="nova-nota">Concluídas depois do prazo: ' + t.concluidasComAtraso + ' · geradas por Programadas: ' + t.programadas + ' · de apontamento de inspeção: ' + t.apontamentos + ' · inspeções concluídas: ' + t.inspecoes +
+       '. “Atrasada” = aberta com prazo vencido há ' + (d.diasAtraso === 1 ? '1 dia' : d.diasAtraso + ' dias') + ' ou mais.</p>';
++  } else if (tipo === 'assunto') {
++    var q = d.totais, mx = Math.max.apply(null, d.assuntos.map(function (a) { return a.abertas + a.concluidas; }).concat([1]));
++    h += '<div class="rel-cab"><h3>' + esc(d.categoria.nome) + ' por assunto ' + esc(d.compTxt) + '</h3><small>' + cs + ' · tarefas por assunto' + (d.atual ? ' · parcial, até ' + esc(dataBRdeIso(d.ref).slice(0, 5)) : '') + '</small></div>';
++    h += '<div class="ins-nums rel-nums">' + relNum(q.abertas, 'Abertas') + relNum(q.concluidas, 'Concluídas') + relNum(q.atrasadas, 'Atrasadas', q.atrasadas ? 'ap' : '') + relNum(q.novas, 'Novas') + '</div>';
++    h += '<span class="rotulo">Por assunto</span>' + (d.assuntos.length ? '<ul class="rel-barras">' + d.assuntos.map(function (a) {
++      return '<li><span class="rel-bt"><b>' + esc(a.nome) + '</b><small>' + a.abertas + (a.abertas === 1 ? ' aberta' : ' abertas') + ' · ' + a.concluidas + (a.concluidas === 1 ? ' concluída' : ' concluídas') +
++        (a.atrasadas ? ' · <em>' + a.atrasadas + (a.atrasadas === 1 ? ' atrasada' : ' atrasadas') + '</em>' : '') + (a.prazoMedio === null ? '' : ' · prazo médio ' + relDec(a.prazoMedio) + ' d') + '</small></span><span class="rel-barra"><i style="width:' + Math.round((a.abertas + a.concluidas) / mx * 100) + '%"></i></span><span class="rel-n">' + (a.abertas + a.concluidas) + '</span></li>';
++    }).join('') + '</ul>' : '<p class="vazio">Nenhuma tarefa no mês.</p>');
++    h += '<p class="nova-nota">“Atrasada” = aberta com prazo vencido há ' + (d.diasAtraso === 1 ? '1 dia' : d.diasAtraso + ' dias') + ' ou mais. Prazo médio conta da criação à conclusão, só das concluídas no mês.</p>';
+   } else if (tipo === 'cumprimento') {
+     var u = d.totais;
+     h += '<div class="rel-cab"><h3>Cumprimento das Programadas ' + esc(d.compTxt) + '</h3><small>' + cs + ' · gerado no prazo ou não</small></div>';
+@@ -13113,6 +13167,11 @@
+     if (d.porCategoria.length) { L.push(''); L.push('Por categoria:'); d.porCategoria.forEach(function (x) { L.push('• ' + x.nome + ': ' + x.total + ' (' + x.abertas + ' abertas, ' + x.concluidas + ' concluídas' + (x.atrasadas ? ', ' + x.atrasadas + ' atrasadas' : '') + ')'); }); }
+     if (d.assuntos.length) { L.push(''); L.push('Assuntos: ' + d.assuntos.map(function (a) { return a.nome + ' ' + a.n; }).join(', ')); }
+     if (d.atrasadas.length) { L.push(''); L.push('Atrasadas:'); d.atrasadas.forEach(function (a) { L.push('• ' + a.titulo + ' (' + a.empresa + ', prazo ' + dataBRdeIso(a.prazo) + ')'); }); }
++  } else if (d.tipo === 'assunto') {
++    var q2 = d.totais;
++    L.push('*' + d.categoria.nome + ' por assunto ' + d.compTxt + ' · ' + c + '*' + (d.atual ? ' (parcial, até ' + dataBRdeIso(d.ref).slice(0, 5) + ')' : ''));
++    L.push(q2.abertas + ' abertas · ' + q2.concluidas + ' concluídas · ' + q2.atrasadas + ' atrasadas · ' + q2.novas + ' novas');
++    if (d.assuntos.length) { L.push(''); d.assuntos.forEach(function (a) { L.push('• ' + a.nome + ': ' + a.abertas + ' abertas, ' + a.concluidas + ' concluídas' + (a.atrasadas ? ', ' + a.atrasadas + ' atrasadas' : '') + (a.prazoMedio === null ? '' : ', prazo médio ' + relDec(a.prazoMedio) + ' d')); }); }
+   } else if (d.tipo === 'cumprimento') {
+     var u = d.totais;
+     L.push('*Cumprimento das Programadas ' + d.compTxt + ' · ' + c + '*');
+@@ -13130,7 +13189,7 @@
+ function relPdfMensal(b) {
+   var d = S.rel.dados; if (!d || b.disabled) return;
+   var antes = b.innerHTML; b.disabled = true; b.textContent = 'Gerando…';
+-  api('tarefas.relPdf', { tipo: d.tipo, comp: d.comp, condo: d.condo }).then(function (r) {
++  api('tarefas.relPdf', { tipo: d.tipo, comp: d.comp, condo: d.condo, categoria: d.categoria ? d.categoria.codigo : undefined }).then(function (r) {
+     b.disabled = false; b.innerHTML = antes;
+     if (!r.ok) { avisar(r.mensagem, true); return; }
+     salvarBlob(b64ParaBlob(r.dados, r.tipo), relNomeArq(r.nome), faixa() === 'computador');
+@@ -13410,6 +13469,7 @@
+ }
+ function trocarCat(nome) {
+   if (nome === S.cat) return;
++  S.filtroAss = ''; // v1.118: o filtro por assunto é da categoria
+   S.cat = nome; guardarLocal('catLista', nome);
+   try {
+     var info = catDaTela(nome), u = new URL(location.href);
+@@ -13622,7 +13682,7 @@
+ }
+ 
+ /* ---------- Configurações › Categorias e assuntos, Mover tarefas, Empresas ---------- */
+-var CT_ICONES_NOME = { alerta: 'Alerta', ferramenta: 'Ferramenta', predio: 'Prédio', pessoas: 'Pessoas', documento: 'Documento', repetir: 'Repetir', inspecao: 'Inspeção', carrinho: 'Carrinho', lista: 'Lista' };
++var CT_ICONES_NOME = { alerta: 'Alerta', ferramenta: 'Ferramenta', predio: 'Prédio', pessoas: 'Pessoas', documento: 'Documento', repetir: 'Repetir', inspecao: 'Inspeção', carrinho: 'Carrinho', lista: 'Lista', chave: 'Chave', cadeado: 'Cadeado', escudo: 'Escudo', moeda: 'Dinheiro', telefone: 'Telefone', calendario: 'Calendário', gota: 'Água', raio: 'Energia', arvore: 'Jardim', camera: 'Câmera', carro: 'Garagem', relogio: 'Prazo', megafone: 'Aviso', balanca: 'Jurídico', bandeira: 'Marco', casa: 'Unidade' };
+ function ctCat(cod) { return ((CF.cats && CF.cats.categorias) || []).filter(function (c) { return c.codigo === cod; })[0] || null; }
+ function ctAss(cod) { var a = null; ((CF.cats && CF.cats.categorias) || []).forEach(function (c) { c.assuntos.forEach(function (x) { if (x.codigo === cod) a = x; }); }); return a; }
+ function ctCarregar() {
+@@ -14083,6 +14143,12 @@
+     return '<div class="cf-item"><div class="cf-tx"><b>' + esc(r.nome) + '</b></div><div class="chips-linha"><button class="chip-op" data-emp-todos="' + k + '" aria-pressed="' + !alguns + '">Todos os assuntos</button><button class="chip-op" data-emp-alguns="' + k + '" aria-pressed="' + alguns + '">Só alguns</button></div>' +
+       (alguns ? '<div class="ct-assch">' + ass.map(function (a) { return '<label><input type="checkbox" data-emp-ass="' + k + '|' + esc(a.codigo) + '"' + (r.assuntos.indexOf(a.codigo) >= 0 ? ' checked' : '') + '> ' + esc(a.nome) + '</label>'; }).join('') + '</div>' : '') + '</div>';
+   }).join('') + '</div>';
++  var temRel = f.filter(function (r) { var c = ctCat(r.codigo); return r.on && c && c.assuntos.some(function (a) { return a.estado === 'Ativo'; }) && !c.edicaoPerfil; });
++  if (temRel.length) h += '<span class="rotulo">Relatório por assunto</span><div class="cf-sec">' + temRel.map(function (r) {
++    var k = f.indexOf(r);
++    return '<div class="cf-item"><div class="cf-tx"><b>' + esc(r.nome) + '</b><small>' + (r.relatorios ? 'A empresa vê o relatório por assunto, só das tarefas dela.' : 'A empresa não vê o relatório por assunto.') + '</small></div>' +
++      '<div class="chips-linha"><button class="chip-op" data-emp-rel="' + k + '|1" aria-pressed="' + !!r.relatorios + '">Vê</button><button class="chip-op" data-emp-rel="' + k + '|0" aria-pressed="' + !r.relatorios + '">Não vê</button></div></div>';
++  }).join('') + '</div><p class="dica-campo cf-nota">Vale para quem da empresa tem a permissão “Ver relatórios” no perfil. Nunca mostra tarefas de outra empresa ou da casa.</p>';
+   var ocoOn = f.some(function (r) { var c = ctCat(r.codigo); return r.on && c && c.edicaoPerfil; });
+   var sp = CF.dados.solicitacao || {};
+   if (ocoOn) h += '<span class="rotulo">Quem responde às solicitações</span><div class="cf-sec"><div class="cf-item ro"><div class="cf-tx"><b>Gestor e Líder respondem às solicitações.</b><small>O Operador só responde se a solicitação for direcionada a ele pelo nome. A empresa nunca vê a ocorrência, o relator nem o acompanhamento interno.</small></div></div></div>' +
+@@ -14149,6 +14215,7 @@
+     if (fT && tp) { var nomesT = tp.categorias.map(function (x) { return x.toLowerCase(); }); fT.forEach(function (r) { if (r.emBreve) return; var on = nomesT.indexOf(String(r.nome).toLowerCase()) >= 0; if (on !== r.on) { r.on = on; r.assuntos = 'Todos'; } }); CF.form['empTipo:' + apT] = a; }
+     desenharCfg(); return true;
+   }
++  if ((a = b.getAttribute('data-emp-rel'))) { var pr = a.split('|'); CF.form['emp:' + CF.vista.slice(8)][+pr[0]].relatorios = pr[1] === '1'; desenharCfg(); return true; } // v1.118
+   if ((a = b.getAttribute('data-emp-todos'))) { CF.form['emp:' + CF.vista.slice(8)][+a].assuntos = 'Todos'; desenharCfg(); return true; }
+   if ((a = b.getAttribute('data-emp-alguns'))) { var fx = CF.form['emp:' + CF.vista.slice(8)][+a]; if (fx.assuntos === 'Todos') fx.assuntos = []; desenharCfg(); return true; }
+   if (!(a = b.getAttribute('data-ct-acao'))) return false;
+@@ -14227,7 +14294,7 @@
+       var fe2 = CF.form['emp:' + ref];
+       var falta = fe2.filter(function (r) { return r.on && r.assuntos !== 'Todos' && !r.assuntos.length; })[0];
+       if (falta) { ctErro('Em ' + falta.nome + ', marque pelo menos um assunto ou escolha "Todos os assuntos".'); return true; }
+-      ctChamar(b, 'portal.salvarEmpresaCategorias', { empresa: ref, categorias: fe2.map(function (r) { return { codigo: r.codigo, on: r.on, assuntos: r.assuntos === 'Todos' ? 'Todos' : r.assuntos }; }) }, function (r) {
++      ctChamar(b, 'portal.salvarEmpresaCategorias', { empresa: ref, categorias: fe2.map(function (r) { return { codigo: r.codigo, on: r.on, assuntos: r.assuntos === 'Todos' ? 'Todos' : r.assuntos, relatorios: !!r.relatorios && r.on }; }) }, function (r) {
+         avisar(r.mudou ? 'Salvo · vale a partir de agora' : 'Nada mudou');
+         delete CF.form['emp:' + ref]; carregarCfg();
+       });
+@@ -16688,7 +16755,7 @@
+   var agb = e.target.closest('[data-ag]'); if (agb) { e.preventDefault(); agClique(agb); return; } // v1.59
+   var slb = e.target.closest('[data-sol]'); if (slb && !slb.disabled) { e.preventDefault(); solClique(slb); return; } // v1.70 (Ocorrências, etapa 3)
+   var ntb = e.target.closest('[data-not]'); if (ntb && !ntb.disabled) { e.preventDefault(); notClique(ntb); return; } // v1.106 (notificações 1A)
+-  var pnb = e.target.closest('[data-pin]'); if (pnb && !pnb.disabled) { e.preventDefault(); pinClique(pnb); return; } // v1.71
++  var pnb = e.target.closest('[data-pin]'); if (pnb && !pnb.disabled) { e.preventDefault(); pinClique(pnb); return; } // v1.118
+   var chb = e.target.closest('[data-chm]'); if (chb && !chb.disabled) { e.preventDefault(); chmClique(chb); return; } // v1.86
+   var avb = e.target.closest('[data-avs]'); if (avb && !avb.disabled) { e.preventDefault(); avsClique(avb); return; } // v1.89
+   if (agdSel.on) { var cs = e.target.closest('.cartao'); if (cs && !e.target.closest('.concluir, [data-compartilhar], [data-rota]')) { e.preventDefault(); agdAlternar(cs.getAttribute('data-id')); return; } }
+@@ -16712,6 +16779,7 @@
+   if (b.hasAttribute('data-menucat')) { menuCat(b.getAttribute('data-menucat')); return; } // v1.62
+   if (b.hasAttribute('data-fil-agd')) { bfFecha(b); S.filtroAgd = b.getAttribute('data-fil-agd'); desenharLista(); return; } // v1.58
+   if (b.hasAttribute('data-fil-emp')) { bfFecha(b); S.filtroEmp = b.getAttribute('data-fil-emp'); desenharLista(); return; } // v1.56 (SUG-0021)
++  if (b.hasAttribute('data-fil-ass')) { bfFecha(b); S.filtroAss = b.getAttribute('data-fil-ass'); desenharCondos(); desenharLista(); return; } // v1.118 (SUG-0005 etapa 2)
+   if (b.hasAttribute('data-visao')) { trocarVisao(b.getAttribute('data-visao')); return; }
+   if (b.hasAttribute('data-colar')) { colarBotao(b.getAttribute('data-colar')); return; } // v1.105 (SUG-0035)
+   if (b.hasAttribute('data-anexar')) { abrirAnexar(b.getAttribute('data-anexar')); if (b.getAttribute('data-anexar') === 'Documento') { /* folha já abre no documento */ } return; }
