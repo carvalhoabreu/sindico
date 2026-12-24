@@ -3179,7 +3179,7 @@ body.agd-selecionando #lista{padding-bottom:6em}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.114';
+var VERSAO_SITE = '1.115';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -9363,6 +9363,15 @@ function abrirLinkAviso(ref) {
   ref = String(ref || '');
   if (ref.charAt(0) === '?') {
     var q; try { q = new URLSearchParams(ref.slice(1)); } catch (e) { return; }
+    var tId = q.get('t'); // v1.115 (SUG-0030): ?t=ID no aviso do sininho abre a tarefa, não a lista
+    if (tId && /^[A-Za-z0-9-]{1,40}$/.test(tId)) {
+      var cod = String(tId).split('-T-')[0];
+      if (!((S.dados && S.dados.condos) || []).some(function (c) { return c.codigo === cod; })) { avisar('Você não tem acesso a esta tarefa.', true); return; }
+      var rObs = q.get('r'); if (rObs && /^[A-Za-z0-9-]{1,30}$/.test(rObs)) S.irPergunta = { t: tId, obs: rObs };
+      if (S.condo !== 'todos') S.condo = cod;
+      abrirTarefa(tId);
+      return;
+    }
     var m = q.get('m') || 'tarefas';
     if (!MODULOS.hasOwnProperty(m) || !MODULOS[m].pode()) { avisar('Este atalho não está disponível para o seu acesso.'); return; }
     if (m === 'tarefas') q.delete('m');
