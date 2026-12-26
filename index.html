@@ -3075,6 +3075,25 @@ button.cnt-card:hover{border-color:var(--ouro)}
 .cnt-sw[aria-checked="true"] .cnt-sw-t{background:var(--azul)}.cnt-sw[aria-checked="true"] .cnt-sw-b{transform:translateX(20px)}
 .cnt-conf{width:100%;padding:12px;border:1px solid var(--ouro);border-radius:12px;background:var(--ouro-fundo);display:flex;flex-direction:column;gap:10px}
 @media (prefers-reduced-motion:reduce){.cnt-sw-t,.cnt-sw-b{transition:none}}
+/* v1.120: unidade da base de Contatos na nova tarefa, Conferir e botões da ficha */
+.nus{display:flex;flex-direction:column;gap:8px;margin-top:-2px}
+.nus:empty{display:none}
+.nus-rot,.nus-dica{margin:0;font-size:.82rem;color:#5B6676;line-height:1.4}
+.nus-lista{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto}
+.nus-op{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid #E7DFCF;border-radius:12px;background:#fff;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
+.nus-op b{font-weight:700}
+.nus-op span{font-size:.82rem;color:#5B6676;text-align:right}
+.nus-op:hover,.nus-op:focus-visible{border-color:#C9A46A;outline:none}
+.nus-cad{min-height:44px;padding:8px 14px;border:1px solid #C9A46A;border-radius:12px;background:#FBF6EC;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
+.nus-ok{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:12px;background:#EEF3FA;color:var(--azul);font-size:.9rem}
+.nus-ok svg{flex:none;width:18px;height:18px}
+.cnt-uc{border:1px solid #C9A46A;border-radius:14px;background:#FBF6EC;padding:10px 14px;margin:0 0 14px}
+.cnt-uc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--azul)}
+.cnt-uc .cnt-card{background:#fff}
+.cnt-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}
+.cnt-acoes .cnt-rot{flex:1 0 100%;margin:0}
+.cnt-acoes .bt-pil{min-height:44px}
+@media (prefers-reduced-motion:no-preference){.nus-op,.nus-cad{transition:border-color .15s}}
 </style>
 </head>
 <body>
@@ -3232,7 +3251,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.119';
+var VERSAO_SITE = '1.120';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7061,7 +7080,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
- 'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.resumo contatos.naoIdentificados contatos.estado ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
+ 'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.resumo contatos.naoIdentificados contatos.estado contatos.unidadesParaConferir tarefas.unidadesBuscar ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
  'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
@@ -11503,7 +11522,7 @@ function abrirNova(opcoes) {
   var inicial = naFaixa || ((opcoes.titulo || opcoes.descricao || opcoes.anexos)
     ? usaveis.filter(function (c) { return c.fluxo === FLX.SIMPLES; })[0]
     : usaveis.filter(function (c) { return c.nome === lembrada; })[0]);
-  S.nova = { cat: (inicial || usaveis[0]).nome, condo: null, itens: [novoItemCompra()], quando: 'Sem pressa', data: '', motivo: '', assunto: '', assuntoNovo: '', bloco: '', unidade: '', envolvidos: '', listaCats: !naFaixa };
+  S.nova = { cat: (inicial || usaveis[0]).nome, condo: opcoes.condo || null, itens: [novoItemCompra()], quando: 'Sem pressa', data: '', motivo: '', assunto: '', assuntoNovo: '', bloco: opcoes.bloco || '', unidade: opcoes.unidade || '', envolvidos: '', listaCats: !naFaixa };
   var h = '<form class="jan-corpo" id="formNova" novalidate>' +
     (cats.length > 1 ? '<div class="nova-cat" id="novaCatLinha"' + (naFaixa ? '' : ' hidden') + '><span id="novaCatNome"></span><button type="button" class="bt-link" id="novaTrocarCat">Trocar categoria</button></div>' +
       '<div class="bloco" id="novaCatLista" style="gap:.4em"' + (naFaixa ? ' hidden' : '') + '><span class="rot-campo" id="rotCat">Categoria</span><div class="cat-lista" role="radiogroup" aria-labelledby="rotCat">' +
@@ -11622,7 +11641,7 @@ function abrirNova(opcoes) {
       var linhaCat = raiz.querySelector('#novaCatNome');
       if (linhaCat) linhaCat.innerHTML = (ICO_CAT[cat.icone] || ICO_CAT.alerta) + esc(cat.nome);
       var compra = cat.fluxo === FLX.COMPRA, pedido = cat.fluxo === FLX.PEDIDO, insp = cat.fluxo === FLX.ROTEIRO;
-      if (compra) montarCompra(); else if (pedido) montarPedidoNova(raiz); else if (insp) montarInspecaoNova(raiz, S.nova.condo); else montarSimples();
+      if (compra) montarCompra(); else if (pedido) montarPedidoNova(raiz); else if (insp) montarInspecaoNova(raiz, S.nova.condo); else { montarSimples(); if (S.nova.unidade || S.nova.bloco) nusAgenda(raiz, 0); }
       raiz.querySelector('#novaCriar').textContent = insp ? 'Agendar inspeção' : compra ? 'Enviar para Compras' : pedido ? 'Continuar para a lista' : cat.unidade ? 'Registrar ' + cat.nome.toLowerCase() : 'Criar tarefa';
       var titJan = raiz.querySelector('.jan-cab b'); if (titJan) titJan.textContent = rotNova(cat.nome);
       var cab = raiz.querySelector('.jan-cab small');
@@ -11645,6 +11664,7 @@ function abrirNova(opcoes) {
       var dt = raiz.querySelector('#cpData'); if (dt) S.nova.data = dt.value;
     };
     raiz.addEventListener('click', function (e) {
+      if (nusClique(raiz, e)) return; // v1.120
       var c = e.target.closest('.cat-op');
       if (c && !c.disabled) { guardarItens(); S.nova.cat = c.getAttribute('data-cat'); S.nova.assunto = ''; S.nova.assuntoNovo = ''; montar(true); return; }
       if (e.target.closest('#novaTrocarCat')) { raiz.querySelector('#novaCatLista').hidden = false; raiz.querySelector('#novaCatLinha').hidden = true; return; }
@@ -11697,6 +11717,7 @@ function abrirNova(opcoes) {
     raiz.addEventListener('input', function (e) {
       var el = e.target;
       if (el.id === 'novaTitulo' || el.id === 'novaUnid' || el.id === 'novaBloco') tituloFinalNova(raiz); // v1.62
+      if (el.id === 'novaUnid' || el.id === 'novaBloco') nusAgenda(raiz, 300); // v1.120
       if (el.id === 'novaDesc') ajustarAltura(el);
       if (el.getAttribute('data-cp') === 'link') {
         var box = el.closest('.cp-item').querySelector('[data-cpsite]');
@@ -13555,7 +13576,7 @@ function htmlUnidadeNova(cat, estado, umaTorre, rot) {
   rot = rot || { bloco: 'Bloco', unidade: 'Unidade' };
   if (!cat || !cat.unidade) return '';
   return '<div class="linha-campos"><label style="flex:1"><span class="rot-campo">' + (cat.tituloUnidade ? rot.unidade + ' de quem relata' : rot.unidade) + '</span><input class="campo" id="novaUnid" maxlength="20" autocomplete="off" inputmode="text" value="' + esc(estado.unidade || '') + '"></label>' +
-    (umaTorre ? '' : '<label style="flex:1"><span class="rot-campo">' + esc(rot.bloco) + '</span><input class="campo" id="novaBloco" maxlength="20" autocomplete="off" value="' + esc(estado.bloco || '') + '"></label>') + '</div>'; // v1.63: uma torre só = sem Bloco
+    (umaTorre ? '' : '<label style="flex:1"><span class="rot-campo">' + esc(rot.bloco) + '</span><input class="campo" id="novaBloco" maxlength="20" autocomplete="off" value="' + esc(estado.bloco || '') + '"></label>') + '</div><div id="novaUnidSug" class="nus" aria-live="polite"></div>'; // v1.63: uma torre só = sem Bloco; v1.120: sugestões da base de Contatos
 }
 /* v1.62 (1C): Origem do relato, Unidades envolvidas em linhas e relato ajustável */
 function htmlOrigemNova(cat, estado) {
@@ -15523,7 +15544,7 @@ function cntCarregar() {
   return Promise.all([api('contatos.resumo'), api('contatos.estado')]).then(function (r) {
     if (!$('cnt')) return;
     if (!r[0].ok || !r[1].ok) { $('cnt').innerHTML = '<p class="vazio">' + esc((!r[0].ok ? r[0] : r[1]).mensagem || 'Não foi possível abrir os Contatos.') + '</p>'; return; }
-    CNT.resumo = r[0]; CNT.estado = r[1]; cntDesenhar();
+    CNT.resumo = r[0]; CNT.estado = r[1]; cntDesenhar(); cntCarregarConferir();
   });
 }
 function cntCarregarNid() {
@@ -15546,7 +15567,7 @@ function cntDesenhar() {
 function cntHtmlUnidades() {
   if (CNT.ficha) return cntHtmlFicha();
   var cs = (CNT.resumo && CNT.resumo.condominios) || [];
-  var h = '<form class="cnt-busca" role="search"><label class="cnt-rot" for="cntQ">Buscar morador ou unidade</label>' +
+  var h = cntHtmlConferir() + '<form class="cnt-busca" role="search"><label class="cnt-rot" for="cntQ">Buscar morador ou unidade</label>' +
     '<input id="cntQ" type="search" autocomplete="off" placeholder="Nome, unidade ou código (ex.: CSBL-AP72)" value="' + esc(CNT.q) + '">' +
     '<label class="cnt-rot" for="cntCond">Condomínio</label><select id="cntCond"><option value="">Todos</option>' +
     cs.map(function (c) { return '<option value="' + esc(c.codigo) + '"' + (CNT.cond === c.codigo ? ' selected' : '') + '>' + esc(cntNome(c.codigo)) + '</option>'; }).join('') + '</select>' +
@@ -15557,7 +15578,7 @@ function cntHtmlUnidades() {
     if (!CNT.res.contatos.length) h += '<p class="vazio">Nenhum morador encontrado.</p>';
     CNT.res.contatos.forEach(function (c) {
       h += '<button type="button" class="cnt-card" data-cnt-ficha="' + esc(c.idUnidade) + '"><b>' + esc(c.nome) + '</b>' +
-        '<span class="cnt-sub">' + esc(cntNome(c.codigo)) + ' · ' + esc(c.unidade) + (cntTorreDoId(c.idUnidade) ? ' · Torre ' + esc(cntTorreDoId(c.idUnidade)) : '') + '</span>' +
+        '<span class="cnt-sub">' + esc(cntNome(c.codigo)) + ' · ' + esc(nusRotulo(c.unidade)) + (cntTorreDoId(c.idUnidade) ? ' · Torre ' + esc(cntTorreDoId(c.idUnidade)) : '') + '</span>' +
         '<span class="cnt-chip">' + esc(c.vinculoRotulo || cntRotuloVinc(c.vinculo)) + '</span></button>';
     });
     if (CNT.res.cortado) h += '<p class="cnt-nota">Mostrando os primeiros ' + CNT.res.contatos.length + ' de ' + CNT.res.total + '. Refine a busca.</p>';
@@ -15585,8 +15606,8 @@ function cntHtmlFicha() {
   if (f === 'carregando') return '<p class="vazio">Abrindo a ficha…</p>';
   var u = f.unidade, t = cntTorreDoId(u.id);
   var h = '<button type="button" class="bt-pil cnt-voltar" data-cnt="voltar">← Voltar à busca</button>' +
-    '<div class="cnt-fic"><h2>' + esc(cntNome(u.codigo)) + ' · ' + esc(u.unidade) + '</h2><p class="cnt-sub">' + esc(u.id) + (t ? ' · Torre ' + esc(t) : '') + '</p>' +
-    (u.observacao ? '<p class="cnt-nota">' + esc(u.observacao) + '</p>' : '') + '</div>';
+    '<div class="cnt-fic"><h2>' + esc(cntNome(u.codigo)) + ' · ' + esc(nusRotulo(u.unidade)) + '</h2><p class="cnt-sub">' + esc(u.id) + (t ? ' · Torre ' + esc(t) : '') + '</p>' +
+    (u.observacao ? '<p class="cnt-nota">' + esc(u.observacao) + '</p>' : '') + '</div>' + cntHtmlAcoesFicha(u);
   h += '<div class="cnt-lista">' + f.vinculos.map(function (v) {
     var tels = String(v.telefones || '').split(',').map(function (x) { return x.trim(); }).filter(String), ems = String(v.emails || '').split(',').map(function (x) { return x.trim(); }).filter(String);
     return '<div class="cnt-card cnt-v' + (v.vinculoAtivo ? '' : ' enc') + '"><b>' + esc(v.nome) + '</b>' +
@@ -15632,7 +15653,7 @@ function cntHtmlCompletar() {
       var esc2 = x.vinculoEscolhido;
       return '<div class="cnt-card" data-cnt-gid="' + esc(x.idGoogle) + '">' +
         (CNT.selOn ? '<label class="cnt-marca"><input type="checkbox" data-cnt-sel="' + esc(x.idGoogle) + '"' + (CNT.sel[x.idGoogle] ? ' checked' : '') + '><b>' + esc(x.nomeNoGoogle) + '</b></label>' : '<b>' + esc(x.nomeNoGoogle) + '</b>') +
-        '<span class="cnt-sub">' + esc(x.condominio || cntNome(x.codigo)) + ' · Unidade ' + esc(x.unidade) + (x.torre ? ' · Torre ' + esc(x.torre) : '') + '</span>' +
+        '<span class="cnt-sub">' + esc(x.condominio || cntNome(x.codigo)) + ' · Unidade ' + esc(nusRotulo(x.unidade)) + (x.torre ? ' · Torre ' + esc(x.torre) : '') + '</span>' +
         (esc2 ? '<span class="cnt-chip ok">Escolhido: ' + esc(cntRotuloVinc(esc2)) + ' · entra na próxima leitura</span>' : '') +
         (CNT.selOn ? '' : '<div class="cnt-vinc" role="group" aria-label="Vínculo de ' + esc(x.nomeNoGoogle) + '">' + CNT_VINC.map(function (v) {
           return '<button type="button" class="bt-pil' + (esc2 === v[0] ? ' on' : '') + '" data-cnt-vinc="' + esc(v[0]) + '" data-gid="' + esc(x.idGoogle) + '">' + esc(v[1]) + '</button>';
@@ -15702,10 +15723,12 @@ function cntAtualizarAgora(el) {
   });
 }
 function cntClique(ev) {
-  var b = ev.target.closest('[data-cnt-aba],[data-cnt-ficha],[data-cnt-cond],[data-cnt],[data-cnt-cf],[data-cnt-vinc],[data-cnt-lote],[data-cnt-ign],[data-cnt-sel]'); if (!b) return;
+  var b = ev.target.closest('[data-cnt-aba],[data-cnt-ficha],[data-cnt-cond],[data-cnt],[data-cnt-cf],[data-cnt-vinc],[data-cnt-lote],[data-cnt-ign],[data-cnt-sel],[data-cnt-conf],[data-cnt-nova]'); if (!b) return;
   var d = b.dataset;
   if (d.cntAba) { CNT.aba = d.cntAba; CNT.erro = ''; CNT.msg = ''; CNT.selOn = false; CNT.sel = {}; if (d.cntAba === 'completar') CNT.nid = null; cntDesenhar(); return; }
   if (d.cntFicha) { cntAbrirFicha(d.cntFicha); return; }
+  if (d.cntConf) { cntConferir(d.cntConf, b); return; }
+  if (d.cntNova) { cntNovaTarefa(d.cntNova); return; }
   if (d.cntCond !== undefined) { CNT.cond = d.cntCond; CNT.q = ''; cntBuscar(); return; }
   if (d.cntCf !== undefined) { CNT.cf = d.cntCf; CNT.mais = 60; cntDesenhar(); return; }
   if (d.cntVinc) { cntAplicar([d.gid], d.cntVinc, b); return; }
@@ -15722,6 +15745,123 @@ function cntClique(ev) {
     case 'ligar': cntSalvarLigada('Sim', b); break;
     case 'cancelar': CNT.conf = false; cntDesenhar(); break;
   }
+}
+
+/* ---------- v1.120: unidade da base de Contatos na nova tarefa, Conferir e botões da ficha ---------- */
+var NUS = { t: null, seq: 0, off: {}, res: null };
+/* "AP72G" na base, "AP 72G" para quem lê. */
+function nusRotulo(un) { return String(un || '').replace(/^AP(?=\d)/, 'AP '); }
+/* Número (ou lote) como o campo Unidade da tarefa o guarda: AP72G com torre G → 72; Q4L72 → 72. */
+function nusNumero(cod, u) {
+  var un = String(u.unidade || ''), t = String(u.torre || ''), m;
+  if (rotCondo(cod).unidade === 'Lote') { m = un.match(/L(\d+)$/); return m ? m[1] : un; }
+  un = un.replace(/^AP/, '');
+  if (t && un.slice(-t.length) === t) un = un.slice(0, -t.length);
+  return un;
+}
+/* Torre (ou quadra) de uma unidade da ficha. */
+function nusTorreDe(cod, un, id) {
+  if (rotCondo(cod).unidade === 'Lote') { var m = String(un || '').match(/^Q(.+)L\d+$/); return m ? m[1] : ''; }
+  return cntTorreDoId(id);
+}
+function nusTorreNorm(cod, t) {
+  t = String(t || '').trim();
+  if (rotCondo(cod).unidade === 'Lote') t = t.replace(/^q(uadra)?\.?\s*/i, '');
+  t = t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return rotCondo(cod).unidade === 'Lote' ? t : t.replace(/^T(?=[A-Z0-9]{1,2}$)/, '');
+}
+function nusAgenda(raiz, ms) { clearTimeout(NUS.t); NUS.t = setTimeout(function () { nusBuscar(raiz); }, ms); }
+function nusBuscar(raiz) {
+  var box = raiz.querySelector('#novaUnidSug'), uEl = raiz.querySelector('#novaUnid');
+  if (!box || !uEl) return;
+  var cod = (S.nova || {}).condo, bEl = raiz.querySelector('#novaBloco');
+  var q = uEl.value.replace(/[^0-9]/g, ''), tor = bEl ? bEl.value : '';
+  if (!cod || (!q && !String(tor).trim()) || NUS.off[cod]) { box.innerHTML = ''; NUS.res = null; return; }
+  var seq = ++NUS.seq;
+  api('tarefas.unidadesBuscar', { codigo: cod, q: q, torre: nusTorreNorm(cod, tor) }).then(function (r) {
+    if (seq !== NUS.seq || !raiz.contains(box)) return;
+    if (!r || !r.ok) { if (r && r.codigo === 'NAO_AUTORIZADO') NUS.off[cod] = 1; box.innerHTML = ''; NUS.res = null; return; } // sem permissão ou base ainda não instalada: só digitação
+    NUS.res = r; nusDesenhar(raiz, box, r, q, tor);
+  }).catch(function () { box.innerHTML = ''; });
+}
+function nusPrevia(cod, f, q, t) {
+  if (f.modo === 'LOTE') return t && q ? 'Q' + t + 'L' + q : '';
+  if (f.modo === 'TORRES') return t && q ? 'AP ' + q + t : '';
+  return q ? 'AP ' + q : '';
+}
+function nusDesenhar(raiz, box, r, q, tor) {
+  var cod = S.nova.condo, f = r.formato || {}, un = r.unidades || [], t = nusTorreNorm(cod, tor), h = '';
+  if (un.length) {
+    h += '<p class="nus-rot">Na base de Contatos' + (r.total > un.length ? ' · primeiras ' + un.length + ' de ' + r.total : '') + '</p><div class="nus-lista" role="listbox" aria-label="Unidades da base de Contatos">' +
+      un.map(function (u, i) {
+        return '<button type="button" class="nus-op" role="option" aria-selected="false" data-nus="' + i + '"><b>' + esc(nusRotulo(u.unidade)) + '</b><span>' +
+          (u.torre ? esc(f.rotuloTorre || 'Torre') + ' ' + esc(u.torre) + ' · ' : '') + (u.moradores ? u.moradores + (u.moradores > 1 ? ' moradores' : ' morador') : 'sem morador') + (u.conferida ? '' : ' · nova') + '</span></button>';
+      }).join('') + '</div>';
+  }
+  var exato = !!q && un.some(function (u) { return nusNumero(cod, u) === q && (!f.usaTorre || String(u.torre).toUpperCase() === t); });
+  var previa = nusPrevia(cod, f, q, t);
+  if (r.podeCadastrar && q && !exato) {
+    if (previa) h += '<button type="button" class="nus-cad" data-nus-cad="1">Não está na lista? Cadastrar <b>' + esc(nusRotulo(previa.replace(/ /g, ''))) + '</b> na base de Contatos</button>' +
+      '<p class="nus-dica">Entra para conferência do Master. Você continua nesta tarefa.</p>';
+    else if (f.usaTorre) h += '<p class="nus-dica">Informe ' + (f.modo === 'LOTE' ? 'a quadra' : 'a torre') + ' para cadastrar a unidade que não está na lista.</p>';
+  }
+  box.innerHTML = h;
+}
+function nusEscolher(raiz, u) {
+  var cod = S.nova.condo, uEl = raiz.querySelector('#novaUnid'), bEl = raiz.querySelector('#novaBloco'), box = raiz.querySelector('#novaUnidSug');
+  uEl.value = nusNumero(cod, u); S.nova.unidade = uEl.value;
+  if (bEl) { bEl.value = u.torre || ''; S.nova.bloco = bEl.value; }
+  tituloFinalNova(raiz);
+  box.innerHTML = '<p class="nus-ok" role="status">' + IC.okAzul + '<span><b>' + esc(nusRotulo(u.unidade)) + '</b> da base de Contatos' + (u.conferida ? '' : ' · aguarda conferência') + '</span></p>';
+}
+function nusCadastrar(raiz, b) {
+  var cod = S.nova.condo, uEl = raiz.querySelector('#novaUnid'), bEl = raiz.querySelector('#novaBloco'), box = raiz.querySelector('#novaUnidSug');
+  var q = uEl.value.replace(/[^0-9]/g, ''), t = nusTorreNorm(cod, bEl ? bEl.value : '');
+  return api('tarefas.unidadeCadastrar', { codigo: cod, torre: t, numero: q }).then(function (r) {
+    if (!raiz.contains(box)) return;
+    if (!r || !r.ok) { box.insertAdjacentHTML('beforeend', '<p class="cnt-erro" role="alert">' + esc((r && r.mensagem) || 'Não foi possível cadastrar a unidade.') + '</p>'); return; }
+    nusEscolher(raiz, r.unidade);
+    box.insertAdjacentHTML('beforeend', '<p class="nus-dica">' + (r.jaExistia ? 'Esta unidade já estava na base.' : 'Unidade cadastrada. O Master vai conferir.') + '</p>');
+  });
+}
+/* Clique nas sugestões e no botão de cadastrar (dentro da janela "Nova tarefa"). */
+function nusClique(raiz, e) {
+  var op = e.target.closest('[data-nus]'), cad = e.target.closest('[data-nus-cad]');
+  if (op && NUS.res) { var u = (NUS.res.unidades || [])[Number(op.getAttribute('data-nus'))]; if (u) nusEscolher(raiz, u); return true; }
+  if (cad) { nusCadastrar(raiz, cad); return true; }
+  return false;
+}
+/* ---------- Conferir (Master): unidades cadastradas pelo app ---------- */
+function cntHtmlConferir() {
+  var l = CNT.uc || []; if (!l.length) return '';
+  return '<details class="cnt-uc" open><summary>Unidades novas para conferir · ' + l.length + '</summary><p class="cnt-nota">Cadastradas pelo posto ou pelo síndico, direto da tarefa. Confira se a torre e o número estão certos.</p><div class="cnt-lista">' +
+    l.slice(0, 50).map(function (x) {
+      return '<div class="cnt-card"><b>' + esc(nusRotulo(x.unidade)) + '</b><span class="cnt-sub">' + esc(x.condominio || cntNome(x.codigo)) + (x.torre ? ' · ' + (rotCondo(x.codigo).unidade === 'Lote' ? 'Quadra ' : 'Torre ') + esc(x.torre) : '') + ' · ' + esc(String(x.criadaEm || '').slice(0, 10).split('-').reverse().join('/')) + '</span>' +
+        '<button type="button" class="bt-pil" data-cnt-conf="' + esc(x.id) + '">Conferido</button></div>';
+    }).join('') + (l.length > 50 ? '<p class="cnt-nota">Mostrando 50 de ' + l.length + '.</p>' : '') + '</div></details>';
+}
+function cntCarregarConferir() {
+  return api('contatos.unidadesParaConferir').then(function (r) { if (!$('cnt')) return; if (r && r.ok) { CNT.uc = r.unidades || []; cntDesenhar(); } });
+}
+function cntConferir(id, b) {
+  return umaVez('cntConf' + id, b, 'Salvando…', function () { return api('contatos.conferirUnidade', { id: id }); }).then(function (r) {
+    if (r && r.ok) { CNT.uc = (CNT.uc || []).filter(function (x) { return x.id !== id; }); cntDesenhar(); }
+  });
+}
+/* ---------- Botões da ficha: abrir a tarefa já com a unidade ---------- */
+function cntHtmlAcoesFicha(u) {
+  return '<div class="cnt-acoes" role="group" aria-label="Abrir tarefa para esta unidade"><p class="cnt-rot">Abrir para ' + esc(nusRotulo(u.unidade)) + '</p>' +
+    ['Ocorrência', 'Manutenção', 'Inspeção'].map(function (c) { return '<button type="button" class="bt-pil" data-cnt-nova="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
+}
+function cntNovaTarefa(cat) {
+  var f = CNT.ficha, u = f && f.unidade; if (!u || !S.dados) { avisar('Abra as tarefas uma vez e tente de novo.', true); return; }
+  var c = (typeof catalogoDaTela === 'function' ? catalogoDaTela() : []).filter(function (x) { return x.nome === cat; })[0];
+  var op = { categoria: cat, condo: u.codigo };
+  if (cat !== 'Inspeção') {
+    op.bloco = nusTorreDe(u.codigo, u.unidade, u.id); op.unidade = nusNumero(u.codigo, { unidade: u.unidade, torre: op.bloco });
+    if (c && !c.unidade) op.titulo = nusRotulo(u.unidade) + ' - ';
+  }
+  abrirNova(op);
 }
 
 function evoDecidirN() { return (S.portal && S.portal.evolucao && S.portal.evolucao.decidir) || 0; }

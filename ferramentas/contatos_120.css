@@ -1,0 +1,19 @@
+/* v1.120: unidade da base de Contatos na nova tarefa, Conferir e botões da ficha */
+.nus{display:flex;flex-direction:column;gap:8px;margin-top:-2px}
+.nus:empty{display:none}
+.nus-rot,.nus-dica{margin:0;font-size:.82rem;color:#5B6676;line-height:1.4}
+.nus-lista{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto}
+.nus-op{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid #E7DFCF;border-radius:12px;background:#fff;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
+.nus-op b{font-weight:700}
+.nus-op span{font-size:.82rem;color:#5B6676;text-align:right}
+.nus-op:hover,.nus-op:focus-visible{border-color:#C9A46A;outline:none}
+.nus-cad{min-height:44px;padding:8px 14px;border:1px solid #C9A46A;border-radius:12px;background:#FBF6EC;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
+.nus-ok{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:12px;background:#EEF3FA;color:var(--azul);font-size:.9rem}
+.nus-ok svg{flex:none;width:18px;height:18px}
+.cnt-uc{border:1px solid #C9A46A;border-radius:14px;background:#FBF6EC;padding:10px 14px;margin:0 0 14px}
+.cnt-uc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--azul)}
+.cnt-uc .cnt-card{background:#fff}
+.cnt-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}
+.cnt-acoes .cnt-rot{flex:1 0 100%;margin:0}
+.cnt-acoes .bt-pil{min-height:44px}
+@media (prefers-reduced-motion:no-preference){.nus-op,.nus-cad{transition:border-color .15s}}
