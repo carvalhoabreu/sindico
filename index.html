@@ -3094,6 +3094,80 @@ button.cnt-card:hover{border-color:var(--ouro)}
 .cnt-acoes .cnt-rot{flex:1 0 100%;margin:0}
 .cnt-acoes .bt-pil{min-height:44px}
 @media (prefers-reduced-motion:no-preference){.nus-op,.nus-cad{transition:border-color .15s}}
+/* v1.121 (Canal do morador E2): bloco na ficha, gaveta do QR, dados, aplicativos, bloco na tarefa */
+.cmq-bloco{border-color:var(--ouro)}
+.cmq-lin{display:flex;align-items:flex-start;justify-content:space-between;gap:.75em}
+.cmq-lin h3{margin:0 0 .25em}
+.cmq-lin .cd-dica{margin:0}
+.cmq-st{flex:none;font-size:.75em;font-weight:700;border-radius:999px;padding:.3em .8em;border:1px solid var(--linha);background:#fff;color:var(--azul);white-space:nowrap}
+.cmq-st.teste{background:var(--ouro-fundo);border-color:var(--ouro);color:#5A3E12}
+.cmq-st.aberto{background:var(--azul);border-color:var(--azul);color:#fff}
+.cmq-bloco .bt,.cmq .bt,.cmq-form .bt,.cmt .bt,.cmt-jan .bt{min-height:44px}
+@media (min-width:768px){.janela.centro.cmq-jan{width:30em}}
+.cmq{gap:.8em}
+.cmq-dica{margin:0;font-size:.875em;line-height:1.45;color:var(--suave2)}
+.cmq-mini{margin:0;font-size:.8125em;line-height:1.45;color:var(--suave);text-align:center}
+.cmq-teste{display:flex;flex-direction:column;gap:.15em;background:var(--ouro-fundo);border:1px solid var(--ouro);border-radius:.75em;padding:.6em .8em;font-size:.875em;color:#5A3E12}
+.cmq-qr{align-self:center;display:block;padding:.75em;border:1px solid var(--ouro);border-radius:1em;background:#fff;line-height:0}
+.cmq-qr img{width:13.75em;height:13.75em;max-width:62vw;max-height:62vw;image-rendering:pixelated}
+.cmq-link{display:flex;align-items:center;gap:.5em;border:1px solid var(--linha);border-radius:.75em;padding:.25em .25em .25em .75em;background:var(--creme)}
+.cmq-link input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.8125em;color:var(--suave2);text-overflow:ellipsis}
+.cmq-link .bt{flex:none;padding:0 .8em;font-size:.875em}
+.cmq-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.cmq-grade .bt{padding:0 .6em;font-size:.875em}
+.cmq-larga{width:100%}
+.cmq-sec{border-top:1px solid var(--linha2);padding-top:.9em;display:flex;flex-direction:column;gap:.75em}
+.cmq-sec h3{margin:0;font-family:var(--fonte-titulo);font-weight:var(--peso-titulo);font-size:1em;color:var(--azul)}
+.cmq-chave{display:flex;align-items:center;justify-content:space-between;gap:.75em}
+.cmq-chave b{display:block;color:var(--azul);font-size:.9375em}
+.cmq-chave small{display:block;color:var(--suave);font-size:.8125em;line-height:1.4;margin-top:.15em}
+.cmq-sw{flex:none;width:56px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cmq-sw span{position:relative;width:48px;height:28px;border-radius:999px;background:var(--linha);transition:background .15s}
+.cmq-sw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,38,70,.3);transition:transform .15s}
+.cmq-sw[aria-checked="true"] span{background:var(--azul)}
+.cmq-sw[aria-checked="true"] span::after{transform:translateX(20px);background:var(--ouro-claro)}
+.cmq-novo{display:flex;align-items:center;justify-content:space-between;gap:.75em}
+.cmq-novo p{margin:0;font-size:.8125em;line-height:1.45;color:var(--suave2)}
+.cmq-novo .bt{flex:none;padding:0 .9em;font-size:.875em}
+.cmq-hist summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--azul);font-size:.875em}
+.cmq-hist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4em}
+.cmq-hist li{display:flex;flex-direction:column;font-size:.8125em;border-left:2px solid var(--ouro);padding-left:.6em}
+.cmq-hist li span{color:var(--suave)}
+.cmq-conf{display:flex;flex-direction:column;gap:.8em}
+.cmq-ck{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.875em;color:var(--texto);cursor:pointer}
+.cmq-ck input{width:22px;height:22px;flex:none;accent-color:var(--azul)}
+.cmq-form fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:.6em}
+.cmq-form legend{font-family:var(--fonte-titulo);font-weight:var(--peso-titulo);color:var(--azul);font-size:1em;padding:0;margin-bottom:.3em}
+.cmq-form fieldset+fieldset{border-top:1px solid var(--linha2);padding-top:.9em}
+.cmq-campo{display:flex;flex-direction:column;gap:.25em}
+.cmq-campo .campo{min-height:44px}
+.cmq-campo .campo[aria-invalid="true"]{border-color:var(--vinho);box-shadow:0 0 0 2px var(--vinho-fundo)}
+.cmq-ajuda{font-size:.75em;color:var(--suave);line-height:1.4}
+.cmq-apps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5em}
+.cmq-apps li{display:flex;align-items:center;justify-content:space-between;gap:.75em;border:1px solid var(--linha2);border-radius:.75em;padding:.5em .5em .5em .8em}
+.cmq-apps li b{display:block;color:var(--azul)}
+.cmq-apps li small{display:block;color:var(--suave);font-size:.8125em}
+.cmq-apps .bt{flex:none;padding:0 .9em;font-size:.875em}
+.cmq-rem{color:var(--vinho);border-color:var(--vinho)}
+.cmt{border:1px solid var(--ouro);border-radius:1em;background:#fff;padding:.75em .9em;gap:.4em}
+.cmt-cab{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .6em}
+.cmt-selo{display:inline-flex;align-items:center;gap:.4em;font-size:.875em;color:var(--azul)}
+.cmt-selo svg{color:var(--ouro)}
+.cmt-teste{font-size:.6875em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.2em .7em;background:var(--ouro-fundo);border:1px solid var(--ouro);color:#5A3E12}
+.cmt-tx{margin:0;font-size:.8125em;color:var(--suave2)}
+.cmt-acoes{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.25em}
+.cmt-acoes .bt{padding:0 .9em;font-size:.875em}
+.cmt-env{display:flex;flex-direction:column;gap:.35em;background:var(--creme);border-radius:.75em;padding:.6em .8em}
+.cmt-env div{display:flex;gap:.6em;font-size:.8125em;min-width:0}
+.cmt-env span{flex:none;width:4.2em;color:var(--suave)}
+.cmt-env b{font-weight:600;color:var(--azul);overflow-wrap:anywhere}
+.cmt-mail{border:1px solid var(--linha);border-radius:.75em;padding:.8em .9em;background:#fff;display:flex;flex-direction:column;gap:.4em}
+.cmt-mail small{font-size:.6875em;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.cmt-mail b{color:var(--texto);font-size:1em}
+.cmt-mail p{margin:0;font-size:.875em;line-height:1.5;overflow-wrap:anywhere}
+.cmt-mail .cmt-rod{font-size:.75em;color:var(--suave)}
+@media (max-width:767px){.cmq-novo{flex-direction:column;align-items:stretch}.cmq-lin{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.cmq-sw span,.cmq-sw span::after{transition:none}}
 </style>
 </head>
 <body>
@@ -3251,7 +3325,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.120';
+var VERSAO_SITE = '1.121';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4171,6 +4245,7 @@ function cdClique(e) {
   if (b.hasAttribute('data-cdsugerir')) { cdAbrirSugerir(b.getAttribute('data-cdsugerir')); return; }
   if (b.hasAttribute('data-cdperfil')) { cdIrPerfil(b.getAttribute('data-cdperfil')); return; }
   if (b.hasAttribute('data-cdcopiarnf')) { if (CD.pagina) copiarTexto(CD.pagina.nf.texto, 'Dados da nota copiados'); return; }
+  if (b.hasAttribute('data-cmq')) { cmqClique(b); return; } // v1.121 (Canal do morador E2)
 }
 function cdUrl(cod) {
   try {
@@ -4263,12 +4338,12 @@ function cdAba(p) {
     default:
       if (p.parceiro) return '<section class="cd-bloco cd-grade-kv">' + cdKV('Nome completo', c.nomeCompleto) +
         cdKV('Endereço', [c.endereco, c.bairro].filter(Boolean).join(' · ')) + cdKV('CEP · Cidade', [c.cep, c.cidade].filter(Boolean).join(' · ')) + '</section>' +
-        cdNfHtml(p.nf) + cdAcessoHtml(r, true);
+        cmqSecao(p) + cdNfHtml(p.nf) + cdAcessoHtml(r, true);
       var s = c.seguro || {};
       return '<section class="cd-bloco cd-grade-kv">' + cdKV('Nome completo', c.nomeCompleto) + cdKV('CNPJ', c.cnpj) +
         cdKV('Endereço', [c.endereco, c.bairro].filter(Boolean).join(' · ')) + cdKV('CEP · Cidade', [c.cep, c.cidade].filter(Boolean).join(' · ')) +
         cdKV('Administradora', c.administradora) + '</section>' +
-        cdPerfilHtml(p.codigo) + cdNfHtml(p.nf) + cdAcessoHtml(r) +
+        cmqSecao(p) + cdPerfilHtml(p.codigo) + cdNfHtml(p.nf) + cdAcessoHtml(r) +
         '<section class="cd-bloco"><h3>Seguro</h3><div class="cd-grade-kv">' + cdKV('Seguradora', s.seguradora) + cdKV('Corretora', s.corretora) +
         cdKV('Apólice', s.apolice) + cdKV('Vencimento', s.vencimento) + '</div>' + (s.situacao ? '<p class="cd-dica">' + esc(s.situacao) + '</p>' : '') + '</section>';
   }
@@ -4293,6 +4368,432 @@ function cdAcessoHtml(r, parceiro) {
     (parceiro && po.telefone ? '<p class="cd-dica">Portaria: ' + esc(po.telefone) + '</p>' : '') +
     (bts ? '<div class="cd-acesso-bts">' + bts + '</div>' : '') + '</section>';
 }
+
+/* ================= Canal do morador · E2 (v1.121): QR Code na ficha, link, dados e aplicativos; bloco na tarefa =================
+   Motor 0.97.0 (Canal_Gestao.gs). Leitura: condominios.canal (API_LEITURA). Escritas pelo gravar(): condominios.canalLinkNovo,
+   canalAbrir, canalDadosSalvar, canalAppSalvar, canalAppRemover · tarefas.canalValidarUnidade, canalMensagem.
+   Matriz (Gestão do ambiente › Canal do morador): canalQr (ver/baixar), canalLink (link novo, abrir/fechar), canalDados (dados e apps).
+   QR Code: gerador de Kazuhiko Arase (MIT, abaixo, minificado), sem rede. Placa A4: PDF montado no aparelho (uma imagem JPEG). */
+/* QR Code Generator for JavaScript · Copyright (c) 2009 Kazuhiko Arase · MIT license · http://www.d-project.com/
+   The word 'QR Code' is registered trademark of DENSO WAVE INCORPORATED. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)};
+var CMQ = { cod: '', d: null, carregando: false, conf: '' };
+var CMQ_IC = {
+  qr: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>',
+  baixar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  placa: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg>',
+  compart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg>',
+  copiar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>',
+  canal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+};
+var CMQ_ROT = { ocorrencia: 'Nova ocorrência', manutencao: 'Pedir manutenção', mudanca: 'Agendar mudança', feedback: 'Elogio, sugestão ou reclamação', falar: 'Falar com o síndico', aplicativos: 'Aplicativos do condomínio' };
+function cmqEstadoTx(r) {
+  var e = r && (r.estado || (r.link && r.link.estado));
+  return e === 'teste' ? 'Modo teste' : e === 'aberto' ? 'Aberto' : e === 'fechado' ? 'Fechado' : 'Sem link';
+}
+
+/* ---- bloco na ficha (aba Cadastro) ---- */
+function cmqSecao(p) {
+  var c = p && p.canal; if (!c || !c.pode || !c.pode.qr) return '';
+  var dica = c.modoTeste ? 'Modo teste ligado: só a lista de teste confirma pedidos. Nada vai aos moradores.' : c.estado === 'aberto' ? 'Moradores já podem usar o canal pelo QR Code.' : 'Fechado: quem abrir o link vê só um aviso.';
+  return '<section class="cd-bloco cmq-bloco" id="cmqBloco"><div class="cmq-lin"><div><h3>Canal do morador</h3><p class="cd-dica">' + esc(dica) + '</p></div>' +
+    '<span class="cmq-st ' + esc(c.estado) + '">' + esc(cmqEstadoTx(c)) + '</span></div>' +
+    '<div class="cd-acoes"><button class="bt ouro" data-cmq="qr">' + CMQ_IC.qr + '<span>QR Code do morador</span></button>' +
+    (c.pode.dados ? '<button class="bt claro" data-cmq="dados">Dados do canal</button><button class="bt claro" data-cmq="apps">Aplicativos</button>' : '') + '</div></section>';
+}
+function cmqClique(b) {
+  var o = b.getAttribute('data-cmq'), cod = CD.pagina && CD.pagina.codigo; if (!cod) return;
+  cmqCarregar(cod, b).then(function (ok) {
+    if (!ok) return;
+    if (o === 'qr') cmqGaveta(); else if (o === 'dados') cmqDados(); else if (o === 'apps') cmqApps();
+  });
+}
+function cmqCarregar(cod, b) {
+  if (CMQ.carregando) return Promise.resolve(false);
+  CMQ.carregando = true;
+  var solta = b ? ocupar(b, 'Abrindo…') : function () {};
+  return api('condominios.canal', { codigo: cod }).then(function (r) {
+    CMQ.carregando = false; solta(false);
+    if (!r || !r.ok) { avisar((r && r.mensagem) || 'Não foi possível abrir o canal. Tente de novo.', true); return false; }
+    CMQ.cod = cod; CMQ.d = r; CMQ.conf = '';
+    return true;
+  }, function () { CMQ.carregando = false; solta(false); avisar('Sem internet. Tente de novo.', true); return false; });
+}
+function cmqAtualizarFicha(r) { // a ficha mostra o estado novo sem recarregar a página
+  if (CD.pagina && CD.pagina.codigo === r.codigo && CD.pagina.canal) {
+    CD.pagina.canal.estado = r.link ? r.link.estado : CD.pagina.canal.estado; CD.pagina.canal.modoTeste = r.modoTeste;
+    var el = $('cmqBloco'); if (el) el.outerHTML = cmqSecao(CD.pagina);
+  }
+}
+
+/* ---- QR: matriz, imagem, cartão para o grupo e placa A4 ---- */
+function cmqMatriz(url) { var q = qrcode(0, 'M'); q.addData(url); q.make(); return q; }
+function cmqDesenharQr(ctx, q, x, y, lado, cor) {
+  var n = q.getModuleCount(), m = lado / (n + 8), ini = 4 * m; // zona de silêncio de 4 módulos
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, y, lado, lado);
+  ctx.fillStyle = cor || '#0F2646';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(Math.floor(x + ini + c * m), Math.floor(y + ini + r * m), Math.ceil(m), Math.ceil(m));
+}
+function cmqQrDataUrl(url, px) {
+  var cv = document.createElement('canvas'); cv.width = cv.height = px;
+  cmqDesenharQr(cv.getContext('2d'), cmqMatriz(url), 0, 0, px); return cv.toDataURL('image/png');
+}
+function cmqLinhas(ctx, txt, larg) { // quebra o texto em linhas que cabem na largura
+  var p = String(txt || '').split(/\s+/), l = [], a = '';
+  p.forEach(function (w) { var t = a ? a + ' ' + w : w; if (ctx.measureText(t).width > larg && a) { l.push(a); a = w; } else a = t; });
+  if (a) l.push(a); return l;
+}
+function cmqFaixaTeste(ctx, W, y, esc2) {
+  if (!CMQ.d.modoTeste) return 0;
+  var h = 64 * esc2; ctx.fillStyle = '#F3E6CC'; ctx.fillRect(0, y, W, h);
+  ctx.fillStyle = '#5A3E12'; ctx.font = '700 ' + Math.round(26 * esc2) + 'px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('MODO TESTE · não afixar nem divulgar aos moradores', W / 2, y + h / 2); return h;
+}
+/** Cartão 1080 × 1350 (imagem do grupo de informes e "Baixar PNG"). */
+function cmqCartao() {
+  var d = CMQ.d, W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'); c.fillStyle = '#F8F4EC'; c.fillRect(0, 0, W, H);
+  c.font = '700 56px Inter, Arial, sans-serif';
+  var nomeL = cmqLinhas(c, d.nomeCompleto || d.nome, W - 160).slice(0, 2), topo = 160 + nomeL.length * 64 + 26; // o cabeçalho cresce com o nome
+  c.fillStyle = '#0F2646'; c.fillRect(0, 0, W, topo);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#C9A46A'; c.font = '700 30px Inter, Arial, sans-serif'; c.fillText('CANAL DO MORADOR', 80, 110);
+  c.fillStyle = '#FFFFFF'; c.font = '700 56px Inter, Arial, sans-serif';
+  nomeL.forEach(function (t, i) { c.fillText(t, 80, 180 + i * 64); });
+  var y = topo + cmqFaixaTeste(c, W, topo, 1) - 30;
+  c.fillStyle = '#0F2646'; c.textAlign = 'center'; c.font = '700 54px Inter, Arial, sans-serif'; c.fillText('Fale com o síndico', W / 2, y + 110);
+  c.fillStyle = '#3D4863'; c.font = '400 32px Inter, Arial, sans-serif'; c.fillText('Aponte a câmera ou toque no link da mensagem', W / 2, y + 166);
+  var lado = Math.min(600, H - y - 360), qx = (W - lado) / 2, qy = y + 210;
+  c.fillStyle = '#C9A46A'; c.fillRect(qx - 6, qy - 6, lado + 12, lado + 12);
+  cmqDesenharQr(c, cmqMatriz(d.link.url), qx, qy, lado);
+  c.fillStyle = '#3D4863'; c.font = '400 30px Inter, Arial, sans-serif';
+  c.fillText('Sem senha · confirmação pela unidade · retorno por e-mail', W / 2, qy + lado + 80);
+  if (d.rodape) { c.font = '400 26px Inter, Arial, sans-serif'; c.fillText('Gestão: ' + d.rodape, W / 2, H - 50); }
+  return cv;
+}
+/** Placa A4 (retrato) em 150 ppp: 1240 × 1754. */
+function cmqPlaca() {
+  var d = CMQ.d, W = 1240, H = 1754, k = W / 794, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'), f = function (peso, px) { return peso + ' ' + Math.round(px * k) + 'px Inter, Arial, sans-serif'; };
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#0F2646'; c.fillRect(0, 0, W, 170 * k);
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#C9A46A'; c.font = f(700, 15); c.fillText('CANAL DO MORADOR', 64 * k, 72 * k);
+  c.fillStyle = '#FFFFFF'; c.font = f(700, 30); c.fillText(cmqLinhas(c, d.nomeCompleto || d.nome, W - 128 * k)[0] || '', 64 * k, 122 * k);
+  var y = 170 * k + cmqFaixaTeste(c, W, 170 * k, k * 0.62);
+  c.textAlign = 'center'; c.fillStyle = '#0F2646'; c.font = f(700, 64); c.fillText('Fale com o síndico', W / 2, y + 100 * k);
+  c.fillStyle = '#3D4863'; c.font = f(400, 21);
+  cmqLinhas(c, 'Aponte a câmera do celular para o código e abra o canal do morador', W - 160 * k).forEach(function (t, i) { c.fillText(t, W / 2, y + 150 * k + i * 30 * k); });
+  var lado = 300 * k, qx = (W - lado) / 2, qy = y + 210 * k;
+  c.fillStyle = '#C9A46A'; c.fillRect(qx - 4 * k, qy - 4 * k, lado + 8 * k, lado + 8 * k);
+  cmqDesenharQr(c, cmqMatriz(d.link.url), qx, qy, lado);
+  var it = (d.placa || []).filter(function (x) { return CMQ_ROT[x]; }), col = 2, gy = qy + lado + 56 * k, gx = 96 * k, gw = (W - 2 * gx) / col;
+  it.forEach(function (x, i) {
+    var cx = gx + (i % col) * gw, cy = gy + Math.floor(i / col) * 54 * k, r = 20 * k;
+    c.beginPath(); c.arc(cx + r, cy, r, 0, Math.PI * 2);
+    if (x === 'falar') { c.fillStyle = '#0F2646'; c.fill(); } else { c.lineWidth = 2 * k; c.strokeStyle = '#0F2646'; c.stroke(); }
+    c.fillStyle = x === 'falar' ? '#C9A46A' : '#0F2646'; c.beginPath(); c.arc(cx + r, cy, 5 * k, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0F2646'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = f(x === 'falar' ? 700 : 500, 19); c.fillText(CMQ_ROT[x], cx + 2 * r + 14 * k, cy);
+  });
+  c.textBaseline = 'alphabetic'; c.textAlign = 'center'; c.fillStyle = '#3D4863'; c.font = f(400, 17);
+  var fimLista = gy + Math.max(0, Math.ceil(it.length / col) - 1) * 54 * k + 20 * k;
+  c.fillText('Sem senha · confirmação pela unidade · retorno por e-mail', W / 2, Math.min(H - 140 * k, fimLista + 52 * k));
+  c.fillStyle = '#0F2646'; c.fillRect(64 * k, H - 118 * k, W - 128 * k, 2 * k);
+  c.textAlign = 'left'; c.font = f(400, 14);
+  cmqLinhas(c, d.emergencia || '', d.rodape ? W * 0.58 : W - 128 * k).slice(0, 3).forEach(function (t, i) { c.fillText(t, 64 * k, H - 84 * k + i * 20 * k); });
+  if (d.rodape) { c.textAlign = 'right'; c.fillStyle = '#3D4863'; c.font = f(400, 13); c.fillText('Gestão: ' + d.rodape, W - 64 * k, H - 84 * k); }
+  return cv;
+}
+/** PDF A4 com uma imagem JPEG (sem biblioteca). */
+function cmqPdfDeJpeg(bin, wpx, hpx) {
+  var W = 595.28, H = 841.89, partes = [], off = [], tam = 0;
+  var add = function (s) { var u = typeof s === 'string' ? new TextEncoder().encode(s) : s; partes.push(u); tam += u.length; };
+  var obj = function (n, corpo) { off[n] = tam; add(n + ' 0 obj\n'); corpo(); add('\nendobj\n'); };
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'.replace(/[\u0080-\u00ff]/g, 'x'));
+  var cont = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im0 Do Q';
+  obj(1, function () { add('<< /Type /Catalog /Pages 2 0 R >>'); });
+  obj(2, function () { add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'); });
+  obj(3, function () { add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>'); });
+  obj(4, function () { add('<< /Type /XObject /Subtype /Image /Width ' + wpx + ' /Height ' + hpx + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n'); add(bin); add('\nendstream'); });
+  obj(5, function () { add('<< /Length ' + cont.length + ' >>\nstream\n' + cont + '\nendstream'); });
+  var xref = tam, x = 'xref\n0 6\n0000000000 65535 f \n';
+  for (var i = 1; i <= 5; i++) x += ('0000000000' + off[i]).slice(-10) + ' 00000 n \n';
+  add(x + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  return new Blob(partes, { type: 'application/pdf' });
+}
+function cmqBaixar(blob, nome) {
+  var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500);
+}
+function cmqNomeArq(tipo, ext) { return 'Canal do morador - ' + String(CMQ.d.nome || CMQ.cod).toUpperCase().replace(/[^A-Z0-9À-Ú ._-]/gi, '') + ' - ' + tipo + '.' + ext; }
+function cmqPng(cb) { cmqCartao().toBlob(function (b) { cb(b); }, 'image/png'); }
+function cmqTextoGrupo() {
+  return 'Canal do morador do ' + CMQ.d.nome + ': toque no link para registrar ocorrências, pedir manutenção e falar com o síndico, sem senha.\n' + CMQ.d.link.url;
+}
+function cmqCompartilhar() {
+  var d = CMQ.d, texto = cmqTextoGrupo();
+  cmqPng(function (blob) {
+    var arq = null; try { arq = new File([blob], cmqNomeArq('QR Code', 'png'), { type: 'image/png' }); } catch (e) { arq = null; }
+    if (arq && navigator.canShare && navigator.canShare({ files: [arq] })) { navigator.share({ files: [arq], text: texto, title: 'Canal do morador · ' + d.nome }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ text: texto, title: 'Canal do morador · ' + d.nome }).catch(function () {}); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+}
+
+/* ---- gaveta "QR Code do morador" ---- */
+function cmqGaveta() {
+  var d = CMQ.d; if (!d) return;
+  abrirJanela('QR Code do morador', d.nome, '<div class="jan-corpo cmq" id="cmqCorpo"></div>', 'centro cmq-jan', function (raiz) {
+    raiz.addEventListener('click', cmqCliqueGaveta); // a chave é um <button role="switch">: Espaço e Enter já viram clique
+  });
+  cmqDesenharGaveta();
+}
+function cmqDesenharGaveta() {
+  var d = CMQ.d, el = $('cmqCorpo'); if (!el || !d) return;
+  if (!d.link) { el.innerHTML = '<p class="cd-dica">Este condomínio ainda não tem link do canal.</p>' + (d.pode.link ? '<button class="bt ouro" data-cmqg="novo">Gerar o link</button>' : ''); return; }
+  if (CMQ.conf) { el.innerHTML = cmqConfHtml(CMQ.conf); var f = el.querySelector('input,button.bt'); if (f) try { f.focus(); } catch (e) {} return; }
+  var aberto = d.link.aberto, h = '';
+  if (d.modoTeste) h += '<div class="cmq-teste" role="note"><b>Modo teste</b><span>Só a lista de teste consegue confirmar pedidos. Não envie o QR nem a placa aos moradores.</span></div>';
+  h += '<p class="cmq-dica">Ler com a câmera ou tocar no QR leva direto ao canal do morador do ' + esc(d.nome) + '.</p>' +
+    '<a class="cmq-qr" href="' + esc(d.link.url) + '" target="_blank" rel="noopener" aria-label="Abrir o canal do morador do ' + esc(d.nome) + '"><img src="' + cmqQrDataUrl(d.link.url, 520) + '" width="220" height="220" alt="QR Code do canal do morador do ' + esc(d.nome) + '"></a>' +
+    '<div class="cmq-link"><label class="sr" for="cmqUrl">Link do canal</label><input id="cmqUrl" readonly value="' + esc(d.link.url) + '"><button class="bt claro" data-cmqg="copiar">' + CMQ_IC.copiar + '<span>Copiar</span></button></div>' +
+    '<div class="cmq-grade"><button class="bt claro" data-cmqg="png">' + CMQ_IC.baixar + '<span>Baixar PNG</span></button><button class="bt ouro" data-cmqg="placa">' + CMQ_IC.placa + '<span>Placa A4 (PDF)</span></button></div>' +
+    '<button class="bt claro cmq-larga" data-cmqg="compart">' + CMQ_IC.compart + '<span>Compartilhar no grupo de informes</span></button>' +
+    '<p class="cmq-mini">Vai a imagem do QR com o link clicável na mensagem: quem está no celular toca e abre o canal.</p>' +
+    '<p class="cmq-mini">Link criado ' + esc(quando(d.link.criadoEm)) + (d.link.criadoPor ? ' por ' + esc(d.link.criadoPor) : '') + ' · ' + d.link.acessos + (d.link.acessos === 1 ? ' acesso' : ' acessos') + (d.link.ultimoAcesso ? ' · último ' + esc(quando(d.link.ultimoAcesso)) : '') + '</p>';
+  if (d.pode.link) {
+    h += '<div class="cmq-sec"><h3>Link e abertura</h3>' +
+      '<div class="cmq-chave"><div><b id="cmqChRot">Canal aberto aos moradores</b><small>' + (d.modoTeste ? 'O modo teste vale sobre esta chave: enquanto ele estiver ligado, o canal funciona só em teste.' : aberto ? 'Moradores conseguem registrar pedidos.' : 'Quem abrir o link vê só um aviso.') + '</small></div>' +
+      '<button class="cmq-sw" role="switch" aria-checked="' + aberto + '" aria-labelledby="cmqChRot" data-cmqg="chave"><span></span></button></div>' +
+      '<div class="cmq-novo"><p>Gerar link novo invalida o QR já impresso e o link já enviado. Use só se o link vazar.</p><button class="bt claro" data-cmqg="novo">Gerar link novo</button></div>' +
+      cmqHistHtml(d.historico || []) + '</div>';
+  }
+  el.innerHTML = h;
+}
+function cmqHistHtml(l) {
+  if (!l.length) return '<p class="cmq-mini">Sem mudanças registradas.</p>';
+  return '<details class="cmq-hist"><summary>Histórico · ' + l.length + '</summary><ul>' + l.map(function (x) {
+    return '<li><b>' + esc(x.acao) + '</b><span>' + esc(quando(x.quando)) + (x.quem ? ' · ' + esc(x.quem) : '') + (x.de || x.para ? ' · ' + esc(x.de || '—') + ' → ' + esc(x.para || '—') : '') + '</span></li>';
+  }).join('') + '</ul></details>';
+}
+function cmqConfHtml(tipo) {
+  var d = CMQ.d, t = {
+    novo: ['Gerar link novo?', 'O link e o QR Code de agora deixam de funcionar na hora, inclusive nas placas já impressas e nas mensagens já enviadas. Depois será preciso imprimir e divulgar o QR novo.', 'Entendi que o QR de agora para de funcionar', 'Gerar link novo', 'GERAR'],
+    abrir: ['Abrir o canal aos moradores?', d.modoTeste ? 'A chave fica Aberta, mas nada muda para os moradores enquanto o modo teste estiver ligado (Configurações › Canal do morador). Quando o modo teste for desligado, o canal passa a aceitar pedidos e a enviar e-mails de confirmação.' : 'A partir de agora qualquer morador com o link ou o QR consegue registrar pedidos, e o app envia os e-mails de confirmação.', 'Conferi o aviso de privacidade e os textos do canal', 'Abrir o canal', 'ABRIR'],
+    fechar: ['Fechar o canal?', 'Quem abrir o link ou o QR passa a ver só o aviso "ainda não está disponível". Os pedidos já registrados continuam nas tarefas.', '', 'Fechar o canal', 'FECHAR']
+  }[tipo];
+  return '<div class="cmq-conf" role="group" aria-labelledby="cmqConfT"><p class="conf-tit" id="cmqConfT">' + esc(t[0]) + '</p><p class="cmq-dica">' + esc(t[1]) + '</p>' +
+    (t[2] ? '<label class="cmq-ck"><input type="checkbox" id="cmqConfCk"> ' + esc(t[2]) + '</label>' : '') +
+    '<div class="conf-rodape"><button class="bt claro" data-cmqg="voltar">Cancelar</button><button class="bt' + (tipo === 'fechar' ? ' claro' : '') + '" data-cmqg="sim" data-tipo="' + tipo + '" data-conf="' + t[4] + '"' + (t[2] ? ' disabled' : '') + '><span>' + esc(t[3]) + '</span></button></div></div>';
+}
+function cmqCliqueGaveta(e) {
+  var ck = e.target.closest && e.target.closest('#cmqConfCk');
+  if (ck) { var s = document.querySelector('[data-cmqg="sim"]'); if (s) s.disabled = !ck.checked; return; }
+  var b = e.target.closest('button'); if (!b || !b.hasAttribute('data-cmqg')) return;
+  var o = b.getAttribute('data-cmqg'), d = CMQ.d;
+  if (o === 'copiar') { copiarTexto(d.link.url, 'Link copiado'); return; }
+  if (o === 'png') { cmqPng(function (bl) { cmqBaixar(bl, cmqNomeArq('QR Code', 'png')); avisar('Imagem baixada'); }); return; }
+  if (o === 'placa') {
+    var cv = cmqPlaca(), u = cv.toDataURL('image/jpeg', 0.92), bin = atob(u.split(',')[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    cmqBaixar(cmqPdfDeJpeg(arr, cv.width, cv.height), cmqNomeArq('Placa A4', 'pdf')); avisar('Placa A4 baixada'); return;
+  }
+  if (o === 'compart') {
+    if (d.modoTeste && b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.querySelector('span').textContent = 'Modo teste: compartilhar só com você'; avisar('Modo teste: envie só para você mesmo, para testar. Toque de novo para compartilhar.'); return; }
+    cmqCompartilhar(); return;
+  }
+  if (o === 'chave') { CMQ.conf = d.link.aberto ? 'fechar' : 'abrir'; cmqDesenharGaveta(); return; }
+  if (o === 'novo') { CMQ.conf = 'novo'; cmqDesenharGaveta(); return; }
+  if (o === 'voltar') { CMQ.conf = ''; cmqDesenharGaveta(); return; }
+  if (o === 'sim') {
+    var tipo = b.getAttribute('data-tipo'), conf = b.getAttribute('data-conf');
+    var acao = tipo === 'novo' ? 'condominios.canalLinkNovo' : 'condominios.canalAbrir';
+    var dados = tipo === 'novo' ? { codigo: CMQ.cod, confirmar: conf } : { codigo: CMQ.cod, aberto: tipo === 'abrir', confirmar: conf };
+    umaVez('cmq:' + tipo, b, tipo === 'novo' ? 'Gerando…' : 'Salvando…', function () { return api(acao, dados); }).then(function (r) {
+      if (!r || r.ignorado) return;
+      if (!r.ok) { avisar(r.mensagem || 'Não foi salvo. Tente de novo.', true); return; }
+      CMQ.d = r; CMQ.conf = ''; cmqDesenharGaveta(); cmqAtualizarFicha(r);
+      avisar(tipo === 'novo' ? 'Link novo gerado. O QR anterior deixou de valer.' : tipo === 'abrir' ? (r.modoTeste ? 'Chave aberta. O modo teste continua valendo.' : 'Canal aberto aos moradores.') : 'Canal fechado.');
+    });
+  }
+}
+
+/* ---- dados do canal (colunas CANAL - … da ficha) ---- */
+var CMQ_CAMPOS = [
+  ['Falar com o síndico', [['SIND_NOME', 'Nome do síndico', 'text'], ['SIND_CARGO', 'Cargo (linha abaixo do nome)', 'text'], ['SIND_ATEND', 'Horário de atendimento', 'text'], ['SIND_ZAP', 'WhatsApp (com DDD)', 'tel'], ['SIND_EMAIL', 'E-mail que recebe a mensagem', 'email']]],
+  ['Mudança', [['JANELAS', 'Dias e janelas de horário', 'text'], ['REGRAS_MUD', 'Regras da mudança', 'area']]],
+  ['Atendimento', [['PRAZO', 'Prazo da primeira resposta (dias úteis)', 'number']]]
+];
+function cmqDicaCampo(k, pad) {
+  if (k === 'SIND_ZAP' || k === 'SIND_EMAIL') return 'Vazio: a opção não aparece para o morador.';
+  if (k === 'JANELAS') return 'Ex.: Seg a Sex: 08h–12h, 13h–17h; Sáb: 08h–12h. Vazio: ' + (pad ? 'usa o padrão (' + pad + ').' : 'o morador vê "a combinar com a gestão".');
+  if (k === 'REGRAS_MUD') return 'Aparece na tela de mudança. Vazio: não mostra.';
+  return pad ? 'Vazio: usa o padrão (' + pad + ').' : 'Vazio: não mostra.';
+}
+function cmqDados() {
+  var d = CMQ.d; if (!d || !d.dados) return;
+  var faltam = Object.keys(d.dados.colunas).filter(function (k) { return !d.dados.colunas[k]; });
+  var h = '<form class="jan-corpo cmq-form" id="cmqForm" novalidate><p class="cmq-dica">O que o morador vê no canal deste condomínio. Contatos pessoais só aparecem se você preencher.</p>' +
+    (faltam.length ? '<p class="cd-alerta">Faltam colunas na CARACTERÍSTICAS (rodar migrarCanal97).</p>' : '');
+  CMQ_CAMPOS.forEach(function (g) {
+    h += '<fieldset><legend>' + esc(g[0]) + '</legend>';
+    g[1].forEach(function (c) {
+      var k = c[0], v = d.dados.campos[k] || '', pad = d.dados.padroes[k] || '', id = 'cmqF_' + k, lim = d.dados.limites[k] || 0;
+      h += '<div class="cmq-campo"><label class="rot-campo" for="' + id + '">' + esc(c[1]) + '</label>' +
+        (c[2] === 'area' ? '<textarea class="campo" id="' + id + '" data-k="' + k + '" rows="3"' + (lim ? ' maxlength="' + lim + '"' : '') + '>' + esc(v) + '</textarea>'
+          : '<input class="campo" id="' + id + '" data-k="' + k + '" type="' + (c[2] === 'number' ? 'text' : c[2]) + '"' + (c[2] === 'number' ? ' inputmode="numeric"' : '') + (c[2] === 'tel' ? ' inputmode="tel" autocomplete="off"' : '') + (lim ? ' maxlength="' + lim + '"' : '') + ' value="' + esc(v) + '"' + (pad && k !== 'JANELAS' ? ' placeholder="' + esc(pad) + '"' : '') + '>') +
+        '<small class="cmq-ajuda" id="' + id + '_a">' + esc(cmqDicaCampo(k, pad)) + '</small></div>';
+    });
+    h += '</fieldset>';
+  });
+  h += '<span class="erro-txt" id="cmqFErro" role="alert" hidden></span><div class="conf-rodape"><button type="button" class="bt claro" data-acao="fecharJan">Cancelar</button><button type="submit" class="bt" id="cmqFSalvar"><span>Salvar dados</span></button></div></form>';
+  abrirJanela('Dados do canal', d.nome, h, 'centro cmq-jan', function (raiz) {
+    raiz.querySelector('#cmqForm').addEventListener('submit', function (e) { e.preventDefault(); cmqDadosSalvar(); });
+  });
+}
+function cmqDadosSalvar() {
+  var d = CMQ.d, campos = {}, n = 0, er = $('cmqFErro');
+  document.querySelectorAll('#cmqForm [data-k]').forEach(function (el) {
+    el.removeAttribute('aria-invalid'); var k = el.getAttribute('data-k'), v = el.value.trim();
+    if (v !== String(d.dados.campos[k] || '')) { campos[k] = v; n++; }
+  });
+  if (er) er.hidden = true;
+  if (!n) { fecharCamadas(); avisar('Nada mudou.'); return; }
+  var bt = $('cmqFSalvar');
+  umaVez('cmq:dados', bt, 'Salvando…', function () { return api('condominios.canalDadosSalvar', { codigo: CMQ.cod, campos: campos }); }).then(function (r) {
+    if (!r || r.ignorado) return;
+    if (!r.ok) {
+      var el = r.campo && $('cmqF_' + r.campo);
+      if (el) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'cmqFErro'); try { el.focus(); } catch (e) {} }
+      if (er) { er.textContent = r.mensagem || 'Não foi salvo.'; er.hidden = false; }
+      return;
+    }
+    CMQ.d = r; fecharCamadas(); avisar(r.gravados ? 'Dados do canal salvos' : 'Nada mudou.');
+  });
+}
+
+/* ---- aplicativos do condomínio (aba APLICATIVOS) ---- */
+function cmqApps(edit) {
+  var d = CMQ.d; if (!d || !d.dados) return;
+  var l = d.aplicativos || [], h = '<div class="jan-corpo cmq" id="cmqApps">';
+  if (edit) {
+    var a = edit === 'novo' ? { nome: '', finalidade: '', instrucao: '', android: '', iphone: '', ordem: l.length + 1, ativo: true } : l.filter(function (x) { return x.id === edit; })[0];
+    if (!a) { cmqApps(); return; }
+    h += '<form class="cmq-form" id="cmqAppForm" data-id="' + esc(a.id || '') + '" novalidate>' +
+      cmqIn('nome', 'Nome do aplicativo', a.nome, 40) + cmqIn('finalidade', 'Para que serve', a.finalidade, 80, 'Ex.: reservas, portaria, boletos') +
+      '<div class="cmq-campo"><label class="rot-campo" for="cmqA_instrucao">Como começar</label><textarea class="campo" id="cmqA_instrucao" data-a="instrucao" rows="3" maxlength="300">' + esc(a.instrucao) + '</textarea></div>' +
+      cmqIn('android', 'Link Android (https://…)', a.android, 400, '', 'url') + cmqIn('iphone', 'Link iPhone (https://…)', a.iphone, 400, '', 'url') +
+      cmqIn('ordem', 'Ordem na lista', String(a.ordem || ''), 2, '', 'num') +
+      '<label class="cmq-ck"><input type="checkbox" id="cmqA_ativo"' + (a.ativo !== false ? ' checked' : '') + '> Mostrar aos moradores</label>' +
+      '<span class="erro-txt" id="cmqAErro" role="alert" hidden></span>' +
+      '<div class="conf-rodape">' + (a.id ? '<button type="button" class="bt claro cmq-rem" data-cmqa="remover" data-id="' + esc(a.id) + '">Remover</button>' : '') +
+      '<button type="button" class="bt claro" data-cmqa="lista">Voltar</button><button type="submit" class="bt" id="cmqASalvar"><span>Salvar</span></button></div></form>';
+  } else {
+    h += '<p class="cmq-dica">Aplicativos que o morador do ' + esc(d.nome) + ' usa (portaria, reservas, boletos). Aparecem em "Aplicativos do condomínio" no canal.</p>' +
+      (l.length ? '<ul class="cmq-apps">' + l.map(function (a) {
+        return '<li><div><b>' + esc(a.nome) + '</b><small>' + esc([a.finalidade, a.ativo ? '' : 'oculto'].filter(Boolean).join(' · ')) + '</small></div><button class="bt claro" data-cmqa="editar" data-id="' + esc(a.id) + '" aria-label="Editar ' + esc(a.nome) + '">Editar</button></li>';
+      }).join('') + '</ul>' : '<p class="vazio">Nenhum aplicativo cadastrado.</p>') +
+      '<button class="bt ouro cmq-larga" data-cmqa="novo">+ Adicionar aplicativo</button>';
+  }
+  h += '</div>';
+  abrirJanela('Aplicativos do condomínio', d.nome, h, 'centro cmq-jan', function (raiz) {
+    raiz.addEventListener('click', cmqCliqueApps);
+    var f = raiz.querySelector('#cmqAppForm'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); cmqAppSalvar(); });
+  });
+}
+function cmqIn(k, rot, v, max, ph, tipo) {
+  return '<div class="cmq-campo"><label class="rot-campo" for="cmqA_' + k + '">' + esc(rot) + '</label><input class="campo" id="cmqA_' + k + '" data-a="' + k + '"' +
+    (tipo === 'url' ? ' type="url" inputmode="url" autocapitalize="off"' : tipo === 'num' ? ' inputmode="numeric"' : '') + ' maxlength="' + max + '" value="' + esc(v || '') + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '></div>';
+}
+function cmqCliqueApps(e) {
+  var b = e.target.closest('button'); if (!b || !b.hasAttribute('data-cmqa')) return;
+  var o = b.getAttribute('data-cmqa');
+  if (o === 'novo') { cmqApps('novo'); return; }
+  if (o === 'editar') { cmqApps(b.getAttribute('data-id')); return; }
+  if (o === 'lista') { cmqApps(); return; }
+  if (o === 'remover') {
+    if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = 'Confirmar remoção'; return; }
+    umaVez('cmq:apprem', b, 'Removendo…', function () { return api('condominios.canalAppRemover', { codigo: CMQ.cod, id: b.getAttribute('data-id') }); }).then(function (r) {
+      if (!r || r.ignorado) return;
+      if (!r.ok) { avisar(r.mensagem || 'Não foi removido.', true); return; }
+      CMQ.d = r; cmqApps(); avisar('Aplicativo removido');
+    });
+  }
+}
+function cmqAppSalvar() {
+  var f = $('cmqAppForm'), g = function (k) { var el = $('cmqA_' + k); return el ? el.value.trim() : ''; }, er = $('cmqAErro');
+  f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+  var app = { id: f.getAttribute('data-id') || '', nome: g('nome'), finalidade: g('finalidade'), instrucao: g('instrucao'), android: g('android'), iphone: g('iphone'), ordem: Number(g('ordem')) || 99, ativo: $('cmqA_ativo').checked };
+  umaVez('cmq:app', $('cmqASalvar'), 'Salvando…', function () { return api('condominios.canalAppSalvar', { codigo: CMQ.cod, app: app }); }).then(function (r) {
+    if (!r || r.ignorado) return;
+    if (!r.ok) { var el = r.campo && $('cmqA_' + r.campo); if (el) { el.setAttribute('aria-invalid', 'true'); try { el.focus(); } catch (e) {} } if (er) { er.textContent = r.mensagem || 'Não foi salvo.'; er.hidden = false; } return; }
+    CMQ.d = r; cmqApps(); avisar('Aplicativo salvo');
+  });
+}
+
+/* ---- tarefa que veio do canal: selo, Validar unidade, Enviar mensagem ao morador ---- */
+function htmlCanalDet(t) {
+  var c = t && t.canal; if (!c) return '';
+  var p = c.pode || {};
+  return '<div class="bloco cmt"><div class="cmt-cab"><span class="cmt-selo">' + CMQ_IC.canal + 'Canal do morador · <b>' + esc(c.protocolo) + '</b></span>' + (c.teste ? '<span class="cmt-teste">Teste</span>' : '') + '</div>' +
+    '<p class="cmt-tx">' + esc([c.tipo + (c.subtipo ? ' · ' + c.subtipo : ''), c.unidade === 'Sim' ? 'unidade conferida' : 'unidade a validar pela gestão'].filter(Boolean).join(' · ')) + '</p>' +
+    (p.unidade || p.mensagem ? '<div class="cmt-acoes">' + (p.unidade ? '<button class="bt ouro" data-cmt="unidade">Validar unidade</button>' : '') + (p.mensagem ? '<button class="bt claro" data-cmt="msg">Enviar mensagem ao morador</button>' : '') + '</div>' : '') + '</div>';
+}
+function cmtUnidade() {
+  var t = S.det; if (!t || !t.canal) return;
+  var un = [t.bloco ? rotCondo(t.condo).bloco + ' ' + t.bloco : '', t.unidade ? rotCondo(t.condo).unidade + ' ' + t.unidade : ''].filter(Boolean).join(' · ') || 'a unidade informada';
+  abrirJanela('Validar a unidade?', t.canal.protocolo, '<div class="jan-corpo"><p class="cmq-dica">O morador informou <b>' + esc(un) + '</b>, mas o celular não estava nos Contatos deste condomínio. Confira no cadastro antes de validar.</p>' +
+    '<div class="conf-rodape"><button class="bt claro" data-acao="fecharJan">Cancelar</button><button class="bt" id="cmtUnOk"><span>Validar unidade</span></button></div></div>', 'centro', function (raiz) {
+    raiz.querySelector('#cmtUnOk').addEventListener('click', function (e) {
+      var b = e.currentTarget, id = t.id;
+      umaVez('cmt:un:' + id, b, 'Salvando…', function () { return api('tarefas.canalValidarUnidade', { id: id }); }).then(function (r) {
+        if (!r || r.ignorado) return;
+        if (!r.ok) { avisar(r.mensagem || 'Não foi salvo.', true); return; }
+        fecharCamadas(); avisar('Unidade validada');
+        if (S.det && S.det.id === id) { S.det.canal.unidade = 'Sim'; S.det.canal.pode.unidade = false; desenharDetalhe(); }
+      });
+    });
+  });
+}
+function cmtPrevia(c, texto) {
+  return '<div class="cmt-env"><div><span>Para</span><b>' + esc(c.destino || '—') + '</b></div><div><span>Assunto</span><b>' + esc(c.assunto) + '</b></div></div>' +
+    '<div class="cmt-mail" aria-label="Como o e-mail chega"><small>Canal do morador</small><b>' + esc(c.titulo) + '</b>' +
+    (texto ? String(texto).split('\n').filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '<p class="cd-nd">Sua mensagem aparece aqui.</p>') +
+    '<p class="cmt-rod">' + esc(c.rodape) + '</p></div>';
+}
+function cmtMensagem() {
+  var t = S.det; if (!t || !t.canal) return;
+  var c = t.canal, bloq = c.envio !== 'ok';
+  var aviso = c.envio === 'foraDaLista' ? 'Modo teste: o e-mail deste pedido não está na lista de teste. A mensagem não sai.' : c.envio === 'apagado' ? 'Os dados de contato deste pedido já foram apagados (prazo de retenção).' : '';
+  var h = '<div class="jan-corpo cmt-jan" id="cmtCorpo">' + (aviso ? '<p class="cd-alerta" role="note">' + esc(aviso) + '</p>' : '') +
+    '<div class="sol-campo"><label class="rot-campo" for="cmtTx">Mensagem</label><textarea class="campo" id="cmtTx" rows="5" maxlength="1500" placeholder="Ex.: Ana, já orientamos a unidade envolvida. Se voltar a acontecer, responda por este canal."' + (bloq ? ' disabled' : '') + '></textarea></div>' +
+    '<p class="cmq-mini">Vai por e-mail e fica na linha do tempo do protocolo. Escreva como o morador vai ler: sem dados de outras pessoas.</p>' +
+    '<div id="cmtPrev">' + cmtPrevia(c, '') + '</div>' +
+    '<div class="conf-rodape"><button class="bt claro" data-acao="fecharJan">Cancelar</button><button class="bt" id="cmtRev" disabled><span>Revisar envio</span></button></div></div>';
+  abrirJanela('Mensagem ao morador', c.protocolo, h, 'centro cmq-jan', function (raiz) {
+    var tx = raiz.querySelector('#cmtTx'), rev = raiz.querySelector('#cmtRev');
+    tx.addEventListener('input', function () { $('cmtPrev').innerHTML = cmtPrevia(c, tx.value); rev.disabled = bloq || tx.value.trim().length < 3; });
+    rev.addEventListener('click', function () { cmtRevisar(t.id, tx.value.trim()); });
+  });
+}
+function cmtRevisar(id, texto) {
+  var c = S.det && S.det.canal, el = $('cmtCorpo'); if (!c || !el) return;
+  el.innerHTML = '<p class="conf-tit">Confira antes de enviar</p><p class="cmq-mini">É exatamente isto que o morador recebe.</p>' + cmtPrevia(c, texto) +
+    '<div class="conf-rodape"><button class="bt claro" id="cmtVolta">Voltar e editar</button><button class="bt" id="cmtEnviar"><span>Enviar ao morador</span></button></div>';
+  $('cmtVolta').addEventListener('click', function () { cmtMensagem(); $('cmtTx').value = texto; $('cmtTx').dispatchEvent(new Event('input')); });
+  $('cmtEnviar').addEventListener('click', function (e) {
+    umaVez('cmt:msg:' + id, e.currentTarget, 'Enviando…', function () { return api('tarefas.canalMensagem', { id: id, texto: texto }); }).then(function (r) {
+      if (!r || r.ignorado) return;
+      if (!r.ok) { avisar(r.mensagem || 'Não foi enviada.', true); return; }
+      fecharCamadas(); avisar('Mensagem enviada a ' + (r.destino || c.destino));
+      if (S.det && S.det.id === id) abrirTarefa(id, true);
+    });
+  });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-cmt]'); if (!b) return;
+  if (b.getAttribute('data-cmt') === 'unidade') cmtUnidade(); else cmtMensagem();
+});
 
 /* ---- Como chegar: o mesmo componente na lista, na página, nas Tarefas ---- */
 function rotaDoCondo(cod) {
@@ -7081,7 +7582,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.resumo contatos.naoIdentificados contatos.estado contatos.unidadesParaConferir tarefas.unidadesBuscar ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -7504,6 +8005,7 @@ function desenharDetalhe() {
 
   h += htmlDitadoDet(t); // v1.83: em triagem / pendência / desfazer
   h += htmlVideoDet(t); // v1.92: Veio de vídeo · Trocar fotos
+  h += htmlCanalDet(t); // v1.121 (Canal do morador E2): protocolo, Validar unidade, Enviar mensagem ao morador
   h += htmlSoAcompanha(t, pend); // v1.85: tarefa de outra empresa
   h += htmlRotaDet(t); // v1.36 (C2)
   if (t.compra) h += htmlCompra(t);
