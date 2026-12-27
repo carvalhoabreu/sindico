@@ -3325,7 +3325,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.121';
+var VERSAO_SITE = '1.123';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -3496,6 +3496,7 @@ function chamar(corpo) {
 function chamarUma(corpo, limite) {
   var t0 = dspAgora(), lote = null, envio = corpo, ctl = null, relogio = null, estourou = false; // v1.98: log de desempenho (sem viagem extra: o lote vai junto)
   try { if (corpo && corpo.fn === 'api' && corpo.sessao) { lote = dspLote(); if (lote) { envio = {}; for (var k in corpo) envio[k] = corpo[k]; envio._m = lote.ev; } } } catch (e) { lote = null; envio = corpo; }
+  try { if (corpo && corpo.fn === 'api') { if (envio === corpo) { envio = {}; for (var k2 in corpo) envio[k2] = corpo[k2]; } envio.v = VERSAO_SITE; } } catch (e) {} // v1.123 (M6): versão do app para a trava de versão mínima
   var op = { method: 'POST', body: JSON.stringify(envio), redirect: 'follow' };
   if (limite) { try { ctl = new AbortController(); op.signal = ctl.signal; relogio = setTimeout(function () { estourou = true; try { ctl.abort(); } catch (e) {} }, limite); } catch (e) { ctl = null; } }
   return fetch(MOTOR, op)
@@ -7361,6 +7362,12 @@ function tratarRespostaEnvio(item, tmp, r) {
     if (!S.avisouFila) { S.avisouFila = true; avisar('Sem sinal: fica guardado no aparelho e vai sozinho quando a conexão voltar.'); }
     return r;
   }
+  if (!r.ok && MIG.COD[r.codigo]) { // v1.123 (M6): Manutenção mudando de lugar ou app antigo: a foto fica guardada no aparelho
+    tmp.estado = 'aguardando'; tmp.progresso = 0;
+    desenharAnexos(); migAviso(r.codigo);
+    if (r.codigo === 'EM_MUDANCA' && !MIG.timer) MIG.timer = setTimeout(function () { MIG.timer = null; processarFila(); }, 60000);
+    return { ok: false, codigo: 'REDE', travado: r.codigo }; // para a fila: igual a sem sinal (para e espera)
+  }
   if (!r.ok && ENV_PASSA[r.codigo]) { // v1.116: motor ocupado não apaga a foto; ela espera na fila e tenta de novo (até 5 vezes; depois, "Tentar agora" ou ao abrir o app)
     tmp.estado = 'aguardando'; tmp.progresso = 0; tmp.ocupado = true;
     desenharAnexos();
@@ -7666,6 +7673,8 @@ function gravar(acao, dados) {
       return r;
     }
     delete GV.repetir[chave];
+    if (!r.ok && MIG.COD[r.codigo]) { solta(false); migAviso(r.codigo); return r; } // v1.123 (M6)
+    if (r.ok && MIG.cod) migFechar(); // gravou: não há trava ativa
     solta(!!r.ok);
     return r;
   }, function (e) { fim(); solta(false); throw e; });
@@ -19699,6 +19708,41 @@ function nvAtualizar() {
     el.setAttribute('data-aviso', '1'); tx.textContent = 'Há texto ainda não salvo. Ele se perde se atualizar agora.';
     bt.textContent = 'Atualizar mesmo assim'; return;
   }
+  bt.disabled = true; bt.textContent = 'Atualizando…';
+  location.reload();
+}
+/* ================= v1.123 (Migração da Manutenção · M6): travas do dia do corte =================
+   Só aparecem quando o motor liga as travas (domingo do corte). EM_MUDANCA: a Manutenção está mudando de lugar por
+   alguns minutos; fotos e anexos ficam guardados e vão sozinhos; o texto digitado continua na tela para salvar de novo.
+   VERSAO / FONTE: este app ficou para trás; Atualizar (com o mesmo cuidado da faixa de nova versão). */
+var MIG = { COD: { EM_MUDANCA: 1, VERSAO: 1, FONTE: 1 }, cod: '', timer: null, aviso: false };
+var MIG_TX = {
+  EM_MUDANCA: 'A Manutenção está mudando de lugar por alguns minutos. Fotos ficam guardadas; salve o texto de novo em instantes.',
+  VERSAO: 'Atualize o app para continuar. Fotos e anexos guardados seguem depois da atualização.',
+  FONTE: 'A Manutenção mudou de lugar. Atualize o app para continuar.'
+};
+function migAviso(cod) {
+  if (!MIG.COD[cod]) return;
+  var el = document.getElementById('mig');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'mig'; el.className = 'nv'; el.setAttribute('role', 'alert');
+    el.innerHTML = '<span id="migTx"></span><button type="button" class="nv-ok" id="migOk">Atualizar</button><button type="button" class="nv-dep" id="migFechar">Fechar</button>';
+    document.body.appendChild(el);
+    document.getElementById('migOk').addEventListener('click', migAtualizar);
+    document.getElementById('migFechar').addEventListener('click', migFechar);
+  }
+  if (MIG.cod === 'FONTE' || MIG.cod === 'VERSAO') { if (cod === 'EM_MUDANCA') cod = MIG.cod; } // pedido de atualizar não volta a "mudando"
+  MIG.cod = cod; MIG.aviso = false; el.hidden = false;
+  document.getElementById('migTx').textContent = MIG_TX[cod];
+  var ok = document.getElementById('migOk'); ok.hidden = cod === 'EM_MUDANCA'; ok.disabled = false; ok.textContent = 'Atualizar';
+  var nv = document.getElementById('nv'); if (nv) nv.hidden = true; // uma faixa por vez
+}
+function migFechar() { var el = document.getElementById('mig'); if (el) el.hidden = true; MIG.cod = ''; }
+function migAtualizar() {
+  var bt = document.getElementById('migOk'), tx = document.getElementById('migTx');
+  if (!bt) return;
+  if (nvGravando()) { bt.disabled = true; bt.textContent = 'Salvando…'; setTimeout(function () { bt.disabled = false; migAtualizar(); }, 1500); return; }
+  if (nvTemTextoNaoSalvo() && !MIG.aviso) { MIG.aviso = true; tx.textContent = 'Há texto ainda não salvo. Ele se perde se atualizar agora.'; bt.textContent = 'Atualizar mesmo assim'; return; }
   bt.disabled = true; bt.textContent = 'Atualizando…';
   location.reload();
 }
