@@ -3485,7 +3485,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.133';
+var VERSAO_SITE = '1.134';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7839,7 +7839,7 @@ function abrirCompartilhado() {
   }).join('') + (fs.length > 4 ? '<span class="comp-mais">+' + (fs.length - 4) + '</span>' : '');
   var h = '<div class="jan-corpo comp">' +
     (fs.length ? '<div class="comp-recebidos">' + miniaturas + '</div>' : '') +
-    (vidComp ? '<button type="button" class="comp-vid" data-compvid=""><span class="comp-vid-ic">' + VT_IC.video + '</span><span><b>Nova manutenção pelo vídeo</b><small>A equipe monta a tarefa com as fotos do vídeo</small></span></button>' +
+    (vidComp ? '<button type="button" class="comp-vid" data-compvid=""><span class="comp-vid-ic">' + VT_IC.video + '</span><span><b>Nova manutenção pelo vídeo</b><small>' + (dtDireto() ? 'A tarefa é aberta com duas fotos do vídeo' : 'A equipe monta a tarefa com as fotos do vídeo') + '</small></span></button>' +
       '<p class="comp-ou">ou anexe a uma tarefa</p>' : '') +
     (txt ? '<div class="comp-msg"><p>' + esc(txt.length > 280 ? txt.slice(0, 280) + '…' : txt) + '</p>' +
       '<label class="comp-check"><input type="checkbox" id="compSalvarMsg"' + (fs.length ? ' checked' : ' checked') + '> Salvar a mensagem como follow-up</label></div>' : '') +
@@ -13348,6 +13348,7 @@ var DIT_IC = {
 };
 var DIT_MAX_FOTOS = 10;
 function dtRegras() { return (S.dados && S.dados.regras && S.dados.regras.ditado) || null; }
+function dtDireto() { var r = dtRegras(); return !!(r && r.direto); } // v1.134: nasce confirmada, sem triagem (motor 1.08.0)
 function dtLista() { return (S.dados && S.dados.ditados) || []; }
 function dtDe(id) {
   var d = dtLista().filter(function (x) { return x.id === id; })[0];
@@ -13369,7 +13370,7 @@ function htmlDitarNova(c, cat) {
   var R = dtRegras();
   if (!R || !c || !c.ditar || !cat || cat.nome !== R.categoria || !temMicro()) return '';
   return '<button type="button" class="dit-card" data-acao-nova="ditar"><span class="dit-ic">' + DIT_IC.mic + '</span>' +
-    '<span class="dit-tx"><b>Ditar tarefa</b><span class="dit-piloto">Piloto</span><small>Fale o que precisa. A equipe organiza título, local, prioridade e responsável.</small></span></button>' +
+    '<span class="dit-tx"><b>Ditar tarefa</b><span class="dit-piloto">Piloto</span><small>' + (dtDireto() ? 'Fale o que precisa e em qual condomínio. A empresa recebe na hora.' : 'Fale o que precisa. A equipe organiza título, local, prioridade e responsável.') + '</small></span></button>' +
     '<div class="dit-ou">ou preencher o formulário</div>';
 }
 function htmlSeloTriagem(t) {
@@ -13383,7 +13384,7 @@ function htmlDitadoDet(t) {
   if (d && d.status === 'Pendência' && d.pergunta && (d.meu || (S.dados.usuario || {}).master))
     return '<div class="dit-det"><span><b>Pendência:</b> ' + esc(d.pergunta) + '</span><button class="agw-bt dit-pr" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.mic + 'Responder</button></div>';
   if (t.triagem) return '<div class="dit-det"><span><b>Em triagem.</b> A equipe confirma título, local e responsável ' + esc((d && d.rodadaTxt) || 'na próxima rodada') + '.</span></div>';
-  if (d && d.status === 'Confirmada') return '<div class="dit-det"><span>Aberta por ditado · confirmada' + (d.confirmadoPor ? ' por ' + esc(d.confirmadoPor) : '') + '.</span>' +
+  if (d && d.status === 'Confirmada') return '<div class="dit-det"><span>' + (d.video ? 'Aberta por vídeo' : 'Aberta por ditado') + ' · ' + (d.direto ? 'já está com a empresa' : 'confirmada') + (d.confirmadoPor ? ' por ' + esc(d.confirmadoPor) : '') + '.</span>' +
     (d.podeDesfazer ? '<button class="agw-bt" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.desfazer + 'Desfazer</button>' : '') + '</div>';
   return '';
 }
@@ -13799,11 +13800,11 @@ function vtConferir(V) {
     (cods.length > 1 ? '<span class="vt-rot" id="vtCondoR">Em qual condomínio?</span><div class="dit-ops vt-ops" role="radiogroup" aria-labelledby="vtCondoR">' +
       ops.map(function (k, n) { return bt(k, n >= 4 && k !== escolha); }).join('') +
       (ops.length > 4 ? '<button type="button" class="dit-op" data-vt="maisCondos">Outros…</button>' : '') + '</div>' : '') +
-    '<p class="vt-lgpd">' + VT_IC.olho + '<span>Evite filmar rostos e placas. A equipe escolhe ' + (R.escolher || 2) + ' fotos para a tarefa e as demais são apagadas.</span></p>' +
+    '<p class="vt-lgpd">' + VT_IC.olho + '<span>Evite filmar rostos e placas. ' + (dtDireto() ? 'O app' : 'A equipe') + ' escolhe ' + (R.escolher || 2) + ' fotos para a tarefa e as demais são apagadas.' + (dtDireto() ? ' Você pode trocar depois.' : '') + '</span></p>' +
     '<p class="dit-erro" id="vtErro" role="alert" hidden style="color:var(--vinho)"></p>' +
     '<div class="vt-acoes"><button type="button" class="bt claro" data-vt="refazer">' + (V.galeria ? 'Escolher outro' : 'Gravar de novo') + '</button><button type="button" class="bt" data-vt="enviar"><span>Enviar</span></button></div></div>';
   var liberar = function () { V.fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} }); };
-  abrirJanela('Conferir e enviar', 'Vídeo de ' + durTxt(V.seg) + ' · a equipe faz o resto', h, 'centro vt-jan', function (raiz) {
+  abrirJanela('Conferir e enviar', 'Vídeo de ' + durTxt(V.seg) + (dtDireto() ? ' · a empresa recebe ao enviar' : ' · a equipe faz o resto'), h, 'centro vt-jan', function (raiz) {
     var ta = raiz.querySelector('#vtTa'), er = raiz.querySelector('#vtErro'), rec = null, ouvindo = false;
     var urg = function () { var p = dtPalavra(ta.value); raiz.querySelector('#vtUrg').innerHTML = p ? '<div class="dit-urg" style="color:var(--vinho);border-color:var(--vinho)">' + DIT_IC.alerta + '<span>"' + esc(p) + '": vai como <b>Urgência</b> e o aviso sai na hora.</span></div>' : ''; };
     var pararVoz = function () { ouvindo = false; if (rec) { try { rec.stop(); } catch (e) {} } var b = raiz.querySelector('.vt-voz'); if (b) b.classList.remove('ouvindo'); };
@@ -13831,7 +13832,7 @@ function vtConferir(V) {
         vtSubirFotos(id, dit, fotos);
         if (V.arquivo) enviarAnexo(id, V.arquivo, 'Documento', { duracao: V.seg });
         var quando = r.ditado && r.ditado.rodadaTxt ? ' (' + r.ditado.rodadaTxt + ')' : '';
-        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + ' · a equipe escolhe ' + (R.escolher || 2) + ' fotos e organiza' + quando, false, { rotulo: 'Ver', seg: 8, fn: function () { abrirTarefa(id); } });
+        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + (dtDireto() ? ' · as fotos aparecem em alguns minutos' : ' · a equipe escolhe ' + (R.escolher || 2) + ' fotos e organiza' + quando), false, { rotulo: 'Ver', seg: 8, fn: function () { abrirTarefa(id); } });
         if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 8200);
         recarregar();
       });
@@ -13863,7 +13864,7 @@ function vtSubirFotos(id, dit, fotos) {
   var proxima = function () {
     if (k >= fotos.length) {
       fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} });
-      if (S.vtFalhas) avisar(S.vtFalhas + (S.vtFalhas === 1 ? ' foto do vídeo não foi enviada.' : ' fotos do vídeo não foram enviadas.') + ' A equipe usa as que chegaram.', true);
+      if (S.vtFalhas) avisar(S.vtFalhas + (S.vtFalhas === 1 ? ' foto do vídeo não foi enviada.' : ' fotos do vídeo não foram enviadas.') + (dtDireto() ? ' A tarefa fica com as que chegaram.' : ' A equipe usa as que chegaram.'), true);
       return;
     }
     var f = fotos[k], n = k++;
@@ -13885,7 +13886,7 @@ function htmlVideoDet(t) {
   if (!t || !t.veioDeVideo) return '';
   var i = t.videoInfo || {};
   return '<div class="vt-det"><span class="vt-selo">' + VT_IC.video + 'Veio de vídeo</span>' +
-    '<span class="vt-det-tx">' + (i.escolhidas ? 'Fotos de antes tiradas do vídeo' + (i.duracao ? ' de ' + durTxt(i.duracao) : '') + '.' : 'A equipe escolhe as fotos do vídeo.') + '</span>' +
+    '<span class="vt-det-tx">' + (i.escolhidas ? 'Fotos de antes tiradas do vídeo' + (i.duracao ? ' de ' + durTxt(i.duracao) : '') + '.' : dtDireto() ? 'As fotos do vídeo aparecem em alguns minutos.' : 'A equipe escolhe as fotos do vídeo.') + '</span>' +
     (i.trocar ? '<button type="button" class="agw-bt" data-acao="vtTrocar" data-id="' + esc(t.id) + '">' + (i.escolhidas ? 'Trocar fotos' : 'Escolher fotos') + '</button>' : '') + '</div>';
 }
 /** Escolher/trocar as fotos de antes entre as do vídeo (quem abriu ou o Master; até 7 dias da escolha). */
