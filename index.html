@@ -3208,6 +3208,16 @@ button.cnt-card:hover{border-color:var(--ouro)}
 .mor-bts{display:flex;flex-wrap:wrap;gap:.25em 1.25em}
 .mor-bts .bt-link{min-height:44px}
 .not-base{margin:0;font-size:.875em;color:var(--verde)}
+.not-mail{display:flex;flex-direction:column;gap:.6em;border:1px solid var(--linha);border-radius:.875em;padding:.8em .9em}
+.not-mail p{margin:0}
+.not-mail-op{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3em .75em;padding:.55em 0;border-bottom:1px solid var(--linha)}
+.not-mail-op span{flex:1 1 11em;min-width:0;overflow-wrap:anywhere;color:var(--azul);font-size:.9375em}
+.not-mail-op span small{display:block;color:var(--suave2);font-size:.9em}
+.not-mail-op em{flex:none;font-style:normal;font-size:.8125em;font-weight:600;color:var(--suave2)}
+.not-mail-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.6em}
+.not-mail-campos label{display:flex;flex-direction:column;gap:.3em}
+.not-mail-campos .campo{min-height:max(var(--toque,44px),44px);width:100%}
+.not-mail .bt-link{min-height:max(var(--toque,44px),44px);align-self:flex-start}
 .not-fora{margin:0;font-size:.875em;color:var(--vinho);background:var(--vinho-fundo);border-radius:.75em;padding:.6em .85em}
 .nus-rot,.nus-dica{margin:0;font-size:.82rem;color:#5B6676;line-height:1.4}
 .nus-lista{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto}
@@ -3475,7 +3485,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.132';
+var VERSAO_SITE = '1.133';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7943,7 +7953,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('tarefas.moradores tarefas.notUnidadeConferir portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
@@ -8214,6 +8224,7 @@ function abrirTarefa(id, silencioso) {
     if (tl0 && tl0.nNovos) { tl0.nNovos = 0; var sel0 = document.querySelector('.cartao[data-id="' + id + '"] .selo-novo'); if (sel0) sel0.remove(); }
     garantirImgEmp();
     desenharDetalhe();
+    if (NOTF.id === id && NOTF.em && NOTF.em.d && NOTF.em.d.pedido) emlCarregar(NOTF.em.unid); // v1.133: reabriu com busca pedida, vê se o resultado chegou
     if (r.tarefa.inspecao && insFilaN(id)) insEnviarFila(id); // v1.27: respostas guardadas sem sinal
     lerAlertasDa(id);
     chmIrPergunta(id); // v1.86
@@ -8694,12 +8705,82 @@ function notCarregar(t, assunto) {
     NOTF.dados = r; NOTF.assunto = r.assunto || '';
     var ab = (r.minutas || []).filter(function (m) { return m.status === 'Minuta'; })[0];
     if (ab && !NOTF.aberta) NOTF.aberta = ab.id;
-    notRedesenhar(); notConferirTela();
+    notRedesenhar(); notConferirTela(); emlCarregar(r.unidade);
   }).catch(function () { if (NOTF.id === id) { NOTF.carregando = false; NOTF.erro = 'Sem conexão. Toque para tentar de novo.'; notRedesenhar(); } });
 }
 function notUsarUnidade(t, un, b) { // v1.128
   umaVez('not:unid:' + t.id, b, 'Salvando…', function () { return api('tarefas.notUnidade', { id: t.id, unidade: un }); })
     .then(function (r) { if (r && r.ok) { NOTF.trocandoUnid = false; NOTF.unid = ''; NOTF.fora = ''; } notResposta(r, r && r.ok ? (r.semMudanca ? 'A unidade já era ' + r.unidade : 'Unidade a notificar: ' + r.unidade) : ''); });
+}
+/* ================= v1.133: e-mail da unidade a notificar (motor 1.07.0, Contatos_Econdos.gs) =================
+   Só o master recebe (visivel). Lista quem tem e-mail; se falta o de quem mora, pede a busca no eCondos ou na Nitidez ou digita.
+   O resultado da busca só entra no cadastro depois do Confirmar. Falhou a leitura: a notificação segue como antes. */
+var EML_VINC = ['Mora', 'Proprietário', 'Proprietário que mora'];
+function emlCarregar(unidade) {
+  var id = NOTF.id, u = S.portal && S.portal.usuario;
+  if (!unidade || !(u && u.master)) { NOTF.em = null; return; }
+  if (!NOTF.em || NOTF.em.unid !== unidade) NOTF.em = { unid: unidade, d: null, modo: '', nome: '', email: '', vinculo: 'Mora', erro: '', novo: '' };
+  api('tarefas.notEmails', { id: id }).then(function (r) {
+    if (NOTF.id !== id || !NOTF.em || NOTF.em.unid !== unidade) return;
+    if (!r || !r.ok) { NOTF.em.falha = true; notRedesenhar(); return; }
+    NOTF.em.falha = false; NOTF.em.d = r.visivel ? r : null; notRedesenhar();
+  }).catch(function () { if (NOTF.id === id && NOTF.em) { NOTF.em.falha = true; notRedesenhar(); } });
+}
+function emlOp(p, email) { return '<div class="not-mail-op"><span><b>' + esc(p.nome) + '</b><small>' + esc(email) + '</small></span><em>' + esc(p.vinculo) + '</em></div>'; }
+function htmlNotEmail() {
+  var E = NOTF.em, d = E && E.d;
+  if (E && E.falha && !d) return '<button class="bt-link" data-not="emlDeNovo">Não foi possível ver o e-mail da unidade. Tentar de novo</button>';
+  if (!d) return '';
+  var h = '<div class="not-mail" id="notMail"><span class="rot-campo">E-mail da unidade</span>', p = d.pedido, lk = '<button class="bt-link" data-not="emlForm">Incluir outro e-mail</button>';
+  if (d.pessoas.length) h += '<div>' + d.pessoas.map(function (x) { return emlOp(x, x.emails.join(', ')); }).join('') + '</div>';
+  if (E.novo) h += '<p class="not-base" role="status">' + esc(E.novo) + '</p>';
+  if (E.modo === 'form') return h + '<div class="not-mail-campos"><label class="rot-campo">Nome<input class="campo" id="emlNome" maxlength="80" autocomplete="off" data-semmic value="' + esc(E.nome) + '"></label>' +
+    '<label class="rot-campo">E-mail<input class="campo" id="emlMail" type="email" inputmode="email" autocapitalize="none" maxlength="80" autocomplete="off" data-semmic value="' + esc(E.email) + '"></label>' +
+    '<label class="rot-campo">Vínculo<select class="campo" id="emlVinc">' + EML_VINC.map(function (v) { return '<option' + (v === E.vinculo ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></label></div>' +
+    (E.erro ? '<p class="not-fora" role="alert">' + esc(E.erro) + '</p>' : '') +
+    '<div class="not-bts"><button class="bt-sol ouro" data-not="emlSalvar">Salvar</button><button class="bt-sol" data-not="emlFechar">Cancelar</button></div></div>';
+  if (p && p.status === 'Encontrado') return h + '<p class="not-nota">Encontrado no sistema do condomínio. Só entra no cadastro da ' + esc(d.unidade) + ' se você confirmar.</p>' + (p.achados || []).map(function (a) {
+    return emlOp(a, a.email) + '<div class="not-bts"><button class="bt-sol ouro" data-not="emlConfirma" data-not-u="' + a.item + '">Confirmar</button><button class="bt-sol" data-not="emlRecusa" data-not-u="' + a.item + '">Não é esta pessoa</button></div>'; }).join('') + '</div>';
+  if (p && p.status === 'Pedido') return h + '<p class="not-nota">Busca pedida. A Equipe consulta ' + emlNo(d.sistema, 'o', 'a') + ' com o seu Chrome aberto e traz o resultado aqui para você confirmar.</p>' + lk + '<button class="bt-link" data-not="emlCancela">Cancelar pedido</button></div>';
+  if (d.temMorador) return h + lk + '</div>';
+  h += '<p class="not-fora">' + (d.pessoas.length ? 'Só o proprietário tem e-mail. Falta o de quem mora.' : 'Nenhum e-mail no cadastro desta unidade.') + '</p>';
+  if (p && p.status === 'Não encontrado') h += '<p class="not-nota">A Equipe procurou ' + emlNo(d.sistema, 'no', 'na') + ' e não encontrou e-mail desta unidade.</p>';
+  return h + '<div class="not-bts">' + (d.sistema ? '<button class="bt-sol ouro" data-not="emlBuscar">' + (p ? 'Buscar de novo ' : 'Buscar ') + emlNo(d.sistema, 'no', 'na') + '</button>' : '') + '<button class="bt-sol" data-not="emlForm">Digitar e-mail</button></div>' +
+    '<p class="not-nota">Sem e-mail, a notificação pode ser emitida do mesmo jeito.</p></div>';
+}
+function emlNo(s, m, f) { return s === 'Nitidez' ? f + ' Nitidez' : m + ' eCondos'; }
+function emlResposta(r, msg) { // as escritas devolvem o estado novo da unidade
+  if (!r || r.ignorado || !NOTF.em) return;
+  if (!r.ok) { if (NOTF.em.modo === 'form' && r.codigo !== 'REDE' && r.codigo !== 'EM_CURSO') { NOTF.em.erro = r.mensagem || 'Não foi possível salvar.'; notRedesenhar(); } else if (r.codigo !== 'REDE' && r.codigo !== 'EM_CURSO') { avisar(r.mensagem || 'Não foi possível salvar.', true); emlCarregar(NOTF.em.unid); } return; }
+  NOTF.em.d = r; NOTF.em.modo = ''; NOTF.em.erro = ''; NOTF.em.novo = msg;
+  if (msg) { NOTF.em.nome = ''; NOTF.em.email = ''; NOTF.em.vinculo = 'Mora'; if (NOTF.base) delete NOTF.base.un[notNorm(NOTF.em.unid)]; notConferirTela(); }
+  notRedesenhar();
+}
+function emlClique(a, b, t) {
+  var E = NOTF.em; if (!/^eml/.test(a) || !E) return false;
+  var enviar = function (chave, texto, acao, d, msg) { umaVez('not:' + chave + ':' + t.id, b, texto, function () { return api('tarefas.' + acao, Object.assign({ id: t.id }, d)); }).then(function (r) { emlResposta(r, msg); }); };
+  if (a !== 'emlSalvar') E.novo = '';
+  switch (a) {
+    case 'emlDeNovo': E.falha = false; emlCarregar(E.unid); notRedesenhar(); break;
+    case 'emlForm': E.modo = 'form'; E.erro = ''; notRedesenhar(); if ($('emlNome')) $('emlNome').focus(); break;
+    case 'emlFechar': E.modo = ''; E.erro = ''; notRedesenhar(); break;
+    case 'emlSalvar': {
+      var nome = E.nome.trim(), mail = E.email.trim();
+      if (nome.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { E.erro = 'Informe o nome e um e-mail válido.'; notRedesenhar(); var c = $(nome.length < 2 ? 'emlNome' : 'emlMail'); if (c) c.focus(); break; }
+      enviar('emlSalvar', 'Salvando…', 'notEmailDigitar', { nome: nome, email: mail, vinculo: E.vinculo }, 'E-mail incluído no cadastro da unidade.');
+      break;
+    }
+    case 'emlBuscar': enviar('emlBuscar', 'Pedindo…', 'notEmailBuscar', {}, ''); break;
+    case 'emlCancela': enviar('emlDec', 'Cancelando…', 'notEmailDecidir', { pid: E.d.pedido.pid, decisao: 'cancelar' }, ''); break;
+    case 'emlConfirma': case 'emlRecusa':
+      enviar('emlDec', 'Salvando…', 'notEmailDecidir', { pid: E.d.pedido.pid, decisao: a === 'emlConfirma' ? 'confirmar' : 'recusar', item: Number(b.getAttribute('data-not-u')) }, a === 'emlConfirma' ? 'E-mail incluído no cadastro da unidade.' : '');
+      break;
+  }
+  return true;
+}
+function emlCampo(el) { // o que se digita sobrevive ao redesenho
+  var E = NOTF.em, k = { emlNome: 'nome', emlMail: 'email', emlVinc: 'vinculo' }[el.id]; if (!E || !k) return false;
+  E[k] = el.value; return true;
 }
 function notRedesenhar() { var el = $('blocoNot'); if (el && S.det && S.det.id === NOTF.id) el.outerHTML = htmlNotificacao(S.det); ajustarNotAlturas(); }
 function ajustarNotAlturas() { var el = $('blocoNot'); if (el) Array.prototype.forEach.call(el.querySelectorAll('textarea'), function (x) { ajustarAltura(x); }); }
@@ -8755,7 +8836,7 @@ function htmlNotificacao(t) {
   var r = NOTF.dados;
   if (r.semUnidade) return h + (r.sugestoesUnidade ? htmlNotUnidade(r) : '<p class="not-nota">Informe a unidade da ocorrência para ver a esteira de notificações.</p>') + '</div>'; // v1.113
   if (NOTF.trocandoUnid && r.podeTrocarUnidade) return h + htmlNotUnidade(r) + '</div>'; // v1.113
-  h += htmlNotUnidadeLinha(r); // v1.113
+  h += htmlNotUnidadeLinha(r) + htmlNotEmail(); // v1.113 · v1.133
   var minutas = r.minutas || [], aberta = minutas.filter(function (m) { return m.status === 'Minuta'; });
   h += '<label class="rot-campo" for="notAss">Assunto da esteira</label><select class="campo" id="notAss"' + (aberta.length ? ' disabled' : '') + '>' +
     (r.assunto ? '' : '<option value="">Escolha o assunto</option>') +
@@ -8943,6 +9024,7 @@ function notClique(b) {
   if (a !== 'descartar') NOTF.confirmaDescartar = '';
   if (a !== 'reenviar') NOTF.confirmaReenvio = '';
   if (notValClique(a, b, t, nid)) return; // v1.109
+  if (emlClique(a, b, t)) return; // v1.133
   switch (a) {
     case 'recarregar': NOTF.erro = ''; notCarregar(t, NOTF.assunto); notRedesenhar(); break;
     case 'pdf': // v1.111
@@ -9022,6 +9104,7 @@ function notEntrada(e) {
   var ed = NOTF.ed[NOTF.aberta];
   if (notValEntrada(el)) { if (el.tagName === 'TEXTAREA') ajustarAltura(el); return true; } // v1.109
   if (el.id === 'notUnid') { NOTF.unid = el.value; return true; } // v1.113
+  if (emlCampo(el)) return true; // v1.133
   if (el.id === 'notRazao') NOTF.razao = el.value;
   else if (el.id === 'notConselho') NOTF.conselho = el.value;
   else if (el.id === 'notConsMin' && ed) ed.conselho = el.value;
@@ -9033,6 +9116,7 @@ function notMudanca(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
   if (notValMudanca(el)) return true; // v1.109
   if (notArtMudanca(el)) return true; // v1.130
+  if (emlCampo(el)) return true; // v1.133
   if (el.id === 'notAss') { NOTF.assunto = el.value; NOTF.artNao = {}; NOTF.leis = {}; NOTF.pra = {}; notCarregar(S.det, el.value); return true; }
   if (el.id === 'notAgravo') { NOTF.agravo = el.checked; notRedesenhar(); if (NOTF.agravo && $('notRazao')) $('notRazao').focus(); return true; }
   if (el.id === 'notDeg' && NOTF.ed[NOTF.aberta]) { NOTF.ed[NOTF.aberta].degrau = el.value; notRedesenhar(); return true; }
