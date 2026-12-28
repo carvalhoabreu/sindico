@@ -3117,6 +3117,13 @@ button.cnt-card:hover{border-color:var(--ouro)}
 /* v1.120: unidade da base de Contatos na nova tarefa, Conferir e botões da ficha */
 .nus{display:flex;flex-direction:column;gap:8px;margin-top:-2px}
 .nus:empty{display:none}
+/* v1.128: moradores da unidade no contato e unidade a notificar conferida */
+.mor-lista{display:flex;flex-direction:column;gap:6px}
+.mor-lista .nus-op small{display:block;font-size:.82rem;color:#5B6676;font-weight:400}
+.mor-bts{display:flex;flex-wrap:wrap;gap:.25em 1.25em}
+.mor-bts .bt-link{min-height:44px}
+.not-base{margin:0;font-size:.875em;color:var(--verde)}
+.not-fora{margin:0;font-size:.875em;color:var(--vinho);background:var(--vinho-fundo);border-radius:.75em;padding:.6em .85em}
 .nus-rot,.nus-dica{margin:0;font-size:.82rem;color:#5B6676;line-height:1.4}
 .nus-lista{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto}
 .nus-op{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid #E7DFCF;border-radius:12px;background:#fff;color:var(--azul);font:inherit;text-align:left;cursor:pointer}
@@ -3383,7 +3390,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.127';
+var VERSAO_SITE = '1.128';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7848,7 +7855,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('tarefas.moradores tarefas.notUnidadeConferir portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
@@ -8096,7 +8103,7 @@ function desfazer(id) {
 function abrirTarefa(id, silencioso) {
   if (!silencioso && modAtual !== 'tarefas') ir('tarefas'); // v1.30: a tarefa abre no módulo Tarefas
   guardarLocal('ultimaTarefa', id);
-  S.selId = id; S.editandoDesc = false; S.editandoTitulo = false; S.editandoUnid = false; S.editandoExec = null; S.editandoContato = null;
+  S.selId = id; S.editandoDesc = false; S.editandoTitulo = false; S.editandoUnid = false; S.editandoExec = null; S.editandoContato = null; morFechar(); MOR.pre = null;
   if (S.editandoPreco !== id) S.editandoPreco = null;
   if (S.recusandoCompra !== id) S.recusandoCompra = null;
   document.body.classList.add('com-sel');
@@ -8169,10 +8176,53 @@ function htmlExecucao(t) {
 }
 /* ---------- Contato do morador (v1.57, SUG-0014 etapa 2) ---------- */
 function ctDigitos(tel) { return String(tel || '').replace(/\D/g, ''); }
+/* v1.128: moradores da unidade de quem relatou (base de Contatos). MOR.de = ocorrência com a lista aberta. */
+var MOR = { de: null, r: null, erro: '', tel: null, pre: null };
+function morFechar() { MOR.de = null; MOR.r = null; MOR.erro = ''; MOR.tel = null; }
+function morAbrir() {
+  var t = S.det; if (!t) return;
+  morFechar(); MOR.pre = null; MOR.de = t.id; S.editandoContato = null; desenharDetalhe();
+  var fim = function (r) {
+    if (MOR.de !== t.id || !S.det || S.det.id !== t.id) return;
+    if (r && r.ok) MOR.r = r; else MOR.erro = (r && r.mensagem) || 'Sem conexão. Tente de novo.';
+    desenharDetalhe();
+  };
+  api('tarefas.moradores', { id: t.id }).then(fim).catch(function () { fim(null); });
+}
+function htmlMoradores(t) {
+  var pode = !!(t.pode && t.pode.contato), r = MOR.r, h = '<section class="bloco contato" aria-label="Contato do morador" style="gap:.6em"><span class="rotulo">Contato do morador</span>';
+  var pe = function (rot) { return '<div class="mor-bts">' + (pode ? '<button class="bt-link" data-acao="morDigitar">' + rot + '</button>' : '') + '<button class="bt-link" data-acao="morFechar">Cancelar</button></div>'; };
+  if (MOR.erro) return h + '<p class="ct-aviso" role="alert">' + esc(MOR.erro) + '</p><div class="mor-bts"><button class="bt-link" data-acao="morAbrir">Tentar de novo</button></div>' + pe('Digitar contato') + '</section>';
+  if (!r) return h + '<p class="ct-aviso" role="status">Buscando os moradores…</p></section>';
+  if (MOR.tel !== null) {
+    var m = r.moradores[MOR.tel];
+    return h + '<p class="ct-nome" style="margin:0">Qual telefone de ' + esc(m.nome) + '?</p><div class="mor-lista">' + m.telefones.map(function (f, i) {
+      return '<button type="button" class="nus-op" data-acao="morEscolher" data-m="' + MOR.tel + '" data-t="' + i + '"><b>' + esc(f.charAt(0).toUpperCase() + f.slice(1)) + '</b></button>'; }).join('') +
+      '</div><div class="mor-bts"><button class="bt-link" data-acao="morVoltar">Voltar</button></div></section>';
+  }
+  if (r.situacao !== 'OK') {
+    return h + '<p class="ct-aviso">' + esc({ SEM_UNIDADE: 'Esta ocorrência não tem a unidade de quem relatou. Informe a unidade para ver os moradores' + (pode ? ', ou digite o contato.' : '.'),
+      SEM_MORADOR: 'A unidade ' + r.unidade + ' está na base de Contatos, mas sem morador cadastrado.', FORA_DA_BASE: 'A unidade ' + r.unidade + ' não está na base de Contatos.',
+      INDISPONIVEL: 'A base de Contatos não está disponível para este condomínio.' }[r.situacao] || '') + '</p>' + pe('Digitar contato') + '</section>';
+  }
+  return h + '<p class="ct-nome" style="margin:0">Quem é o contato da ' + esc(r.unidade) + '?</p><div class="mor-lista">' + r.moradores.map(function (m, i) {
+    var n = m.telefones.length, trava = !n && !pode;
+    return '<button type="button" class="nus-op" data-acao="morEscolher" data-m="' + i + '"' + (trava ? ' disabled' : '') + '><span style="text-align:left;color:inherit"><b>' + esc(m.nome) + '</b><small>' + esc(m.vinculo) + '</small></span><span>' + (n > 1 ? n + ' telefones' : n ? '' : 'sem telefone') + '</span></button>'; }).join('') + '</div>' +
+    (r.total > r.moradores.length ? '<p class="ct-aviso">Mostrando ' + r.moradores.length + ' de ' + r.total + '.</p>' : '') + pe('Outra pessoa') + '</section>';
+}
+function morEscolher(b) {
+  var i = Number(b.getAttribute('data-m')), k = b.getAttribute('data-t'), m = MOR.r && MOR.r.moradores[i];
+  if (!m || !S.det) return;
+  if (!m.telefones.length) { morFechar(); MOR.pre = { id: S.det.id, nome: m.nome, vinculo: m.vinculo }; S.editandoContato = S.det.id; desenharDetalhe(); if ($('ctTel')) $('ctTel').focus(); avisar('Este morador está sem telefone na base. Informe o número.'); return; }
+  if (k === null && m.telefones.length > 1) { MOR.tel = i; desenharDetalhe(); return; }
+  acaoDetalhe('moradorEscolher', { idVinculo: m.id, telefone: Number(k || 0) }, function () { morFechar(); avisar('Contato salvo'); }, b);
+}
 function htmlContato(t) {
-  var c = t.contato, pode = !!(t.pode && t.pode.contato);
+  var c = t.contato, pode = !!(t.pode && t.pode.contato), lista = !!(t.pode && t.pode.moradores);
+  if (lista && MOR.de === t.id) return htmlMoradores(t);
   if (!c && !pode) return '';
   c = c || {};
+  if (pode && S.editandoContato === t.id && MOR.pre && MOR.pre.id === t.id) c = { nome: MOR.pre.nome, vinculo: MOR.pre.vinculo };
   var h = '<section class="bloco contato" aria-label="Contato do morador" style="gap:.6em"><span class="rotulo">Contato do morador</span>';
   if (pode && S.editandoContato === t.id) {
     var vs = ['', 'Mora', 'Proprietário', 'Inquilino', 'Outro'];
@@ -8189,7 +8239,7 @@ function htmlContato(t) {
       (c.obs ? '<div class="ct-sub">' + esc(c.obs) + '</div>' : '') +
       (d ? '<div class="ct-acoes"><a href="tel:+55' + esc(d) + '" aria-label="Ligar para ' + esc(c.nome) + '">Ligar</a><a href="https://wa.me/' + esc(zap) + '" target="_blank" rel="noopener" aria-label="Chamar ' + esc(c.nome) + ' no WhatsApp">WhatsApp</a></div>' : '') +
       (t.status === 'Concluída' ? '' : '<p class="ct-aviso">Visível à empresa designada só enquanto a tarefa estiver aberta.</p>') +
-      (pode ? '<button class="bt-link" data-acao="editarContato" style="align-self:flex-start;min-height:44px">Editar contato</button>' : '');
+      (lista || pode ? '<div class="mor-bts">' + (lista ? '<button class="bt-link" data-acao="morAbrir">Trocar morador</button>' : '') + (pode ? '<button class="bt-link" data-acao="editarContato">Editar contato</button>' : '') + '</div>' : '');
   } else {
     h += '<div class="exec-lin"><span class="exec-vazio">Nenhum contato informado</span></div>' +
       (pode ? '<button class="bt-link" data-acao="editarContato" style="align-self:flex-start;min-height:44px">Informar contato</button>' : '');
@@ -8314,7 +8364,8 @@ function desenharDetalhe() {
   var gAss = ocorr ? gAssPre : htmlAssuntoDet(t);
   if (ocorr) { // v1.91: morador → Tarefa está com: → assunto e direcionada; condomínio e categoria no ⋯
     var ctT = t.contato, podeCt = !!(t.pode && t.pode.contato);
-    var ctH = podeCt && !(ctT && ctT.tem) && S.editandoContato !== t.id ? '<div class="ct-lin"><span>Contato do morador</span><button class="bt-pil" data-acao="editarContato">+ Informar</button></div>' : htmlContato(t);
+    var podeMor = !!(t.pode && t.pode.moradores); // v1.128
+    var ctH = (podeCt || podeMor) && !(ctT && ctT.tem) && S.editandoContato !== t.id && MOR.de !== t.id ? '<div class="ct-lin"><span>Contato do morador</span><button class="bt-pil" data-acao="' + (podeMor ? 'morAbrir' : 'editarContato') + '">+ Informar</button></div>' : htmlContato(t);
     if (unidH || respH || ctH) h += '<div class="bloco mor-card">' + unidH + respH + ctH + '</div>';
     h += gEmp || '<div class="bloco com-ro"><span class="rotulo">Tarefa está com:</span><span class="com-nome">' + esc(rotEmpT(t)) + '</span></div>';
     if (gAss || gDir) h += '<div class="grade2">' + gAss + gDir + '</div>';
@@ -8554,28 +8605,57 @@ function notCarregar(t, assunto) {
     NOTF.dados = r; NOTF.assunto = r.assunto || '';
     var ab = (r.minutas || []).filter(function (m) { return m.status === 'Minuta'; })[0];
     if (ab && !NOTF.aberta) NOTF.aberta = ab.id;
-    notRedesenhar();
+    notRedesenhar(); notConferirTela();
   }).catch(function () { if (NOTF.id === id) { NOTF.carregando = false; NOTF.erro = 'Sem conexão. Toque para tentar de novo.'; notRedesenhar(); } });
+}
+function notUsarUnidade(t, un, b) { // v1.128
+  umaVez('not:unid:' + t.id, b, 'Salvando…', function () { return api('tarefas.notUnidade', { id: t.id, unidade: un }); })
+    .then(function (r) { if (r && r.ok) { NOTF.trocandoUnid = false; NOTF.unid = ''; NOTF.fora = ''; } notResposta(r, r && r.ok ? (r.semMudanca ? 'A unidade já era ' + r.unidade : 'Unidade a notificar: ' + r.unidade) : ''); });
 }
 function notRedesenhar() { var el = $('blocoNot'); if (el && S.det && S.det.id === NOTF.id) el.outerHTML = htmlNotificacao(S.det); ajustarNotAlturas(); }
 function ajustarNotAlturas() { var el = $('blocoNot'); if (el) Array.prototype.forEach.call(el.querySelectorAll('textarea'), function (x) { ajustarAltura(x); }); }
 /* v1.113: unidade a notificar — escolha (sugestões + campo livre) e a linha com a unidade escolhida */
+/* v1.128: confere as unidades na base de Contatos, depois de desenhar (não atrasa a esteira). Falhou ou sem base: a tela fica como antes. */
+function notBase(u) { return (NOTF.base && NOTF.base.id === NOTF.id && NOTF.base.un[notNorm(u)]) || null; }
+function notNorm(u) { return String(u || '').toUpperCase().replace(/[\s\-–.]/g, ''); }
+function notConferir(lista) {
+  var id = NOTF.id;
+  if (!NOTF.base || NOTF.base.id !== id) NOTF.base = { id: id, un: {}, off: false };
+  var B = NOTF.base, faltam = lista.map(notNorm).filter(function (u, i, a) { return u && !B.un[u] && a.indexOf(u) === i; });
+  if (B.off || !faltam.length) return Promise.resolve();
+  return api('tarefas.notUnidadeConferir', { id: id, unidades: faltam }).then(function (r) {
+    if (!r || !r.ok || !r.disponivel) { B.off = true; return; }
+    Object.keys(r.unidades).forEach(function (u) { B.un[u] = r.unidades[u]; });
+  }).catch(function () { B.off = true; });
+}
+function notConferirTela() {
+  var r = NOTF.dados, id = NOTF.id; if (!r || !r.sugestoesUnidade) return;
+  notConferir(r.sugestoesUnidade.map(function (s) { return s.unidade; }).concat(r.unidade || [])).then(function () { if (NOTF.id === id && NOTF.dados) notRedesenhar(); });
+}
+function notMor(n) { return n ? n + (n > 1 ? ' moradores' : ' morador') : 'sem morador'; }
+function htmlNotForaBase() {
+  var u = NOTF.fora, b = u && notBase(u); if (!b || b.naBase) return '';
+  return '<div class="not-unid" role="alert"><p class="not-fora">A unidade <b>' + esc(u) + '</b> não está na base de Contatos.</p>' +
+    (b.parecidas.length ? '<span class="not-nota">Você quis dizer:</span><div class="not-unid-sug">' + b.parecidas.map(function (p) { return '<button class="not-chip" data-not="unid" data-not-u="' + esc(p.unidade) + '">' + esc(p.unidade) + '<small>' + notMor(p.moradores) + '</small></button>'; }).join('') + '</div>' : '') +
+    '<div class="not-unid-sug">' + (b.cadastrar ? '<button class="bt-sol ouro" style="width:auto" data-not="unidCad">Cadastrar ' + esc(u) + '</button>' : '') + '<button class="bt-sol" style="width:auto" data-not="unidMesmo" data-not-u="' + esc(u) + '">Usar assim mesmo</button></div></div>';
+}
 function htmlNotUnidade(r) {
   var quem = r.unidadeQuemRelata ? '<small class="not-nota">Quem relatou: ' + esc(r.unidadeQuemRelata) + '. A notificação vai para a unidade escolhida aqui.</small>' : '';
   var sug = (r.sugestoesUnidade || []).filter(function (s) { return s.unidade !== r.unidade; });
   return '<div class="not-unid"><span class="rot-campo" id="notUnidRot">' + (r.unidade ? 'Trocar a unidade a notificar' : 'Unidade a notificar') + '</span>' +
     (r.unidade ? '' : '<small class="not-nota">Escolha a unidade que recebe a notificação. Ela pode ser diferente da unidade de quem relatou.</small>') +
     (sug.length ? '<div class="not-unid-sug" role="group" aria-labelledby="notUnidRot">' + sug.map(function (s) {
-      return '<button class="not-chip" data-not="unid" data-not-u="' + esc(s.unidade) + '">' + esc(s.unidade) + '<small>' + esc(s.origem === 'título' ? 'do título' : s.origem === 'envolvida' ? 'envolvida' : 'quem relata') + '</small></button>'; }).join('') + '</div>' : '') +
+      return '<button class="not-chip" data-not="unid" data-not-u="' + esc(s.unidade) + '">' + esc(s.unidade) + '<small>' + esc(s.origem === 'título' ? 'do título' : s.origem === 'envolvida' ? 'envolvida' : 'quem relata') + (notBase(s.unidade) ? ' · ' + (notBase(s.unidade).naBase ? notMor(notBase(s.unidade).moradores) : 'fora da base') : '') + '</small></button>'; }).join('') + '</div>' : '') +
     '<div class="not-unid-livre"><input class="campo" id="notUnid" maxlength="' + (r.maxUnidade || 20) + '" autocomplete="off" autocapitalize="characters" data-semmic placeholder="' + (sug.length ? 'Outra unidade' : 'Ex.: 73A') + '" aria-label="Unidade a notificar" value="' + esc(NOTF.unid || '') + '">' +
-    '<button class="bt-sol ouro" data-not="unidLivre">Usar</button></div>' + quem +
+    '<button class="bt-sol ouro" data-not="unidLivre">Usar</button></div>' + htmlNotForaBase() + quem +
     (r.unidade ? '<button class="bt-link" data-not="unidCancelar">Manter ' + esc(r.unidade) + '</button>' : '') + '</div>';
 }
 function htmlNotUnidadeLinha(r) {
   if (!r.sugestoesUnidade) return '';
   return '<div class="not-unid-linha"><span>Unidade a notificar: <b>' + esc(r.unidade) + '</b></span>' +
     (r.unidadeQuemRelata && r.unidadeQuemRelata !== r.unidade ? '<span>· quem relatou: ' + esc(r.unidadeQuemRelata) + '</span>' : '') +
-    (r.podeTrocarUnidade ? '<button class="bt-link" data-not="unidTrocar">Trocar</button>' : '') + '</div>';
+    (r.podeTrocarUnidade ? '<button class="bt-link" data-not="unidTrocar">Trocar</button>' : '') + '</div>' +
+    (notBase(r.unidade) ? notBase(r.unidade).naBase ? '<p class="not-base">Na base de Contatos · ' + notMor(notBase(r.unidade).moradores) + '</p>' : '<p class="not-fora">Fora da base de Contatos. Confira a unidade antes de emitir.</p>' : '');
 }
 function htmlNotificacao(t) {
   if (!t || !(t.pode && t.pode.notificar)) return '';
@@ -8689,12 +8769,26 @@ function notClique(b) {
     }
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
     case 'unidTrocar': NOTF.trocandoUnid = true; notRedesenhar(); if ($('notUnid')) $('notUnid').focus(); break; // v1.113
-    case 'unidCancelar': NOTF.trocandoUnid = false; NOTF.unid = ''; notRedesenhar(); break;
-    case 'unid': case 'unidLivre': { // v1.113: grava a unidade a notificar (tarefas.notUnidade)
-      var un = a === 'unid' ? b.getAttribute('data-not-u') : String(NOTF.unid || ($('notUnid') && $('notUnid').value) || '').trim();
+    case 'unidCancelar': NOTF.trocandoUnid = false; NOTF.unid = ''; NOTF.fora = ''; notRedesenhar(); break;
+    case 'unidCad': { // v1.128: cadastra na base de Contatos e usa
+      var uc = NOTF.fora, bc = notBase(uc); if (!bc || !bc.cadastrar) return;
+      umaVez('not:unidcad:' + t.id, b, 'Cadastrando…', function () { return api('tarefas.unidadeCadastrar', bc.cadastrar); }).then(function (r) {
+        if (!r || r.ignorado) return;
+        if (!r.ok) { avisar(r.mensagem || 'Não foi possível cadastrar a unidade.', true); notRedesenhar(); return; }
+        delete NOTF.base.un[notNorm(uc)]; notUsarUnidade(t, uc, null);
+      });
+      break;
+    }
+    case 'unid': case 'unidLivre': case 'unidMesmo': { // v1.113: grava a unidade a notificar (tarefas.notUnidade)
+      var un = a !== 'unidLivre' ? b.getAttribute('data-not-u') : String(NOTF.unid || ($('notUnid') && $('notUnid').value) || '').trim();
       if (!un || !/\d/.test(un)) { avisar('Escreva a unidade a notificar (ex.: 73A).', true); if ($('notUnid')) $('notUnid').focus(); return; }
-      umaVez('not:unid:' + t.id, b, 'Salvando…', function () { return api('tarefas.notUnidade', { id: t.id, unidade: un }); })
-        .then(function (r) { if (r && r.ok) { NOTF.trocandoUnid = false; NOTF.unid = ''; } notResposta(r, r && r.ok ? (r.semMudanca ? 'A unidade já era ' + r.unidade : 'Unidade a notificar: ' + r.unidade) : ''); });
+      if (a === 'unidMesmo') { notUsarUnidade(t, un, b); break; }
+      umaVez('not:conf:' + t.id, b, 'Conferindo…', function () { return notConferir([un]).then(function () { return { ok: true }; }); }).then(function (r) { // v1.128
+        if (!r || r.ignorado) return;
+        var bs = notBase(un);
+        if (bs && !bs.naBase) { NOTF.fora = notNorm(un); NOTF.unid = ''; notRedesenhar(); return; }
+        notUsarUnidade(t, un, b);
+      });
       break;
     }
     case 'gerar':
@@ -18199,9 +18293,14 @@ document.addEventListener('click', function (e) {
     case 'editarExec': S.editandoExec = S.det.id; desenharDetalhe(); if ($('exObs')) $('exObs').focus(); break;
     case 'cancelarExec': S.editandoExec = null; desenharDetalhe(); break;
     case 'editarContato': S.editandoContato = S.det.id; desenharDetalhe(); if ($('ctNome')) $('ctNome').focus(); break;
-    case 'cancelarContato': S.editandoContato = null; desenharDetalhe(); break;
+    case 'morAbrir': morAbrir(); break; // v1.128
+    case 'morFechar': morFechar(); desenharDetalhe(); break;
+    case 'morVoltar': MOR.tel = null; desenharDetalhe(); break;
+    case 'morDigitar': morFechar(); S.editandoContato = S.det.id; desenharDetalhe(); if ($('ctNome')) $('ctNome').focus(); break;
+    case 'morEscolher': morEscolher(b); break;
+    case 'cancelarContato': MOR.pre = null; S.editandoContato = null; desenharDetalhe(); break;
     case 'salvarContato':
-      acaoDetalhe('contato', { nome: $('ctNome').value, telefone: $('ctTel').value, vinculo: $('ctVinc').value, obs: $('ctObs').value }, function (r) { S.editandoContato = null; avisar(r.semMudanca ? 'Nada mudou' : 'Contato salvo'); }, b);
+      acaoDetalhe('contato', { nome: $('ctNome').value, telefone: $('ctTel').value, vinculo: $('ctVinc').value, obs: $('ctObs').value }, function (r) { MOR.pre = null; S.editandoContato = null; avisar(r.semMudanca ? 'Nada mudou' : 'Contato salvo'); }, b);
       break;
     case 'salvarExec':
       var exD = $('exData').value, exH = $('exHora').value;
