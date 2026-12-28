@@ -2953,6 +2953,22 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .not-doc{margin-top:.6em;display:flex;flex-direction:column;gap:.5em}
 .not-doc .not-num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8125em;letter-spacing:.08em;color:var(--suave2)}
 .not-desc{align-self:center;min-height:44px;color:var(--vinho)}
+/* v1.130: artigos na análise da ocorrência (bloco Notificação) */
+.not-arts{gap:.55em}
+.not-art{border-top:1px solid var(--linha2)}
+.not-art label{display:flex;align-items:center;gap:.7em;min-height:max(var(--toque,44px),44px);cursor:pointer;font-size:.9375em;font-weight:600;color:var(--azul);line-height:1.3}
+.not-art input{width:1.25em;height:1.25em;margin:0;flex:none;accent-color:var(--azul)}
+.not-art input:disabled+span{opacity:.6}
+.not-art p{margin:0 0 .6em;padding-left:1.95em;font-size:.875em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.not-selo{display:inline-block;margin:0 0 .6em 1.95em;font-size:.8125em;font-weight:600;border-radius:.625em;padding:.2em .7em;background:var(--verde-fundo);color:var(--verde)}
+.not-selo.relato{background:#F3EEE3;color:#6B4E12}
+.not-troca{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .75em;background:var(--creme);border-radius:.75em;padding:.5em .8em;font-size:.875em}
+.not-troca span{flex:1 1 12em;min-width:0}
+.not-troca .bt-sol{width:auto;padding:0 1em;background:#fff}
+.not-falta{margin:0;font-size:.875em;color:var(--vinho)}
+.not-par{margin:0;font-size:.875em;line-height:1.5}
+.not-sai{background:var(--creme);border-radius:.75em;padding:.7em .9em;font-size:.875em;line-height:1.5}
+.not-sai p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.not-sai p+p{margin-top:.6em}
 .not-agentes{align-self:flex-start;min-height:44px} /* v1.110 */
 /* ================= v1.109 (Ocorrências, notificações 1B): validação pela parte e decisão — tokens do bloco v1.30 ================= */
 .not-ops{display:flex;flex-direction:column;gap:.4em}
@@ -3433,7 +3449,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.129';
+var VERSAO_SITE = '1.130';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -8727,6 +8743,7 @@ function htmlNotificacao(t) {
     if (es.itens.length > 4) h += '<small class="not-nota">E mais ' + (es.itens.length - 4) + ' notificação(ões) neste assunto.</small>';
     h += '<small class="not-nota">Reinício da esteira: ' + esc(r.reinicio.texto) + (r.reinicio.proximo ? ' (' + esc(notData(r.reinicio.proximo)) + ')' : '') + (r.reinicio.definido ? '' : ' · regra padrão, o condomínio não define') + '.</small>';
   }
+  if (!aberta.length && r.pendente) h += htmlNotArtigos(r); // v1.130
   if (r.outras && r.outras.length) h += '<span class="rot-campo">Outras esteiras da ' + esc(r.unidade) + '</span><div class="not-outras">' + r.outras.map(function (o) { return '<span>' + esc(o.assunto) + ': ' + o.n + '</span>'; }).join('') + '</div>';
   if (!aberta.length && r.pendente && r.esteira) {
     var nomeDeg = (r.degraus || [])[NOTF.agravo ? 3 : r.esteira.sugerido] || '';
@@ -8739,6 +8756,67 @@ function htmlNotificacao(t) {
   }
   minutas.forEach(function (m) { h += htmlNotMinuta(m, r); });
   return h + '</div>';
+}
+/* ================= v1.130: artigos na análise da ocorrência (motor 1.04.0, Notificacoes_Artigos.gs) =================
+   Antes da minuta: NOTF.artNao = artigos desmarcados e NOTF.leis = leis marcadas (vão no pedido). Na minuta: marcar ou desmarcar
+   muda o texto de "O que diz a regra" em NOTF.ed; vale ao salvar. */
+function notArtLinha(a, id, attr, marcado, trava) {
+  return '<div class="not-art"><label for="' + id + '"><input type="checkbox" id="' + id + '" ' + attr + (marcado ? ' checked' : '') + (trava ? ' disabled' : '') + '><span>' + esc(a.titulo) + '</span></label>' +
+    (a.texto ? '<p>' + esc(a.texto) + '</p>' : '') +
+    (a.prova || a.obs ? '<span class="not-selo ' + (a.prova === 'sustenta' ? '' : 'relato') + '">' + esc(a.obs || (a.prova === 'sustenta' ? 'A prova mostra' : 'Vem só do relato')) + '</span>' : '') + '</div>';
+}
+function notSemTrecho(l) { return l.some(function (a) { return !a.texto; }) ? '<p class="not-nota">Está gravada só a referência do artigo. Na análise, os agentes transcrevem o trecho.</p>' : ''; }
+function notEscolhidos(r) { // blocos que entram na notificação, antes da minuta
+  return (r.artigos || []).filter(function (a) { return !(NOTF.artNao || {})[a.bloco]; }).concat((r.leis || []).filter(function (l) { return (NOTF.leis || {})[l.chave]; }));
+}
+function htmlNotSai(lista, vazio) {
+  return '<span class="rot-campo">Como sai na notificação, em “O que diz a regra”</span><div class="not-sai">' + (lista.length ? lista.map(function (a) { return '<p>' + esc(a.bloco) + '</p>'; }).join('') : '<p class="not-falta">' + esc(vazio) + '</p>') + '</div>';
+}
+var NOT_LEI_NOTA = '<p class="not-nota">Entra com o nome da lei. Sem regra do condomínio, o app só emite orientação; advertência ou multa passa antes pelo jurídico.</p>';
+function htmlNotArtigos(r) {
+  if (!r.artigos || !r.assunto) return '';
+  var h = '<div class="sol-caixa not-arts"><b>O que dizem as regras do condomínio</b>', n = r.artigos.length;
+  if (n) return h + '<small class="not-nota">' + (n === 1 ? '1 artigo gravado. Desmarque se não se aplica.' : n + ' artigos gravados. Desmarque o que não se aplica.') + '</small>' +
+    r.artigos.map(function (a, i) { return notArtLinha(a, 'notArt' + i, 'data-not-art="' + i + '"', !(NOTF.artNao || {})[a.bloco]); }).join('') + notSemTrecho(r.artigos) + '</div>' +
+    htmlNotSai(notEscolhidos(r), 'Nenhum artigo escolhido. Os agentes revisam antes, e sem artigo o app não emite.');
+  h += '<p class="not-falta">Não há artigo gravado para “' + esc(r.esteira ? r.esteira.nome : '') + '” neste condomínio.</p>' +
+    (r.parecidos || []).map(function (p) { return '<div class="not-troca"><span>O relato também combina com <b>' + esc(p.nome) + '</b>, que tem ' + p.n + (p.n === 1 ? ' artigo.' : ' artigos.') + '</span><button class="bt-sol" data-not="usarAss" data-not-ass="' + esc(p.codigo) + '">Usar este assunto</button></div>'; }).join('') +
+    '<p class="not-nota">Ao pedir a notificação, os agentes procuram primeiro no regimento, na convenção e nas atas.</p></div>';
+  if (r.leis && r.leis.length) h += '<div class="sol-caixa not-arts"><b>Lei, se o condomínio não tratar do caso</b>' + NOT_LEI_NOTA +
+    r.leis.map(function (l, i) { return notArtLinha(l, 'notLei' + i, 'data-not-lei="' + i + '"', (NOTF.leis || {})[l.chave]); }).join('') + '</div>';
+  return h + (notEscolhidos(r).length ? htmlNotSai(notEscolhidos(r), '') : '');
+}
+function notTemBloco(m, b) { var ed = NOTF.ed[m.id]; return ('\n' + String(ed ? ed.campos.regra : m.campos.regra) + '\n').indexOf('\n' + b + '\n') >= 0; }
+function notMarcarBloco(m, b, sim) {
+  var ed = NOTF.ed[m.id]; if (!ed || notTemBloco(m, b) === sim) return;
+  var tx = String(ed.campos.regra || '').trim();
+  ed.campos.regra = sim ? (tx ? tx + '\n' : '') + b : ('\n' + tx + '\n').replace('\n' + b + '\n', '\n').replace(/\n{2,}/g, '\n').trim();
+}
+function htmlNotAnalise(m) { // na minuta aberta: análise do agente, ou os artigos do assunto
+  if (!m.artigos) return '';
+  var an = m.analise || {}, trava = notEmVal(m), h = '';
+  var arts = m.artigos.map(function (a, i) { return { a: a, i: i }; }).filter(function (x) { return an.porArtigo || x.a.texto || notTemBloco(m, x.a.bloco); });
+  var lin = function (x, tipo) { return notArtLinha(x.a, 'notM' + tipo + x.i, 'data-not-m' + tipo + '="' + x.i + '"', notTemBloco(m, x.a.bloco), trava); };
+  if (arts.length || an.de) h += '<div class="sol-caixa not-arts"><b>' + (an.porArtigo ? 'Análise do agente, artigo por artigo' : 'O que dizem as regras do condomínio') + '</b>' +
+    (an.de ? '<div class="not-troca"><span>Assunto corrigido na análise: de <b>' + esc(an.de) + '</b> para <b>' + esc(m.assunto) + '</b>.</span>' + (trava ? '' : '<button class="bt-sol" data-not="voltarAss" data-not-id="' + esc(m.id) + '">Desfazer</button>') + '</div>' : '') +
+    (arts.length ? '<small class="not-nota">O que estiver marcado entra em “O que diz a regra” quando você salvar.</small>' + arts.map(function (x) { return lin(x, 'art'); }).join('') : '') +
+    (an.falta ? '<p class="not-par"><b>Falta para reforçar:</b> ' + esc(an.falta) + '</p>' : '') + '</div>';
+  if (m.leis && m.leis.length) h += '<div class="sol-caixa not-arts"><b>Lei, se o condomínio não tratar do caso</b>' + NOT_LEI_NOTA + m.leis.map(function (l, i) { return lin({ a: l, i: i }, 'lei'); }).join('') + '</div>';
+  return h;
+}
+function notArtMudanca(el) { // caixas de marcar; true = era daqui
+  var r = NOTF.dados, k = ['data-not-art', 'data-not-lei', 'data-not-mart', 'data-not-mlei'].filter(function (x) { return el.hasAttribute(x); })[0];
+  if (!k || !r) return false;
+  var i = Number(el.getAttribute(k)), id = el.id;
+  if (k === 'data-not-art') { NOTF.artNao = NOTF.artNao || {}; NOTF.artNao[r.artigos[i].bloco] = !el.checked; }
+  else if (k === 'data-not-lei') { NOTF.leis = NOTF.leis || {}; NOTF.leis[r.leis[i].chave] = el.checked; }
+  else { var m = (r.minutas || []).filter(function (x) { return x.id === NOTF.aberta; })[0]; if (m) notMarcarBloco(m, (k === 'data-not-mart' ? m.artigos : m.leis)[i].bloco, el.checked); }
+  notRedesenhar(); if ($(id)) $(id).focus({ preventScroll: true });
+  return true;
+}
+function notMudouMinuta(m) { // texto digitado e ainda não salvo
+  var ed = m && NOTF.ed[m.id]; if (!ed) return false;
+  return ed.degrau !== m.degrau || String(ed.conselho || '') !== String(m.conselho || '') || Object.keys(NOT_ROT).some(function (k) { return String(ed.campos[k] || '').trim() !== String(m.campos[k] || '').trim(); });
 }
 function htmlNotMinuta(m, r) {
   var aberta = NOTF.aberta === m.id && m.status === 'Minuta', alertas = (m.conferencia || []).filter(function (c) { return !c.ok; }).length;
@@ -8754,6 +8832,7 @@ function htmlNotMinuta(m, r) {
     return h + '</div>';
   }
   var ed = NOTF.ed[m.id] || (NOTF.ed[m.id] = { degrau: m.degrau, campos: Object.assign({}, m.campos), conselho: m.conselho, versao: m.versao });
+  h += htmlNotAnalise(m); // v1.130
   h += '<label class="rot-campo" for="notDeg">Degrau</label><select class="campo" id="notDeg">' + (r.degraus || []).map(function (d) { return '<option' + (d === ed.degrau ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>';
   Object.keys(NOT_ROT).forEach(function (k) {
     h += '<label class="rot-campo" for="notC_' + k + '">' + esc(NOT_ROT[k]) + '</label><textarea class="campo" id="notC_' + k + '" data-not-campo="' + k + '" rows="2" maxlength="' + (r.maxCampo || 2000) + '">' + esc(ed.campos[k] || '') + '</textarea>';
@@ -8794,6 +8873,10 @@ function notClique(b) {
   var a = b.getAttribute('data-not'), t = S.det; if (!t) return;
   var nid = b.getAttribute('data-not-id') || '';
   var base = { id: t.id, assunto: NOTF.assunto, agravo: NOTF.agravo, razao: NOTF.razao, conselho: NOTF.conselho };
+  if (NOTF.dados && NOTF.dados.artigos) { // v1.130: só os artigos (e as leis) marcados
+    base.artigos = NOTF.dados.artigos.filter(function (x) { return !(NOTF.artNao || {})[x.bloco]; }).map(function (x) { return x.bloco; });
+    base.leis = (NOTF.dados.leis || []).filter(function (l) { return (NOTF.leis || {})[l.chave]; }).map(function (l) { return l.chave; });
+  }
   if (a !== 'descartar') NOTF.confirmaDescartar = '';
   if (a !== 'reenviar') NOTF.confirmaReenvio = '';
   if (notValClique(a, b, t, nid)) return; // v1.109
@@ -8813,6 +8896,13 @@ function notClique(b) {
       break;
     }
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
+    case 'usarAss': NOTF.assunto = b.getAttribute('data-not-ass'); NOTF.artNao = {}; NOTF.leis = {}; b.disabled = true; notCarregar(t, NOTF.assunto); break; // v1.130
+    case 'voltarAss': { // v1.130: desfaz o assunto corrigido na análise
+      var mv = ((NOTF.dados && NOTF.dados.minutas) || []).filter(function (x) { return x.id === nid; })[0]; if (!mv) return;
+      umaVez('not:voltarAss:' + nid, b, 'Voltando…', function () { return api('tarefas.notVoltarAssunto', { id: t.id, nid: nid, versao: mv.versao }); })
+        .then(function (r) { if (r && r.ok) NOTF.assunto = ''; notResposta(r, r && r.ok ? 'Assunto: ' + r.minuta.assunto : ''); });
+      break;
+    }
     case 'unidTrocar': NOTF.trocandoUnid = true; notRedesenhar(); if ($('notUnid')) $('notUnid').focus(); break; // v1.113
     case 'unidCancelar': NOTF.trocandoUnid = false; NOTF.unid = ''; NOTF.fora = ''; notRedesenhar(); break;
     case 'unidCad': { // v1.128: cadastra na base de Contatos e usa
@@ -8879,7 +8969,8 @@ function notEntrada(e) {
 function notMudanca(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
   if (notValMudanca(el)) return true; // v1.109
-  if (el.id === 'notAss') { NOTF.assunto = el.value; notCarregar(S.det, el.value); return true; }
+  if (notArtMudanca(el)) return true; // v1.130
+  if (el.id === 'notAss') { NOTF.assunto = el.value; NOTF.artNao = {}; NOTF.leis = {}; notCarregar(S.det, el.value); return true; }
   if (el.id === 'notAgravo') { NOTF.agravo = el.checked; notRedesenhar(); if (NOTF.agravo && $('notRazao')) $('notRazao').focus(); return true; }
   if (el.id === 'notDeg' && NOTF.ed[NOTF.aberta]) { NOTF.ed[NOTF.aberta].degrau = el.value; notRedesenhar(); return true; }
   return true;
@@ -8993,6 +9084,7 @@ function notValClique(a, b, t, nid) {
     case 'decidir': {
       var d = notDecEstado(nid), v = m && m.validacao, segue = v && v.resposta ? notSegue(v.resposta.tipo) : '';
       if (segue && d.acao !== segue && String(d.just).trim().length < 10) { avisar('Escreva a justificativa: você não segue a parte.', true); if ($('notJust')) $('notJust').focus(); return true; }
+      if (d.acao !== 'descartar' && notMudouMinuta(m)) { avisar('Salve a minuta antes de emitir: há texto mudado.', true); return true; } // v1.130
       umaVez('not:decidir:' + nid, b, 'Registrando…', function () { return api('tarefas.notDecidir', { id: t.id, nid: nid, acao: d.acao, justificativa: d.just, base: !!(v && v.resposta && d.base), versao: m ? m.versao : undefined }); })
         .then(function (r) { if (r && r.ok) { delete NOTF.dec[nid]; delete NOTF.ed[nid]; NOTF.aberta = ''; } notResposta(r, r && r.status === 'Emitida' ? notMsgEmissao(r) : 'Registrado: não emitir'); if (r && r.documento && r.documento.concluida && S.det) recarregarDetalheNot(); });
       return true;
