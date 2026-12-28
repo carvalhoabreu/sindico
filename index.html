@@ -2236,6 +2236,19 @@ body:has(.rs-ap-jan) #gvLento{display:none} /* o aviso de internet lenta aparece
 .asn-ir{margin-left:auto}
 @media (max-width:767px){.asn-mx .nm{width:9.5em;max-width:9.5em;font-size:.875em;padding:.4em .6em}.asn-topo .np-seg{flex:1 1 100%}.asn-topo .np-seg button{flex:1 1 auto;padding:0 .4em;font-size:.9375em;white-space:nowrap}.asn-ir{margin-left:0;flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.asn-ch input,.asn-ch input::after{transition:none}}
+/* v1.131: boas práticas e pontos a ratificar */
+.pra-it{display:grid;gap:var(--esp-3);padding:var(--esp-4)}
+.pra-it h3{margin:0;font-size:1em;font-weight:600;color:var(--azul);line-height:1.3}
+.pra-it p{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.pra-it small{font-size:.8125em;color:var(--suave);line-height:1.5}
+.pra-it .obs{background:#F3EEE3;color:#6B4E12;border-radius:.75em;padding:.6em .9em;font-size:.875em}
+.pra-it summary{cursor:pointer;min-height:max(var(--toque),44px);display:flex;align-items:center;font-weight:600;font-size:.9375em;color:var(--azul)}
+.pra-it summary::-webkit-details-marker{display:none}.pra-it summary::after{content:"▾";margin-left:.5em}.pra-it details[open] summary::after{content:"▴"}
+.pra-it a{color:var(--azul);display:inline-flex;align-items:center;min-height:max(var(--toque),44px);padding:0 .25em}
+.pra-st{font-weight:600;font-size:.9375em}.pra-st.ok{color:var(--verde)}.pra-st.nao{color:var(--vinho)}
+.asn .asn-bs .bt[aria-pressed="true"]{background:var(--azul);color:#fff}
+.asn textarea.campo{min-height:6em}
+@media (max-width:767px){.asn-topo .np-seg{flex-wrap:wrap}.asn-topo .np-seg button{flex:1 1 30%}}
 /* ================= v1.36 (P2): Perfil dos condomínios (?m=perfil) — tokens do bloco v1.30 ================= */
 .lat-item>svg{flex:none}
 .pc{display:flex;flex-direction:column;overflow-y:auto;flex:1;min-height:0;padding:var(--esp-4) 1.5em var(--esp-6)}
@@ -2965,6 +2978,10 @@ body.agd-selecionando #lista{padding-bottom:6em}
 .not-troca{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .75em;background:var(--creme);border-radius:.75em;padding:.5em .8em;font-size:.875em}
 .not-troca span{flex:1 1 12em;min-width:0}
 .not-troca .bt-sol{width:auto;padding:0 1em;background:#fff}
+/* v1.131: entendimento do síndico (caso omisso) */
+.not-pra{border-color:var(--ouro)}
+.not-pra .not-ass{padding-left:1.95em}
+.not-selo.obs{background:#F3EEE3;color:#6B4E12;font-weight:400}
 .not-falta{margin:0;font-size:.875em;color:var(--vinho)}
 .not-par{margin:0;font-size:.875em;line-height:1.5}
 .not-sai{background:var(--creme);border-radius:.75em;padding:.7em .9em;font-size:.875em;line-height:1.5}
@@ -3449,7 +3466,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.130';
+var VERSAO_SITE = '1.131';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7921,7 +7938,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.resumo contatos.naoIdentificados contatos.estado contatos.unidadesParaConferir tarefas.unidadesBuscar ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel tarefas.notAssuntos tarefas.notAssuntoTexto').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel tarefas.notAssuntos tarefas.notAssuntoTexto tarefas.notPraticas tarefas.notRatificar').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -8767,23 +8784,56 @@ function notArtLinha(a, id, attr, marcado, trava) {
 }
 function notSemTrecho(l) { return l.some(function (a) { return !a.texto; }) ? '<p class="not-nota">Está gravada só a referência do artigo. Na análise, os agentes transcrevem o trecho.</p>' : ''; }
 function notEscolhidos(r) { // blocos que entram na notificação, antes da minuta
-  return (r.artigos || []).filter(function (a) { return !(NOTF.artNao || {})[a.bloco]; }).concat((r.leis || []).filter(function (l) { return (NOTF.leis || {})[l.chave]; }));
+  return (r.artigos || []).filter(function (a) { return !(NOTF.artNao || {})[a.bloco]; }).concat((r.leis || []).filter(function (l) { return (NOTF.leis || {})[l.chave]; }))
+    .concat((r.praticas || []).filter(function (p) { return notPraAntes(p).on; }).map(function (p) { return { bloco: notPraAntes(p).ass ? p.blocoAssembleia : p.bloco }; })); // v1.131
 }
 function htmlNotSai(lista, vazio) {
   return '<span class="rot-campo">Como sai na notificação, em “O que diz a regra”</span><div class="not-sai">' + (lista.length ? lista.map(function (a) { return '<p>' + esc(a.bloco) + '</p>'; }).join('') : '<p class="not-falta">' + esc(vazio) + '</p>') + '</div>';
 }
 var NOT_LEI_NOTA = '<p class="not-nota">Entra com o nome da lei. Sem regra do condomínio, o app só emite orientação; advertência ou multa passa antes pelo jurídico.</p>';
+/* ---- v1.131: entendimento do síndico (motor 1.05.0, Notificacoes_Praticas.gs) ----
+   Só aparece em caso omisso, com prática aprovada, e nasce desmarcado. Antes da minuta: NOTF.pra[codigo] = { on, ass } vai no pedido.
+   Na minuta: o texto entra em NOTF.ed e vale ao salvar. O motor confere de novo na emissão. */
+function htmlNotPra(lista, jaTratam, estado, pre, trava) {
+  var h = '';
+  if (jaTratam && jaTratam.length) h += '<p class="not-nota">O regimento ou a convenção daqui já trata de: ' + esc(jaTratam.join('; ')) + '. Falta gravar o artigo; os agentes transcrevem na análise.</p>';
+  if (!lista || !lista.length) return h;
+  return h + '<div class="sol-caixa not-arts not-pra"><b>Entendimento do síndico, se for caso omisso</b><p class="not-nota">Prática comum que você aprovou. Não é regra do condomínio: sozinho ou com a lei, vale só para orientação.</p>' + lista.map(function (p, i) {
+    var e = estado(p), id = pre + i;
+    return '<div class="not-art"><label for="' + id + '"><input type="checkbox" id="' + id + '" data-not-pra="' + pre + '" data-not-i="' + i + '"' + (e.on ? ' checked' : '') + (trava ? ' disabled' : '') + '><span>Citar nesta notificação: ' + esc(p.titulo) + '</span></label>' +
+      '<p>' + esc(p.texto.charAt(0).toUpperCase() + p.texto.slice(1)) + '.</p>' + (p.sugerida ? '<span class="not-selo">Sugerida na análise</span>' : '') + (p.obs ? '<span class="not-selo obs">' + esc(p.obs) + '</span>' : '') +
+      (e.on ? '<label class="not-ass" for="' + id + 'a"><input type="checkbox" id="' + id + 'a" data-not-pra="' + pre + '" data-not-i="' + i + '" data-not-assemb="1"' + (e.ass ? ' checked' : '') + (trava ? ' disabled' : '') + '><span>Vou levar o tema à assembleia</span></label>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function notPraAntes(p) { return (NOTF.pra || {})[p.codigo] || {}; }
+function notPraNaMinuta(m) { // o que está escrito agora em "O que diz a regra"
+  return function (p) {
+    var ed = NOTF.ed[m.id], l = String(ed ? ed.campos.regra : m.campos.regra).split('\n').filter(function (x) { return x.indexOf(p.marca) >= 0; })[0];
+    return { on: !!l, ass: !!l && l.indexOf(p.blocoAssembleia.slice(p.bloco.length)) >= 0 };
+  };
+}
+function notPraMudou(el, r) {
+  var i = Number(el.getAttribute('data-not-i')), assemb = el.hasAttribute('data-not-assemb');
+  if (el.getAttribute('data-not-pra') === 'notPra') { var c = r.praticas[i].codigo; NOTF.pra = NOTF.pra || {}; NOTF.pra[c] = assemb ? { on: true, ass: el.checked } : { on: el.checked, ass: false }; return; }
+  var m = (r.minutas || []).filter(function (x) { return x.id === NOTF.aberta; })[0], ed = m && NOTF.ed[m.id]; if (!ed) return;
+  var p = m.praticas[i], ls = String(ed.campos.regra || '').split('\n').filter(function (x) { return x.trim() && x.indexOf(p.marca) < 0; });
+  if (assemb || el.checked) ls.push(assemb && el.checked ? p.blocoAssembleia : p.bloco);
+  var tx = ls.join('\n');
+  if (tx.length > (r.maxCampo || 2000)) { avisar('O embasamento passaria de ' + (r.maxCampo || 2000) + ' letras. Desmarque algum item antes.', true); return; }
+  ed.campos.regra = tx;
+}
 function htmlNotArtigos(r) {
   if (!r.artigos || !r.assunto) return '';
   var h = '<div class="sol-caixa not-arts"><b>O que dizem as regras do condomínio</b>', n = r.artigos.length;
   if (n) return h + '<small class="not-nota">' + (n === 1 ? '1 artigo gravado. Desmarque se não se aplica.' : n + ' artigos gravados. Desmarque o que não se aplica.') + '</small>' +
-    r.artigos.map(function (a, i) { return notArtLinha(a, 'notArt' + i, 'data-not-art="' + i + '"', !(NOTF.artNao || {})[a.bloco]); }).join('') + notSemTrecho(r.artigos) + '</div>' +
+    r.artigos.map(function (a, i) { return notArtLinha(a, 'notArt' + i, 'data-not-art="' + i + '"', !(NOTF.artNao || {})[a.bloco]); }).join('') + notSemTrecho(r.artigos) + '</div>' + htmlNotPra(r.praticas, r.jaTratam, notPraAntes, 'notPra') +
     htmlNotSai(notEscolhidos(r), 'Nenhum artigo escolhido. Os agentes revisam antes, e sem artigo o app não emite.');
   h += '<p class="not-falta">Não há artigo gravado para “' + esc(r.esteira ? r.esteira.nome : '') + '” neste condomínio.</p>' +
     (r.parecidos || []).map(function (p) { return '<div class="not-troca"><span>O relato também combina com <b>' + esc(p.nome) + '</b>, que tem ' + p.n + (p.n === 1 ? ' artigo.' : ' artigos.') + '</span><button class="bt-sol" data-not="usarAss" data-not-ass="' + esc(p.codigo) + '">Usar este assunto</button></div>'; }).join('') +
     '<p class="not-nota">Ao pedir a notificação, os agentes procuram primeiro no regimento, na convenção e nas atas.</p></div>';
   if (r.leis && r.leis.length) h += '<div class="sol-caixa not-arts"><b>Lei, se o condomínio não tratar do caso</b>' + NOT_LEI_NOTA +
     r.leis.map(function (l, i) { return notArtLinha(l, 'notLei' + i, 'data-not-lei="' + i + '"', (NOTF.leis || {})[l.chave]); }).join('') + '</div>';
+  h += htmlNotPra(r.praticas, r.jaTratam, notPraAntes, 'notPra'); // v1.131
   return h + (notEscolhidos(r).length ? htmlNotSai(notEscolhidos(r), '') : '');
 }
 function notTemBloco(m, b) { var ed = NOTF.ed[m.id]; return ('\n' + String(ed ? ed.campos.regra : m.campos.regra) + '\n').indexOf('\n' + b + '\n') >= 0; }
@@ -8802,9 +8852,10 @@ function htmlNotAnalise(m) { // na minuta aberta: análise do agente, ou os arti
     (arts.length ? '<small class="not-nota">O que estiver marcado entra em “O que diz a regra” quando você salvar.</small>' + arts.map(function (x) { return lin(x, 'art'); }).join('') : '') +
     (an.falta ? '<p class="not-par"><b>Falta para reforçar:</b> ' + esc(an.falta) + '</p>' : '') + '</div>';
   if (m.leis && m.leis.length) h += '<div class="sol-caixa not-arts"><b>Lei, se o condomínio não tratar do caso</b>' + NOT_LEI_NOTA + m.leis.map(function (l, i) { return lin({ a: l, i: i }, 'lei'); }).join('') + '</div>';
-  return h;
+  return h + htmlNotPra(m.praticas, m.jaTratam, notPraNaMinuta(m), 'notMpra', trava); // v1.131
 }
 function notArtMudanca(el) { // caixas de marcar; true = era daqui
+  if (el.hasAttribute('data-not-pra') && NOTF.dados) { var idp = el.id; notPraMudou(el, NOTF.dados); notRedesenhar(); if ($(idp)) $(idp).focus({ preventScroll: true }); return true; } // v1.131
   var r = NOTF.dados, k = ['data-not-art', 'data-not-lei', 'data-not-mart', 'data-not-mlei'].filter(function (x) { return el.hasAttribute(x); })[0];
   if (!k || !r) return false;
   var i = Number(el.getAttribute(k)), id = el.id;
@@ -8876,6 +8927,7 @@ function notClique(b) {
   if (NOTF.dados && NOTF.dados.artigos) { // v1.130: só os artigos (e as leis) marcados
     base.artigos = NOTF.dados.artigos.filter(function (x) { return !(NOTF.artNao || {})[x.bloco]; }).map(function (x) { return x.bloco; });
     base.leis = (NOTF.dados.leis || []).filter(function (l) { return (NOTF.leis || {})[l.chave]; }).map(function (l) { return l.chave; });
+    if (NOTF.dados.praticas) base.praticas = NOTF.dados.praticas.filter(function (p) { return notPraAntes(p).on; }).map(function (p) { return { codigo: p.codigo, assembleia: !!notPraAntes(p).ass }; }); // v1.131
   }
   if (a !== 'descartar') NOTF.confirmaDescartar = '';
   if (a !== 'reenviar') NOTF.confirmaReenvio = '';
@@ -8896,7 +8948,7 @@ function notClique(b) {
       break;
     }
     case 'abrir': NOTF.aberta = nid; notRedesenhar(); break;
-    case 'usarAss': NOTF.assunto = b.getAttribute('data-not-ass'); NOTF.artNao = {}; NOTF.leis = {}; b.disabled = true; notCarregar(t, NOTF.assunto); break; // v1.130
+    case 'usarAss': NOTF.assunto = b.getAttribute('data-not-ass'); NOTF.artNao = {}; NOTF.leis = {}; NOTF.pra = {}; b.disabled = true; notCarregar(t, NOTF.assunto); break; // v1.130
     case 'voltarAss': { // v1.130: desfaz o assunto corrigido na análise
       var mv = ((NOTF.dados && NOTF.dados.minutas) || []).filter(function (x) { return x.id === nid; })[0]; if (!mv) return;
       umaVez('not:voltarAss:' + nid, b, 'Voltando…', function () { return api('tarefas.notVoltarAssunto', { id: t.id, nid: nid, versao: mv.versao }); })
@@ -8970,7 +9022,7 @@ function notMudanca(e) {
   var el = e.target; if (!el || !el.closest || !el.closest('#blocoNot')) return false;
   if (notValMudanca(el)) return true; // v1.109
   if (notArtMudanca(el)) return true; // v1.130
-  if (el.id === 'notAss') { NOTF.assunto = el.value; NOTF.artNao = {}; NOTF.leis = {}; notCarregar(S.det, el.value); return true; }
+  if (el.id === 'notAss') { NOTF.assunto = el.value; NOTF.artNao = {}; NOTF.leis = {}; NOTF.pra = {}; notCarregar(S.det, el.value); return true; }
   if (el.id === 'notAgravo') { NOTF.agravo = el.checked; notRedesenhar(); if (NOTF.agravo && $('notRazao')) $('notRazao').focus(); return true; }
   if (el.id === 'notDeg' && NOTF.ed[NOTF.aberta]) { NOTF.ed[NOTF.aberta].degrau = el.value; notRedesenhar(); return true; }
   return true;
@@ -9343,9 +9395,9 @@ function asnMontar() {
   moduloTela('Assuntos das notificações', 'O mesmo nome em todos os condomínios; cada um liga ou desliga', '<div class="np asn" id="asn"><div class="np-larg"><p class="np-vazio">Carregando…</p></div></div>', function (raiz) {
     raiz.addEventListener('click', asnClique);
     raiz.addEventListener('change', asnMudou);
-    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-asn-tx'); if (k && ASN.txt) ASN.txt[k] = e.target.value; });
+    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-asn-tx'); if (k && ASN.txt) ASN.txt[k] = e.target.value; var px = e.target.getAttribute('data-pra-tx'), pf = PRA.ed || PRA.form; if (px && pf) pf[px] = e.target.value; });
     raiz.addEventListener('submit', asnEnviar);
-    raiz.addEventListener('toggle', function (e) { if (e.target.classList.contains('asn-fl')) ASN.filtro = e.target.open; }, true);
+    raiz.addEventListener('toggle', function (e) { if (e.target.classList.contains('asn-fl')) { if (ASN.vista === 'ratificar') PRA.temas = e.target.open; else ASN.filtro = e.target.open; } }, true);
     ASN.aberto = ''; ASN.txt = null; ASN.novo = false;
     if (ASN.d && asnTemPend()) asnDesenhar(); else asnCarregar(); // ainda há mudança a caminho: não troca pela leitura antiga
   });
@@ -9358,6 +9410,7 @@ function asnCarregar() {
     ASN.d = r; ASN.falha = '';
     if (!r.condos.some(function (c) { return c.cod === ASN.cond; })) ASN.cond = r.condos[0].cod;
     if (!r.global && ASN.vista === 'lista') ASN.vista = 'matriz';
+    praCarregar(); // v1.131
     asnDesenhar();
   }).catch(function () { falhou('Sem conexão.'); });
 }
@@ -9373,10 +9426,11 @@ function asnDesenhar() {
   var el = $('asn'), d = ASN.d; if (!el || !d) return;
   var mx = el.querySelector('.asn-mx'), sx = mx ? mx.scrollLeft : 0, sy = mx ? mx.scrollTop : 0, py = el.scrollTop, at = document.activeElement, foco = at && el.contains(at) ? at.getAttribute('data-asn-f') : '';
   var vistas = [['matriz', 'Matriz'], ['condo', 'Por condomínio']]; if (d.global) vistas.push(['lista', 'Lista única']);
+  if (S.portal.notPainel.praticas) vistas.push(['praticas', 'Boas práticas'], ['ratificar', 'Assembleia']); // v1.131
   var h = '<div class="np-larg"><div class="asn-topo"><div class="np-seg" role="group" aria-label="Visão">' + vistas.map(function (v) {
     return '<button data-asn="vista" data-asn-v="' + v[0] + '" data-asn-f="v-' + v[0] + '" aria-pressed="' + (ASN.vista === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
     (S.portal.notPainel.condos ? '<button class="bt claro asn-ir" data-asn="painel"><span>Voltar ao painel</span></button>' : '') + '</div>' + asnHtmlStatus();
-  h += ASN.vista === 'condo' ? asnHtmlCondo() : ASN.vista === 'lista' ? asnHtmlLista() : asnHtmlMatriz();
+  h += ASN.vista === 'condo' ? asnHtmlCondo() : ASN.vista === 'lista' ? asnHtmlLista() : ASN.vista === 'praticas' ? asnHtmlPraticas() : ASN.vista === 'ratificar' ? asnHtmlRatificar() : asnHtmlMatriz();
   el.innerHTML = h + '</div>';
   mx = el.querySelector('.asn-mx'); if (mx) { mx.scrollLeft = sx; mx.scrollTop = sy; }
   el.scrollTop = py;
@@ -9452,7 +9506,7 @@ function asnGravar() {
 }
 function asnMudou(e) {
   var t = e.target, col = t.getAttribute('data-asn-col'), liga = t.getAttribute('data-asn-liga');
-  if (t.id === 'asnCondo') { ASN.cond = t.value; ASN.aberto = ''; ASN.txt = null; asnDesenhar(); return; }
+  if (t.id === 'asnCondo') { ASN.cond = t.value; ASN.aberto = ''; ASN.txt = null; praCarregar(); asnDesenhar(); return; }
   if (col) { var o = asnOcultos().filter(function (c) { return c !== col; }); if (!t.checked) o.push(col); asnGuardar(o); return; }
   if (liga) {
     asnMudar([{ cod: ASN.cond, codigo: liga, on: t.checked }], '');
@@ -9463,11 +9517,12 @@ function asnGuardar(ocultos) { ASN.ocultos = ocultos; guardarLocal('asnOcultos',
 function asnClique(e) {
   var b = e.target.closest('[data-asn]'); if (!b) return;
   var cod = b.getAttribute('data-asn-c'), a = b.hasAttribute('data-asn-a') ? asnAssunto(b.getAttribute('data-asn-a')) : null, d = ASN.d, v;
+  if (praClique(b.getAttribute('data-asn'), b)) return; // v1.131
   switch (b.getAttribute('data-asn')) {
     case 'recarregar': asnCarregar(); break;
     case 'reenviar': asnGravar(); break;
     case 'painel': ir('notificacoes'); break;
-    case 'vista': ASN.vista = b.getAttribute('data-asn-v'); ASN.aberto = ''; ASN.txt = null; ASN.novo = false; asnDesenhar(); break;
+    case 'vista': ASN.vista = b.getAttribute('data-asn-v'); ASN.aberto = ''; ASN.txt = null; ASN.novo = false; praCarregar(); asnDesenhar(); break;
     case 'todos': asnGuardar([]); break;
     case 'limpar': asnGuardar(d.condos.map(function (c) { return c.cod; })); break;
     case 'cel': v = !a.on[cod]; asnMudar([{ cod: cod, codigo: a.codigo, on: v }], '"' + a.nome + '" ' + (v ? 'ligado' : 'desligado') + ' em ' + asnCondo(cod) + '.'); asnDesenhar(); break;
@@ -9521,6 +9576,97 @@ function asnEnviar(e) {
     }).catch(function () {});
   };
   if (asnTemPend()) asnGravar().then(manda); else manda(); // primeiro o que já estava a caminho
+}
+/* ---- v1.131: base de boas práticas e pontos a ratificar (motor 1.05.0, Notificacoes_Praticas.gs) ----
+   Leitura: tarefas.notPraticas e tarefas.notRatificar. A tela mostra só a contagem, nunca o nome dos condomínios. */
+var PRA = { d: null, erro: '', grupo: '', ed: null, rat: null, ratErro: '', form: null };
+function praLer(acao, dados, campo, erro, vale) {
+  PRA[erro] = '';
+  api(acao, dados).then(function (r) { if (!vale()) return; if (r.ok) PRA[campo] = r; else PRA[erro] = r.mensagem; asnDesenhar(); })
+    .catch(function () { if (!vale()) return; PRA[erro] = 'Sem conexão.'; asnDesenhar(); });
+}
+function praCarregar() {
+  if (ASN.vista === 'praticas') { PRA.ed = null; praLer('tarefas.notPraticas', {}, 'd', 'erro', function () { return true; }); }
+  if (ASN.vista === 'ratificar') { var c = ASN.cond; PRA.rat = null; PRA.form = null; praLer('tarefas.notRatificar', { cod: c }, 'rat', 'ratErro', function () { return ASN.cond === c; }); }
+}
+function praEspera(erro) { return '<p class="np-vazio">' + (erro ? esc(erro) + ' <button class="bt-link" data-asn="praLer" data-asn-f="praLer">Tentar de novo</button>' : 'Carregando…') + '</p>'; }
+function praMaius(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function praBt(acao, p, rot, claro, extra) { return '<button class="bt' + (claro ? ' claro' : '') + '" type="button" data-asn="' + acao + '" data-pra="' + esc(p) + '" data-asn-f="' + acao + '-' + esc(p) + (extra || '') + '"' + (extra ? ' data-pra-x="' + extra + '"' : '') + '><span>' + esc(rot) + '</span></button>'; }
+function praDe(c) { return PRA.d.praticas.filter(function (p) { return p.codigo === c; })[0]; }
+function asnHtmlPraticas() {
+  var d = PRA.d; if (!d || PRA.erro) return praEspera(PRA.erro);
+  var pend = d.praticas.filter(function (p) { return p.status === 'Proposta'; }), grupos = [];
+  d.praticas.forEach(function (p) { if (p.status !== 'Proposta' && grupos.indexOf(p.grupo) < 0) grupos.push(p.grupo); });
+  if (PRA.grupo === '!' ? !pend.length : grupos.indexOf(PRA.grupo) < 0) PRA.grupo = pend.length ? '!' : grupos[0] || '';
+  var chip = function (g, rot, n) { return '<button class="bt claro" type="button" data-asn="praGrupo" data-pra="' + esc(g) + '" data-asn-f="g-' + esc(g) + '" aria-pressed="' + (PRA.grupo === g) + '"><span>' + esc(rot) + ' (' + n + ')</span></button>'; };
+  var vis = PRA.grupo === '!' ? pend : d.praticas.filter(function (p) { return p.status !== 'Proposta' && p.grupo === PRA.grupo; });
+  return '<p class="np-vazio">Usadas como entendimento do síndico quando o condomínio não trata do caso. Só valem as aprovadas.</p><div class="asn-bs" role="group" aria-label="Assunto">' + (pend.length ? chip('!', 'Para aprovar', pend.length) : '') +
+    grupos.map(function (g) { return chip(g, g, d.praticas.filter(function (p) { return p.status !== 'Proposta' && p.grupo === g; }).length); }).join('') + '</div><div class="asn-lista">' + vis.map(praHtmlItem).join('') + '</div>';
+}
+function praHtmlItem(p) {
+  var d = PRA.d, ed = PRA.ed && PRA.ed.codigo === p.codigo ? PRA.ed : null, h = '<div class="asn-it pra-it"><h3>' + esc(p.titulo) + '</h3>';
+  if (ed) return h + [['titulo', 'Título'], ['pratica', 'A prática'], ['motivo', 'Motivo']].map(function (k) {
+    return '<div><label class="rot-campo" for="pra_' + k[0] + '">' + k[1] + '</label>' + (k[0] === 'titulo' ? '<input class="campo" type="text" autocomplete="off" value="' + esc(ed[k[0]]) + '"' : '<textarea class="campo"') + ' id="pra_' + k[0] + '" data-pra-tx="' + k[0] + '" maxlength="' + d.max[k[0]] + '">' + (k[0] === 'titulo' ? '' : esc(ed[k[0]]) + '</textarea>') + '</div>'; }).join('') +
+    '<div class="asn-bs">' + praBt('praSalvar', p.codigo, p.status === 'Aprovada' ? 'Salvar' : 'Salvar e aprovar') + praBt('praCancelar', p.codigo, 'Cancelar', true) + '</div></div>';
+  h += '<p>' + esc(praMaius(p.pratica)) + '.</p><small>' + (p.n ? 'Aparece em ' + p.n + ' dos ' + d.lidos + ' documentos lidos · ' : '') + 'Base: ' + esc(p.leis.join('; ')) + (p.cidade ? ' · só em ' + esc(p.cidade) : '') + ' · Assunto: ' + esc(p.assuntos.join('; ')) + ' · ' + esc(p.origem) + '</small>' +
+    (p.fonte ? '<div><a href="' + esc(p.fonte) + '" target="_blank" rel="noopener">Abrir a fonte</a></div>' : '') + (p.obs ? '<p class="obs">' + esc(p.obs) + '</p>' : '') +
+    '<details><summary data-asn-f="ex-' + esc(p.codigo) + '">Como sai na notificação</summary><div class="not-sai"><p>' + esc(p.exemplo) + '</p></div></details>' +
+    '<span class="pra-st ' + (p.status === 'Aprovada' ? 'ok">Aprovada' : p.status === 'Recusada' ? 'nao">Fora de uso' : '">Aguardando sua decisão') + '</span>';
+  if (d.decide) h += '<div class="asn-bs">' + (p.status === 'Aprovada' ? '' : praBt('praAprovar', p.codigo, p.status === 'Recusada' ? 'Voltar a usar' : 'Aprovar')) + praBt('praAjustar', p.codigo, 'Ajustar', true) + (p.status === 'Recusada' ? '' : praBt('praRecusar', p.codigo, p.status === 'Aprovada' ? 'Deixar de usar' : 'Recusar', true)) + '</div>';
+  return h + '</div>';
+}
+function asnHtmlRatificar() {
+  var r = PRA.rat, h = '<div><label class="rot-campo" for="asnCondo">Condomínio</label><select class="campo" id="asnCondo" data-asn-f="condo">' + ASN.d.condos.map(function (c) { return '<option value="' + esc(c.cod) + '"' + (c.cod === ASN.cond ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select></div>';
+  if (!r || PRA.ratErro) return h + praEspera(PRA.ratErro);
+  var ab = r.itens.filter(function (x) { return x.status === 'Aberto'; }), dec = r.itens.filter(function (x) { return x.status !== 'Aberto'; });
+  h += '<h2 class="rot-campo">Pontos a ratificar (' + ab.length + ')</h2>' + (ab.length ? '<div class="asn-lista">' + ab.map(praHtmlPonto).join('') + '</div><div class="asn-bs">' + praBt('praPauta', '', 'Copiar texto para a pauta') + '</div>' : '<p class="np-vazio">Nenhum ponto em aberto. Entram aqui os entendimentos emitidos com a frase da assembleia, ou os temas que você incluir.</p>');
+  if (dec.length) h += '<h2 class="rot-campo">Decididos</h2><div class="asn-lista">' + dec.map(praHtmlPonto).join('') + '</div>';
+  if (r.temas.length) h += '<details class="asn-fl"' + (PRA.temas ? ' open' : '') + '><summary data-asn-f="temas">Sugestões de tema (' + r.temas.length + ')</summary><div class="asn-lista asn-cx"><p class="np-vazio">Práticas comuns sem regra gravada no app para este condomínio. Confira o regimento antes de levar à pauta.</p>' + r.temas.map(function (x) {
+    return '<div class="asn-l"><span style="flex:1;min-width:0">' + esc(x.titulo) + '</span>' + praBt('praPonto', x.codigo, 'Incluir', true, 'incluir') + '</div>'; }).join('') + '</div></details>';
+  return h;
+}
+function praHtmlPonto(x) {
+  var f = PRA.form && PRA.form.codigo === x.codigo ? PRA.form : null, h = '<div class="asn-it pra-it"><h3>' + esc(x.titulo) + '</h3><small>' + (x.n ? 'Citado em ' + x.n + (x.n === 1 ? ' notificação emitida' : ' notificações emitidas') : 'Incluído por você') + '</small>';
+  if (f) return h + '<div><label class="rot-campo" for="pra_data">Data da assembleia</label><input class="campo" type="date" id="pra_data" data-pra-tx="data" max="' + diaSP(new Date()) + '" value="' + esc(f.data) + '"></div>' +
+    (f.acao === 'aprovar' ? '<div><label class="rot-campo" for="pra_texto">Texto aprovado, como está na ata</label><textarea class="campo" id="pra_texto" data-pra-tx="texto" maxlength="' + PRA.rat.maxRegra + '">' + esc(f.texto) + '</textarea></div>' : '<p>O app deixa de oferecer este entendimento neste condomínio.</p>') +
+    '<div class="asn-bs">' + praBt('praPonto', x.codigo, f.acao === 'aprovar' ? 'Gravar como regra' : 'Registrar a recusa', false, f.acao) + praBt('praCancelar', x.codigo, 'Cancelar', true) + '</div></div>';
+  if (x.status === 'Aberto') return h + '<p>' + esc(praMaius(x.pratica)) + '.</p><div class="asn-bs">' + praBt('praForm', x.codigo, 'Assembleia aprovou', false, 'aprovar') + praBt('praForm', x.codigo, 'Assembleia recusou', true, 'recusar') + (x.prometido ? '' : praBt('praPonto', x.codigo, 'Tirar da lista', true, 'retirar')) + '</div></div>';
+  var quando = x.data ? ' em ' + notData(x.data) : '';
+  return h + '<span class="pra-st ' + (x.status === 'Aprovado' ? 'ok">Aprovado' + esc(quando) + ': é regra do condomínio' : 'nao">Recusado' + esc(quando) + ': não é mais oferecido aqui') + '</span>' + (x.regra ? '<p>' + esc(x.regra) + '</p>' : '') + '<div class="asn-bs">' + praBt('praPonto', x.codigo, 'Desfazer', true, 'desfazer') + '</div></div>';
+}
+function praPauta() {
+  var r = PRA.rat, ab = r.itens.filter(function (x) { return x.status === 'Aberto'; });
+  copiarTexto('Ratificação de entendimentos do síndico\n\n' + ab.map(function (x, i) {
+    return (i + 1) + '. ' + x.titulo + '\n' + (r.associacao ? 'O estatuto e o regimento interno não tratam' : 'A convenção e o regimento interno não tratam') + ' especificamente ' + x.omissao + '. Proposta para deliberação: ' + x.pratica + '. Se aprovada, a proposta passa a valer como regra ' + (r.associacao ? 'da associação.' : 'do condomínio.'); }).join('\n\n'), 'Texto da pauta copiado.');
+}
+function praClique(a, b) { // true = era daqui
+  var c = b.getAttribute('data-pra') || '', x = b.getAttribute('data-pra-x'), p, dados;
+  switch (a) {
+    case 'praLer': PRA.erro = PRA.ratErro = ''; praCarregar(); asnDesenhar(); return true;
+    case 'praGrupo': PRA.grupo = c; PRA.ed = null; asnDesenhar(); return true;
+    case 'praCancelar': PRA.ed = null; PRA.form = null; asnDesenhar(); return true;
+    case 'praPauta': praPauta(); return true;
+    case 'praAjustar': p = praDe(c); PRA.ed = { codigo: c, titulo: p.titulo, pratica: p.pratica, motivo: p.motivo }; asnDesenhar(); $('pra_titulo').focus(); return true;
+    case 'praForm': p = PRA.rat.itens.filter(function (z) { return z.codigo === c; })[0]; PRA.form = { codigo: c, acao: x, data: '', texto: praMaius(p.pratica) + '.' }; asnDesenhar(); $('pra_data').focus(); return true;
+    case 'praAprovar': case 'praRecusar': case 'praSalvar':
+      dados = { codigo: c, acao: a === 'praRecusar' ? 'recusar' : 'aprovar' };
+      if (a === 'praSalvar') Object.assign(dados, { titulo: PRA.ed.titulo, pratica: PRA.ed.pratica, motivo: PRA.ed.motivo });
+      umaVez('pra:' + c, b, 'Salvando…', function () { return api('tarefas.notPraticaDecidir', dados); }).then(function (r) {
+        if (!r || r.ignorado) return; if (!r.ok) { avisar(r.mensagem, true); return; }
+        PRA.d.praticas = PRA.d.praticas.map(function (z) { return z.codigo === c ? r.pratica : z; }); PRA.ed = null;
+        avisar(r.pratica.status === 'Aprovada' ? 'Prática aprovada e em uso.' : 'Prática fora de uso.'); setTimeout(asnDesenhar, 0);
+      }); return true;
+    case 'praPonto':
+      dados = { cod: ASN.cond, codigo: c, acao: x };
+      if (x === 'aprovar' || x === 'recusar') { dados.data = PRA.form.data; dados.texto = PRA.form.texto; if (!dados.data) { avisar('Informe a data da assembleia.', true); $('pra_data').focus(); return true; } }
+      umaVez('pra:' + dados.cod + c, b, 'Salvando…', function () { return api('tarefas.notRatificarDecidir', dados); }).then(function (r) {
+        if (!r || r.ignorado) return; if (!r.ok) { avisar(r.mensagem, true); return; }
+        if (ASN.cond === dados.cod) { PRA.rat = r; PRA.form = null; }
+        ASN.d.assuntos.forEach(function (z) { if (r.comRegra[z.codigo]) z.regra[dados.cod] = true; else delete z.regra[dados.cod]; });
+        avisar({ incluir: 'Tema incluído na lista.', retirar: 'Tema retirado da lista.', aprovar: 'Gravado como regra deste condomínio.', recusar: 'Recusa registrada.', desfazer: 'Decisão desfeita.' }[x]); setTimeout(asnDesenhar, 0);
+      }); return true;
+  }
+  return false;
 }
 function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
