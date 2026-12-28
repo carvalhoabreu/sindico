@@ -2193,6 +2193,49 @@ body:has(.rs-ap-jan) #gvLento{display:none} /* o aviso de internet lenta aparece
 @media (max-width:1100px){.np-grade{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.np{padding:var(--esp-3) .875em var(--esp-6)}.np-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.np-filtros .campo{flex:1 1 100%}
   .np-reg li{grid-template-columns:3.75em minmax(0,1fr)}.np-reg .np-deg{grid-column:1/-1}}
+/* ================= v1.129: assuntos das notificações (?m=assuntos) — tokens do bloco v1.30 ================= */
+.asn-topo{display:flex;flex-wrap:wrap;gap:var(--esp-3);align-items:center}
+.asn-topo .np-seg button{padding:0 .9em}
+.asn-st{margin:calc(var(--esp-3) * -1) 0;font-size:.875em;color:var(--suave);min-height:1.4em;display:flex;align-items:center;gap:.5em}
+.asn-st.falha{color:var(--vinho)}.asn-st .bt-link{min-height:max(var(--toque),44px)}
+.asn-fl summary{cursor:pointer;min-height:max(var(--toque),44px);display:inline-flex;align-items:center;gap:.5em;padding:0 1em;border:1px solid var(--linha);border-radius:var(--raio);background:#fff;color:var(--azul);font-weight:600;list-style:none}
+.asn-fl summary::-webkit-details-marker{display:none}.asn-fl summary::after{content:"▾"}.asn-fl[open] summary::after{content:"▴"}
+.asn-cx{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:var(--esp-3) var(--esp-4);margin-top:var(--esp-2)}
+.asn-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:0 var(--esp-4)}
+.asn-cs label{display:flex;gap:.6em;align-items:center;min-height:max(var(--toque),44px);font-size:.9375em;cursor:pointer}
+.asn-cs input{width:1.25em;height:1.25em;flex:none;accent-color:var(--azul)}
+.asn-mx{width:fit-content;max-width:100%;isolation:isolate;overflow:auto;max-height:72vh;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.asn-mx table{border-collapse:separate;border-spacing:0}
+.asn-mx th,.asn-mx td{border-bottom:1px solid var(--linha2);background:#fff;padding:0;text-align:center;font-weight:500}
+.asn-mx thead th{position:sticky;top:0;z-index:2;vertical-align:bottom}
+.asn-mx .nm{position:sticky;left:0;z-index:1;text-align:left;padding:.4em .8em;width:18em;min-width:9.5em;max-width:18em;font-size:.9375em;line-height:1.3;border-right:1px solid var(--linha)}
+.asn-mx thead .nm{z-index:3}
+.asn-mx button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.asn-mx .tc{width:100%;min-width:max(var(--toque),46px);padding:.6em 0;font-size:.875em;display:grid;justify-items:center;gap:.5em}
+.asn-mx .tc span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}.asn-mx .tc small{color:var(--suave)}
+.asn-mx .q{width:100%;min-width:max(var(--toque),46px);min-height:max(var(--toque),46px);padding:0;display:grid;place-items:center}
+.asn-mx .q i{width:1.65em;height:1.65em;border-radius:.45em;border:2px solid var(--linha);display:grid;place-items:center;font-style:normal;font-weight:700;line-height:1}
+.asn-mx .q[aria-checked="true"] i{background:var(--azul);border-color:var(--azul);color:#fff}
+.asn-mx .tl{min-height:max(var(--toque),44px);padding:0 .8em;font-size:.875em;color:var(--suave);white-space:nowrap}
+.asn-it{background:#fff;border:1px solid var(--linha);border-radius:var(--raio)}
+.asn-l{display:flex;align-items:center;gap:var(--esp-3);padding:.4em var(--esp-4)}
+.asn-l>button{flex:1;min-width:0;min-height:max(var(--toque),44px);text-align:left;border:0;background:none;color:var(--texto);font:inherit;font-weight:600;padding:.25em 0;cursor:pointer}
+.asn-l small{display:block;font-size:.8125em;font-weight:400;color:var(--suave)}.asn-l small.falta{color:var(--vinho)}.asn-l small.tem{color:var(--verde)}
+.asn-it.off .asn-l>button{opacity:.6}
+.asn-ch{display:grid;place-items:center;min-width:3.5em;min-height:max(var(--toque),44px);cursor:pointer}
+.asn-ch input{appearance:none;-webkit-appearance:none;width:3.25em;height:1.9em;border-radius:1em;background:var(--linha);position:relative;margin:0;cursor:pointer;transition:background var(--mov) ease}
+.asn-ch input::after{content:"";position:absolute;width:1.5em;height:1.5em;border-radius:50%;background:#fff;top:.2em;left:.2em;transition:left var(--mov) ease}
+.asn-ch input:checked{background:var(--azul)}.asn-ch input:checked::after{left:1.55em}
+.asn-ed{padding:var(--esp-3) var(--esp-4) var(--esp-4);border-top:1px solid var(--linha2);display:grid;gap:var(--esp-3)}
+.asn .campo{width:100%;min-height:max(var(--toque),46px)}.asn-ed textarea.campo{min-height:8em}.asn-ed .rot-campo{display:block;margin-bottom:.35em}
+.asn-bs{display:flex;flex-wrap:wrap;gap:var(--esp-2)}
+.asn-bs .bt,.asn-topo .bt{min-height:max(var(--toque),44px)}
+.asn-lista{display:grid;gap:var(--esp-2)}
+.asn button:focus-visible,.asn input:focus-visible,.asn summary:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.asn-mx button:focus-visible{outline-offset:-3px}
+.asn-ir{margin-left:auto}
+@media (max-width:767px){.asn-mx .nm{width:9.5em;max-width:9.5em;font-size:.875em;padding:.4em .6em}.asn-topo .np-seg{flex:1 1 100%}.asn-topo .np-seg button{flex:1 1 auto;padding:0 .4em;font-size:.9375em;white-space:nowrap}.asn-ir{margin-left:0;flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.asn-ch input,.asn-ch input::after{transition:none}}
 /* ================= v1.36 (P2): Perfil dos condomínios (?m=perfil) — tokens do bloco v1.30 ================= */
 .lat-item>svg{flex:none}
 .pc{display:flex;flex-direction:column;overflow-y:auto;flex:1;min-height:0;padding:var(--esp-4) 1.5em var(--esp-6)}
@@ -3390,7 +3433,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.128';
+var VERSAO_SITE = '1.129';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5508,7 +5551,8 @@ var MODULOS = {
   bomdia: { pode: function () { return temBomDia(); }, abrir: function () { bdMontar(); } }, // v1.41: Bom dia, etapa 1 (só leitura)
   agenda: { pode: function () { return agdPlaneja(); }, abrir: function () { agMontar(); } }, // v1.59: Planejar o dia (Agenda da equipe, etapa 2b)
   solicitacoes: { pode: function () { return temSolicitacoes(); }, abrir: function () { solmMontar(); } }, // v1.70: visão da parte externa (Ocorrências, etapa 3)
-  notificacoes: { pode: function () { return temNotPainel(); }, abrir: function () { npMontar(); } } // v1.112: painel de notificações (1D)
+  notificacoes: { pode: function () { return temNotPainel(); }, abrir: function () { if (S.portal.notPainel.condos) npMontar(); else asnMontar(); } }, // v1.112: painel de notificações (1D)
+  assuntos: { pode: function () { return temAssuntos(); }, abrir: function () { asnMontar(); } } // v1.129: assuntos das notificações
 };
 var modAtual = 'tarefas';
 function modDaUrl() {
@@ -5559,7 +5603,8 @@ function marcarModulo() {
   Array.prototype.forEach.call(document.querySelectorAll('.lateral .lat-item, .coluna-icones .ic, .barra-baixo .bb'), function (el) {
     var m = el.getAttribute('data-mod') || el.getAttribute('data-acao');
     if (!MODULOS.hasOwnProperty(m)) return;
-    if (m === modAtual) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    if (m === (modAtual === 'assuntos' ? 'notificacoes' : modAtual)) el.setAttribute('aria-current', 'page'); // v1.129: Assuntos fica dentro de Notificações
+    else el.removeAttribute('aria-current');
   });
   Array.prototype.forEach.call(document.querySelectorAll('.lateral .lat-item'), function (el) { // nome do item para a faixa de ícones
     var sp = el.querySelector('span:not(.cont)');
@@ -7860,7 +7905,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.resumo contatos.naoIdentificados contatos.estado contatos.unidadesParaConferir tarefas.unidadesBuscar ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
- 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
+ 'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel tarefas.notAssuntos tarefas.notAssuntoTexto').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
 ['portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
@@ -9075,7 +9120,8 @@ function npDesenhar() {
   h += '<div class="np-filtros">';
   if (d.condos.length > 1 || ativos.length > 1) h += '<select class="campo" id="npCondo" aria-label="Condomínio">' + ativos.map(function (c) { return '<option value="' + esc(c.cod) + '"' + (c.cod === d.cod ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') +
     '<option value="TODOS"' + (d.cod === 'TODOS' ? ' selected' : '') + '>Todos os condomínios</option></select>';
-  h += '<div class="np-seg" role="group" aria-label="Período">' + Object.keys(d.periodos).map(function (k) { return '<button data-np="periodo" data-np-v="' + k + '" aria-pressed="' + (k === d.periodo) + '">' + esc(k === 'ano' ? String(new Date(d.ate).getFullYear()) : d.periodos[k]) + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="np-seg" role="group" aria-label="Período">' + Object.keys(d.periodos).map(function (k) { return '<button data-np="periodo" data-np-v="' + k + '" aria-pressed="' + (k === d.periodo) + '">' + esc(k === 'ano' ? String(new Date(d.ate).getFullYear()) : d.periodos[k]) + '</button>'; }).join('') + '</div>' +
+    (temAssuntos() ? '<button class="bt claro asn-ir" style="min-height:max(var(--toque),44px)" data-np="assuntos"><span>Assuntos</span></button>' : '') + '</div>'; // v1.129
   var rein = d.reinicio;
   h += '<section class="np-tiles" aria-label="Resumo">' +
     '<div class="np-tile"><b>' + d.totais.notificacoes + '</b><span>' + (d.totais.notificacoes === 1 ? 'notificação' : 'notificações') + ' no período</span></div>' +
@@ -9183,7 +9229,206 @@ function npClique(e) {
     case 'reguaToda': NP.reguaToda = !NP.reguaToda; npDesenharRegua(); break;
     case 'abrir': abrirTarefa(b.getAttribute('data-np-id')); break;
     case 'recarregar': npCarregar(); break;
+    case 'assuntos': ir('assuntos'); break; // v1.129
   }
+}
+/* ================= v1.129: assuntos das notificações (?m=assuntos) =================
+   Um nome só para todos os condomínios; cada um liga ou desliga e guarda a própria regra (motor 1.03.0, Notificacoes_Assuntos.gs).
+   Leitura: tarefas.notAssuntos e tarefas.notAssuntoTexto. Toques seguidos na matriz viram uma gravação só (ASN.pend), sempre pelo gravar(). */
+var ASN = { d: null, vista: 'matriz', pend: {}, voo: null, timer: null, falha: '', cond: '', aberto: '', txt: null, novo: false, filtro: false, ocultos: null };
+var ASN_JUNTA = 700;
+function temAssuntos() { return !!(S.portal && S.portal.notPainel && S.portal.notPainel.assuntos); }
+function asnOcultos() {
+  if (!ASN.ocultos) { try { ASN.ocultos = JSON.parse(lerLocal('asnOcultos') || '[]'); } catch (e) {} if (!Array.isArray(ASN.ocultos)) ASN.ocultos = []; }
+  return ASN.ocultos;
+}
+function asnVisiveis() { var o = asnOcultos(); return ASN.d.condos.filter(function (c) { return o.indexOf(c.cod) < 0; }); }
+function asnAssunto(codigo) { return ASN.d.assuntos.filter(function (a) { return a.codigo === codigo; })[0]; }
+function asnCondo(cod) { return (ASN.d.condos.filter(function (c) { return c.cod === cod; })[0] || {}).nome || cod; }
+function asnTemPend() { return !!ASN.voo || Object.keys(ASN.pend).length > 0; }
+window.addEventListener('beforeunload', function (e) { if (asnTemPend()) { e.preventDefault(); e.returnValue = ''; } });
+function asnMontar() {
+  moduloTela('Assuntos das notificações', 'O mesmo nome em todos os condomínios; cada um liga ou desliga', '<div class="np asn" id="asn"><div class="np-larg"><p class="np-vazio">Carregando…</p></div></div>', function (raiz) {
+    raiz.addEventListener('click', asnClique);
+    raiz.addEventListener('change', asnMudou);
+    raiz.addEventListener('input', function (e) { var k = e.target.getAttribute('data-asn-tx'); if (k && ASN.txt) ASN.txt[k] = e.target.value; });
+    raiz.addEventListener('submit', asnEnviar);
+    raiz.addEventListener('toggle', function (e) { if (e.target.classList.contains('asn-fl')) ASN.filtro = e.target.open; }, true);
+    ASN.aberto = ''; ASN.txt = null; ASN.novo = false;
+    if (ASN.d && asnTemPend()) asnDesenhar(); else asnCarregar(); // ainda há mudança a caminho: não troca pela leitura antiga
+  });
+}
+function asnCarregar() {
+  var falhou = function (msg) { var el = $('asn'); if (el) el.innerHTML = '<div class="np-larg"><p class="np-vazio">' + esc(msg) + ' <button class="bt-link" data-asn="recarregar">Tentar de novo</button></p></div>'; };
+  return api('tarefas.notAssuntos', {}).then(function (r) {
+    if (!r.ok) { falhou(r.mensagem); return; }
+    r.assuntos.forEach(function (a) { ['on', 'regra'].forEach(function (k) { var m = {}; a[k].forEach(function (c) { m[c] = true; }); a[k] = m; }); });
+    ASN.d = r; ASN.falha = '';
+    if (!r.condos.some(function (c) { return c.cod === ASN.cond; })) ASN.cond = r.condos[0].cod;
+    if (!r.global && ASN.vista === 'lista') ASN.vista = 'matriz';
+    asnDesenhar();
+  }).catch(function () { falhou('Sem conexão.'); });
+}
+function asnHtmlStatus() {
+  if (ASN.falha) return '<div class="asn-st falha" id="asnSt" role="status"><span>' + esc(ASN.falha) + '</span><button class="bt-link" data-asn="reenviar">Tentar de novo</button></div>';
+  return '<div class="asn-st" id="asnSt" role="status">' + (asnTemPend() ? 'Salvando…' : ASN.salvo ? '✓ Tudo salvo' : '') + '</div>';
+}
+function asnStatus() { var el = $('asnSt'); if (el) el.outerHTML = asnHtmlStatus(); }
+function asnCaixas(attr, marcado) {
+  return '<div class="asn-cs">' + ASN.d.condos.map(function (c) { return '<label><input type="checkbox" ' + attr + '="' + esc(c.cod) + '"' + (marcado(c.cod) ? ' checked' : '') + '><span>' + esc(c.nome) + '</span></label>'; }).join('') + '</div>';
+}
+function asnDesenhar() {
+  var el = $('asn'), d = ASN.d; if (!el || !d) return;
+  var mx = el.querySelector('.asn-mx'), sx = mx ? mx.scrollLeft : 0, sy = mx ? mx.scrollTop : 0, py = el.scrollTop, at = document.activeElement, foco = at && el.contains(at) ? at.getAttribute('data-asn-f') : '';
+  var vistas = [['matriz', 'Matriz'], ['condo', 'Por condomínio']]; if (d.global) vistas.push(['lista', 'Lista única']);
+  var h = '<div class="np-larg"><div class="asn-topo"><div class="np-seg" role="group" aria-label="Visão">' + vistas.map(function (v) {
+    return '<button data-asn="vista" data-asn-v="' + v[0] + '" data-asn-f="v-' + v[0] + '" aria-pressed="' + (ASN.vista === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+    (S.portal.notPainel.condos ? '<button class="bt claro asn-ir" data-asn="painel"><span>Voltar ao painel</span></button>' : '') + '</div>' + asnHtmlStatus();
+  h += ASN.vista === 'condo' ? asnHtmlCondo() : ASN.vista === 'lista' ? asnHtmlLista() : asnHtmlMatriz();
+  el.innerHTML = h + '</div>';
+  mx = el.querySelector('.asn-mx'); if (mx) { mx.scrollLeft = sx; mx.scrollTop = sy; }
+  el.scrollTop = py;
+  if (foco) { var f = el.querySelector('[data-asn-f="' + foco + '"]'); if (f) f.focus({ preventScroll: true }); }
+}
+function asnHtmlMatriz() {
+  var d = ASN.d, vs = asnVisiveis(), n = d.condos.length;
+  var h = '<details class="asn-fl"' + (ASN.filtro ? ' open' : '') + '><summary data-asn-f="filtro">Condomínios na matriz: ' + esc(vs.length === n ? 'todos' : vs.length === 1 ? vs[0].nome : vs.length + ' de ' + n) + '</summary><div class="asn-cx">' +
+    '<div class="asn-bs"><button class="bt claro" data-asn="todos" data-asn-f="todos"><span>Todos</span></button><button class="bt claro" data-asn="limpar" data-asn-f="limpar"><span>Limpar</span></button></div>' +
+    '<div class="asn-cs">' + d.condos.map(function (c) { return '<label><input type="checkbox" data-asn-col="' + esc(c.cod) + '" data-asn-f="c-' + esc(c.cod) + '"' + (asnOcultos().indexOf(c.cod) < 0 ? ' checked' : '') + '><span>' + esc(c.nome) + '</span></label>'; }).join('') + '</div></div></details>';
+  if (!vs.length) return h + '<p class="np-vazio">Escolha pelo menos um condomínio para montar a matriz.</p>';
+  return h + '<p class="np-vazio">Toque num quadro para ligar ou desligar. O nome do condomínio muda a coluna inteira.' + (vs.length < n ? ' O botão no fim da linha muda só os condomínios que estão à vista.' : '') + '</p>' +
+    '<div class="asn-mx" tabindex="0" role="region" aria-label="Matriz de assuntos por condomínio"><table><thead><tr><th class="nm" scope="col">Assunto</th>' +
+    vs.map(function (c) { return '<th scope="col"><button class="tc" data-asn="col" data-asn-c="' + esc(c.cod) + '" data-asn-f="t-' + esc(c.cod) + '" aria-label="Ligar ou desligar todos em ' + esc(c.nome) + '"><span>' + esc(c.nome) + '</span><small>' + d.assuntos.filter(function (a) { return a.on[c.cod]; }).length + '</small></button></th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+    d.assuntos.map(function (a) {
+      return '<tr><th class="nm" scope="row">' + esc(a.nome) + '</th>' + vs.map(function (c) {
+        return '<td><button class="q" role="checkbox" aria-checked="' + !!a.on[c.cod] + '" data-asn="cel" data-asn-a="' + esc(a.codigo) + '" data-asn-c="' + esc(c.cod) + '" data-asn-f="' + esc(a.codigo + '-' + c.cod) + '" aria-label="' + esc(a.nome + ' em ' + c.nome) + '"><i>' + (a.on[c.cod] ? '✓' : '') + '</i></button></td>'; }).join('') +
+        '<td><button class="tl" data-asn="linha" data-asn-a="' + esc(a.codigo) + '" data-asn-f="l-' + esc(a.codigo) + '">' + (vs.every(function (c) { return a.on[c.cod]; }) ? 'Desligar todos' : 'Ligar todos') + '</button></td></tr>'; }).join('') + '</tbody></table></div>';
+}
+function asnResumoCondo() {
+  var on = ASN.d.assuntos.filter(function (a) { return a.on[ASN.cond]; }), sem = on.filter(function (a) { return !a.regra[ASN.cond]; }).length;
+  return '<b>' + on.length + ' de ' + ASN.d.assuntos.length + '</b> assuntos ligados · <b>' + sem + '</b> sem regra';
+}
+function asnHtmlCondo() {
+  var nome = asnCondo(ASN.cond);
+  return '<div><label class="rot-campo" for="asnCondo">Condomínio</label><select class="campo" id="asnCondo" data-asn-f="condo">' + ASN.d.condos.map(function (c) { return '<option value="' + esc(c.cod) + '"' + (c.cod === ASN.cond ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select></div>' +
+    '<p class="np-vazio" id="asnRes">' + asnResumoCondo() + '</p><div class="asn-lista">' + ASN.d.assuntos.map(function (a) {
+      var ab = ASN.aberto === a.codigo, tem = a.regra[ASN.cond], t = ASN.txt;
+      return '<div class="asn-it' + (a.on[ASN.cond] ? '' : ' off') + '"><div class="asn-l"><button data-asn="abrir" data-asn-a="' + esc(a.codigo) + '" data-asn-f="a-' + esc(a.codigo) + '" aria-expanded="' + ab + '">' + esc(a.nome) + '<small class="' + (tem ? 'tem">Regra preenchida' : 'falta">Falta a regra') + '</small></button>' +
+        '<label class="asn-ch"><input type="checkbox" role="switch" data-asn-liga="' + esc(a.codigo) + '" data-asn-f="s-' + esc(a.codigo) + '" aria-label="' + esc(a.nome + ' em ' + nome) + '"' + (a.on[ASN.cond] ? ' checked' : '') + '></label></div>' +
+        (!ab ? '' : !t ? '<div class="asn-ed"><p class="np-vazio">Carregando…</p></div>' : t.erro ? '<div class="asn-ed"><p class="np-vazio">' + esc(t.erro) + '</p></div>' :
+          '<form class="asn-ed" data-asn-form="regra"><div><label class="rot-campo" for="asnRegra">O que diz a regra em ' + esc(nome) + '</label><textarea class="campo" id="asnRegra" data-asn-tx="regra" maxlength="' + ASN.d.maxTexto + '" placeholder="Documento, artigo e o trecho entre aspas">' + esc(t.regra) + '</textarea></div>' +
+          '<div><label class="rot-campo" for="asnRes2">Como resolver</label><textarea class="campo" id="asnRes2" data-asn-tx="resolver" maxlength="' + ASN.d.maxTexto + '">' + esc(t.resolver) + '</textarea></div>' +
+          '<div class="asn-bs"><button class="bt" type="submit"><span>Salvar só em ' + esc(nome) + '</span></button></div></form>') + '</div>'; }).join('') + '</div>';
+}
+function asnHtmlLista() {
+  var d = ASN.d, mx = d.maxNome;
+  return (ASN.novo ? '<form class="asn-it asn-ed" data-asn-form="novo"><div><label class="rot-campo" for="asnNovo">Nome do novo assunto</label><input class="campo" type="text" id="asnNovo" maxlength="' + mx + '" autocomplete="off"></div><div><span class="rot-campo">Ligar em</span>' + asnCaixas('data-asn-n', function () { return true; }) + '</div>' +
+      '<div class="asn-bs"><button class="bt" type="submit"><span>Criar para todos</span></button><button class="bt claro" type="button" data-asn="cancelar"><span>Cancelar</span></button></div></form>'
+    : '<div class="asn-bs"><button class="bt" data-asn="novo" data-asn-f="novo"><span>Novo assunto</span></button></div>') +
+    '<div class="asn-lista">' + d.assuntos.map(function (a) {
+      var ab = ASN.aberto === a.codigo, n = d.condos.filter(function (c) { return a.on[c.cod]; }).length;
+      return '<div class="asn-it"><div class="asn-l"><button data-asn="abrir" data-asn-a="' + esc(a.codigo) + '" data-asn-f="a-' + esc(a.codigo) + '" aria-expanded="' + ab + '">' + esc(a.nome) + '<small>' + esc(a.codigo) + ' · ligado em ' + n + ' de ' + d.condos.length + '</small></button></div>' +
+        (ab ? '<form class="asn-ed" data-asn-form="nome"><div><label class="rot-campo" for="asnNome">Nome em todos os condomínios</label><input class="campo" type="text" id="asnNome" maxlength="' + mx + '" autocomplete="off" value="' + esc(a.nome) + '"></div><div><span class="rot-campo">Ligado em</span>' + asnCaixas('data-asn-n', function (c) { return a.on[c]; }) + '</div>' +
+          '<div class="asn-bs"><button class="bt" type="submit"><span>Salvar para todos</span></button></div></form>' : '') + '</div>'; }).join('') + '</div>';
+}
+/* ---- ligar e desligar: muda na tela na hora e grava em seguida, juntando os toques seguidos ---- */
+function asnMudar(lista, msg, semDesfazer) {
+  lista = lista.filter(function (x) { return !!asnAssunto(x.codigo).on[x.cod] !== x.on; });
+  if (!lista.length) return;
+  asnPor(lista);
+  if (msg) avisar(msg, false, semDesfazer ? null : { rotulo: 'Desfazer', seg: 8, fn: function () { asnMudar(lista.map(function (x) { return { cod: x.cod, codigo: x.codigo, on: !x.on }; }), 'Mudança desfeita.', true); asnDesenhar(); } });
+}
+function asnPor(lista) {
+  lista.forEach(function (x) { var a = asnAssunto(x.codigo); if (x.on) a.on[x.cod] = true; else delete a.on[x.cod]; ASN.pend[x.cod + '|' + x.codigo] = x; });
+  ASN.falha = ''; clearTimeout(ASN.timer); ASN.timer = setTimeout(asnGravar, ASN_JUNTA); asnStatus();
+}
+function asnGravar() {
+  clearTimeout(ASN.timer); ASN.timer = null;
+  if (ASN.voo) return ASN.voo.then(asnGravar);
+  var ks = Object.keys(ASN.pend); if (!ks.length) return Promise.resolve(true);
+  var mandando = ASN.pend; ASN.pend = {};
+  var volta = function () { ks.forEach(function (k) { if (!ASN.pend[k]) ASN.pend[k] = mandando[k]; }); };
+  GV.origem = null; // o quadro tocado continua livre: quem mostra o "Salvando…" é a linha de situação
+  ASN.voo = api('tarefas.notAssuntoLigar', { mudancas: ks.map(function (k) { return mandando[k]; }) }).then(function (r) {
+    ASN.voo = null;
+    if (r.ok) { ASN.falha = ''; ASN.salvo = true; if (Object.keys(ASN.pend).length && !ASN.timer) asnGravar(); asnStatus(); return true; }
+    if (r.codigo === 'REDE' || r.codigo === 'EM_CURSO' || r.codigo === 'OCUPADO') { volta(); ASN.falha = 'Não foi salvo. As mudanças continuam na tela.'; asnStatus(); return false; }
+    ASN.pend = {}; avisar(r.mensagem, true); asnCarregar(); return false; // recusado: a tela volta ao que está gravado
+  }, function () { ASN.voo = null; volta(); ASN.falha = 'Não foi salvo. As mudanças continuam na tela.'; asnStatus(); return false; });
+  asnStatus();
+  return ASN.voo;
+}
+function asnMudou(e) {
+  var t = e.target, col = t.getAttribute('data-asn-col'), liga = t.getAttribute('data-asn-liga');
+  if (t.id === 'asnCondo') { ASN.cond = t.value; ASN.aberto = ''; ASN.txt = null; asnDesenhar(); return; }
+  if (col) { var o = asnOcultos().filter(function (c) { return c !== col; }); if (!t.checked) o.push(col); asnGuardar(o); return; }
+  if (liga) {
+    asnMudar([{ cod: ASN.cond, codigo: liga, on: t.checked }], '');
+    t.closest('.asn-it').classList.toggle('off', !t.checked); $('asnRes').innerHTML = asnResumoCondo(); // sem redesenhar: não perde o texto que está sendo escrito
+  }
+}
+function asnGuardar(ocultos) { ASN.ocultos = ocultos; guardarLocal('asnOcultos', JSON.stringify(ocultos)); ASN.filtro = true; asnDesenhar(); }
+function asnClique(e) {
+  var b = e.target.closest('[data-asn]'); if (!b) return;
+  var cod = b.getAttribute('data-asn-c'), a = b.hasAttribute('data-asn-a') ? asnAssunto(b.getAttribute('data-asn-a')) : null, d = ASN.d, v;
+  switch (b.getAttribute('data-asn')) {
+    case 'recarregar': asnCarregar(); break;
+    case 'reenviar': asnGravar(); break;
+    case 'painel': ir('notificacoes'); break;
+    case 'vista': ASN.vista = b.getAttribute('data-asn-v'); ASN.aberto = ''; ASN.txt = null; ASN.novo = false; asnDesenhar(); break;
+    case 'todos': asnGuardar([]); break;
+    case 'limpar': asnGuardar(d.condos.map(function (c) { return c.cod; })); break;
+    case 'cel': v = !a.on[cod]; asnMudar([{ cod: cod, codigo: a.codigo, on: v }], '"' + a.nome + '" ' + (v ? 'ligado' : 'desligado') + ' em ' + asnCondo(cod) + '.'); asnDesenhar(); break;
+    case 'col': v = !d.assuntos.every(function (x) { return x.on[cod]; });
+      asnMudar(d.assuntos.map(function (x) { return { cod: cod, codigo: x.codigo, on: v }; }), 'Todos os assuntos ' + (v ? 'ligados' : 'desligados') + ' em ' + asnCondo(cod) + '.'); asnDesenhar(); break;
+    case 'linha': var vs = asnVisiveis(); v = !vs.every(function (c) { return a.on[c.cod]; });
+      asnMudar(vs.map(function (c) { return { cod: c.cod, codigo: a.codigo, on: v }; }), '"' + a.nome + '" ' + (v ? 'ligado' : 'desligado') + ' em ' + (vs.length === 1 ? vs[0].nome : vs.length + ' condomínios') + '.'); asnDesenhar(); break;
+    case 'novo': ASN.novo = true; ASN.aberto = ''; asnDesenhar(); $('asnNovo').focus(); break;
+    case 'cancelar': ASN.novo = false; asnDesenhar(); break;
+    case 'abrir': ASN.aberto = ASN.aberto === a.codigo ? '' : a.codigo; ASN.txt = null; ASN.novo = false; asnDesenhar(); if (ASN.aberto && ASN.vista === 'condo') asnBuscarTexto(); break;
+  }
+}
+function asnBuscarTexto() {
+  var codigo = ASN.aberto, cod = ASN.cond, fim = function (r) {
+    if (ASN.aberto !== codigo || ASN.cond !== cod || ASN.vista !== 'condo') return;
+    ASN.txt = r && r.ok ? { regra: r.regra, resolver: r.resolver } : { erro: (r && r.mensagem) || 'Sem conexão. Feche e abra de novo.' }; asnDesenhar();
+  };
+  api('tarefas.notAssuntoTexto', { cod: cod, codigo: codigo }).then(fim).catch(function () { fim(null); });
+}
+function asnEnviar(e) {
+  e.preventDefault();
+  var f = e.target, tipo = f.getAttribute('data-asn-form'), codigo = ASN.aberto, cod = ASN.cond, bt = f.querySelector('button[type="submit"]');
+  if (bt.disabled) return;
+  var marcados = function () { return Array.prototype.filter.call(f.querySelectorAll('[data-asn-n]'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-asn-n'); }); };
+  var nome = (tipo === 'novo' ? $('asnNovo') : tipo === 'nome' ? $('asnNome') : { value: '' }).value.replace(/\s+/g, ' ').trim(), sel = marcados();
+  if (tipo !== 'regra') {
+    if (nome.length < 3) { avisar('Escreva o nome do assunto.', true); return; }
+    if (ASN.d.assuntos.some(function (a) { return a.codigo !== (tipo === 'nome' ? codigo : '') && agdN(a.nome) === agdN(nome); })) { avisar('Já existe um assunto com esse nome.', true); return; }
+  }
+  var pedido;
+  if (tipo === 'regra') pedido = ['tarefas.notAssuntoRegra', { cod: cod, codigo: codigo, regra: ASN.txt.regra, resolver: ASN.txt.resolver }];
+  else if (tipo === 'novo') pedido = ['tarefas.notAssuntoCriar', { nome: nome, condos: sel }];
+  else pedido = ['tarefas.notAssuntoSalvar', { codigo: codigo, nome: nome, mudancas: ASN.d.condos.filter(function (c) { return !!asnAssunto(codigo).on[c.cod] !== (sel.indexOf(c.cod) >= 0); }).map(function (c) { return { cod: c.cod, codigo: codigo, on: sel.indexOf(c.cod) >= 0 }; }) }];
+  var manda = function () {
+    GV.origem = { el: bt, t: Date.now() };
+    return api(pedido[0], pedido[1]).then(function (r) {
+      if (r.ignorado) return;
+      if (!r.ok) { if (r.codigo !== 'REDE') avisar(r.mensagem, true); return; }
+      ASN.salvo = true;
+      if (tipo === 'regra') { asnAssunto(codigo).regra[cod] = r.regra; avisar('Regra salva só em ' + asnCondo(cod) + '.'); if (ASN.aberto === codigo && ASN.cond === cod) { ASN.aberto = ''; ASN.txt = null; } }
+      else if (tipo === 'novo') {
+        var on = {}; sel.forEach(function (c) { on[c] = true; });
+        ASN.d.assuntos.push({ codigo: r.codigo, nome: r.nome, on: on, regra: {} }); ASN.novo = false;
+        avisar('"' + r.nome + '" criado, ligado em ' + sel.length + (sel.length === 1 ? ' condomínio.' : ' condomínios.'));
+      } else {
+        var a = asnAssunto(codigo); a.nome = r.nome; a.on = {}; sel.forEach(function (c) { a.on[c] = true; });
+        if (ASN.aberto === codigo) ASN.aberto = '';
+        avisar('"' + r.nome + '" atualizado nos ' + ASN.d.condos.length + ' condomínios.');
+      }
+      setTimeout(asnDesenhar, 0);
+    }).catch(function () {});
+  };
+  if (asnTemPend()) asnGravar().then(manda); else manda(); // primeiro o que já estava a caminho
 }
 function solmMontar() {
   var emp = (S.portal && S.portal.usuario && S.portal.usuario.empresa) || '';
