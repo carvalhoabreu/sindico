@@ -3485,7 +3485,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.134';
+var VERSAO_SITE = '1.135';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -20954,7 +20954,7 @@ function faAbrirInstantaneo() {
   }).then(function (docs) {
     if (!S.dados || !S.dados.__inst) { cnrLog('ok', msInst, 'fa:inst;banco:tarde'); return; } // o motor chegou antes
     var n = faMesclar(docs); FA.msInst = msInst; FA.nBanco = n; FA.msBanco = Math.round(dspAgora() - FA.t0);
-    cnrLog('ok', Math.round(dspAgora() - FA.t0), 'fa:inst;ms:' + msInst + ';banco:' + n);
+    cnrLog('ok', Math.round(dspAgora() - FA.t0), 'fa:inst;ms:' + msInst + ';banco:' + n + ';extras:' + (FA.extras || 0)); // v1.135
   }).catch(function (e) { cnrLog('falha', msInst, 'fa:inst;erro:' + String((e && (e.code || e.message)) || e).slice(0, 60)); });
   return true;
 }
@@ -20987,7 +20987,8 @@ function faLer(e, servidor) {
   });
 }
 function faCondo(b) { return String((b && b.condominioId) || '').replace(/^cnd_/i, '').toUpperCase(); }
-/** Troca, na tela guardada, as tarefas de Manutenção pelas abertas do banco. Devolve quantas vieram do banco. */
+/** Troca, na tela guardada, as tarefas de Manutenção pelas abertas do banco. Devolve quantas vieram do banco.
+ *  v1.135: só atualiza (título, descrição, urgência) ou tira (concluída) o que o motor já mostrou; nada a mais. */
 function faMesclar(docs) {
   var ban = {}, vistos = {}, nova = [], condos = {};
   docs.forEach(function (d) { var x = d.data(); ban[x.codigo || d.id] = x; });
@@ -21001,15 +21002,8 @@ function faMesclar(docs) {
     if (x.urgente) x.posicao = b.prioridade || x.posicao;
     nova.push(x);
   });
-  var cat = ((S.dados.catalogo || []).filter(function (c) { return norm(c.nome) === 'MANUTENCAO'; })[0]) || { nome: 'Manutenção' };
-  Object.keys(ban).forEach(function (id) {
-    if (vistos[id]) return;
-    var b = ban[id], cod = faCondo(b); if (!condos[cod]) return;
-    nova.push({ id: id, condo: cod, empresa: '', titulo: b.titulo || '', temDescricao: !!b.descricao, categoria: cat.nome, codigoCategoria: cat.codigo || '', fluxo: cat.fluxo || '',
-      assunto: b.assuntoId || '', assuntoNome: '', bloco: (b.local && b.local.bloco) || '', unidade: (b.local && b.local.unidade) || '', fase: '', prazo: '',
-      direcionado: 'Equipe', direcionadoNome: (b.direcionadoUid && CNR.nomes[b.direcionadoUid]) || 'Equipe', empresaRotulo: '', paraVoce: b.direcionadoUid === CNR.uid,
-      urgente: (b.prioridade || 0) > 0, posicao: b.prioridade || 0, nObs: 0, nAntes: 0, nDurante: 0, nDepois: 0, nDocs: 0, provisorio: true });
-  });
+  // v1.135: tarefa que só o banco tem NÃO entra (o motor decide quem vê o quê até o corte); só conta, para o desempenho
+  FA.extras = Object.keys(ban).filter(function (id) { return !vistos[id]; }).length;
   S.dados.tarefas = nova;
   desenhar();
   return Object.keys(ban).length;
