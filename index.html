@@ -3485,7 +3485,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.135';
+var VERSAO_SITE = '1.136';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -20928,7 +20928,7 @@ function faCfgGuardar(r) {
 }
 function faInstGuardar() {
   var c = faCfgLer();
-  try { if (!c || c.fasea !== 'mostrar' || !S.dados || !S.portal || S.dados.__inst || S.portal.termoLocal) return;
+  try { if (!c || !faMostra(c) || !S.dados || !S.portal || S.dados.__inst || S.portal.termoLocal) return;
     var j = JSON.stringify({ t: S.sessao, em: Date.now(), portal: S.portal, dados: S.dados });
     if (j.length > 2500000) { localStorage.removeItem(FA.k); return; }
     localStorage.setItem(FA.k, j);
@@ -20941,7 +20941,7 @@ function faLinha(lig) {
   else if (el) el.hidden = true;
 }
 function faAbrirInstantaneo() {
-  var c = faCfgLer(); if (!c || c.fasea !== 'mostrar' || !c.escopo) return false;
+  var c = faCfgLer(); if (!c || !faMostra(c) || !c.escopo) return false;
   var o = faInstLer(); if (!o || o.portal.termoLocal) return false;
   FA.t0 = dspAgora();
   S.portal = o.portal; S.dados = o.dados; S.dados.__inst = true;
@@ -20954,7 +20954,7 @@ function faAbrirInstantaneo() {
   }).then(function (docs) {
     if (!S.dados || !S.dados.__inst) { cnrLog('ok', msInst, 'fa:inst;banco:tarde'); return; } // o motor chegou antes
     var n = faMesclar(docs); FA.msInst = msInst; FA.nBanco = n; FA.msBanco = Math.round(dspAgora() - FA.t0);
-    cnrLog('ok', Math.round(dspAgora() - FA.t0), 'fa:inst;ms:' + msInst + ';banco:' + n + ';extras:' + (FA.extras || 0)); // v1.135
+    cnrLog('ok', Math.round(dspAgora() - FA.t0), 'fa:inst;ms:' + msInst + ';banco:' + n + ';extras:' + (FA.extras || 0) + ';faltam:' + (FA.faltam || 0)); // v1.135 · v1.136
   }).catch(function (e) { cnrLog('falha', msInst, 'fa:inst;erro:' + String((e && (e.code || e.message)) || e).slice(0, 60)); });
   return true;
 }
@@ -20988,14 +20988,14 @@ function faLer(e, servidor) {
 }
 function faCondo(b) { return String((b && b.condominioId) || '').replace(/^cnd_/i, '').toUpperCase(); }
 /** Troca, na tela guardada, as tarefas de Manutenção pelas abertas do banco. Devolve quantas vieram do banco.
- *  v1.135: só atualiza (título, descrição, urgência) ou tira (concluída) o que o motor já mostrou; nada a mais. */
+ *  v1.135: nada a mais. v1.136: só atualiza (título, descrição, urgência); tira apenas o que o banco confirma concluído. */
 function faMesclar(docs) {
-  var ban = {}, vistos = {}, nova = [], condos = {};
+  var ban = {}, vistos = {}, nova = [], condos = {}, faltam = [];
   docs.forEach(function (d) { var x = d.data(); ban[x.codigo || d.id] = x; });
   ((S.dados && S.dados.condos) || []).forEach(function (c) { condos[c.codigo] = c; });
   (S.dados.tarefas || []).forEach(function (t) {
     if (!cnrEhMan(t)) { nova.push(t); return; }
-    var b = ban[t.id]; if (!b) return; // concluída ou fora da vista: some
+    var b = ban[t.id]; if (!b) { faltam.push(t.id); nova.push(t); return; } // v1.136: a consulta não trouxe → fica como o motor mostrou (só sai se o banco confirmar concluída)
     vistos[t.id] = 1;
     var x = Object.assign({}, t);
     x.titulo = b.titulo || x.titulo; x.temDescricao = !!b.descricao; x.urgente = (b.prioridade || 0) > 0;
@@ -21006,10 +21006,26 @@ function faMesclar(docs) {
   FA.extras = Object.keys(ban).filter(function (id) { return !vistos[id]; }).length;
   S.dados.tarefas = nova;
   desenhar();
+  FA.faltam = faltam.length;
+  if (faltam.length) faConfirmarSumidas(faltam);
   return Object.keys(ban).length;
 }
+/** v1.136: para cada tarefa que a consulta não trouxe, lê a própria tarefa no banco; sai da tela só se ela existir e não estiver aberta. */
+function faConfirmarSumidas(ids) {
+  var F = CNR.F, sair = {}, n = 0;
+  Promise.all(ids.slice(0, 40).map(function (id) {
+    return F.getDoc(F.doc(CNR.db, 'tarefas', id)).then(function (d) { if (d.exists() && d.data().status && d.data().status !== 'aberta') { sair[id] = 1; n++; } }).catch(function () {});
+  })).then(function () {
+    FA.concluidas = n;
+    if (!n || !S.dados || !S.dados.__inst) return;
+    S.dados.tarefas = S.dados.tarefas.filter(function (t) { return !sair[t.id]; });
+    desenhar();
+  });
+}
 /* ---- tarefa aberta: prévia pelo banco ---- */
-function faModoMostrar() { var c = faCfgLer(); return !!(c && c.fasea === 'mostrar' && CNR.F && CNR.db && CNR.auth && CNR.auth.currentUser); }
+/** v1.136: 'mostrar2' só é entendido a partir da 1.136 (as 1.132–1.135 ignoram e seguem comparando); 'mostrar' vale também. */
+function faMostra(c) { return !!c && /^mostrar/.test(String(c.fasea || '')); }
+function faModoMostrar() { var c = faCfgLer(); return !!(c && faMostra(c) && CNR.F && CNR.db && CNR.auth && CNR.auth.currentUser); }
 function faDetalhePrevia(id) {
   var tl = ((S.dados && S.dados.tarefas) || []).filter(function (x) { return x.id === id; })[0];
   if (!tl || !cnrEhMan(tl) || !faModoMostrar()) return;
