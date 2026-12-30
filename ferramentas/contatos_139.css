@@ -1,0 +1,53 @@
+/* v1.139: Contatos E3 — condomínios, grade de unidades, moradores A–Z, ficha da unidade, A conferir e postos designados */
+.cnt>*{flex-shrink:0} /* nada encolhe dentro da rolagem (abas e torres sumiam com a ficha longa) */
+.cnm-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cnm-intro{margin:0;font-size:.875rem;color:var(--suave)}
+.cnm-selo-bt{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ouro);background:var(--ouro-fundo);color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
+.cnm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:12px}
+.cnm-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border:1px solid var(--linha);border-radius:16px;background:#fff;color:var(--azul);font:inherit;cursor:pointer;min-height:44px;box-shadow:var(--sombra);transition:border-color .15s}
+.cnm-card:hover,.cnm-card:focus-visible{border-color:var(--ouro)}
+.cnm-card-l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cnm-card-l1 b{font-size:1rem}
+.cnm-cod{font-size:.75rem;letter-spacing:.06em;color:var(--suave);font-weight:600}
+.cnm-num{font-size:.875rem;color:var(--texto)}.cnm-num b{color:var(--azul);font-size:1.0625rem}
+.cnm-barra{display:block;height:6px;border-radius:3px;background:var(--creme2);overflow:hidden}.cnm-barra i{display:block;height:100%;background:var(--ouro);border-radius:3px}
+.cnm-card-l3{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.cnm-warn{font-size:.75rem;font-weight:600;color:var(--vinho);background:var(--vinho-fundo);border-radius:10px;padding:2px 8px}
+.cnm-cab{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.cnm-cab h2{margin:0;font-size:1.25rem;color:var(--azul)}
+.cnm-posto{font-size:.75rem;font-weight:600;color:var(--azul);background:var(--ouro-fundo);border-radius:10px;padding:2px 10px}
+.cnm-resumo{margin:0;font-size:.9375rem;color:var(--texto)}.cnm-resumo b{color:var(--azul)}
+.cnm-leg{display:flex;flex-wrap:wrap;gap:8px}
+.cnm-leg .cnt-fil{display:inline-flex;align-items:center;gap:8px}.cnm-leg i{width:12px;height:12px;border-radius:4px;border:1px solid var(--linha)}
+.cnm-l-com i{background:#fff;border-color:var(--azul)}.cnm-l-sem i{background:var(--creme2)}.cnm-l-conferir i{background:var(--ouro-fundo);border-color:var(--ouro)}.cnm-l-todas i{display:none}
+.cnm-torres{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.cnm-tor{min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--linha);background:#fff;color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
+.cnm-tor[aria-selected="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cnm-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.cnm-u{position:relative;min-height:48px;border-radius:12px;border:1px solid var(--azul);background:#fff;color:var(--azul);font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cnm-u b{font-size:.9375rem}
+.cnm-u.sem{background:var(--creme2);border-color:var(--linha);color:var(--suave)}
+.cnm-u.conferir{background:var(--ouro-fundo);border-color:var(--ouro)}
+.cnm-u-m{position:absolute;top:3px;right:5px;font-size:.6875rem;font-weight:700;color:var(--vinho)}
+.cnm-u:focus-visible,.cnm-mor:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.cnm-lista-mor{display:flex;flex-direction:column;gap:6px}
+.cnm-letra{margin:8px 0 0;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--ouro)}
+.cnm-mor,.cnm-pd{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border:1px solid var(--linha);border-radius:14px;background:#fff;color:var(--azul);font:inherit;text-align:left;box-sizing:border-box}
+.cnm-mor{cursor:pointer}.cnm-mor:hover{border-color:var(--ouro)}
+.cnm-mor-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.cnm-mor-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnm-av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:700}
+.cnm-bloco{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--linha);border-radius:16px;background:#fff}
+.cnm-bloco-t{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.cnm-pes{display:flex;gap:12px;align-items:flex-start}
+.cnm-pes+.cnm-pes{padding-top:12px;border-top:1px solid var(--linha2)}
+.cnm-pes-tx{display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:1;min-width:0}
+.cnm-linha{overflow-wrap:anywhere}
+.cnm-bts{display:flex;flex-wrap:wrap;gap:8px}
+.cnm-bt{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cnm-alerta{padding:12px 14px;border:1px solid var(--ouro);border-radius:14px;background:var(--ouro-fundo);display:flex;flex-direction:column;gap:8px}.cnm-alerta p{margin:0;font-size:.875rem;color:var(--azul)}
+.cnm-nota-c{margin:0;padding:10px 14px;border-radius:12px;background:var(--creme2);color:var(--suave2);font-size:.875rem}
+.cnm-hist summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--azul)}
+.cnm-fila{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:var(--creme)}.cnm-fila b{color:var(--azul);font-size:1.0625rem}
+.cnm-ci-t{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vinho)}
+.cnm-ci.feito{border-color:#CFE5D5;background:#F7FBF8}.cnm-ci.feito .cnm-ci-t{color:var(--verde)}
+.cnm-info{padding:14px;border-radius:16px;background:var(--creme);display:flex;flex-direction:column;gap:4px}.cnm-info p{margin:0;font-size:.875rem;color:var(--suave2)}
+@media (min-width:1024px){.cnm-grade{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+@media (prefers-reduced-motion:reduce){.cnm-card{transition:none}}
