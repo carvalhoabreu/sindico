@@ -413,23 +413,38 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .dit-condo p{margin:0;font-weight:600}
 .dit-condo .dit-op{background:transparent;color:#F8F4EC;border-color:rgba(248,244,236,.45)}
 .dit-condo .dit-op:hover{border-color:var(--ouro)}
-.dit-acoes{display:flex;gap:.6em;width:100%}
-.dit-acoes .dit-cam{flex:0 0 auto;width:4em;min-height:max(3.25em,44px);border-radius:999px;border:1px solid rgba(248,244,236,.4);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:#F8F4EC}
-.dit-acoes .dit-cam svg{stroke:currentColor}
-.dit-acoes .dit-cam input{position:absolute;width:1px;height:1px;opacity:0}
-.dit-acoes .dit-env{flex:1;min-height:max(3.25em,44px);border-radius:999px;border:1.5px solid var(--ouro);background:transparent;color:#F8F4EC;font-weight:600;font-size:1em;display:inline-flex;align-items:center;justify-content:center;gap:.5em;cursor:pointer}
-.dit-acoes .dit-env svg{stroke:var(--ouro)}
-.dit-acoes .dit-env:disabled{opacity:.6}
+/* v1.137: Vai para */
+.dit-para{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;min-height:max(2.75em,44px);padding:0 1em;border-radius:999px;border:1.5px solid var(--ouro);background:transparent;color:inherit;font:inherit;font-size:.9375em;cursor:pointer}
+.dit-para svg{width:1.1em;height:1.1em;stroke:currentColor;flex:none}
+.dit-paral{margin-top:.6em}
+.dit-para span,.dit-para b{white-space:nowrap}
+.dit-jan .dit-ouvir{flex:none}
+.dit-paral .dit-op[aria-pressed="true"]{border-color:var(--ouro);background:var(--ouro);color:var(--azul)}
+.vt-conf .dit-paral .dit-op{color:var(--azul);border-color:var(--linha);background:#fff}
+.vt-conf .dit-paral .dit-op[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+/* v1.137: Nova abre três ícones; rodapé do áudio só com ícones */
+.nv-op{position:fixed;z-index:95;display:flex;gap:.5em;padding:1em .75em;background:#fff;border:1px solid var(--linha2);border-radius:1.25em;box-shadow:var(--sombra-alta);animation:nvAbre .18s ease-out}
+.nv-op.nv-baixo{left:1em;right:1em;bottom:calc(5.5em + var(--baixo-seg));justify-content:space-around}
+.nv-op button{display:flex;flex-direction:column;align-items:center;gap:.5em;width:6em;padding:.25em 0;border:none;background:none;border-radius:.9em;color:var(--azul);font:inherit;font-size:.9375em;font-weight:600;cursor:pointer}
+.nv-op i{width:4em;height:4em;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center}
+.nv-op button:hover i{background:var(--azul2)}
+.nv-op button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.nv-op svg{width:1.75em;height:1.75em;stroke:var(--ouro-claro)}
+.fundo.nv-claro{background:transparent}
+#btNova svg,#icNova svg,.bb.nova svg{transition:transform .2s}
+.nova-ab #btNova svg,.nova-ab #icNova svg,.nova-ab .bb.nova svg{transform:rotate(45deg)}
+.nova-ab .barra-baixo{z-index:85}
+.nova-ab .barra-baixo .bb:not(.nova){pointer-events:none}
+@keyframes nvAbre{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.nv-op{animation:none}#btNova svg,#icNova svg,.bb.nova svg{transition:none}}
+.dit-rod{display:flex;align-items:center;justify-content:space-around;margin-top:auto}
+.dit-rod .dit-mic-w{margin:0}
+.dit-rb{position:relative;flex:none;width:3.5em;height:3.5em;border-radius:50%;border:1.5px solid var(--ouro);background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.dit-rb svg{width:1.6em;height:1.6em;stroke:var(--ouro-claro)}
+.dit-rb:disabled{opacity:.6}
+.dit-rb:focus-visible,.dit-rb:focus-within{outline:2px solid #F8F4EC;outline-offset:2px}
+.dit-rb input{position:absolute;width:1px;height:1px;opacity:0}
 /* v1.92: Tarefa por vídeo */
-.dit-acoes .dit-vidbt{flex:0 0 auto;min-height:max(3.25em,44px);padding:0 1em;border-radius:999px;border:1px solid var(--ouro);background:transparent;color:#F8F4EC;display:inline-flex;align-items:center;gap:.45em;font-weight:600;font-size:.9375em;cursor:pointer}
-.dit-acoes .dit-vidbt svg{stroke:var(--ouro);width:1.25em;height:1.25em}
-.dit-novo{margin:0;font-size:.75em;line-height:1.45;color:rgba(248,244,236,.82);text-align:center}
-.dit-novo b{color:var(--ouro-claro)}
-/* v1.94: Vídeo da galeria */
-.dit-acoes.dit-gal{gap:.5em}
-.dit-acoes.dit-gal .dit-cam{width:3.25em}
-.dit-acoes.dit-gal .dit-vidbt{flex-direction:column;justify-content:center;gap:.1em;padding:.2em .7em;font-size:.75em;min-width:4.6em}
-.dit-acoes.dit-gal .dit-vidbt svg{width:1.6em;height:1.6em}
 .comp-vid{width:100%;display:flex;align-items:center;gap:.75em;text-align:left;min-height:3.5em;padding:.6em .9em;border-radius:.875em;border:1.5px solid var(--ouro);background:#FFF;color:var(--azul);cursor:pointer;font:inherit}
 .comp-vid:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .comp-vid .comp-vid-ic{flex:none;width:2.4em;height:2.4em;border-radius:50%;background:var(--azul);display:flex;align-items:center;justify-content:center}
@@ -492,7 +507,6 @@ body.rot-on #cats,body.rot-on #condos,body.rot-on #altVisao,body.rot-on .area>.l
 .dit-mini img{width:100%;height:100%;object-fit:cover}
 .dit-mini button{position:absolute;top:.1em;right:.1em;width:1.6em;height:1.6em;border-radius:50%;border:none;background:rgba(15,38,70,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .dit-mini button svg{stroke:#fff;width:.9em;height:.9em}
-.dit-link{min-height:44px;border:none;background:transparent;color:var(--ouro-claro);font-size:.8125em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .dit-erro{margin:0;font-size:.8125em;color:#F2C6B8}
 .dit-rec{width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:.45em}
 .dit-rec .selo-triagem{align-self:flex-start}
@@ -3485,7 +3499,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.136';
+var VERSAO_SITE = '1.137';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6981,6 +6995,7 @@ function escolherArquivos(tipo, aoEscolher) {
   if (tipo === 'camera') { inp.accept = 'image/*'; inp.setAttribute('capture', 'environment'); }
   else if (tipo === 'galeria') { inp.accept = 'image/*'; inp.multiple = true; }
   else if (tipo === 'videocam') { inp.accept = 'video/*'; inp.setAttribute('capture', 'environment'); }
+  else if (tipo === 'midiagal') { inp.accept = 'image/*,video/*'; inp.multiple = true; } // v1.137
   else if (tipo === 'videogal') { inp.accept = 'video/*'; inp.multiple = true; }
   else inp.accept = '.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,.dwg,.zip,image/*,video/*';
   inp.addEventListener('change', function () {
@@ -13263,7 +13278,7 @@ function abrirNova(opcoes) {
         avisar(novosC.length + (novosC.length === 1 ? ' produto organizado' : ' produtos organizados') + (nf ? ' · ' + nf + (nf === 1 ? ' sem quantidade' : ' sem quantidade') : ''), !!nf);
         return;
       }
-      if (e.target.closest('[data-acao-nova="ditar"]')) { abrirDitado(condoAtual()); return; } // v1.83
+      if (e.target.closest('[data-acao-nova="ditar"]')) { abrirDitado(); return; } // v1.83
       if (e.target.closest('[data-acao-nova="maisItem"]')) {
         guardarItens(); S.nova.itens.push(novoItemCompra()); montarCompra();
         var ult = raiz.querySelectorAll('[data-cp="item"]'); if (ult.length) ult[ult.length - 1].focus();
@@ -13344,6 +13359,8 @@ var DIT_IC = {
   relogio: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   ok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
   desfazer: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+  baixo: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  lapis: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>'
 };
 var DIT_MAX_FOTOS = 10;
@@ -13357,6 +13374,59 @@ function dtDe(id) {
 }
 function dtCurto(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
 /** Mesma regra do motor: primeira palavra de urgência (sem acento, sem caixa, palavra inteira). */
+/* v1.137: para qual empresa vai (motor 1.09.0: dados.empresa ou a citada no texto; mesma regra de dtdEmpresaDoTexto_) */
+function dtChave(s) { return ' ' + semAcento(s).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+function dtEmpresas(cod) {
+  var R = dtRegras() || vtRegras() || {}, cat = (dtRegras() || {}).categoria || R.categoria, out = [];
+  ((S.dados && S.dados.condos) || []).forEach(function (c) {
+    if (cod ? c.codigo !== cod : !(c.ditar || c.video)) return;
+    (((c.porCategoria || {})[cat] || {}).empresas || []).forEach(function (e) { if (out.indexOf(e) < 0) out.push(e); });
+  });
+  return out.filter(function (e) { return !ehCasa(e); }).concat(out.filter(ehCasa));
+}
+function dtEmpDoTexto(txt) {
+  var s = dtChave(txt), l = dtEmpresas('');
+  if (/ (sem|nenhuma|para nenhuma|pra nenhuma) empresa /.test(s)) return l.filter(ehCasa)[0] || '';
+  var a = l.filter(function (e) {
+    var n = dtChave(e).trim(); if (ehCasa(e) || !n) return false;
+    var k = n.length <= 4 && n.indexOf(' ') < 0 ? n.split('').join(' ?') : n;
+    return new RegExp(' (para|pra|pro|(deixar?|ficar?|fica) com|empresa)( a| o)?( empresa)? ' + k + ' ').test(s);
+  });
+  return a.length === 1 ? a[0] : '';
+}
+/** Condomínio citado no texto, só para mostrar as empresas certas (quem decide é o motor). */
+function dtCondoDoTexto(txt) {
+  var s = dtChave(txt), gen = ['condominio', 'cond', 'residencial', 'edificio', 'ed', 'conjunto', 'do', 'da', 'dos', 'das', 'de', 'e'];
+  var a = (S.dados.condos || []).filter(function (c) {
+    if (!c.ditar) return false;
+    var w = dtChave(c.nome).trim().split(' ').filter(function (x) { return gen.indexOf(x) < 0; }), r = w.slice(1);
+    return s.indexOf(dtChave(c.codigo)) >= 0 || (w.length && s.indexOf(' ' + w.join(' ') + ' ') >= 0) || (r.join('').length >= 5 && s.indexOf(' ' + r.join(' ') + ' ') >= 0);
+  });
+  return a.length === 1 ? a[0].codigo : '';
+}
+/** Linha "Vai para": mostra a empresa entendida e troca com um toque. op: { texto(), condo() }. */
+function dtVaiPara(el, op) {
+  var P = { mao: '', aberto: false, msg: '' }, antes = null;
+  var rot = function (e) { return ehCasa(e) ? 'Sem empresa' : e; };
+  P.valor = function () { return P.mao || dtEmpDoTexto(op.texto()); };
+  P.pintar = function () {
+    var cod = op.condo(), l = dtEmpresas(cod), v = P.valor(), fora = !!v && l.indexOf(v) < 0;
+    var nome = v ? rot(v) : cod ? rot(l[0] || '') : 'empresa do condomínio';
+    var h = l.length < 2 ? '' : '<button type="button" class="dit-para" data-para="abrir" aria-expanded="' + (P.aberto || fora) + '"><span>Vai para</span><b>' + esc(nome) + '</b>' + DIT_IC.baixo + '</button>' +
+      (P.aberto || fora ? '<div class="dit-condo dit-paral">' + (P.msg || fora ? '<p>' + esc(P.msg || v + ' não atende ' + nomeCondo(cod) + '. Vai para:') + '</p>' : '') + '<div class="dit-ops">' +
+        l.map(function (e) { return '<button type="button" class="dit-op" data-para-emp="' + esc(e) + '" aria-pressed="' + (e === v || (!v && !!cod && e === l[0])) + '">' + esc(rot(e)) + '</button>'; }).join('') + '</div></div>' : '');
+    if (h !== antes) { el.innerHTML = h; antes = h; }
+  };
+  P.perguntar = function (msg) { P.msg = msg || ''; P.aberto = true; P.pintar(); var b = el.querySelector('[data-para-emp]'); if (b) b.focus(); };
+  el.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-para-emp]');
+    if (o) { P.mao = o.getAttribute('data-para-emp'); P.aberto = false; P.msg = ''; P.pintar(); el.querySelector('[data-para]').focus(); return; }
+    if (e.target.closest('[data-para]')) { P.aberto = !P.aberto; P.msg = ''; P.pintar(); }
+  });
+  return P;
+}
+/** " · SJC" no aviso de tarefa aberta. */
+function dtComQuem(t) { return !dtDireto() || !t || !t.empresa ? '' : ' · ' + (ehCasa(t.empresa) ? 'sem empresa' : t.empresa); }
 function dtPalavra(txt) {
   var R = dtRegras(); if (!R || !R.palavras) return '';
   var s = ' ' + semAcento(txt).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -13384,7 +13454,7 @@ function htmlDitadoDet(t) {
   if (d && d.status === 'Pendência' && d.pergunta && (d.meu || (S.dados.usuario || {}).master))
     return '<div class="dit-det"><span><b>Pendência:</b> ' + esc(d.pergunta) + '</span><button class="agw-bt dit-pr" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.mic + 'Responder</button></div>';
   if (t.triagem) return '<div class="dit-det"><span><b>Em triagem.</b> A equipe confirma título, local e responsável ' + esc((d && d.rodadaTxt) || 'na próxima rodada') + '.</span></div>';
-  if (d && d.status === 'Confirmada') return '<div class="dit-det"><span>' + (d.video ? 'Aberta por vídeo' : 'Aberta por ditado') + ' · ' + (d.direto ? 'já está com a empresa' : 'confirmada') + (d.confirmadoPor ? ' por ' + esc(d.confirmadoPor) : '') + '.</span>' +
+  if (d && d.status === 'Confirmada') return '<div class="dit-det"><span>' + (d.video ? 'Aberta por vídeo' : 'Aberta por ditado') + ' · ' + (d.direto ? (ehCasa(t.empresa) ? 'sem empresa' : 'já está com a empresa') : 'confirmada') + (d.confirmadoPor ? ' por ' + esc(d.confirmadoPor) : '') + '.</span>' +
     (d.podeDesfazer ? '<button class="agw-bt" data-acao="dtAbrir" data-dt="' + esc(d.id) + '">' + DIT_IC.desfazer + 'Desfazer</button>' : '') + '</div>';
   return '';
 }
@@ -13394,10 +13464,53 @@ function htmlDitadoDet(t) {
 function dtPodeDitar() {
   var R = dtRegras();
   if (!R || !temMicro() || !(S.dados.condos || []).some(function (c) { return c.ditar; })) return false;
-  var cat = faixaAtiva() ? S.cat : null;
-  return !cat || cat === R.categoria;
+  return dtNaCategoria();
 }
-function abrirDitado() {
+/** A categoria em vista é a das tarefas por áudio e vídeo (ou nenhuma). */
+function dtNaCategoria() {
+  var R = dtRegras(), cat = faixaAtiva() ? S.cat : null;
+  return !cat || !!R && cat === R.categoria;
+}
+/** v1.137: o botão Nova pergunta como abrir: Escrever, Áudio ou Mídia (só o que a pessoa pode usar aqui). */
+function novaComoAbrir(bt) {
+  if (document.body.classList.contains('nova-ab')) { fecharCamadas(); return; }
+  var ops = [['escrever', 'Escrever', DIT_IC.lapis]];
+  if (dtPodeDitar()) ops.push(['audio', 'Áudio', DIT_IC.mic]);
+  if (dtNaCategoria() && vtPode()) ops.push(['midia', 'Mídia', VT_IC.video]);
+  if (ops.length < 2) { abrirNova(); return; }
+  fecharCamadas();
+  var fx = faixa(), r = bt.getBoundingClientRect();
+  $('camadas').innerHTML = '<div class="fundo' + (fx === 'computador' ? ' nv-claro' : '') + '" data-acao="fecharJan"></div><div class="nv-op" role="menu" aria-label="Como abrir a tarefa">' +
+    ops.map(function (o) { return '<button type="button" role="menuitem" data-nv="' + o[0] + '"><i>' + o[2] + '</i>' + o[1] + '</button>'; }).join('') + '</div>';
+  var m = $('camadas').querySelector('.nv-op');
+  if (fx === 'computador') { m.style.top = (r.bottom + 8) + 'px'; m.style.right = Math.max(12, window.innerWidth - r.right) + 'px'; }
+  else if (bt.id === 'icNova') { m.style.top = r.top + 'px'; m.style.left = (r.right + 8) + 'px'; }
+  else m.classList.add('nv-baixo');
+  document.body.classList.add('nova-ab');
+  m.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-nv]'); if (!b) return;
+    var k = b.getAttribute('data-nv');
+    fecharCamadas();
+    if (k === 'audio') abrirDitado(); else if (k === 'midia') abrirVideoTarefa(''); else abrirNova();
+  });
+  m.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+    var l = Array.prototype.slice.call(m.querySelectorAll('[data-nv]'));
+    e.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus();
+  });
+  document.addEventListener('keydown', escFecha);
+  m.querySelector('[data-nv]').focus({ preventScroll: true });
+}
+/** v1.137: da galeria, vídeo vira tarefa por vídeo; só foto abre o áudio com as fotos já anexadas. */
+function midiaDaGaleria(texto, antes) {
+  escolherArquivos(temMicro() && dtPodeDitar() ? 'midiagal' : 'videogal', function (fs) {
+    var fotos = fs.filter(function (f) { return /^image\//.test(f.type || ''); });
+    if (fotos.length && !fs.some(ehVideoArq) && dtPodeDitar()) { antes(); abrirDitado(texto(), fotos); return; }
+    var v = vtPrimeiroVideo(fs); if (!v) return;
+    antes(); vtDaGaleria(v, 'galeria', texto());
+  });
+}
+function abrirDitado(textoInicial, fotosIniciais) {
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Rec) { abrirNova(); return; }
   var D = { texto: '', parcial: '', arqs: [], seg: 0, rec: null, ouvindo: false, intervalo: null, enviando: false };
@@ -13407,24 +13520,23 @@ function abrirDitado() {
     '<label class="dit-sr" for="ditTa">O que você disse</label>' +
     '<textarea class="dit-ta" id="ditTa" rows="4" maxlength="2000" readonly placeholder="Ex.: no Max Clube o portão da garagem está demorando para abrir"></textarea>' +
     '<p class="dit-parc-l" id="ditParc" aria-live="polite"></p>' +
-    '<p class="dit-dica">Toque no texto para corrigir uma palavra.</p>' +
-    '<div id="ditUrg"></div><div id="ditCondo"></div><p class="dit-erro" id="ditErro" role="alert" hidden></p>' +
-    '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span></div>' +
+    '<p class="dit-dica" id="ditDica" hidden>Toque no texto para corrigir.</p>' +
+    '<div id="ditUrg"></div><div id="ditPara"></div><div id="ditCondo"></div><p class="dit-erro" id="ditErro" role="alert" hidden></p>' +
     '<div class="dit-mini" id="ditMini"></div>' +
-    '<div class="dit-acoes' + (vtPode() ? ' dit-gal' : '') + '"><label class="dit-cam" aria-label="Anexar foto ou vídeo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*,video/*" multiple data-dit-arq="1"></label>' +
-    (vtPode() ? '<button type="button" class="dit-vidbt" data-dit="video" aria-label="Gravar vídeo da tarefa">' + VT_IC.video + '<span>Vídeo</span></button>' +
-      '<button type="button" class="dit-vidbt" data-dit="galeria" aria-label="Escolher vídeo da galeria">' + VT_IC.galeria + '<span>Galeria</span></button>' : '') + // v1.92 + v1.94
-    '<button type="button" class="dit-env" data-dit="enviar">Enviar<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>' +
-    (vtPode() ? '<p class="dit-novo"><b>Novo:</b> grave até ' + durTxt(vtRegras().duracao) + ' ou escolha um vídeo da galeria de até ' + durTxt(vtGaleriaMax()) + '.</p>' : '') + // v1.94
-    '<button type="button" class="dit-link" data-dit="form">Prefiro preencher o formulário</button>' +
+    '<div class="dit-rod"><label class="dit-rb" title="Anexar foto ou vídeo" aria-label="Anexar foto ou vídeo">' + VT_IC.galeria + '<input type="file" accept="image/*,video/*" multiple data-dit-arq="1"></label>' +
+    '<div class="dit-mic-w"><button type="button" class="dit-mic" data-dit="mic">' + DIT_IC.mic + '</button><span class="dit-tempo"></span></div>' +
+    '<button type="button" class="dit-rb" data-dit="enviar" title="Enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>' + // v1.137: só ícones
     '</div></div>';
-  abrirJanela('Diga o que precisa', vtPode() ? 'Ou grave um vídeo mostrando' : 'Onde é e o que está acontecendo', h, 'centro dit-jan', function (raiz) {
+  abrirJanela('Fale o que precisa', 'Onde é e o que está acontecendo', h, 'centro dit-jan', function (raiz) {
     var vivo = function () { return document.body.contains(raiz); };
     var ta = raiz.querySelector('#ditTa'), er = raiz.querySelector('#ditErro');
     var tempo = function () { return Math.floor(D.seg / 60) + ':' + ('0' + (D.seg % 60)).slice(-2); };
     var junta = function () { return (ta.value + (D.parcial ? ' ' + D.parcial : '')).replace(/\s+/g, ' ').trim(); };
+    var condosD = (S.dados.condos || []).filter(function (c) { return c.ditar; });
+    var para = dtVaiPara(raiz.querySelector('#ditPara'), { texto: junta, condo: function () { return D.condo || (condosD.length === 1 ? condosD[0].codigo : dtCondoDoTexto(junta())); } });
     var pintar = function () {
-      raiz.querySelector('#ditParc').textContent = D.parcial;
+      para.pintar();
+      raiz.querySelector('#ditParc').textContent = D.parcial; raiz.querySelector('#ditDica').hidden = !ta.value || !ta.readOnly;
       var p = dtPalavra(junta());
       raiz.querySelector('#ditUrg').innerHTML = p ? '<div class="dit-urg">' + DIT_IC.alerta + '<span>"' + esc(p) + '": vai como <b>Urgência</b> e o aviso sai na hora.</span></div>' : '';
       var st = raiz.querySelector('.dit-st');
@@ -13481,7 +13593,9 @@ function abrirDitado() {
       er.hidden = true; D.enviando = true;
       var bEnv = raiz.querySelector('[data-dit="enviar"]'); bEnv.disabled = true;
       var dados = { texto: txt, anexos: D.arqs.length };
-      if (condo) dados.condo = condo;
+      if (condo) D.condo = condo;
+      if (D.condo) dados.condo = D.condo;
+      if (para.valor()) dados.empresa = para.valor();
       api('tarefas.ditar', dados).then(function (r) {
         D.enviando = false; bEnv.disabled = false;
         if (!r.ok && r.codigo === 'PRECISA_CONDO') {
@@ -13495,6 +13609,7 @@ function abrirDitado() {
           var b1 = raiz.querySelector('[data-dit-condo]'); if (b1) b1.focus();
           return;
         }
+        if (!r.ok && r.codigo === 'PRECISA_EMPRESA') { D.condo = r.condo || D.condo; raiz.querySelector('#ditCondo').innerHTML = ''; para.perguntar(r.mensagem); return; }
         if (!r.ok) { er.textContent = r.codigo === 'REDE' ? 'Sem internet. O texto continua aqui: tente de novo.' : r.mensagem; er.hidden = false; return; }
         D.arqs.forEach(function (a) { try { if (a.url) URL.revokeObjectURL(a.url); } catch (e) {} });
         fecharCamadas();
@@ -13502,7 +13617,7 @@ function abrirDitado() {
           var id = r.tarefa.id;
           D.arqs.forEach(function (a) { enviarAnexo(id, a.file, 'Antes', { origem: 'ditado' }); });
           var quando = r.ditado && r.ditado.rodadaTxt ? ' · confirmação ' + r.ditado.rodadaTxt : '';
-          avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência e aviso enviado' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
+          avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência e aviso enviado' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + dtComQuem(r.tarefa) + quando, false, { rotulo: 'Ver', seg: 7, fn: function () { abrirTarefa(id); } });
           if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 7200);
         } else {
           avisar('Recebido. A equipe organiza e abre a tarefa' + (r.ditado && r.ditado.rodadaTxt ? ' (' + r.ditado.rodadaTxt + ')' : '') + '.');
@@ -13519,19 +13634,9 @@ function abrirDitado() {
       var a = b.getAttribute('data-dit');
       if (a === 'mic') { if (D.ouvindo) { parar(); pintar(); } else ouvir(); }
       else if (a === 'enviar') enviar(b);
-      else if (a === 'form') { parar(); fecharCamadas(); abrirNova(); }
-      else if (a === 'video') { parar(); var txv = junta(); D.arqs.forEach(function (x) { try { if (x.url) URL.revokeObjectURL(x.url); } catch (y) {} }); fecharCamadas(); abrirVideoTarefa(txv); } // v1.92
-      else if (a === 'galeria') { // v1.94: direto ao seletor, sem abrir a câmera; cancelar o seletor deixa o ditado como estava
-        parar(); pintar();
-        escolherArquivos('videogal', function (fs) {
-          var fv = vtPrimeiroVideo(fs); if (!fv) return;
-          var txg = junta(); D.arqs.forEach(function (x) { try { if (x.url) URL.revokeObjectURL(x.url); } catch (y) {} });
-          fecharCamadas(); vtDaGaleria(fv, 'galeria', txg);
-        });
-      }
       else if (a === 'maisCondos') { raiz.querySelectorAll('[data-dit-mais]').forEach(function (x) { x.hidden = false; }); b.remove(); }
     });
-    raiz.addEventListener('input', function (e) { if (e.target === ta) { ajustarAltura(ta); raiz.querySelector('#ditCondo').innerHTML = ''; pintar(); } });
+    raiz.addEventListener('input', function (e) { if (e.target === ta) { ajustarAltura(ta); D.condo = ''; raiz.querySelector('#ditCondo').innerHTML = ''; pintar(); } });
     raiz.addEventListener('change', function (e) {
       if (!e.target.getAttribute || !e.target.getAttribute('data-dit-arq')) return;
       var fs = Array.prototype.slice.call(e.target.files || []), V = regrasVideo();
@@ -13549,7 +13654,10 @@ function abrirDitado() {
       raiz.querySelector('#ditCondo').innerHTML = '';
       miniaturas();
     });
-    pintar();
+    ta.value = String(textoInicial || ''); // v1.137: fotos escolhidas em Mídia
+    if ((fotosIniciais || []).length > DIT_MAX_FOTOS) avisar('Até ' + DIT_MAX_FOTOS + ' fotos.', true);
+    (fotosIniciais || []).slice(0, DIT_MAX_FOTOS).forEach(function (f) { D.arqs.push({ file: f, url: URL.createObjectURL(f) }); });
+    miniaturas(); pintar();
     ouvir();
   });
 }
@@ -13604,13 +13712,13 @@ function vtFotosDoArquivo(file, maxSeg, aoAvancar) {
   return new Promise(function (ok, falha) {
     var u = URL.createObjectURL(file), v = document.createElement('video'), fim = false, fotos = [], dur = 0;
     var sair = function (r, e) { if (fim) return; fim = true; try { v.pause(); v.removeAttribute('src'); v.load(); } catch (x) {} URL.revokeObjectURL(u); if (e) falha(e); else ok(r); };
-    var MSG = 'Não deu para abrir este vídeo aqui. Tente outro vídeo ou grave pelo botão Vídeo.';
+    var MSG = 'Não deu para abrir este vídeo aqui. Tente outro vídeo ou grave na hora em Mídia.';
     var tm = setTimeout(function () { sair(null, { mensagem: MSG }); }, 20000);
     v.muted = true; v.playsInline = true; v.preload = 'auto';
     v.onerror = function () { clearTimeout(tm); sair(null, { mensagem: MSG }); };
     v.onloadedmetadata = function () {
       dur = isFinite(v.duration) ? v.duration : 0;
-      if (!dur) { clearTimeout(tm); sair(null, { mensagem: 'Não deu para ler a duração deste vídeo. Tente outro vídeo ou grave pelo botão Vídeo.' }); return; }
+      if (!dur) { clearTimeout(tm); sair(null, { mensagem: 'Não deu para ler a duração deste vídeo. Tente outro vídeo ou grave na hora em Mídia.' }); return; }
       var lim = Math.min(dur, maxSeg), pontos = [];
       for (var k = 0; k < VT_QUADROS; k++) pontos.push(Math.min(lim - 0.05, lim * (k + 0.5) / VT_QUADROS));
       var i = 0;
@@ -13643,7 +13751,7 @@ function vtDaGaleria(f, fonte, texto) {
   var vivo = function () { return raizP && document.body.contains(raizP); };
   vtFotosDoArquivo(f, lim, function (k, n) { var s = vivo() && raizP.querySelector('#vtPrepTx'); if (s) s.textContent = 'Tirando as fotos do vídeo… ' + k + ' de ' + n; }).then(function (r) {
     if (!vivo()) { r.fotos.forEach(function (x) { try { URL.revokeObjectURL(x.url); } catch (e) {} }); return; }
-    if (!r.fotos.length) throw { mensagem: 'Não saiu nenhuma foto deste vídeo. Tente outro vídeo ou grave pelo botão Vídeo.' };
+    if (!r.fotos.length) throw { mensagem: 'Não saiu nenhuma foto deste vídeo. Tente outro vídeo ou grave na hora em Mídia.' };
     fecharCamadas();
     vtConferir({ texto: texto || '', fotos: r.fotos, seg: Math.max(1, Math.min(r.dur, lim)), lim: lim, cortado: r.cortado, arquivo: R.guardar && !r.cortado ? f : null, galeria: true, fonte: fonte === 'compartilhado' ? 'compartilhado' : 'galeria' });
   }).catch(function (e) { if (!vivo()) return; fecharCamadas(); avisar((e && e.mensagem) || 'Não deu para abrir este vídeo.', true); });
@@ -13651,17 +13759,13 @@ function vtDaGaleria(f, fonte, texto) {
 /** Gravador: mostre e fale. A fala vira texto ao vivo; 1 foto por segundo do próprio preview; nada de vídeo sobe (salvo o parâmetro). */
 function abrirVideoTarefa(textoInicial) {
   var R = vtRegras(); if (!R) return;
-  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, el = null;
   var V = { texto: String(textoInicial || '').trim(), parcial: '', fotos: [], t0: 0, seg: 0, gravando: false, ouvindo: false, rec: null, frente: false, stream: null, tick: null, cap: null, mr: null, partes: [], arquivo: null, fechado: false };
   var galeria = function () { // v1.94: mesmo caminho do botão Galeria do Nova (vídeo inteiro até o limite da galeria)
-    escolherArquivos('videogal', function (fs) {
-      var f = vtPrimeiroVideo(fs); if (!f) return;
-      fechar();
-      vtDaGaleria(f, 'galeria', V.texto);
-    });
+    midiaDaGaleria(function () { return V.texto; }, function () { if (el) fechar(); }); // v1.137: vídeo ou foto
   };
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { avisar('Este aparelho não grava pelo app: escolha um vídeo da galeria.'); galeria(); return; }
-  var el = document.createElement('div');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { avisar('Este aparelho não grava pelo app: escolha da galeria.'); galeria(); return; }
+  el = document.createElement('div');
   el.className = 'grav vt'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Gravar vídeo da tarefa');
   el.innerHTML = '<div class="grav-topo"><div><b>Mostre e fale</b><br><small>Até ' + durTxt(R.duracao) + ' · a fala vira texto</small></div>' +
     '<button type="button" class="grav-x" data-vt="fechar" aria-label="Fechar">' + IC.fechar + '</button></div>' +
@@ -13800,13 +13904,15 @@ function vtConferir(V) {
     (cods.length > 1 ? '<span class="vt-rot" id="vtCondoR">Em qual condomínio?</span><div class="dit-ops vt-ops" role="radiogroup" aria-labelledby="vtCondoR">' +
       ops.map(function (k, n) { return bt(k, n >= 4 && k !== escolha); }).join('') +
       (ops.length > 4 ? '<button type="button" class="dit-op" data-vt="maisCondos">Outros…</button>' : '') + '</div>' : '') +
+    '<div id="vtPara"></div>' +
     '<p class="vt-lgpd">' + VT_IC.olho + '<span>Evite filmar rostos e placas. ' + (dtDireto() ? 'O app' : 'A equipe') + ' escolhe ' + (R.escolher || 2) + ' fotos para a tarefa e as demais são apagadas.' + (dtDireto() ? ' Você pode trocar depois.' : '') + '</span></p>' +
     '<p class="dit-erro" id="vtErro" role="alert" hidden style="color:var(--vinho)"></p>' +
     '<div class="vt-acoes"><button type="button" class="bt claro" data-vt="refazer">' + (V.galeria ? 'Escolher outro' : 'Gravar de novo') + '</button><button type="button" class="bt" data-vt="enviar"><span>Enviar</span></button></div></div>';
   var liberar = function () { V.fotos.forEach(function (f) { try { URL.revokeObjectURL(f.url); } catch (e) {} }); };
-  abrirJanela('Conferir e enviar', 'Vídeo de ' + durTxt(V.seg) + (dtDireto() ? ' · a empresa recebe ao enviar' : ' · a equipe faz o resto'), h, 'centro vt-jan', function (raiz) {
+  abrirJanela('Conferir e enviar', 'Vídeo de ' + durTxt(V.seg) + (dtDireto() ? '' : ' · a equipe faz o resto'), h, 'centro vt-jan', function (raiz) {
     var ta = raiz.querySelector('#vtTa'), er = raiz.querySelector('#vtErro'), rec = null, ouvindo = false;
-    var urg = function () { var p = dtPalavra(ta.value); raiz.querySelector('#vtUrg').innerHTML = p ? '<div class="dit-urg" style="color:var(--vinho);border-color:var(--vinho)">' + DIT_IC.alerta + '<span>"' + esc(p) + '": vai como <b>Urgência</b> e o aviso sai na hora.</span></div>' : ''; };
+    var para = dtVaiPara(raiz.querySelector('#vtPara'), { texto: function () { return ta.value; }, condo: function () { return escolha; } }); // v1.137
+    var urg = function () { para.pintar(); var p = dtPalavra(ta.value); raiz.querySelector('#vtUrg').innerHTML = p ? '<div class="dit-urg" style="color:var(--vinho);border-color:var(--vinho)">' + DIT_IC.alerta + '<span>"' + esc(p) + '": vai como <b>Urgência</b> e o aviso sai na hora.</span></div>' : ''; };
     var pararVoz = function () { ouvindo = false; if (rec) { try { rec.stop(); } catch (e) {} } var b = raiz.querySelector('.vt-voz'); if (b) b.classList.remove('ouvindo'); };
     var ditar = function () {
       if (ouvindo) { pararVoz(); return; }
@@ -13822,24 +13928,26 @@ function vtConferir(V) {
       er.hidden = true;
       var dados = { texto: ta.value.trim(), quadros: V.fotos.length, duracao: V.seg };
       if (escolha) dados.condo = escolha;
+      if (para.valor()) dados.empresa = para.valor();
       if (V.fonte) dados.fonte = V.fonte; // v1.94 (motor 0.74.0 grava em FONTE DO VÍDEO; sem fonte = câmera)
       gravar('tarefas.video', dados).then(function (r) {
         if (r.ignorado) return;
         if (!r.ok && r.codigo === 'PRECISA_CONDO') { er.textContent = 'Escolha o condomínio.'; er.hidden = false; return; }
+        if (!r.ok && r.codigo === 'PRECISA_EMPRESA') { para.perguntar(r.mensagem); return; }
         if (!r.ok) { er.textContent = r.codigo === 'REDE' ? 'Sem internet. Nada foi perdido: tente de novo.' : r.mensagem; er.hidden = false; return; }
         var id = r.tarefa.id, dit = r.ditado.id, fotos = V.fotos.slice();
         fecharCamadas();
         vtSubirFotos(id, dit, fotos);
         if (V.arquivo) enviarAnexo(id, V.arquivo, 'Documento', { duracao: V.seg });
         var quando = r.ditado && r.ditado.rodadaTxt ? ' (' + r.ditado.rodadaTxt + ')' : '';
-        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + (dtDireto() ? ' · as fotos aparecem em alguns minutos' : ' · a equipe escolhe ' + (R.escolher || 2) + ' fotos e organiza' + quando), false, { rotulo: 'Ver', seg: 8, fn: function () { abrirTarefa(id); } });
+        avisar((r.palavra && !r.nota ? 'Tarefa aberta como Urgência' : 'Tarefa aberta') + ' no ' + nomeCondo(r.tarefa.condo) + dtComQuem(r.tarefa) + (dtDireto() ? ' · as fotos aparecem em alguns minutos' : ' · a equipe escolhe ' + (R.escolher || 2) + ' fotos e organiza' + quando), false, { rotulo: 'Ver', seg: 8, fn: function () { abrirTarefa(id); } });
         if (r.nota) setTimeout(function () { avisar(r.nota, true); }, 8200);
         recarregar();
       });
     };
     raiz.addEventListener('click', function (e) {
       var bc = e.target.closest('[data-vt-condo]');
-      if (bc) { escolha = bc.getAttribute('data-vt-condo'); raiz.querySelectorAll('[data-vt-condo]').forEach(function (x) { x.setAttribute('aria-checked', String(x === bc)); }); er.hidden = true; return; }
+      if (bc) { escolha = bc.getAttribute('data-vt-condo'); raiz.querySelectorAll('[data-vt-condo]').forEach(function (x) { x.setAttribute('aria-checked', String(x === bc)); }); er.hidden = true; para.pintar(); return; }
       var b = e.target.closest('[data-vt]'); if (!b) return;
       var a = b.getAttribute('data-vt');
       if (a === 'mais') { abertas = true; raiz.querySelector('#vtGrade').innerHTML = grade(); }
@@ -17791,7 +17899,7 @@ function cliqueEvolucao(ev) {
 }
 
 /* ================= Camadas (janelas, menus, avisos) ================= */
-function fecharCamadas() { $('camadas').innerHTML = ''; document.body.classList.remove('janela-aberta'); document.removeEventListener('keydown', escFecha); if (RS_AP) rsApFechou(); }
+function fecharCamadas() { $('camadas').innerHTML = ''; document.body.classList.remove('janela-aberta', 'nova-ab'); document.removeEventListener('keydown', escFecha); if (RS_AP) rsApFechou(); }
 function escFecha(e) { if (e.key === 'Escape') { if (RS_AP && RS_AP.salvando) return; // v1.32: apagando, a camada fica
     if (S.visor) fecharVisor(); else fecharCamadas(); } }
 function abrirJanela(titulo, sub, corpoHtml, tipo, montar, semFundoNoComputador) {
@@ -18829,7 +18937,7 @@ document.addEventListener('click', function (e) {
     case 'lcReenviar': lcReenviar(b); break;
     case 'verificarPedido': verificarPedido(b); break;
     case 'fecharDet': fecharDetalhe(); break;
-    case 'nova': if (dtPodeDitar()) abrirDitado(); else abrirNova(); break; // v1.88: Nova = ditar (piloto)
+    case 'nova': novaComoAbrir(b); break; // v1.137: Escrever, Áudio ou Mídia
     case 'mudarCat': abrirMudarCategoria(); break;
     case 'maisDet': abrirMaisDet(); break; // v1.91
     case 'mudarCatMenu': fecharCamadas(); abrirMudarCategoria(); break; // v1.91
