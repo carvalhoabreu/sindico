@@ -3217,6 +3217,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 .cnt>*{flex-shrink:0} /* nada encolhe dentro da rolagem (abas e torres sumiam com a ficha longa) */
 .cnm-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .cnm-intro{margin:0;font-size:.875rem;color:var(--suave)}
+.cnm-hora{margin:0;font-size:.75rem;color:var(--suave);display:flex;align-items:center;gap:6px}.cnm-atu{min-height:44px;padding:0 10px;border:0;background:none;color:var(--azul);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .cnm-selo-bt{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ouro);background:var(--ouro-fundo);color:var(--azul);font:inherit;font-weight:600;cursor:pointer}
 .cnm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:12px}
 .cnm-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border:1px solid var(--linha);border-radius:16px;background:#fff;color:var(--azul);font:inherit;cursor:pointer;min-height:44px;box-shadow:var(--sombra);transition:border-color .15s}
@@ -3552,7 +3553,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.139';
+var VERSAO_SITE = '1.140';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -17621,11 +17622,15 @@ function cnmWhats(num) {
   return cnmAndroid() ? 'intent://send/?phone=' + n + '#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=' + encodeURIComponent('https://wa.me/' + n) + ';end' : 'https://wa.me/' + n;
 }
 function cnmAbrirLink(url) { try { if (/^tel:|^intent:/.test(url)) location.href = url; else window.open(url, '_blank', 'noopener'); } catch (e) { location.href = url; } }
-function cnmCarregarLista() {
-  return api('contatos.porCondominio').then(function (r) {
+function cnmChaveLc() { return 'cnmLc:' + String((S.portal && S.portal.usuario && S.portal.usuario.email) || ''); }
+/* v1.140: a lista abre na hora com a última contagem guardada no aparelho e é conferida em segundo plano (motor 1.12.0 guarda por 10 min). */
+function cnmCarregarLista(novo) {
+  if (!CNT.lc) { try { var g = JSON.parse(localStorage.getItem(cnmChaveLc()) || 'null'); if (g && g.condominios) { CNT.lc = g; CNT.lcVelho = true; cntDesenhar(); } } catch (e) {} }
+  return api('contatos.porCondominio', novo ? { novo: true } : {}).then(function (r) {
     if (!$('cnt')) return;
-    if (!r.ok) { CNT.erro = r.mensagem || 'Não foi possível abrir os condomínios.'; cntDesenhar(); return; }
-    CNT.lc = r; cntDesenhar();
+    if (!r.ok) { if (!CNT.lc) CNT.erro = r.mensagem || 'Não foi possível abrir os condomínios.'; CNT.lcVelho = false; cntDesenhar(); return; }
+    CNT.lc = r; CNT.lcVelho = false; try { localStorage.setItem(cnmChaveLc(), JSON.stringify(r)); } catch (e) {}
+    cntDesenhar();
   });
 }
 /* ---------- Condomínios ---------- */
@@ -17635,7 +17640,9 @@ function cnmHtmlCond() {
   if (!CNT.lc) { if (!CNT.carLc) { CNT.carLc = 1; cnmCarregarLista().then(function () { CNT.carLc = 0; }); } return '<p class="vazio">Carregando…</p>'; }
   var cs = CNT.lc.condominios || [], m = CNT.lc.visao === 'master';
   var h = '<div class="cnm-topo"><p class="cnm-intro">' + cs.length + (cs.length === 1 ? ' condomínio' : ' condomínios') + ' · escolha um para ver as unidades e os moradores</p>' +
-    (m && CNT.lc.aConferir ? '<button type="button" class="cnm-selo-bt" data-cnt-aba="conferir">A conferir · ' + CNT.lc.aConferir + '</button>' : '') + '</div>';
+    (m && CNT.lc.aConferir ? '<button type="button" class="cnm-selo-bt" data-cnt-aba="conferir">A conferir · ' + CNT.lc.aConferir + '</button>' : '') + '</div>' +
+    '<p class="cnm-hora">' + (CNT.lcVelho ? 'Conferindo a contagem…' : 'Contagem de ' + esc(String(CNT.lc.guardadaEm || '').slice(11, 16) || 'agora')) +
+    (CNT.lcVelho ? '' : ' <button type="button" class="cnm-atu" data-cnm="atualizarLista">Atualizar</button>') + '</p>';
   if (CNT.erro) h += '<p class="cnt-erro" role="alert">' + esc(CNT.erro) + '</p>';
   if (!cs.length) return h + '<p class="vazio">' + (m ? 'A base ainda está vazia.' : 'Nenhum condomínio liberado para você.') + '</p>';
   h += '<div class="cnm-cards">' + cs.map(function (c) {
@@ -17796,7 +17803,7 @@ function cnmResolver(b) {
   return umaVez('cnmRes' + k, b, 'Salvando…', function () { return api('contatos.resolverConferencia', { chave: k, escolha: esc0 }); }).then(function (r) {
     if (!r || r.ignorado) return;
     if (!r.ok) { CNT.erro = r.mensagem || 'Não foi possível salvar.'; cntDesenhar(); return; }
-    CNT.erro = ''; CNT.lc = null; CNT.grade = null; cnmCarregarConf();
+    CNT.erro = ''; CNT.grade = null; cnmCarregarConf(); cnmCarregarLista(); // v1.140: a lista guardada continua na tela enquanto confere
   });
 }
 function cnmDesfazer(b) {
@@ -17804,7 +17811,7 @@ function cnmDesfazer(b) {
   return umaVez('cnmDes' + k, b, 'Desfazendo…', function () { return api('contatos.desfazerConferencia', { chave: k }); }).then(function (r) {
     if (!r || r.ignorado) return;
     if (!r.ok) { CNT.erro = r.mensagem || 'Não foi possível desfazer.'; cntDesenhar(); return; }
-    CNT.lc = null; cnmCarregarConf();
+    cnmCarregarConf(); cnmCarregarLista(); // v1.140
   });
 }
 /* ---------- Postos designados (master; também em Configurações › Pessoas e acesso) ---------- */
@@ -17863,6 +17870,7 @@ function cnmClique(ev) {
     case 'voltarLista': CNT.cod = ''; CNT.grade = null; CNT.mor = null; CNT.erro = ''; cntDesenhar(); return true;
     case 'voltarCondo': CNT.uf = null; CNT.erro = ''; if (!CNT.cod) CNT.aba = 'cond'; cntDesenhar(); if (CNT.cod && !CNT.grade) cnmCarregarGrade(); return true;
     case 'maisMor': CNT.maisMor = (CNT.maisMor || 200) + 200; cntDesenhar(); return true;
+    case 'atualizarLista': CNT.lcVelho = true; cntDesenhar(); cnmCarregarLista(true); return true; // v1.140
   }
   return false;
 }
