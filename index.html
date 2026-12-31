@@ -1209,6 +1209,10 @@ a.bt[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .pf-sw[aria-checked="true"]::after{left:1.34em;background:var(--ouro)}
 .pf-sw.mudou{outline:3px solid var(--ouro-claro);outline-offset:2px}
 .pf-cel{display:none;flex-direction:column;gap:.8em}
+.pf-adj{display:flex;flex-direction:column;gap:.5em;flex:none}
+.pf-adj-g{display:grid;grid-template-columns:1fr 1fr;column-gap:1px;background:#F1ECE1;border:1px solid var(--linha2);border-radius:1em;overflow:hidden}
+.pf-adj-g .pf-item{background:#fff}
+.pf-adj-g .pf-item.mudou{background:#FDF8EE}
 .pf-chips{display:flex;gap:.4em;overflow-x:auto;scrollbar-width:none}
 .pf-chips .chip{min-height:2.5em;font-size:.875em}
 .pf-desc{background:#FBF8F2;border-radius:.75em;padding:.6em .8em;font-size:.8125em;color:var(--suave2)}
@@ -1231,7 +1235,7 @@ a.bt[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .pf-desc-bt{min-height:2.75em;padding:0 1em;border-radius:.75em;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-weight:600}
 .pf-salvar{min-height:2.75em;padding:0 1.25em;border-radius:.75em;border:none;background:var(--ouro);color:var(--azul);font-weight:700}
 @media (max-width:899px){
-  .pf-tabela{display:none}
+  .pf-tabela,.pf-adj{display:none}
   .pf-cel{display:flex}
   .pf-corpo{padding:1em 1em 0}
   .pf-barra{margin:auto -1em 0;padding:.8em 1em calc(1em + var(--baixo-seg))}
@@ -3553,7 +3557,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.140';
+var VERSAO_SITE = '1.141';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -4447,7 +4451,13 @@ function tlRecarregar() {
     if (r && r.ok) { S.portal = r; if (r.termoLocal) { S.dados = null; tlMostrar(); } }
   }).catch(function () { TLS.carregando = false; });
 }
+/* Adjunto do síndico (motor: Portal_Adjunto.gs): tem o alcance do síndico; o que ele abre vem da matriz (portal.modulos, gestao e contatos) */
+var ADJ_NOME = 'Adjunto do síndico';
+function ehAdjuntoEu() { return !!(S.portal && S.portal.usuario && S.portal.usuario.adjunto); }
+function temAlcance() { return !!(S.portal && S.portal.usuario && S.portal.usuario.master) || ehAdjuntoEu(); }
+function rotSoVoce() { return ehAdjuntoEu() ? 'Com o síndico' : 'Só para você'; }
 function papelTexto(u) {
+  if (u.adjunto) return ADJ_NOME;
   var p = String(u.perfil || '').toLowerCase();
   var nome = u.master ? 'Master' : p ? p.charAt(0).toUpperCase() + p.slice(1) : '';
   return nome + (u.empresa && !u.master ? ' · ' + u.empresa : '');
@@ -5338,7 +5348,7 @@ function cdelGravar(email, cod, por, bt) {
 }
 
 /* ---------- C3: parceira (termo, abas ligadas, sugerir correção, menu) ---------- */
-function cdParceiro() { return temCondominios() && !(S.portal && S.portal.usuario && S.portal.usuario.master); }
+function cdParceiro() { return temCondominios() && !temAlcance(); }
 function cdAbasDe(p) {
   if (!p || !p.parceiro) return CD_ABAS;
   var lig = p.abas || [];
@@ -5664,8 +5674,8 @@ function bdDesenhar() {
    próprio (?m=<módulo>) — o voltar do navegador e o link direto funcionam. Módulo novo = uma entrada aqui. */
 var MODULOS = {
   tarefas: { pode: function () { return true; } },
-  ressarcimentos: { pode: function () { return !!(S.portal && S.portal.usuario && S.portal.usuario.master) && temRess(); }, abrir: function (arg) { rsMontar(arg); } },
-  evolucao: { pode: function () { return !!(S.portal && S.portal.usuario && S.portal.usuario.master); }, abrir: function () { evoMontar(); } },
+  ressarcimentos: { pode: function () { return temAlcance() && temRess(); }, abrir: function (arg) { rsMontar(arg); } },
+  evolucao: { pode: function () { return temAlcance() && temEvolucao(); }, abrir: function () { evoMontar(); } },
   contatos: { pode: function () { return temContatos(); }, abrir: function () { cntMontar(); } }, // v1.119
   perfil: { pode: function () { return temPerfil(); }, abrir: function () { pcMontar(); } }, // v1.36 (P2): Perfil dos condomínios
   condominios: { pode: function () { return temCondominios(); }, abrir: function (arg) { cdMontar(arg); } }, // v1.36 (C2)
@@ -8787,7 +8797,7 @@ function notUsarUnidade(t, un, b) { // v1.128
 var EML_VINC = ['Mora', 'Proprietário', 'Proprietário que mora'];
 function emlCarregar(unidade) {
   var id = NOTF.id, u = S.portal && S.portal.usuario;
-  if (!unidade || !(u && u.master)) { NOTF.em = null; return; }
+  if (!unidade || !(u && (u.master || u.adjunto))) { NOTF.em = null; return; }
   if (!NOTF.em || NOTF.em.unid !== unidade) NOTF.em = { unid: unidade, d: null, modo: '', nome: '', email: '', vinculo: 'Mora', erro: '', novo: '' };
   api('tarefas.notEmails', { id: id }).then(function (r) {
     if (NOTF.id !== id || !NOTF.em || NOTF.em.unid !== unidade) return;
@@ -11318,15 +11328,15 @@ function htmlMenuPortal() {
   if (soVoce.length) {
     var nd = evoDecidirN();
     var nr = rsBadge();
-    h += '<div class="mp-rot">Só para você</div><div class="mp-lista">' +
+    h += '<div class="mp-rot">' + rotSoVoce() + '</div><div class="mp-lista">' +
       (temRess() ? mpLin('ressarcimentos', ICO_RESS.replace(/#E3C894/g, '#0F2646'), 'Ressarcimentos', nr ? (nr === 1 ? '1 aguardando aprovação' : nr + ' aguardando aprovação') : 'Notas, deslocamentos e reembolsos',
         nr ? '<span class="selo estatico">' + nr + '</span>' : '') : '') +
       (temPerfil() ? mpLin('perfil', ICO_PERFIL.replace(/#E3C894/g, '#0F2646'), 'Perfil dos condomínios', pcN() ? (pcN() === 1 ? '1 resposta para aprovar' : pcN() + ' respostas para aprovar') : 'Ficha, formulário e respostas',
         pcN() ? '<span class="selo estatico">' + pcN() + '</span>' : '') : '') + // v1.36 (P2)
       (temCondominios() ? mpLin('condominios', ICO_PREDIO.replace(/#C9A46A/g, '#0F2646'), 'Meus condomínios', 'Cadastro, ficha técnica e como chegar') : '') + // v1.36
       (temContatos() ? mpLin('contatos', ICO_CONT, 'Contatos', 'Moradores e unidades do Google') : '') + // v1.119
-      mpLin('evolucao', IC.evolucaoOuro.replace(/#E3C894/g, '#0F2646'), 'Evolução', nd ? (nd === 1 ? '1 para decidir' : nd + ' para decidir') : 'Sugestões e melhorias do app',
-        nd ? '<span class="selo estatico">' + nd + '</span>' : '') +
+      (temEvolucao() ? mpLin('evolucao', IC.evolucaoOuro.replace(/#E3C894/g, '#0F2646'), 'Evolução', nd ? (nd === 1 ? '1 para decidir' : nd + ' para decidir') : 'Sugestões e melhorias do app',
+        nd ? '<span class="selo estatico">' + nd + '</span>' : '') : '') +
       (g && g.configuracoes ? mpLin('configuracoes', ICO_CFG, 'Configurações', 'Parâmetros gerais e de cada módulo') : '') + '</div>';
   }
   if (podeRoteiros() || podeProgramadas() || podeRelatorios() || agdPlaneja() || faixaAtiva() || temOcoParte() || temNotPainel()) h += '<div class="mp-rot">Tarefas</div><div class="mp-lista">' + htmlSubCats(true) +
@@ -11375,7 +11385,7 @@ function desenharLateralGestao() {
     var temRs = temRess(), nr = rsBadge();
     var temCd = temCondominios(), temCt = temContatos(); // v1.36 / v1.119
     if (temCd && cdParceiro()) sv.innerHTML = cdItemLateral(); // v1.37 (C3): módulo da parceira, sem "Só para você"
-    else sv.innerHTML = (temEvo || temRs || temPerfil() || temCd || temCt) ? '<span class="lat-titulo" style="padding-top:1.6em">Só para você</span>' +
+    else sv.innerHTML = (temEvo || temRs || temPerfil() || temCd || temCt) ? '<span class="lat-titulo" style="padding-top:1.6em">' + rotSoVoce() + '</span>' +
       (temCd ? '<button class="lat-item" data-acao="condominios" data-mod="condominios">' + ICO_PREDIO + '<span style="flex:1">Meus condomínios</span></button>' : '') +
       (temRs ? '<button class="lat-item" data-acao="ressarcimentos">' + ICO_RESS + '<span style="flex:1">Ressarcimentos</span>' + (nr ? '<span class="cont">' + nr + '</span>' : '') + '</button>' : '') +
       (temPerfil() ? '<button class="lat-item" data-acao="perfil" aria-label="Perfil dos condomínios">' + ICO_PERFIL + '<span style="flex:1">Perfil</span>' + (pcN() ? '<span class="cont">' + pcN() + '</span>' : '') + '</button>' : '') + // v1.36 (P2)
@@ -11652,6 +11662,7 @@ function mostrarPedido(raiz, p) {
     h += '<span class="rotulo">Perfil ' + (casa ? 'na Carvalho &amp; Abreu' : 'na ' + esc(em.apelido)) + '</span><div class="pills">' + perfis.map(function (x) {
       return '<button class="pill" data-pperfil="' + esc(x) + '" aria-pressed="' + (st.perfil === x) + '">' + esc(x) + '</button>';
     }).join('') + '</div>';
+    if (st.perfil === ADJ_NOME) { st.modulos.tarefas = true; st.atividade = ''; h += '<p class="dica-campo">Adjunto do síndico tem todas as opções do síndico, em todos os condomínios. O que ele usa você liga e desliga em Perfis de acesso.</p>'; } else {
     if (casa && (R.atividades || []).length) {
       h += '<span class="rotulo">Atividade principal</span><div class="pills">' +
         '<button class="pill" data-pativ="" aria-pressed="' + (!st.atividade) + '">Nenhuma</button>' +
@@ -11672,6 +11683,7 @@ function mostrarPedido(raiz, p) {
           return '<button data-ppapel="' + esc(c.codigo) + '|' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + '</button>';
         }).join('') + '</div></div>';
     }).join('') + '</div>';
+    }
     }
     h += '<div class="entrada-msg" id="pedErro" role="alert" hidden></div>';
     h += '<button class="bt grande" id="btAprovar"' + (em ? '' : ' disabled') + '>Aprovar acesso</button>';
@@ -11783,6 +11795,7 @@ function gesEmpresa(ape) { return ((G.dados && G.dados.empresas) || []).filter(f
 function gesNomeEmp(ape) { return ehCasa(ape) ? 'Carvalho & Abreu' : ape; }
 function gesResumoAcesso(u) {
   if (u.master) return 'Master · todos os condomínios';
+  if (u.perfil === ADJ_NOME) return ADJ_NOME + ' · todos os condomínios';
   var cods = Object.keys(u.papeis || {});
   if (u.equipeLocal) return 'Equipe local' + (cods.length ? ' · ' + gesCondoNome(cods[0]) : ''); // v1.69
 
@@ -11892,7 +11905,15 @@ function htmlFichaPessoa(f) {
   h += '<span class="rotulo">Perfil ' + (casa ? 'na Carvalho &amp; Abreu' : 'na ' + esc(em.apelido)) + '</span><div class="pills">' + em.perfis.map(function (p) {
     return '<button class="pill" data-gf-perfil="' + esc(p) + '" aria-pressed="' + (f.perfil === p) + '">' + esc(p === 'Operador' && casa ? 'Colaborador (Operador)' : p) + '</button>';
   }).join('') + '</div>';
-  h += '<p class="dica-campo">' + (casa ? 'Supervisor vê as tarefas de todas as empresas nos condomínios marcados. Colaborador vê só a sua atividade.' : 'Gestor vê todas as tarefas da ' + esc(em.apelido) + ' e organiza a equipe. Operador vê as tarefas dos condomínios marcados.') + '</p>';
+  var adj = f.perfil === ADJ_NOME;
+  h += '<p class="dica-campo">' + (adj ? 'Adjunto do síndico tem todas as opções do síndico, em todos os condomínios. O que ele usa você liga e desliga em Perfis de acesso.' : casa ? 'Supervisor vê as tarefas de todas as empresas nos condomínios marcados. Colaborador vê só a sua atividade.' : 'Gestor vê todas as tarefas da ' + esc(em.apelido) + ' e organiza a equipe. Operador vê as tarefas dos condomínios marcados.') + '</p>';
+  if (adj) {
+    if (!f.modulos.tarefas) f.modulos.tarefas = true;
+    f.atividade = '';
+    if (u && ehAdjuntoEu()) return h + '<div class="alerta-ouro">Este cadastro só o síndico muda.</div>' + htmlHistorico(u.email);
+    if (u) h += htmlHistorico(u.email);
+    return h + rodapeFicha(f, u);
+  }
   if (casa && (d.atividades || []).length) {
     h += '<span class="rotulo">Atividade principal</span><div class="pills">' +
       '<button class="pill" data-gf-ativ="" aria-pressed="' + (!f.atividade) + '">Nenhuma</button>' +
@@ -12655,7 +12676,7 @@ function cfResumo(g) {
 
 function desenharCfg() {
   var raiz = cfRaiz(); if (!raiz || !CF.dados) return;
-  var corpo = raiz.querySelector('.jan-corpo'), topo = corpo.scrollTop, h = '', sub = 'Só para você';
+  var corpo = raiz.querySelector('.jan-corpo'), topo = corpo.scrollTop, h = '', sub = rotSoVoce();
   var g = CF.dados.grupos.filter(function (x) { return x.id === CF.vista; })[0];
   if (g) { h = cfHtmlGrupo(g); sub = g.area === 'modulos' ? 'Módulo' : g.area === 'sistema' ? 'Só leitura' : 'Gerais'; }
   else if (CF.vista === 'historico') { h = cfHtmlHistorico(); sub = 'Histórico e Sistema'; }
@@ -12935,7 +12956,7 @@ function entradaCfg(ev) {
 function cfBarraSo() {
   var raiz = cfRaiz(); if (!raiz) return;
   var m = cfMudancas(), barra = raiz.querySelector('.pf-barra');
-  if (!m.length) { if (barra) barra.remove(); raiz.querySelector('.jan-cab small').textContent = 'Só para você'; return; }
+  if (!m.length) { if (barra) barra.remove(); raiz.querySelector('.jan-cab small').textContent = rotSoVoce(); return; }
   if (!barra) { desenharCfg(); return; }
   var r = barra.querySelector('.pf-resumo');
   if (r) r.innerHTML = m.length + (m.length === 1 ? ' alteração' : ' alterações') + ' · <span>' + esc(m[0].nome + ': ' + m[0].valor + ' → ' + cfValor(m[0])) + (m.length > 1 ? ' e mais ' + (m.length - 1) : '') + '</span>';
@@ -12944,6 +12965,7 @@ function cfBarraSo() {
 /* ================= Gestão › Perfis e permissões (master, v1.14) ================= */
 var PF = null;
 var PF_DESC = {
+  'Adjunto do síndico': ['Carvalho & Abreu', 'Braço direito do síndico: tem todas as opções dele, em todos os condomínios. Desligue aqui o que não quiser.'],
   Supervisor: ['Carvalho & Abreu', 'Colaborador da casa com visão das tarefas de todas as empresas nos condomínios marcados.'],
   Gestor: ['empresa parceira', 'Responsável pela equipe da empresa parceira; vê todos os condomínios que ela atende.'],
   Colaborador: ['Carvalho & Abreu', 'Equipe da casa com O no condomínio (até a v1.20 contava como Operador). Vê e conclui as tarefas dos condomínios marcados.'],
@@ -12985,20 +13007,31 @@ function pfMudancas() {
 }
 function pfSw(a, p) {
   if (a.valores[p] === null) return '<span class="pf-trava" title="Não se aplica">—</span>';
+  if (p === ADJ_NOME && ehAdjuntoEu()) return '<span class="pf-trava" title="Só o síndico muda">' + (a.valores[p] ? 'Sim' : 'Não') + '</span>'; // as chaves dele só o síndico muda
   var on = !!PF.edit[a.id][p], mudou = on !== !!a.valores[p];
   return '<button class="pf-sw' + (mudou ? ' mudou' : '') + '" role="switch" aria-checked="' + on + '" data-pf="' + esc(a.id) + '|' + esc(p) + '" aria-label="' + esc(p + ' · ' + a.nome) + '"></button>';
+}
+/* Linhas só do Adjunto do síndico (ids adj…): seção própria no computador, no topo do perfil no celular */
+function pfSoAdj(a) { return /^adj[A-Z]/.test(a.id); }
+function pfItemAdj(a) {
+  var mudou = !!PF.edit[a.id][ADJ_NOME] !== !!a.valores[ADJ_NOME], nome = a.nome.replace(/^Adjunto: (módulo )?/, '');
+  nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+  return '<div class="pf-item' + (mudou ? ' mudou' : '') + '"><span class="tx"><b>' + esc(nome) + (mudou ? ' <span class="pf-tag">alterado</span>' : '') + '</b><small>' + esc(a.desc) + '</small></span>' + pfSw(a, ADJ_NOME) + '</div>';
 }
 function desenharPerfis() {
   var raiz = pfRaiz(); if (!raiz || !PF.dados) return;
   var d = PF.dados, h = '';
   var corpo = raiz.querySelector('.jan-corpo'), topo = corpo.scrollTop;
   h += '<p class="pf-intro">O que cada perfil pode fazer no módulo Tarefas. Vale para todas as empresas e todos os condomínios. Quem é cada pessoa você escolhe em Pessoas e empresas.</p>';
-  // computador: tabela
+  // computador: módulos e gestão do Adjunto, depois a tabela
+  var soAdj = d.acoes.filter(pfSoAdj);
+  if (soAdj.length) h += '<section class="pf-adj" aria-label="Adjunto do síndico: módulos e gestão"><span class="rotulo">Adjunto do síndico · módulos e gestão</span><p class="dica-campo" style="margin:0">As outras opções dele ficam na coluna Adjunto da tabela abaixo.</p><div class="pf-adj-g">' + soAdj.map(pfItemAdj).join('') + '</div></section>';
   var cols = 'minmax(0,2.2fr) repeat(' + (d.perfis.length + 1) + ',minmax(0,1fr))';
   h += '<section class="pf-tabela" aria-label="Permissões por perfil"><div class="pf-lin pf-cab" style="grid-template-columns:' + cols + '"><div class="pf-acao"><span class="rotulo">Tarefas</span></div>' +
     '<div class="pf-c pf-h"><b>Master</b><small>você</small></div>' +
-    d.perfis.map(function (p) { return '<div class="pf-c pf-h"><b>' + esc(p) + '</b><small>' + esc(PF_DESC[p] ? PF_DESC[p][0] : '') + '</small></div>'; }).join('') + '</div>';
+    d.perfis.map(function (p) { return '<div class="pf-c pf-h"><b>' + esc(p === ADJ_NOME ? 'Adjunto' : p) + '</b><small>' + esc(PF_DESC[p] ? PF_DESC[p][0] : '') + '</small></div>'; }).join('') + '</div>';
   d.acoes.forEach(function (a) {
+    if (pfSoAdj(a)) return;
     h += '<div class="pf-lin" style="grid-template-columns:' + cols + '"><div class="pf-acao"><b>' + esc(a.nome) + '</b><small>' + esc(a.desc) + '</small></div>' +
       '<div class="pf-c"><span class="pf-trava">Sempre</span></div>' + d.perfis.map(function (p) { return '<div class="pf-c">' + pfSw(a, p) + '</div>'; }).join('') + '</div>';
   });
@@ -13010,9 +13043,9 @@ function desenharPerfis() {
     });
   }
   h += '<div class="pf-fixas-rot"><span class="rotulo">Regras fixas (não mudam aqui)</span></div>';
-  [['Concluir, escrever follow-up e anexar', [1, 1, 1, 1, 1]], ['Reabrir, trocar empresa ou condomínio, corrigir título', [1, 0, 0, 0, 0]]].forEach(function (r) {
+  [['Concluir, escrever follow-up e anexar', [1].concat(d.perfis.map(function () { return 1; }))], ['Reabrir, trocar empresa ou condomínio, corrigir título', [1].concat(d.perfis.map(function (p) { return p === ADJ_NOME ? 2 : 0; }))]].forEach(function (r) {
     h += '<div class="pf-lin pf-fixa" style="grid-template-columns:' + cols + '"><div class="pf-acao"><b>' + esc(r[0]) + '</b></div>' +
-      r[1].map(function (v) { return '<div class="pf-c"><span class="pf-fixo ' + (v ? 'sim' : 'nao') + '">' + (v ? 'Sim' : 'Não') + '</span></div>'; }).join('') + '</div>';
+      r[1].map(function (v) { return '<div class="pf-c"><span class="pf-fixo ' + (v ? 'sim' : 'nao') + '">' + (v === 2 ? 'Por chave' : v ? 'Sim' : 'Não') + '</span></div>'; }).join('') + '</div>';
   });
   h += '</section>';
   // celular: um perfil por vez
@@ -13021,18 +13054,19 @@ function desenharPerfis() {
     return '<button class="chip" role="tab" data-pf-perfil="' + esc(p) + '" aria-pressed="' + (PF.perfil === p) + '">' + esc(p) + (n ? ' <span class="n">' + n + '</span>' : '') + '</button>';
   }).join('') + '</div>' +
     '<div class="pf-desc"><b>' + esc(PF.perfil) + '</b> · ' + esc(PF_DESC[PF.perfil] ? PF_DESC[PF.perfil][1] : '') + '</div><div class="pf-lista">' +
+    (PF.perfil === ADJ_NOME && soAdj.length ? '<span class="rotulo pf-sec-rot">Módulos e gestão</span>' + soAdj.map(pfItemAdj).join('') : '') +
     ((d.categorias || []).length ? '<span class="rotulo pf-sec-rot">Módulo Tarefas · categorias que usa</span>' : '') +
     (d.categorias || []).map(function (a) {
       var mudou = !!PF.edit[a.id][PF.perfil] !== !!a.valores[PF.perfil];
       return '<div class="pf-item' + (mudou ? ' mudou' : '') + '"><span class="tx"><b>' + esc(a.nome) + (a.interna && !a.emBreve ? ' <span class="ct-selo">interna</span>' : '') + (a.emBreve ? ' <span class="ct-selo breve">em breve</span>' : '') + (mudou ? ' <span class="pf-tag">alterado</span>' : '') + '</b></span>' + pfSw(a, PF.perfil) + '</div>';
     }).join('') +
     '<span class="rotulo pf-sec-rot">O que pode fazer</span>' +
-    d.acoes.filter(function (a) { return a.valores[PF.perfil] !== null; }).map(function (a) {
+    d.acoes.filter(function (a) { return a.valores[PF.perfil] !== null && !pfSoAdj(a); }).map(function (a) {
       var mudou = !!PF.edit[a.id][PF.perfil] !== !!a.valores[PF.perfil];
       return '<div class="pf-item' + (mudou ? ' mudou' : '') + '"><span class="tx"><b>' + esc(a.nome) + (mudou ? ' <span class="pf-tag">alterado</span>' : '') + '</b><small>' + esc(a.desc) + '</small></span>' + pfSw(a, PF.perfil) + '</div>';
     }).join('') + (PF.perfil === 'Compras' ? '<p class="dica-campo" style="margin:0">As ações de Compras seguem o fluxo de Aquisições (pedir, registrar a compra, marcar recebida).</p>' : '') +
     ((d.perfisCasa || []).indexOf(PF.perfil) < 0 ? '<p class="dica-campo" style="margin:0">Perfis de empresa parceira só veem as categorias que a empresa recebe (Configurações › Empresas parceiras).</p>' : '') + '</div>' +
-    '<div class="pf-sempre"><span class="rotulo">Sempre valem</span><p>Todos concluem, escrevem follow-up e anexam. Reabrir, trocar empresa ou condomínio e corrigir título são só do master.</p></div></section>';
+    '<div class="pf-sempre"><span class="rotulo">Sempre valem</span><p>Todos concluem, escrevem follow-up e anexam. Reabrir, trocar empresa ou condomínio e corrigir título são do síndico; o Adjunto faz conforme as chaves dele.</p></div></section>';
   // histórico
   h += '<div class="ges-hist pf-hist"><span class="rotulo">Últimas mudanças</span>' + (d.historico.length ? d.historico.map(function (i) {
     var dt = i.quando ? new Date(i.quando) : null;
@@ -17613,7 +17647,7 @@ function cntNovaTarefa(cat) {
    Motor 1.11.0 (Contatos_Moradores.gs). Master: tudo. Posto designado: nome, vínculo, Ligar e WhatsApp; o número só ao tocar (registrado no motor).
    Telas: Condomínios (cards "X de Y unidades com contato") → condomínio em Unidades (grade por torre) | Moradores (A–Z) → ficha da unidade. */
 var CNM_FILTROS = [['', 'Todos'], ['MORA', 'Mora'], ['DONO', 'Dono'], ['MORA+DONO', 'Mora e é dono'], ['INQUILINO', 'Inquilino']];
-function cnmMaster() { return !!(S.portal && S.portal.usuario && S.portal.usuario.master); }
+function cnmMaster() { return temAlcance(); }
 function cnmIniciais(n) { var p = String(n || '').trim().split(/\s+/).filter(function (x) { return x.length > 2 || /^[A-ZÁ-Ú]/.test(x); }); return ((p[0] || '?').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase(); }
 function cnmAndroid() { return /Android/i.test(navigator.userAgent || ''); }
 /* WhatsApp de trabalho: no Android abre direto o WhatsApp Business; no computador, o link comum (WhatsApp Web). */
@@ -17883,7 +17917,7 @@ function cnmEntrada(ev) {
 function evoDecidirN() { return (S.portal && S.portal.evolucao && S.portal.evolucao.decidir) || 0; }
 function abrirEvolucao() { ir('evolucao'); } // v1.30: módulo integrado (?m=evolucao)
 function evoMontar() {
-  if (!(S.portal && S.portal.usuario && S.portal.usuario.master)) return;
+  if (!temAlcance()) return;
   var antes = E; // troca de faixa (girar o celular) reabre o módulo: mantém a aba, o filtro e o card aberto
   E = { dados: null, todos: [], grupo: antes ? antes.grupo : 'decidir', etapa: antes ? antes.etapa : 'Para decidir', resp: antes ? antes.resp : '',
     aberto: antes ? antes.aberto : null, modo: null, ocupado: false, auto: antes ? 1 : 0 };
@@ -19415,7 +19449,7 @@ var PC_PUB = {
   Relacionamento: { nome: 'Relacionamento', desc: 'Ex-síndico, conselheiro ou administradora, ao assumir: a ficha + seguro, administradora, prestadores e notas de transição.' }
 };
 var PC = null;
-function temPerfil() { return !!(S.portal && S.portal.usuario && S.portal.usuario.master) && ((S.portal.modulos || []).some(function (m) { return m.id === 'perfil'; })); }
+function temPerfil() { return temAlcance() && ((S.portal.modulos || []).some(function (m) { return m.id === 'perfil'; })); }
 function pcN() { return (S.pcResumo && S.pcResumo.paraAprovar) || 0; }
 /* Número "para aprovar" do menu: vem do perfil.lista (uma leitura ao abrir o portal e depois de cada decisão). */
 function pcAtualizarN() {
@@ -20052,6 +20086,7 @@ function pcTecla(e) {
   else if (/^pc(Cnpj|End|Bairro|Cep|Cidade|Ponto)$/.test(e.target.id)) e.preventDefault(); // no passo 2, salvar é sempre pelo botão (são dois destinos)
 }
 
+function temEvolucao() { return ((S.portal && S.portal.modulos) || []).some(function (m) { return m.id === 'evolucao'; }); }
 function temRess() { return ((S.portal && S.portal.modulos) || []).some(function (m) { return m.id === 'ressarcimentos'; }); }
 function rsBadge() { return (S.rsResumo && S.rsResumo.emRevisao) || 0; }
 /* v1.33: atualiza no lugar o subtítulo da janela e o "(n)" da aba Revisão, sem redesenhar a tela (não perde o que está sendo digitado). */
@@ -20089,7 +20124,7 @@ function rsNovoDesl() { return { motivo: 'FATURADO', sel: {}, modo: 'cad', forn:
 
 function abrirRessarcimentos(aba) { ir('ressarcimentos', { arg: aba }); } // v1.30: módulo integrado (?m=ressarcimentos); só mudou a forma de abrir
 function rsMontar(aba) {
-  if (!(S.portal && S.portal.usuario && S.portal.usuario.master) || !temRess()) return;
+  if (!temAlcance() || !temRess()) return;
   RS = { aba: aba || 'inicio', f: { condo: '', tipo: '' }, pn: null, cfg: null, rev: null, acomp: null, verAcomp: 'abertos', aberto: null, confTodos: false, baixa: null, vis: 'ress', rec: null, recMes: '',
     nf: rsNovaNF(), d: rsNovoDesl(), imp: RS_IMP || (RS_IMP = rsNovaImp()), ocupado: '', entradaInfo: false };
   moduloTela('Ressarcimentos', 'Carregando…', '<div class="rs" id="rs"><p class="vazio">Carregando…</p></div>', function (raiz) {
