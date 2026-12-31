@@ -1,0 +1,8 @@
+{
+  "id": "endereco-novo-2027-01",
+  "ligado": true,
+  "de": "2027-01-01T00:00:00-03:00",
+  "ate": "2027-01-04T23:00:00-03:00",
+  "titulo": "O app muda de endereço na noite de 04/01.",
+  "texto": "O novo será app.carvalhoabreu.com.br. Você vai precisar entrar de novo uma vez."
+}
