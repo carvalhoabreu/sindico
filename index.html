@@ -3674,6 +3674,36 @@ button.cnt-card:hover{border-color:var(--ouro)}
 .ped-info{display:flex;gap:.625em;align-items:flex-start;padding:.625em .75em;border:1px solid var(--linha);border-radius:.75em;font-size:.875em;line-height:1.45;color:var(--texto)}
 .ped-info i{width:1.375em;height:1.375em;border-radius:50%;background:var(--creme2);color:var(--azul);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.8125em;flex:none}
 .ges-termo p{margin:0;font-size:.875em;line-height:1.45}.ges-termo .ok{color:var(--verde);font-weight:600}.ges-termo .pend{color:#7A5B22;font-weight:600}
+/* ---------- v1.148: botões menores no app todo (aprovado em 31/12/2026) ----------
+   Mesmo tamanho do Conversas: 28 px no computador e 34 px no celular e no tablet, com a área de toque estendida pelo ::after.
+   Continuam grandes: .bt.grande, rodapé de janela (Salvar, Enviar), campos do celular, barra de baixo, menu lateral e as telas de entrada (e2). */
+body{--pq:28px;--pf:.8125rem;--cp:36px}
+@media (max-width:1023px),(pointer:coarse){body{--pq:34px;--cp:44px}}
+body :is(.bt,.bd-bt,.bd-chip,.cd-chip,.bt-ord,.cnm-selo-bt,.bt-pil,.pill,.agw-chip,.agw-hoje,.dit-op,.chip-op,.cnt-fil,.not-chip,.rs-chip,.evo-cat-selo,.chm-bt,.pf-desc-bt,.sn-limpar,.rel-volta,.cf-voltar,.cp-mais,.bt-sol,.cnm-atu,:is(.evo-etapas,.rs-chips,.evo-gr-chips) .chip):not(.grande,.bt-cheio,.jan-rodape *,.sol-chips *,.conf-rodape *,.ag-rodape *,.atu-bts *,.cd-termo-bts *,.cp-botoes *,.fc-pe *,.ges-rodape *,.pd-folha-pe *,.vis-bts *,.vt-acoes *,.mor-bts *,.evo-acoes *,.janela:not(.integrada) .bt-sol,.chm-rodape *,.cnv *,.cnv-folha *,[class*="e2-"] *){position:relative;min-height:var(--pq)!important;padding-top:0!important;padding-bottom:0!important;font-size:var(--pf)!important;gap:.4em}
+body :is(.bt,.bd-bt,.bd-chip,.cd-chip,.bt-ord,.cnm-selo-bt,.bt-pil,.pill,.agw-chip,.agw-hoje,.dit-op,.chip-op,.cnt-fil,.not-chip,.rs-chip,.evo-cat-selo,.pf-desc-bt,.bt-sol,:is(.evo-etapas,.rs-chips,.evo-gr-chips) .chip):not(.grande,.bt-cheio,.jan-rodape *,.sol-chips *,.conf-rodape *,.ag-rodape *,.atu-bts *,.cd-termo-bts *,.cp-botoes *,.fc-pe *,.ges-rodape *,.pd-folha-pe *,.vis-bts *,.vt-acoes *,.mor-bts *,.evo-acoes *,.janela:not(.integrada) .bt-sol,.chm-rodape *,.cnv *,.cnv-folha *,[class*="e2-"] *){padding-left:.75em!important;padding-right:.75em!important;border-width:1px!important}
+body :is(.bt,.bt-ord,.bt-sol):not(.grande,.bt-cheio,.jan-rodape *,.sol-chips *,.conf-rodape *,.ag-rodape *,.atu-bts *,.cd-termo-bts *,.cp-botoes *,.fc-pe *,.ges-rodape *,.pd-folha-pe *,.vis-bts *,.vt-acoes *,.mor-bts *,.evo-acoes *,.janela:not(.integrada) .bt-sol,.chm-rodape *,.cnv *,.cnv-folha *) svg{width:15px!important;height:15px!important}
+body :is(.rota-bt,.concluir,.bf-ic,.bt-todos,.ic-marca,.bt-fechar,.rot-lapis .edit-tit,.rel-ico,.bt-agd,.agw-seta,.ag-seta,.bt-mais):not(.cnv *){position:relative;width:calc(var(--pq) + 2px)!important;height:calc(var(--pq) + 2px)!important;min-width:0!important;min-height:0!important;border-width:1px!important;flex:none}
+body .concluir{border-width:1.5px!important}
+body :is(.rota-bt,.concluir,.bf-ic,.bt-todos,.ic-marca,.bt-fechar,.rel-ico,.bt-agd,.agw-seta,.ag-seta,.bt-mais):not(.cnv *) svg{width:16px!important;height:16px!important}
+body .cartao{gap:.7em}body .ges-chips{flex:none}
+body .np-seg{overflow:visible}body .np-seg button:first-child{border-radius:var(--raio) 0 0 var(--raio)}body .np-seg button:last-child{border-radius:0 var(--raio) var(--raio) 0}
+body :is(.alt-visao,.rs-vis,.np-seg) button,body .evo-seg-b{position:relative;min-height:var(--pq)!important;font-size:var(--pf)!important;padding:0 .8em!important}
+body :is(.cats .cat-b,.cnt-aba,.abas button,.rot-aba){position:relative;min-height:calc(var(--pq) + 6px)!important;font-size:.875rem!important;border-bottom-width:2px!important}
+body .bt-link{position:relative;flex:none;font-size:var(--pf)!important;min-height:0!important;padding:.25em 0!important}
+@media (min-width:1024px){
+  body .bf-sel{min-height:var(--cp)!important;border-width:1px!important;padding-top:0!important;padding-bottom:0!important}body .bf-sel .bf-t{flex-direction:row;align-items:baseline;gap:.5em}body .np-filtros select{min-height:var(--cp)!important}
+  body .grupo-cab{min-height:36px!important}body .bt-compart{width:30px!important;height:30px!important;min-height:0!important}body .bt-compart svg{width:16px;height:16px}
+}
+@media (max-width:1023px){
+  body :is(.cats .cat-b,.cnt-aba,.abas button,.rot-aba){min-height:44px!important}body .asn-topo .np-seg button{min-height:44px!important}
+  body .grupo-cab{min-height:44px!important}body .bt-mudarcat{margin:.6em 0 .9em!important}
+  body :is(.voltar,.det-topo button){position:relative;min-height:34px!important;font-size:var(--pf)!important;padding:0 .75em!important;gap:.35em}
+}
+@media (max-width:1023px),(pointer:coarse){
+  :where(:is(.bt,.bd-bt,.bd-chip,.cd-chip,.bt-ord,.cnm-selo-bt,.bt-pil,.pill,.agw-chip,.agw-hoje,.dit-op,.chip-op,.cnt-fil,.not-chip,.rs-chip,.chip,.evo-cat-selo,.chm-bt,.pf-desc-bt,.sn-limpar,.rel-volta,.cf-voltar,.cp-mais,.bt-sol,.cnm-atu,.rota-bt,.concluir,.bf-ic,.bt-todos,.ic-marca,.bt-fechar,.bt-compart,.edit-tit,.rel-ico,.bt-agd,.agw-seta,.ag-seta,.bt-mais,.bt-link,.cat-b,.cnt-aba,.rot-aba,.abas button,.alt-visao button,.np-seg button,.rs-vis button,.evo-seg-b,.voltar):not(.cnv *,.cnv-folha *,[class*="e2-"] *)){position:relative}
+  body :is(.bt,.bd-bt,.bd-chip,.cd-chip,.bt-ord,.cnm-selo-bt,.bt-pil,.pill,.agw-chip,.agw-hoje,.dit-op,.chip-op,.cnt-fil,.not-chip,.rs-chip,.chip,.evo-cat-selo,.chm-bt,.pf-desc-bt,.sn-limpar,.rel-volta,.cf-voltar,.cp-mais,.bt-sol,.cnm-atu,.rota-bt,.concluir,.bf-ic,.bt-todos,.ic-marca,.bt-fechar,.bt-compart,.edit-tit,.rel-ico,.bt-agd,.agw-seta,.ag-seta,.bt-mais,.bt-link,.cat-b,.cnt-aba,.rot-aba,.abas button,.alt-visao button,.np-seg button,.rs-vis button,.evo-seg-b,.voltar):not(.grande,.bt-cheio,.jan-rodape *,.sol-chips *,.conf-rodape *,.ag-rodape *,.atu-bts *,.cd-termo-bts *,.cp-botoes *,.fc-pe *,.ges-rodape *,.pd-folha-pe *,.vis-bts *,.vt-acoes *,.mor-bts *,.evo-acoes *,.janela:not(.integrada) .bt-sol,.cnv *,.cnv-folha *)::after{content:"";position:absolute;inset:-6px -4px}
+  body .bt-link::after{inset:-11px -4px!important}body .cartao :is(.rota-bt,.concluir){margin:4px 1px}
+}
 </style>
 </head>
 <body>
@@ -3836,7 +3866,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.147';
+var VERSAO_SITE = '1.148';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -12260,7 +12290,7 @@ function alternarUrgencia() {
   var bt = document.querySelector('[data-acao="urgencia"]');
   if (t.urgencia) { acaoDetalhe('tirarUrgencia', {}, function () { avisar('Urgência retirada', false); }, bt); return; }
   var h = '<div class="jan-corpo"><p style="margin:0">A empresa é avisada agora, mesmo fora do horário, e o síndico também. Use para emergência (vazamento, sem água ou luz, elevador parado, portão travado).</p>' +
-    '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro" data-acao="fecharJan">Cancelar</button><button class="bt urgencia ativa" id="btConfUrg">Marcar urgência</button></div></div>';
+    '<div class="linha-campos" style="justify-content:flex-end"><button class="bt claro bt-cheio" data-acao="fecharJan">Cancelar</button><button class="bt urgencia ativa bt-cheio" id="btConfUrg">Marcar urgência</button></div></div>';
   abrirJanela('Marcar urgência?', t.titulo, h, 'centro', function (raiz) {
     raiz.querySelector('#btConfUrg').addEventListener('click', function () {
       fecharCamadas();
