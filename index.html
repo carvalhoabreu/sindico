@@ -2055,7 +2055,7 @@ body.mod-outro .sugerir-flut{display:none}
   .janela.integrada>.mod-cab small{font-size:.8125em}
 }
 
-/* ================= Conversas (v1.145) ================= */
+/* ================= Conversas (v1.146) ================= */
 html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6CC}
 .cnv{height:100%;display:grid;grid-template-columns:4.6em minmax(17em,21em) minmax(0,1fr);background:#fff;color:var(--texto)}
 .janela.gestao.integrada.cnv-jan{background:#fff}
@@ -2274,6 +2274,50 @@ html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6
   .cnv-m{max-width:88%}
   .cnv-pe{padding:.5em .75em calc(.5em + var(--baixo-seg))}
 }
+/* v1.146: Números, Ajustes e janela separada */
+.cnv .so-comp{display:none}
+@media (min-width:1024px){.cnv .so-comp{display:inline-flex}}
+.cnv-tri-e{flex:1}.cnv-tri.base svg{width:1.45em;height:1.45em}
+.cnv-tri-e+.cnv-tri.base{position:relative}.cnv-tri-e+.cnv-tri.base::before{content:"";position:absolute;top:-.3em;left:.6em;right:.6em;border-top:1px solid rgba(255,255,255,.25)}
+.cnv-tri:focus-visible{outline:2px solid var(--ouro);outline-offset:-2px}
+.cnv-off{padding:.7em .9em;background:#FBE9E4;color:#7A2A1C;font-size:.875em;border-bottom:1px solid var(--linha)}
+.cnv-chk small{display:block;color:var(--suave2)}
+.cnv-fs{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:.5em}.cnv-fs legend{padding:0;margin-bottom:.35em;font-weight:600;color:var(--azul)}.cnv-fs p{margin:0;color:var(--suave2);font-size:.875em}
+.cnv-ajj .jan-corpo{gap:1.35em}
+.cnv-segm{display:flex;gap:.4em}.cnv-segm button{flex:1;min-height:44px;border:1px solid var(--linha);border-radius:.65em;background:#fff;color:var(--azul);font-weight:600;font-size:.875rem}.cnv-segm button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.cnv-cores{display:flex;flex-wrap:wrap;gap:.35em 1em;font-size:.875em;color:var(--suave2)}.cnv-cores span{display:inline-flex;align-items:center;gap:.4em}
+.cnv-salva{position:sticky;bottom:-1.25em;margin:0 -1.25em -1.25em;padding:.8em 1.25em 1em;background:#fff;border-top:1px solid var(--linha)}.cnv-salva .cnv-bt{width:100%;justify-content:center}
+body.cnv-solta .topo,body.cnv-solta .lateral,body.cnv-solta .coluna-icones,body.cnv-solta .barra-baixo{display:none}
+.cnv.num .cnv-lista,.cnv.num .cnv-conv,.cnv.num .cnv-contato{display:none!important}
+.cnv.num,.cnv.num.det{grid-template-columns:4.6em minmax(0,1fr)}
+.cnv-num{min-width:0;min-height:0;overflow-y:auto;background:var(--creme);outline:0}
+.cnv-num-cab{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.8em;background:#fff;border-bottom:1px solid var(--linha);padding:.6em 1em}.cnv-num-cab h1{margin:0;font-size:1.25em;font-weight:600;color:var(--azul)}.cnv-num-cab small{color:var(--suave2)}.cnv-num-cab .esp{flex:1}
+.cnv-num .cnv-bt{position:relative;min-height:var(--cb);padding:0 .75em;font-size:.8125rem;border-radius:.6em}.cnv-num .cnv-vazio .cnv-bt{margin:auto}
+.cnv-num-cab .cnv-ico{position:relative;width:calc(var(--cb) + 4px);height:var(--cb)}
+.cnv-num .cnv-seg{display:inline-flex;gap:.3em;margin:0}.cnv-num .cnv-seg .cnv-bt{border-color:var(--linha)}.cnv-num .cnv-seg .cnv-bt[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.cnv-num-c{max-width:1120px;padding:1em;display:flex;flex-direction:column;gap:.9em}
+.cnv-num-f{display:flex;flex-wrap:wrap;gap:.5em .9em;align-items:center}.cnv-num .cnv-sel{width:auto;max-width:100%;min-height:32px;padding:.2em .6em;font-size:.875em;margin:0}
+.cnv-hero{background:#0F2646;color:#fff;border-radius:1em;padding:1.1em 1.25em}.cnv-hero-1{display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,2fr);gap:1.5em}
+.cnv-hero .tot{display:block;font-family:var(--fonte-titulo);font-size:3em;line-height:1;font-weight:600}.cnv-hero strong{display:block;font-weight:600;margin:.4em 0}.cnv-hero p{margin:0;color:#D5DDEB;font-size:.9375em}
+.cnv-hero .leg{display:flex;flex-wrap:wrap;gap:.2em 1em;font-size:.875em}.cnv-hero .leg b{font-weight:600}.cnv-hero .leg span{display:inline-flex;align-items:center;gap:.4em}.cnv-hero .leg i{width:14px;height:3px;border-radius:2px}
+.cnv-lin path{vector-effect:non-scaling-stroke}.cnv-lin{display:block;width:100%;height:auto;margin-top:.4em}.cnv-lin [data-cnv]{cursor:pointer}.cnv-num svg [data-cnv]:focus{outline:none}.cnv-num svg [data-cnv]:focus-visible{outline:2px solid var(--ouro);outline-offset:-1px}
+.cnv-lin-r{position:relative;height:1.5em;font-size:.8125em;color:#D5DDEB}.cnv-lin-r span{position:absolute;transform:translateX(-50%)}
+.cnv-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;border-top:1px solid rgba(255,255,255,.2);margin-top:.9em;padding-top:.9em}.cnv-kpi b{display:block;font-family:var(--fonte-titulo);font-size:1.35em;font-weight:600}.cnv-kpi span{display:block;font-size:.9375em}.cnv-kpi small{color:#D5DDEB}
+.cnv-num-g{display:grid;grid-template-columns:1fr 1fr;gap:.9em}
+.cnv-q{background:#fff;border:1px solid var(--linha);border-radius:1em;padding:1em 1.1em;min-width:0}.cnv-q.larga{grid-column:1/-1}.cnv-q h2{margin:0;font-size:1.0625em;font-weight:600;color:var(--azul)}.cnv-q p{margin:.7em 0 0;font-size:.9375em}.cnv-num .sub{margin:.15em 0 .9em;color:var(--suave2);font-size:.875em}
+.cnv-esps{display:grid;grid-template-columns:repeat(5,1fr);gap:.4em;text-align:center;align-items:end}.cnv-esps .cs{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:4px;min-height:44px}.cnv-esps>div>i{display:block;height:5px;border-radius:3px;background:var(--ouro);margin:.5em 0 .4em}.cnv-esps b{display:block;color:var(--azul)}.cnv-esps small{color:var(--suave2);font-size:.8125em}
+.cnv-esps .ci{position:relative;width:38px;height:38px;border:2.5px solid #1F8A55;border-radius:50%;background:#fff;color:var(--azul);font-size:.75rem;font-weight:700;padding:0}.cnv-esps .ci::after{content:"";position:absolute;inset:-5px -4px}.cnv-esps .p1{border-color:#D6A400}.cnv-esps .p2{border-color:#DE6A00}.cnv-esps .p4{border-color:#74213F}.cnv-esps .p8{border-color:#111}
+.cnv-pred{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1em .8em}.cnv-pred .pr{display:flex;align-items:flex-end;margin-bottom:.4em}.cnv-pred button{flex:0 1 8.2em;border:0;background:none;color:var(--texto);padding:.3em;border-radius:.7em;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.3}.cnv-pred button[aria-pressed="true"]{background:var(--ouro-fundo)}.cnv-pred .fraco{opacity:.45}.cnv-pred svg{display:block;max-width:100%;height:auto;border-bottom:2px solid var(--ouro)}.cnv-pred b{font-family:var(--fonte-titulo);font-size:1.2em;color:var(--azul)}.cnv-pred strong{font-weight:600;font-size:.875em}.cnv-pred small{color:var(--suave2);font-size:.8125em}
+.cnv-cam{display:block;width:100%;height:auto}.cnv-cam g{cursor:pointer}.cnv-cam text{font-family:inherit}
+.cnv-rel{display:block;width:100%;max-width:300px;margin:0 auto}.cnv-rel path[data-cnv]{cursor:pointer}.cnv-rel text{font-size:12px;text-anchor:middle;fill:var(--suave2);font-family:inherit;pointer-events:none}.cnv-rel .g{font-family:var(--fonte-titulo);font-size:19px;font-weight:600;fill:var(--azul)}
+.cnv-rl{display:flex;justify-content:center;align-items:center;gap:3px;margin:.6em 0;font-size:.8125em;color:var(--suave2)}.cnv-rl i{width:16px;height:9px;border-radius:2px}.cnv-rl .hc{width:18px;height:3px;background:var(--ouro);margin-left:1em}.cnv-rl span{margin:0 .3em}
+.cnv-num .cnv-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cnv-num .cnv-dias .cnv-bt{padding:0;justify-content:center}
+.cnv-brs{display:flex;flex-direction:column;gap:.7em}.cnv-brs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2em .8em;font-size:.9375em}.cnv-brs b{font-weight:600}.cnv-brs i{grid-column:1/-1;display:block;height:9px}.cnv-brs u{display:block;height:100%;background:#0F2646;border-radius:0 4px 4px 0;text-decoration:none}
+@media (max-width:1023px),(pointer:coarse){.cnv-num .cnv-bt::after,.cnv-num-cab .cnv-ico::after{content:"";position:absolute;inset:-6px -2px}.cnv-num .cnv-sel{min-height:44px}.cnv-num-f{gap:.9em}}
+@media (max-width:900px){.cnv-num-g{grid-template-columns:minmax(0,1fr)}.cnv-hero-1{grid-template-columns:minmax(0,1fr);gap:1em}}
+@media (max-width:767px){.cnv.num .cnv-trilho{display:none}.cnv-esps>div>small{display:block;min-height:3em}.cnv-num{flex:1}.cnv-tri-e,.cnv-tri.base{display:none}.cnv-num-c{padding:.75em}.cnv-kpi{grid-template-columns:1fr 1fr}.cnv-num .cnv-sel{width:100%}.cnv-hero{padding:1em}
+  .cnv-lt .cnv-lt-l{gap:.25em}.cnv-lt h1{font-size:1.2em}.cnv-salva{bottom:calc(-1.5em - var(--baixo-seg));margin:0 -1em calc(-1.5em - var(--baixo-seg));padding:.8em 1em calc(1em + var(--baixo-seg))}}
+.cnv-it p.est{white-space:normal}
 
 /* --- Botão que grava (gravar()): trava na hora, círculo, ✓ e largura fixa --- */
 .ocupado:disabled,.bt.ocupado[disabled]{opacity:.72}
@@ -3791,7 +3835,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.145';
+var VERSAO_SITE = '1.146';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5903,11 +5947,12 @@ function bdDesenhar() {
   el.innerHTML = h + '<div class="bd-cols">' + pg + ac + rt + '</div>';
 }
 
-/* ================= Conversas (v1.145) =================
+/* ================= Conversas (v1.146) =================
+   v1.146: Números e Ajustes na base do menu do módulo, janela separada no computador e fechamento sozinho (motor 1.18.0).
    v1.145: etapa 1 do atendimento, com a disposição da prévia aprovada em 31/12/2026 (motor: Conversas_Atendimento.gs).
    Mensagens do WhatsApp dentro do app (motor: Conversas.gs). O site só fala com o motor: token da Meta e banco ficam no servidor.
    Modo "ensaio": pessoas fictícias, nada sai do app. Situação muda sozinha no motor; aqui só se mostra. */
-var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0, resp: [], urg: [], pag: {}, ficha: {}, lt: { quem: 'pessoa', un: '' } };
+var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0, resp: [], urg: [], pag: {}, ficha: {}, lt: { quem: 'pessoa', un: '' }, aj: {}, pode: {}, tela: '' };
 function cnvI(p, op) { return '<svg viewBox="0 0 24 24" fill="' + (op || 'none') + '" stroke="' + (op ? 'none' : 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
 var CNI = {
   entrada: cnvI('<path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/>'),
@@ -5952,6 +5997,9 @@ var CNI = {
   lixo: cnvI('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>'),
   ampliar: cnvI('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   urg: cnvI('<path d="M12 4.5L21 19.5H3z"/><path d="M12 10.5v4M12 17h.01"/>'),
+  numeros: cnvI('<path d="M4 20h16M7 16.5V11M12 16.5V5M17 16.5V8.5"/>'),
+  ajustes: cnvI('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  janela: cnvI('<path d="M10 5H4.5v14.5H19V14"/><path d="M14 4.5h5.5V10M19.5 4.5L11 13"/>'),
   relogio: cnvI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   zap: '<svg class="cnv-zap" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M12 1.5A10.4 10.4 0 0 0 3 17.1L1.5 22.5l5.5-1.4A10.4 10.4 0 1 0 12 1.5z"/><path fill="#fff" d="M8.6 6.7c-.3 0-.7.1-1 .5-.4.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.3 3.6 5.7 4.9 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4l-2.2-1.1c-.3-.1-.6-.2-.8.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.5.1-.7l.5-.6.3-.6v-.6l-1-2.4c-.3-.5-.5-.5-.7-.5z"/></svg>'
 };
@@ -5993,8 +6041,8 @@ function cnvTempo(min) { return min < 1 ? 'agora' : min < 60 ? 'há ' + Math.flo
 function cnvEspera(c) { return c.situacao === 'nos' && c.esperaDesde ? Math.max(0, (Date.now() - new Date(c.esperaDesde)) / 60000) : 0; }
 function cnvPonto(c) {
   if (c.situacao !== 'nos') return '<i class="cnv-pt" aria-hidden="true"></i>';
-  var h = cnvEspera(c) / 60;
-  return '<i class="cnv-pt p' + (h >= 8 ? 8 : h >= 4 ? 4 : h >= 2 ? 2 : h >= 1 ? 1 : 0) + '" aria-hidden="true"></i>';
+  var h = cnvEspera(c) / 60 / cnvAj('vinho');
+  return '<i class="cnv-pt p' + (h >= 2 ? 8 : h >= 1 ? 4 : h >= .5 ? 2 : h >= .25 ? 1 : 0) + '" aria-hidden="true"></i>';
 }
 function cnvPessoa(e) { var p = (CNV.equipe || []).filter(function (x) { return x.email === e; })[0]; return !e ? '' : e === CNV.eu ? 'você' : p ? p.nome : 'outra pessoa'; }
 function cnvEstado(c) {
@@ -6003,7 +6051,13 @@ function cnvEstado(c) {
   if (c.falhou) return { t: 'Mensagem não entregue' + com, mal: true };
   if (c.situacao === 'nos') return { t: 'Esperando ' + cnvTempo(cnvEspera(c)) + com };
   if (c.situacao === 'depois') return { t: 'Volta ' + cnvDia(c.lembrarEm, 1).replace(/^(\d\d\/)/, 'em $1') + com };
-  return { t: (c.situacao === 'feitas' ? 'Concluída' : 'Esperando por eles') + com };
+  return { t: (c.situacao === 'feitas' ? 'Concluída' : 'Esperando por eles') + com + cnvSozinha(c) };
+}
+/* respondida e sem retorno: quando ela vai sozinha para Feitas */
+function cnvSozinha(c) {
+  var n = cnvAj('feitasDias'), u = c.ultima && c.ultima.quando; if (!n || !u || c.situacao !== 'eles' || c.temTarefa || c.programada) return '';
+  if (c.sitEm && c.sitEm > u) u = c.sitEm;
+  var d = Math.max(1, Math.ceil(n - (Date.now() - new Date(u)) / 86400000)); return '. Fecha sozinha em ' + d + (d === 1 ? ' dia' : ' dias');
 }
 function cnvJanelaAberta(c) { return !!c.janelaAte && new Date(c.janelaAte) > new Date(); }
 
@@ -6020,22 +6074,22 @@ function cnvMontar(arg) {
   $('modHost').innerHTML = '<section class="janela gestao integrada cnv-jan" aria-label="Conversas"><div class="cnv' + (CNV.det ? ' det' : '') + '">' +
     '<nav class="cnv-trilho" aria-label="Filtros das conversas"></nav><div class="cnv-lista"><div class="cnv-lt"></div><div class="cnv-itens"><div class="cnv-vazio">Abrindo as conversas…</div></div></div>' +
     '<div class="cnv-conv"></div><aside class="cnv-contato" aria-label="Contato"></aside></div></section>';
-  document.body.classList.add('cnv-tela'); CNV.sel = null; medirCasca();
+  document.body.classList.add('cnv-tela'); document.body.classList.toggle('cnv-solta', cnvSolta()); if (cnvSolta()) document.title = 'Conversas'; CNV.sel = null; CNV.tela = ''; medirCasca();
   if (CNV.ate) cnvPintar();
   cnvCarregar(alvo);
 }
-function cnvSair() { document.body.classList.remove('cnv-tela', 'cnv-aberta'); clearTimeout(CNV.relogio); cnvGuardarRasc(); CNV.sel = null; CNV.hist = false; cnvGravCancelar(); }
+function cnvSair() { document.body.classList.remove('cnv-tela', 'cnv-aberta', 'cnv-solta'); CNV.tela = ''; clearTimeout(CNV.relogio); cnvGuardarRasc(); CNV.sel = null; CNV.hist = false; cnvGravCancelar(); }
 function cnvCarregar(alvo) {
   return api('conversas.inicio', {}).then(function (r) {
     if (!cnvAberto()) return;
     if (!r.ok) { cnvEl('.cnv-itens').innerHTML = '<div class="cnv-vazio">' + esc(r.mensagem || 'Não consegui abrir as conversas.') + '<div class="cnv-bts"><button class="cnv-bt" data-cnv="recarregar">Tentar de novo</button></div></div>'; return; }
     cnvInicio(r); cnvPintar();
-    if (alvo) { if (CNV.mapa[alvo]) cnvAbrir(alvo, true); else cnvAbrirSolta(alvo); }
+    if (alvo === 'numeros') { if (CNV.pode.numeros) cnvNumeros(true); else cnvUrl(''); } else if (alvo) { if (CNV.mapa[alvo]) cnvAbrir(alvo, true); else cnvAbrirSolta(alvo); }
     cnvAgendar();
   });
 }
 function cnvInicio(r) {
-  CNV.modoMotor = r.modo; CNV.eu = r.eu; CNV.equipe = r.equipe || []; CNV.modelos = r.modelos || []; CNV.avisoModelos = r.avisoModelos || ''; CNV.resp = r.respostas || []; CNV.urg = r.urgencias || []; CNV.cortado = r.cortado; CNV.ate = r.ate;
+  CNV.modoMotor = r.modo; CNV.eu = r.eu; CNV.equipe = r.equipe || []; CNV.modelos = r.modelos || []; CNV.avisoModelos = r.avisoModelos || ''; CNV.resp = r.respostas || []; CNV.urg = r.urgencias || []; CNV.cortado = r.cortado; CNV.ate = r.ate; CNV.aj = r.ajustes || {}; CNV.pode = r.pode || {};
   CNV.mapa = {}; (r.conversas || []).forEach(function (c) { CNV.mapa[c.id] = c; });
 }
 /* conversa antiga, fora da lista carregada (veio de um aviso) */
@@ -6113,11 +6167,12 @@ function cnvLista() {
 }
 function cnvPintar() { cnvPintarTopo(); cnvPintarLista(); cnvPintarConversa(); }
 function cnvPintarTopo() {
-  var ens = CNV.modoMotor === 'ensaio', tem = Object.keys(CNV.mapa).length, b = function (a, ic, rot, on, cl) { return '<button type="button" class="cnv-ico' + (cl || '') + '" data-cnv="' + a + '" aria-label="' + rot + '" title="' + rot + '" aria-pressed="' + !!on + '">' + CNI[ic] + '</button>'; };
+  var ens = CNV.modoMotor === 'ensaio', tem = Object.keys(CNV.mapa).length, b = function (a, ic, rot, on, cl) { return '<button type="button" class="cnv-ico' + (cl || '') + '" data-cnv="' + a + '" aria-label="' + rot + '" title="' + rot + '"' + (/^(filtrar|filtrarCom|ordenar)$/.test(a) ? ' aria-pressed="' + !!on + '"' : '') + '>' + CNI[ic] + '</button>'; };
   var ord = function (cl) { return b('ordenar', 'ordem', CNV.ordem === 'espera' ? 'Ordem: quem espera há mais tempo' : 'Ordem: mais recentes', CNV.ordem === 'espera', cl); };
-  cnvEl('.cnv-lt').innerHTML = '<div class="cnv-lt-l"><h1>Conversas</h1>' + b('filtrar', 'filtro', 'Filtrar por condomínio', CNV.condo) + ord(' so-pc') + b('regLigacao', 'ligou', 'Registrar ligação recebida') + b('nova', 'nova', 'Nova conversa') + '</div>' +
-    '<div class="cnv-lt-l cnv-lt-b"><label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>' + b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) + ord(' so-cel') + '</div>';
-  var v = cnvEl('.cnv-ensaio'); if (v) v.remove();
+  cnvEl('.cnv-lt').innerHTML = '<div class="cnv-lt-l"><h1>Conversas</h1>' + b('filtrar', 'filtro', 'Filtrar por condomínio', CNV.condo) + ord(' so-pc') + (cnvAj('ligacao') ? b('regLigacao', 'ligou', 'Registrar ligação recebida') : '') + b('nova', 'nova', 'Nova conversa') + (CNV.pode.numeros ? b('numeros', 'numeros', 'Números', 0, ' so-cel') : '') + (CNV.pode.ajustes ? b('ajustes', 'ajustes', 'Ajustes', 0, ' so-cel') : '') + '</div>' +
+    '<div class="cnv-lt-l cnv-lt-b"><label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>' + b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) + ord(' so-cel') + (cnvSolta() ? '' : b('janela', 'janela', 'Abrir o Conversas em outra janela', 0, ' so-comp')) + '</div>';
+  var v = cnvEl('.cnv-ensaio'); if (v) v.remove(); v = cnvEl('.cnv-off'); if (v) v.remove();
+  if (!cnvAj('whatsapp')) cnvEl('.cnv-itens').insertAdjacentHTML('beforebegin', '<div class="cnv-off">O WhatsApp está desligado em Ajustes. Mensagem nova fica guardada e só aparece aqui quando ele for ligado.</div>');
   if (ens || CNV.modoMotor === 'teste') cnvEl('.cnv-lt').insertAdjacentHTML('afterend', '<div class="cnv-ensaio' + (ens ? '' : ' teste') + '">' +
     (ens ? '<b>Ensaio.</b> Pessoas fictícias, nada sai do app.<div class="cnv-bts">' + (tem ? '<button class="cnv-bt claro" data-cnv="ensLimpar">Recomeçar o ensaio</button>' : '<button class="cnv-bt claro" data-cnv="ensCriar">Criar conversas de ensaio</button>') + '</div>'
       : '<b>Número de teste.</b> O seu número principal não está ligado aqui.') + '</div>');
@@ -6126,8 +6181,8 @@ function cnvPintarLista() {
   var b = cnvBase(), f = [['entrada', 'Entrada'], ['nos', 'Por nós'], ['eles', 'Por eles'], ['depois', 'Depois'], ['feitas', 'Feitas']];
   cnvEl('.cnv-trilho').innerHTML = '<button type="button" class="cnv-tri mnu" data-cnv="menuApp">' + '<b>' + CNI.menu + '</b><span>Menu</span></button>' + f.map(function (x) {
     var n = b.filter(function (c) { return cnvPassa(c, x[0]); }).length;
-    return '<button type="button" class="cnv-tri" data-cnv="filtro" data-v="' + x[0] + '" aria-pressed="' + (CNV.filtro === x[0]) + '"><b>' + CNI[x[0]] + n + '</b><span>' + x[1] + '</span></button>';
-  }).join('');
+    return '<button type="button" class="cnv-tri" data-cnv="filtro" data-v="' + x[0] + '" aria-pressed="' + (CNV.filtro === x[0] && !CNV.tela) + '"><b>' + CNI[x[0]] + n + '</b><span>' + x[1] + '</span></button>';
+  }).join('') + '<span class="cnv-tri-e"></span>' + [['numeros', 'Números'], ['ajustes', 'Ajustes']].map(function (x) { return CNV.pode[x[0]] ? '<button type="button" class="cnv-tri base" data-cnv="' + x[0] + '"' + (x[0] === 'numeros' ? ' aria-pressed="' + (CNV.tela === 'numeros') + '"' : '') + '><b>' + CNI[x[0]] + '</b><span>' + x[1] + '</span></button>' : ''; }).join('');
   cnvPintarItens();
 }
 function cnvPintarItens() {
@@ -6136,9 +6191,9 @@ function cnvPintarItens() {
     (CNV.com || CNV.condo ? '<div class="cnv-bts"><button class="cnv-bt" data-cnv="limparFiltro">Tirar o filtro</button></div>' : '') + '</div>';
   l.forEach(function (c) {
     var u = c.ultima || {}, e = cnvEstado(c), a = CNV.q && CNV.achados[c.id];
-    h += '<button type="button" class="cnv-it" data-cnv="abrir" data-id="' + esc(c.id) + '" aria-current="' + (c.id === CNV.sel) + '"><span class="cnv-it-1"><b>' + esc(cnvNome(c)) + '</b>' + CNI.zap + '<span class="esp"></span>' +
+    h += '<button type="button" class="cnv-it" data-cnv="abrir" data-id="' + esc(c.id) + '" aria-current="' + (c.id === CNV.sel) + '"><span class="cnv-it-1"><b>' + esc(cnvNome(c)) + '</b>' + (cnvAj('icoOrigem') ? CNI.zap : '') + '<span class="esp"></span>' +
       (c.novas ? '<span class="cnv-nv" aria-label="' + c.novas + (c.novas > 1 ? ' novas' : ' nova') + '">' + c.novas + '</span>' : '') + (c.urgente && c.situacao !== 'feitas' ? '<span class="cnv-urg" role="img" aria-label="Urgente">' + CNI.urg + '</span>' : '') + (c.tipo === 'prestador' || c.prestador ? '<span class="cnv-p" title="Prestador" aria-label="Prestador">P</span>' : '') + cnvPonto(c) + '<time>' + (u.quando ? cnvDia(u.quando, 1) : '') + '</time></span>' +
-      '<p class="un">' + esc(cnvLinha2(c)) + '</p><p' + (c.novas ? ' class="novo"' : '') + '>' + esc(a || (u.sentido === 'saiu' ? 'Nós: ' : '') + (u.texto || 'Sem mensagens ainda')) + '</p><p class="est' + (e.mal ? ' mal' : '') + '">' + esc(e.t) + '</p></button>';
+      '<p class="un">' + esc(cnvAj('padraoContato') ? cnvLinha2(c) : cnvOnde(c)) + '</p><p' + (c.novas ? ' class="novo"' : '') + '>' + esc(a || (u.sentido === 'saiu' ? 'Nós: ' : '') + (u.texto || 'Sem mensagens ainda')) + '</p><p class="est' + (e.mal ? ' mal' : '') + '">' + esc(e.t) + '</p></button>';
   });
   if (CNV.cortado && !CNV.q) h += '<div class="cnv-vazio">Aparecem as 300 mais recentes. Use a busca para achar as antigas.</div>';
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
@@ -6158,7 +6213,7 @@ function cnvBuscar(v) {
 
 /* ---- conversa aberta ---- */
 function cnvAbrir(id, semHist) {
-  if (CNV.sel === id) return;
+  if (CNV.sel === id) return; if (CNV.tela) cnvNumSair();
   cnvGuardarRasc(); cnvGravCancelar();
   var antes = CNV.sel; CNV.sel = id; CNV.modo = 'msg'; CNV.cita = null; CNV.mexeu = Date.now(); CNV.lt = { quem: 'pessoa', un: '' };
   var novo = !semHist && faixa() !== 'computador' && !antes; if (novo) CNV.hist = true; cnvUrl(id, novo);
@@ -6179,6 +6234,7 @@ function cnvFechar() { cnvGuardarRasc(); cnvGravCancelar(); CNV.sel = null; cnvU
 function cnvPop() { // voltar do celular fecha a conversa e fica na lista
   var id = cnvDaUrl();
   CNV.hist = false;
+  if (!cnvAberto()) return; if (id === 'numeros') { cnvNumeros(true); return; } if (CNV.tela) cnvNumSair(); // o voltar sai dos Números
   if (!cnvAberto() || id === (CNV.sel || '')) return;
   if (id && CNV.mapa[id]) cnvAbrir(id, true); else cnvFechar();
 }
@@ -6319,7 +6375,7 @@ function cnvPintarPe() {
   else h += '<div class="cnv-sug" hidden></div><div class="cnv-esc"><div class="cnv-cx"><textarea id="cnvTexto" maxlength="4000" aria-label="' + (nota ? 'Nota interna' : 'Mensagem') + '" placeholder="' + (nota ? 'Só a equipe vê' : c.tipo ? 'Escreva para a pessoa' : 'Escreva para o morador') + '"></textarea>' +
     '<button type="button" class="cnv-in emo" data-cnv="emoji" aria-label="Emojis" title="Emojis">' + CNI.emoji + '</button>' + (temMicro() ? '<button type="button" class="cnv-in" id="cnvMic" aria-label="Ditar" title="Ditar">' + CNI.mic + '</button>' : '') + '</div><div class="cnv-esc-b">' +
     (nota ? '' : '<button type="button" class="cnv-ico gr" data-cnv="anexar" aria-label="Anexar" title="Anexar">' + CNI.clipe + '</button>') +
-    '<button type="button" class="cnv-ico gr cnv-env" data-cnv="enviar" aria-label="' + (nota ? 'Enviar nota interna' : 'Enviar mensagem') + '" title="' + (nota ? 'Enviar nota interna' : 'Enviar') + ' (Ctrl + Enter)">' + CNI.enviar + '</button></div></div>';
+    '<button type="button" class="cnv-ico gr cnv-env" data-cnv="enviar" aria-label="' + (nota ? 'Enviar nota interna' : 'Enviar mensagem') + '" title="' + (nota ? 'Enviar nota interna' : 'Enviar') + ' (' + (cnvEnterEnvia() ? 'Enter' : 'Ctrl + Enter') + ')">' + CNI.enviar + '</button></div></div>';
   h += '<div class="cnv-bts cnv-acoes"><button class="cnv-bt so-pc" data-cnv="novaTarefa">Nova tarefa</button><button class="cnv-bt so-pc" data-cnv="ligarTarefa">Ligar à tarefa</button><button class="cnv-bt so-cel" data-cnv="tarefas">Tarefas</button><button class="cnv-bt" data-cnv="lembrar">Lembrar</button>' +
     (nota ? '' : '<button class="cnv-bt verde" data-cnv="agendar" id="cnvMaisTarde" hidden>' + CNI.relogio + 'Enviar mais tarde</button>') + (ens ? '<button class="cnv-bt claro" data-cnv="ensResponder">Responder como morador</button>' : '') + '</div>';
   el.innerHTML = h;
@@ -6330,7 +6386,7 @@ function cnvEnviar() {
   var texto = t.value.trim(); if (!texto) { t.focus(); return; }
   if (CNV.modo === 'nota') {
     var hoje = new Date().toDateString();
-    if (lerLocal('cnvNotaNao') !== '1' && lerLocal('cnvNotaDia') !== hoje) return cnvConfirmarNota(texto, hoje);
+    if (cnvAj('confirmaNota') && lerLocal('cnvNotaNao') !== '1' && lerLocal('cnvNotaDia') !== hoje) return cnvConfirmarNota(texto, hoje);
     return cnvMandarNota(texto);
   }
   cnvMandar(texto);
@@ -6647,7 +6703,14 @@ function cnvToque(a, b) {
   switch (a) {
     case 'recarregar': cnvCarregar(cnvDaUrl()); break;
     case 'menuApp': abrirMenuPortal(); break;
-    case 'filtro': if (CNV.sel && faixa() !== 'computador') { CNV.hist = false; cnvFechar(); } CNV.filtro = v; if (CNV.q) { CNV.q = ''; $('cnvBusca').value = ''; } cnvPintarLista(); cnvEl('.cnv-itens').scrollTop = 0; break;
+    case 'numeros': cnvNumeros(); break;
+    case 'numFechar': cnvNumFechar(); break;
+    case 'numDeNovo': CNV.tela = ''; cnvEl('.cnv-num').remove(); cnvNumeros(true); break;
+    case 'numPdf': cnvNumPdf(); break;
+    case 'numDias': case 'numQuem': case 'numVis': case 'numDia': case 'numAba': case 'numCondo': case 'numNo': case 'numSem': case 'numHora': cnvNumToque(a, v); break;
+    case 'ajustes': cnvAjustes(); break;
+    case 'janela': cnvJanela(); break;
+    case 'filtro': if (CNV.tela) { cnvUrl(''); cnvNumSair(); } if (CNV.sel && faixa() !== 'computador') { CNV.hist = false; cnvFechar(); } CNV.filtro = v; if (CNV.q) { CNV.q = ''; $('cnvBusca').value = ''; } cnvPintarLista(); cnvEl('.cnv-itens').scrollTop = 0; break;
     case 'limparFiltro': CNV.com = CNV.condo = ''; cnvPintarTopo(); cnvPintarLista(); break;
     case 'ordenar': CNV.ordem = CNV.ordem === 'espera' ? 'recentes' : 'espera'; cnvPintarTopo(); cnvPintarItens(); avisar(CNV.ordem === 'espera' ? 'Primeiro quem espera há mais tempo.' : 'Primeiro as mais recentes.'); break;
     case 'filtrar':
@@ -6780,7 +6843,7 @@ function cnvProntas() {
 }
 function cnvAjustarProntas() {
   cnvJan('Ajustar respostas prontas', 'Escreva "/" e o atalho na mensagem para usar', '<div class="cnv-ops">' + (CNV.resp.map(function (x) { return '<button class="cnv-op cnv-rp" data-r="' + esc(x.id) + '"><b>' + esc(x.nome) + '</b><i>/' + esc(x.atalho) + '</i><small>' + esc((x.codigo ? (nomeCondo(x.codigo) || x.codigo) : 'Todos os condomínios') + (x.ensaio ? ', exemplo do ensaio' : '')) + '</small></button>'; }).join('') || '<p style="margin:0">Nenhuma ainda.</p>') + '</div><div class="cnv-bts"><button class="cnv-bt cheio" data-r="">Nova resposta</button><button class="cnv-bt" id="cnvRv">Voltar</button></div>', function (r) {
-    r.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) cnvEditarPronta(CNV.resp.filter(function (x) { return x.id === b.getAttribute('data-r'); })[0]); else if (e.target.closest('#cnvRv')) cnvProntas(); });
+    r.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) cnvEditarPronta(CNV.resp.filter(function (x) { return x.id === b.getAttribute('data-r'); })[0]); else if (e.target.closest('#cnvRv')) { if (cnvSel()) cnvProntas(); else cnvAjustes(); } });
   });
 }
 function cnvEditarPronta(x) {
@@ -6827,7 +6890,8 @@ function cnvProgHtml(c) {
 }
 function cnvProgJa() { var c = cnvSel(), tx = c.programada.texto; cnvAplicar('agendaCancelar', {}).then(function (r) { if (r.ok) cnvFila('conversas.enviar', { id: c.id, texto: tx }, { tipo: 'texto', texto: tx }); }); }
 function cnvAgendarEnvio(p) {
-  var c = cnvSel(), t = $('cnvTexto'), lim = new Date(c.janelaAte), q = new Date(), tx = p ? p.texto : t.value.trim(); q.setHours(8, 0, 0, 0); if (q <= new Date()) q.setDate(q.getDate() + 1);
+  var c = cnvSel(), t = $('cnvTexto'), lim = new Date(c.janelaAte), q = new Date(), tx = p ? p.texto : t.value.trim(), hs = cnvAj('horaTarde').split(':'), fds = function (x) { return !cnvAj('fimDeSemana') && (x.getDay() === 0 || x.getDay() === 6); }; q.setHours(+hs[0], +hs[1], 0, 0); if (q <= new Date()) q.setDate(q.getDate() + 1);
+  while (fds(q)) q.setDate(q.getDate() + 1);
   if (q >= lim) q = new Date(Math.max(Date.now() + 600000, Math.min(lim - 600000, Date.now() + 3600000)));
   if (p && !p.segurada && !p.erro) q = new Date(p.para);
   var iso = cnvIsoLocal(q);
@@ -6835,7 +6899,7 @@ function cnvAgendarEnvio(p) {
     '<p style="margin:0;color:var(--suave2)">Pelo prazo de 24 horas da Meta, até ' + cnvDiaHora(lim) + '.</p><label class="cnv-chk"><input type="checkbox" id="cnvAs"' + (!p || p.segurar ? ' checked' : '') + '> Se o morador escrever antes, segurar o envio e me avisar</label>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvAg">Programar o envio</button></div>', function (r) {
     r.querySelector('#cnvAg').addEventListener('click', function () {
       var d = r.querySelector('#cnvAd').value, h = r.querySelector('#cnvAh').value, w = new Date(d + 'T' + h), x = r.querySelector('#cnvAt').value.trim();
-      if (!cnvAviso(r, !x ? 'Escreva a mensagem.' : !d || !h || isNaN(w) ? 'Escolha o dia e a hora.' : w <= new Date() ? 'Esse horário já passou.' : w >= lim ? 'Escolha um horário antes de ' + cnvDiaHora(lim) + '.' : '')) return;
+      if (!cnvAviso(r, !x ? 'Escreva a mensagem.' : !d || !h || isNaN(w) ? 'Escolha o dia e a hora.' : w <= new Date() ? 'Esse horário já passou.' : w >= lim ? 'Escolha um horário antes de ' + cnvDiaHora(lim) + '.' : fds(w) ? 'Sábado e domingo estão desligados em Ajustes.' : '')) return;
       gravar('conversas.agendar', { id: c.id, texto: x, para: w.toISOString(), segurar: r.querySelector('#cnvAs').checked }).then(function (q) {
         if (!q.ok) return cnvAviso(r, q.mensagem); fecharCamadas(); cnvPor(q.conversa); if (!p) cnvLimparTexto(); cnvPintarLista(); cnvPintarCab(); cnvAgendar(true); cnvDigitou(); avisar('Programada para ' + cnvDiaHora(w) + '.');
       });
@@ -6864,7 +6928,7 @@ function cnvReagir(b, id) {
 /* ---- ligação ---- */
 function cnvTelefone(b) {
   var c = cnvSel(), n = String(c.telefone || '').replace(/\D/g, '');
-  cnvMenu(b, (n ? '<a class="menu-item" href="tel:+' + n + '" data-a="ligar">Ligar para ' + esc(cnvFone(n)) + '</a>' + cnvItem('copiar', 'Copiar o número') : '') + cnvItem('rec', 'Registrar ligação recebida') + cnvItem('fez', 'Registrar ligação feita'), function (x) {
+  cnvMenu(b, (n ? '<a class="menu-item" href="tel:+' + n + '" data-a="ligar">Ligar para ' + esc(cnvFone(n)) + '</a>' + cnvItem('copiar', 'Copiar o número') : '') + (cnvAj('ligacao') ? cnvItem('rec', 'Registrar ligação recebida') + cnvItem('fez', 'Registrar ligação feita') : ''), function (x) {
     if (x === 'copiar') navigator.clipboard.writeText('+' + n).then(function () { avisar('Número copiado.'); }, function () { avisar('Não consegui copiar.', true); });
     if (x === 'rec' || x === 'fez') cnvRegLigacao(c, x === 'fez');
   });
@@ -7008,7 +7072,7 @@ function cnvPdfVer(d) {
         gravar('conversas.exportar', Object.assign({ pasta: b.getAttribute('data-x') === '1' }, d)).then(function (y) {
           if (!y.ok) return cnvAviso(r, y.mensagem); fecharCamadas(); cnvAgendar(true);
           if (y.link) return avisar('PDF salvo na pasta da unidade.', false, { rotulo: 'Abrir', seg: 9, fn: function () { window.open(y.link, '_blank', 'noopener'); } });
-          var a = document.createElement('a'); a.href = URL.createObjectURL(b64ParaBlob(y.dados, 'application/pdf')); a.download = y.nome; document.body.appendChild(a); a.click(); a.remove(); avisar('PDF baixado.');
+          cnvBaixar(y);
         });
       });
     });
@@ -7017,10 +7081,238 @@ function cnvPdfVer(d) {
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-cnv]'); if (b && !b.disabled && modAtual === 'conversas') cnvToque(b.getAttribute('data-cnv'), b); });
 document.addEventListener('input', function (e) { if (e.target.id === 'cnvBusca') cnvBuscar(e.target.value); if (e.target.id === 'cnvTexto') cnvDigitou(); });
 document.addEventListener('change', function (e) { if (e.target.id === 'cnvLtUn') { CNV.lt.un = e.target.value; cnvPintarContato(); } });
-document.addEventListener('keydown', function (e) { if (e.target.id === 'cnvTexto' && cnvSugTecla(e)) return; if (e.target.id === 'cnvTexto' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cnvEnviar(); } });
+document.addEventListener('keydown', function (e) { if (e.target.id === 'cnvTexto' && cnvSugTecla(e)) return; if (e.target.id === 'cnvTexto' && e.key === 'Enter' && !e.isComposing && (e.ctrlKey || e.metaKey || (!e.shiftKey && cnvEnterEnvia()))) { e.preventDefault(); cnvEnviar(); } });
 document.addEventListener('load', function (e) { var el = e.target.closest && e.target.closest('.cnv-msgs'); if (el && CNV.noFim) el.scrollTop = el.scrollHeight; }, true); // a foto abriu: continua no fim da conversa
 document.addEventListener('scroll', function (e) { var el = e.target; if (el.classList && el.classList.contains('cnv-msgs')) CNV.noFim = el.scrollHeight - el.scrollTop - el.clientHeight < 120; }, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && cnvAberto()) { cnvLer(); cnvAgendar(true); } });
+/* ================= Ajustes do módulo (v1.146) =================
+   Só o que já funciona. O que é da equipe vai para o motor; tecla de envio é deste aparelho. */
+function cnvAj(k) { var p = { whatsapp: true, ligacao: true, horaTarde: '08:00', fimDeSemana: false, confirmaNota: true, icoOrigem: true, padraoContato: true, novaCom: '', vinho: 4, feitasDias: 0 }; return CNV.aj && CNV.aj[k] !== undefined ? CNV.aj[k] : p[k]; }
+function cnvEnterEnvia() { return lerLocal('cnvTecla') === 'enter' && faixa() === 'computador'; }
+function cnvHoras(n) { return String(n).replace('.', ',') + ' h'; }
+function cnvCores(v) { return [['p0', 'chegou agora'], ['p1', cnvHoras(v / 4)], ['p2', cnvHoras(v / 2)], ['p4', cnvHoras(v)], ['p8', cnvHoras(v * 2) + ' ou mais']].map(function (x) { return '<span><i class="cnv-pt ' + x[0] + '"></i>' + x[1] + '</span>'; }).join(''); }
+function cnvAjustes() {
+  var ch = function (k, rot, sub) { return '<label class="cnv-chk"><input type="checkbox" data-k="' + k + '"' + (cnvAj(k) ? ' checked' : '') + '><span>' + rot + (sub ? '<small>' + sub + '</small>' : '') + '</span></label>'; };
+  var se = function (k, l) { return '<select class="campo" data-k="' + k + '" id="cnvJ' + k + '">' + l.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(cnvAj(k)) ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>'; };
+  var tecla = lerLocal('cnvTecla') === 'enter' ? 'enter' : 'ctrl', sujo = false, off = lerLocal('cnvNotaNao') === '1';
+  cnvJan('Configurar Conversas', 'Vale para toda a equipe, menos onde diz "neste aparelho"', '<fieldset class="cnv-fs"><legend>Canais de entrada</legend>' + ch('whatsapp', 'WhatsApp', CNV.modoMotor === 'oficial' ? 'Mensagens do seu número' : CNV.modoMotor === 'teste' ? 'Mensagens do número de teste' : 'No ensaio, só pessoas fictícias') + ch('ligacao', 'Ligação', 'Botão para registrar ligação recebida ou feita') +
+      '<p>Desligar um canal não apaga nada: as conversas e tarefas já abertas continuam. E-mail, eCondos e Nitidez entram na terceira etapa.</p></fieldset>' +
+    '<div class="cnv-bts"><button type="button" class="cnv-bt" data-ir="prontas">Ajustar respostas prontas</button><button type="button" class="cnv-bt" data-ir="urg">Assuntos urgentes</button></div>' +
+    '<fieldset class="cnv-fs"><legend>Enviar mais tarde</legend><label><span class="cnv-rot">Horário sugerido</span><input type="time" class="campo" data-k="horaTarde" value="' + esc(cnvAj('horaTarde')) + '"></label>' + ch('fimDeSemana', 'Permitir também sábado e domingo') + '</fieldset>' +
+    '<fieldset class="cnv-fs"><legend>Nota interna</legend>' + ch('confirmaNota', 'Pedir confirmação ao enviar nota interna') + '<p>Aparece na primeira nota do dia de cada pessoa.' + (off ? ' Neste aparelho você pediu para não perguntar mais. Salvar com a opção marcada volta a perguntar.' : '') + '</p></fieldset>' +
+    '<fieldset class="cnv-fs"><legend>Tecla para enviar, neste aparelho</legend><div class="cnv-segm" id="cnvJt">' + [['ctrl', 'Ctrl + Enter'], ['enter', 'Enter']].map(function (x) { return '<button type="button" data-t="' + x[0] + '" aria-pressed="' + (x[0] === tecla) + '">' + x[1] + '</button>'; }).join('') + '</div><p id="cnvJx"></p></fieldset>' +
+    '<fieldset class="cnv-fs"><legend>Lista de conversas</legend>' + ch('icoOrigem', 'Mostrar o ícone de origem depois do nome') + ch('padraoContato', 'Mostrar o contato no padrão de Contatos', 'Exemplo: AP 72 - RESIDENCIAL AURORA - AURO - MORA') +
+      '<label><span class="cnv-rot">Conversa nova começa com</span>' + se('novaCom', [['', 'Ninguém, até alguém responder']].concat(CNV.equipe.map(function (p) { return [p.email, p.email === CNV.eu ? 'Você' : p.nome]; }))) + '</label>' +
+      '<label><span class="cnv-rot">Cores da bolinha pelo tempo de espera</span>' + se('vinho', [2, 4, 8, 24].map(function (h) { return [h, 'Vinho em ' + h + ' h']; })) + '</label><div class="cnv-cores" id="cnvJc">' + cnvCores(cnvAj('vinho')) + '</div>' +
+      '<label><span class="cnv-rot">Conversa respondida, sem retorno da pessoa</span>' + se('feitasDias', [[0, 'Fica até alguém concluir'], [1, 'Vai para Feitas em 1 dia'], [3, 'Vai para Feitas em 3 dias'], [7, 'Vai para Feitas em 7 dias']]) + '</label><p>Com tarefa aberta, envio programado ou assunto urgente, ela não sai sozinha. Se a pessoa escrever, volta para a entrada.</p></fieldset>' +
+    '<fieldset class="cnv-fs"><legend>O que cada pessoa vê</legend><p>Fica em Perfis de acesso, junto com o posto de cada um.</p></fieldset>' + CNV_ERR + '<div class="cnv-salva"><button class="cnv-bt cheio" id="cnvJs">Salvar</button></div>', function (r) {
+    var q = function (i) { return r.querySelector('#' + i); }, dica = function () { q('cnvJx').textContent = tecla === 'enter' ? 'Enter envia e Shift + Enter pula linha. No celular, o envio continua pelo botão.' : 'Enter pula linha e Ctrl + Enter envia.'; };
+    r.classList.add('cnv-ajj'); dica();
+    r.addEventListener('change', function (e) { sujo = true; if (e.target.id === 'cnvJvinho') q('cnvJc').innerHTML = cnvCores(+e.target.value); });
+    r.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t],[data-ir]'); if (!b) return;
+      if (b.hasAttribute('data-t')) { tecla = b.getAttribute('data-t'); sujo = true; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); return dica(); }
+      if (sujo) return cnvAviso(r, 'Salve antes o que você mudou aqui.');
+      if (b.getAttribute('data-ir') === 'urg') cnvUrgPalavras(); else cnvAjustarProntas();
+    });
+    q('cnvJs').addEventListener('click', function () {
+      var a = {}; Array.prototype.forEach.call(r.querySelectorAll('[data-k]'), function (x) { a[x.getAttribute('data-k')] = x.type === 'checkbox' ? x.checked : /^(vinho|feitasDias)$/.test(x.getAttribute('data-k')) ? +x.value : x.value; });
+      if (!a.horaTarde) return cnvAviso(r, 'Escolha o horário sugerido.');
+      gravar('conversas.ajustesSalvar', { ajustes: a }).then(function (x) {
+        if (!x.ok) return cnvAviso(r, x.mensagem);
+        guardarLocal('cnvTecla', tecla); if (a.confirmaNota) guardarLocal('cnvNotaNao', '0');
+        CNV.aj = x.ajustes; fecharCamadas(); cnvPintarTopo(); cnvPintarLista(); if (cnvSel()) { cnvPintarCab(); cnvPintarPe(); } avisar('Ajustes salvos.');
+      });
+    });
+  });
+}
+
+/* ================= Conversas em janela separada (v1.146), só no computador =================
+   Outra janela do navegador, com o mesmo acesso. Se já estiver aberta, só volta para a frente e não perde o que foi escrito. */
+function cnvSolta() { try { return new URLSearchParams(location.search).get('janela') === '1'; } catch (e) { return false; } }
+function cnvJanela() {
+  var w = CNV.jan, url = location.pathname + '?m=conversas&janela=1' + (CNV.sel ? '&cv=' + encodeURIComponent(CNV.sel) : ''), nova;
+  if (w && !w.closed) { w.focus(); return; }
+  var L = Math.min(1500, screen.availWidth - 60), A = Math.min(950, screen.availHeight - 60);
+  w = window.open('', 'cnvJanela', 'popup=yes,width=' + L + ',height=' + A + ',left=' + Math.round((screen.availWidth - L) / 2) + ',top=' + Math.round((screen.availHeight - A) / 2));
+  if (!w) return avisar('O navegador bloqueou a janela. Permita pop-ups para este site e toque de novo.', true);
+  try { nova = w.location.href === 'about:blank'; } catch (e) { nova = true; }
+  if (nova) w.location.href = url;
+  CNV.jan = w; w.focus();
+}
+
+/* ================= Números (v1.146) =================
+   Uma linha por atendimento, sem nome nem texto (motor: Conversas_Numeros.gs). Filtrar não chama o servidor. */
+var CNV_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], CNV_SEML = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+var CNV_QUEM = { condomino: 'Condôminos', prestador: 'Prestadores e fornecedores', outro: 'Outros contatos', sem: 'Sem cadastro' }, CNV_CANAL = { w: 'WhatsApp', l: 'Ligação' };
+function cnvNumeros(semHist) {
+  if (CNV.tela === 'numeros') return;
+  cnvGuardarRasc(); cnvGravCancelar(); if (CNV.sel) { CNV.sel = null; CNV.hist = false; cnvPintarItens(); cnvPintarConversa(); }
+  CNV.tela = 'numeros'; CNV.n = CNV.n || { dias: 7, quem: '', condo: '', vis: 'visual', aba: 'quem' }; CNV.n.no = ''; CNV.n.dia = null; CNV.n.sem = -1;
+  CNV.histN = !semHist; cnvUrl('numeros', !semHist);
+  cnvEl('.cnv').classList.add('num'); cnvEl('.cnv').insertAdjacentHTML('beforeend', '<div class="cnv-num" tabindex="-1"></div>'); cnvPintarLista(); cnvNumPintar(); cnvEl('.cnv-num').focus();
+  if (!CNV.num || Date.now() - CNV.num.lido > 300000) api('conversas.numeros', {}).then(function (r) {
+    if (r.ok) { r.lido = Date.now(); CNV.num = r; } else CNV.numErro = r.mensagem || 'Não consegui buscar os números.';
+    if (CNV.tela === 'numeros' && cnvAberto()) cnvNumPintar();
+  });
+}
+function cnvNumSair() { CNV.tela = ''; CNV.histN = false; var e = cnvEl('.cnv-num'); if (e) e.remove(); cnvEl('.cnv').classList.remove('num'); cnvPintarLista(); }
+function cnvNumFechar() { if (CNV.histN) return history.back(); cnvUrl(''); cnvNumSair(); }
+function cnvPct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function cnvDur(min) { return min < 60 ? Math.round(min) + ' min' : min < 2880 ? cnvHoras(Math.round(min / 6) / 10) : cnvHoras(Math.round(min / 60)); }
+function cnvConta(l, f) { var o = {}; l.forEach(function (x) { var k = f(x); o[k] = (o[k] || 0) + 1; }); return o; }
+/* tudo o que a tela e o PDF mostram sai daqui */
+function cnvNumConta() {
+  var n = CNV.n, h = new Date(), ini, i, o = { dias: [] }; h.setHours(0, 0, 0, 0);
+  for (i = n.dias - 1; i >= 0; i--) { var d = new Date(h); d.setDate(d.getDate() - i); o.dias.push({ d: d, k: cnvDiaDe(d), c: 0, r: 0 }); }
+  ini = o.dias[0].d.getTime(); var por = {}; o.dias.forEach(function (x) { por[x.k] = x; });
+  var todos = CNV.num.regs.filter(function (x) { return (!n.quem || (n.quem === 'c') === (x.q === 'condomino')) && (!n.condo || x.c === n.condo); }), per = CNV.num.regs.filter(function (x) { return x.d >= ini && (!n.quem || (n.quem === 'c') === (x.q === 'condomino')); });
+  todos.forEach(function (x) { if (x.f >= ini) { var y = por[cnvDiaDe(x.f)]; if (y) y.r++; } });
+  o.l = todos.filter(function (x) { return x.d >= ini; }); o.l.forEach(function (x) { var y = por[cnvDiaDe(x.d)]; if (y) y.c++; });
+  o.total = o.l.length; o.fim = o.l.filter(function (x) { return x.f; }).length; o.saiu = o.dias.reduce(function (s, x) { return s + x.r; }, 0);
+  o.cond = o.l.filter(function (x) { return x.q === 'condomino'; }).length;
+  var rs = o.l.filter(function (x) { return x.r >= 0; }).map(function (x) { return x.r; }).sort(function (a, b) { return a - b; }), m = rs.length >> 1; o.resp = !rs.length ? -1 : rs.length % 2 ? rs[m] : (rs[m - 1] + rs[m]) / 2;
+  var cods = {}; CNV.num.condos.forEach(function (c) { cods[c.codigo] = c; });
+  o.condos = CNV.num.condos.map(function (c) { var l = per.filter(function (x) { return x.c === c.codigo; }), u = {}; l.forEach(function (x) { u[x.u] = 1; }); return { codigo: c.codigo, nome: c.nome, un: c.unidades, n: l.length, u: Math.min(Object.keys(u).length, c.unidades || 1e9) }; }).filter(function (c) { return c.n; }).sort(function (a, b) { return b.n - a.n; });
+  o.nomeC = function (c) { return c ? (cods[c] || {}).nome || c : 'Sem condomínio'; };
+  o.gr = []; for (i = 0; i < 7; i++) o.gr.push(new Array(24).fill(0)); o.fora = 0;
+  o.l.forEach(function (x) { var q = new Date(x.d), s = q.getDay(), hh = q.getHours(); o.gr[(s + 6) % 7][hh]++; if (s === 0 || s === 6 || hh < 8 || hh >= 18) o.fora++; });
+  o.horas = o.gr[0].map(function (z, k) { return o.gr.reduce(function (s, l) { return s + l[k]; }, 0); }); o.pico = o.horas.indexOf(Math.max.apply(null, o.horas));
+  var ct = o.l.filter(function (x) { return x.t[0] + x.t[1] + x.t[2] > 0; }); o.t = [0, 1, 2].map(function (k) { return ct.length ? ct.reduce(function (s, x) { return s + x.t[k]; }, 0) / ct.length : 0; });
+  o.espera = Object.keys(CNV.mapa).map(function (k) { return CNV.mapa[k]; }).filter(function (c) { return c.situacao === 'nos' && (!n.condo || c.codigo === n.condo) && (!n.quem || (n.quem === 'c') === (c.tipo !== 'prestador' && c.tipo !== 'outro' && !!c.unidade)); }).sort(function (a, b) { return cnvEspera(a) - cnvEspera(b); });
+  return o;
+}
+function cnvNumPintar() {
+  var el = cnvEl('.cnv-num'), n = CNV.n; if (!el) return;
+  var topo = '<div class="cnv-num-cab">' + '<button type="button" class="cnv-ico" data-cnv="numFechar" aria-label="Voltar para as conversas" title="Voltar para as conversas">' + CNI.voltar + '</button><div><h1>Números</h1>' + (CNV.num && CNV.num.exemplo ? '<small>Números de exemplo</small>' : '') + '</div><span class="esp"></span><button type="button" class="cnv-bt claro" data-cnv="numPdf"' + (CNV.num ? '' : ' disabled') + '>' + CNI.pdf + 'Gerar PDF</button></div>';
+  if (!CNV.num) { el.innerHTML = topo + '<div class="cnv-vazio">' + (CNV.numErro ? esc(CNV.numErro) + '<div class="cnv-bts"><button class="cnv-bt" data-cnv="numDeNovo">Tentar de novo</button></div>' : 'Juntando os números…') + '</div>'; CNV.numErro = ''; return; }
+  var o = CNV.nc = cnvNumConta(), pos = el.scrollTop, bt = function (a, v, r, on) { return '<button type="button" class="cnv-bt" data-cnv="' + a + '" data-v="' + v + '" aria-pressed="' + !!on + '">' + r + '</button>'; };
+  var filtros = '<div class="cnv-num-f"><span class="cnv-seg">' + bt('numDias', 7, '7 dias', n.dias === 7) + bt('numDias', 28, '4 semanas', n.dias === 28) + '</span><span class="cnv-seg">' + bt('numQuem', '', 'Todos', !n.quem) + bt('numQuem', 'c', 'Só condôminos', n.quem === 'c') + bt('numQuem', 'o', 'Outros contatos', n.quem === 'o') + '</span>' +
+    '<select class="campo cnv-sel" id="cnvNc" aria-label="Condomínio"><option value="">Todos os condomínios</option>' + CNV.num.condos.slice().sort(function (a, b) { return cmpNome(a.nome, b.nome); }).map(function (c) { return '<option value="' + esc(c.codigo) + '"' + (c.codigo === n.condo ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('') + '</select><span class="cnv-seg">' + bt('numVis', 'visual', 'Visual', n.vis === 'visual') + bt('numVis', 'barras', 'Barras', n.vis === 'barras') + '</span></div>';
+  var q = function (id, tit, sub, corpo, larga) { return '<section class="cnv-q' + (larga ? ' larga' : '') + '" id="cnvQ' + id + '"><h2>' + tit + '</h2><p class="sub">' + sub + '</p>' + corpo + '</section>'; };
+  var h = topo + '<div class="cnv-num-c">' + filtros;
+  if (!o.total) h += '<div class="cnv-q larga"><p>Nenhuma conversa nova com este filtro no período.</p></div>';
+  else h += cnvNumTopo(o);
+  h += '<div class="cnv-num-g">' + q('esp', 'Quem espera por nós agora', 'Cada círculo é uma conversa. Toque para abrir.', cnvNumEspera(o));
+  if (o.total && n.vis === 'visual') h += q('pre', 'Os prédios que mais chamaram', 'Janela acesa é unidade que chamou no período. Toque em um prédio para filtrar.', cnvNumPredios(o)) + q('cam', 'O caminho das conversas', 'Toque em um nome para seguir o caminho.', cnvNumCaminho(o), true) + q('rel', 'Relógio da semana', 'As 24 horas em volta. Do centro para fora, de segunda a domingo.', cnvNumRelogio(o)) + q('tem', 'Tempo em cada situação', 'Média por conversa.', cnvNumBarras(cnvNumTempo(o)));
+  else if (o.total) h += cnvNumBlocos(o).filter(function (b) { return b.id !== 'resumo'; }).map(function (b) { return q(b.id, b.titulo, b.sub, cnvNumBarras(b.linhas)); }).join('');
+  el.innerHTML = h + '</div>' + (CNV.num.cortado ? '<p class="sub">O período tem conversas demais para uma leitura só: aparecem as mais recentes.</p>' : '') + '</div>'; el.scrollTop = pos;
+}
+/* total, linha por dia e os quatro números principais */
+function cnvNumTopo(o) {
+  var n = CNV.n, D = o.dias, mx = Math.max.apply(null, D.map(function (x) { return Math.max(x.c, x.r); }).concat(1)), W = 560, H = 130, px = function (i) { return 14 + i * (W - 28) / (D.length - 1); }, py = function (v) { return H - 6 - v / mx * (H - 22); };
+  var alto = D.reduce(function (a, x, i) { return x.c > D[a].c ? i : a; }, 0), s = n.dia === null || n.dia >= D.length ? alto : n.dia, dif = o.total - o.saiu, nomeD = function (x) { return n.dias === 7 ? CNV_SEML[x.d.getDay()] : CNV_SEML[x.d.getDay()] + ', ' + ('0' + x.d.getDate()).slice(-2) + '/' + ('0' + (x.d.getMonth() + 1)).slice(-2); };
+  var linha = function (k) { return D.map(function (x, i) { return (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(x[k]).toFixed(1); }).join(''); }, larg = (W - 28) / (D.length - 1);
+  var svg = '<svg class="cnv-lin" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Conversas por dia"><rect x="' + (px(s) - Math.min(larg, 44) / 2) + '" y="0" width="' + Math.min(larg, 44) + '" height="' + H + '" rx="4" fill="#fff" opacity=".12"/><path d="' + linha('c') + 'L' + px(D.length - 1) + ' ' + H + 'L' + px(0) + ' ' + H + 'Z" fill="#C9A46A" opacity=".16"/><path d="' + linha('r') + '" fill="none" stroke="#7FA6E8" stroke-width="2"/><path d="' + linha('c') + '" fill="none" stroke="#C9A46A" stroke-width="2.5"/>' +
+    ['r', 'c'].map(function (k) { return '<circle cx="' + px(s) + '" cy="' + py(D[s][k]) + '" r="5" fill="' + (k === 'c' ? '#C9A46A' : '#7FA6E8') + '" stroke="#0F2646" stroke-width="2"/>'; }).join('') +
+    D.map(function (x, i) { return '<rect x="' + (px(i) - larg / 2) + '" y="0" width="' + larg + '" height="' + H + '" fill="transparent" data-cnv="numDia" data-v="' + i + '" role="button" tabindex="' + (i === s ? 0 : -1) + '" aria-label="' + nomeD(x) + ': chegaram ' + x.c + ', resolvidas ' + x.r + '"/>'; }).join('') + '</svg>';
+  var rot = '<div class="cnv-lin-r" aria-hidden="true">' + D.map(function (x, i) { return n.dias !== 7 && (D.length - 1 - i) % 7 ? '' : '<span style="left:' + (px(i) / W * 100).toFixed(1) + '%">' + (n.dias === 7 ? CNV_SEM[x.d.getDay()] : ('0' + x.d.getDate()).slice(-2) + '/' + ('0' + (x.d.getMonth() + 1)).slice(-2)) + '</span>'; }).join('') + '</div>';
+  var k = function (v, r, sub) { return '<div><b>' + v + '</b><span>' + r + '</span><small>' + sub + '</small></div>'; };
+  return '<section class="cnv-hero"><div class="cnv-hero-1"><div><b class="tot">' + o.total + '</b><strong>' + (o.total === 1 ? 'conversa nova' : 'conversas novas') + ' em ' + (n.dias === 7 ? '7 dias' : '4 semanas') + '</strong><p>' + nomeD(D[alto]) + ' teve mais movimento, com ' + D[alto].c + (D[alto].c === 1 ? ' conversa. ' : ' conversas. ') + (dif > 0 ? 'Entraram ' + dif + ' a mais do que foram resolvidas.' : dif < 0 ? 'Foram resolvidas ' + -dif + ' a mais do que entraram.' : 'Entraram e foram resolvidas na mesma quantidade.') + '</p></div>' +
+    '<div class="cnv-hero-g"><div class="leg"><b>' + nomeD(D[s]) + '</b><span><i style="background:#C9A46A"></i>Chegaram ' + D[s].c + '</span><span><i style="background:#7FA6E8"></i>Resolvidas ' + D[s].r + '</span></div>' + svg + rot + '</div></div>' +
+    '<div class="cnv-kpi">' + k(o.cond, 'De condôminos', cnvPct(o.cond, o.total) + '% do total') + k(o.resp < 0 ? '-' : cnvDur(o.resp), 'Primeira resposta', o.resp < 0 ? 'ainda sem resposta' : 'metade sai antes disso') + k(cnvPct(o.fim, o.total) + '%', 'Resolvidas', o.fim + ' de ' + o.total) + k(o.espera.length, 'Esperando por nós', 'agora') + '</div></section>';
+}
+function cnvNumEspera(o) {
+  var fx = [[0, 'até 30 min'], [30, '30 min a 1 h'], [60, '1 a 4 h'], [240, '4 a 24 h'], [1440, 'mais de 24 h']], g = fx.map(function () { return []; }); if (!o.espera.length) return '<p>Ninguém esperando.</p>';
+  o.espera.forEach(function (c) { var e = cnvEspera(c), i = 4; while (i && e < fx[i][0]) i--; g[i].push(c); });
+  var u = o.espera[o.espera.length - 1];
+  return '<div class="cnv-esps">' + g.map(function (l, i) { return '<div><div class="cs">' + l.slice(0, 20).map(function (c) { var p = String(c.nome || c.nomePerfil || '').trim().split(/\s+/), s = p[0] ? (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase() : '?', cl = (cnvPonto(c).match(/ (p\d)/) || [])[1] || '', d = cnvNome(c) + ', esperando ' + cnvTempo(cnvEspera(c)); return '<button type="button" class="ci ' + cl + '" data-cnv="abrir" data-id="' + esc(c.id) + '" title="' + esc(d) + '" aria-label="' + esc(d) + '">' + esc(s) + '</button>'; }).join('') + (l.length > 20 ? '<small>+ ' + (l.length - 20) + '</small>' : '') + '</div><i style="opacity:' + (0.25 + i * 0.18) + '"></i><b>' + l.length + '</b><small>' + fx[i][1] + '</small></div>'; }).join('') + '</div><p>Maior espera: ' + esc(cnvNome(u)) + ', ' + cnvDur(cnvEspera(u)) + '.</p>';
+}
+function cnvNumPredios(o) {
+  var n = CNV.n, l = o.condos.slice(0, 6), junta = 0, alt = 0;
+  var h = '<div class="cnv-pred">' + l.map(function (c) {
+    var por = Math.max(1, Math.ceil((c.un || 0) / 144)), tot = Math.max(12, Math.ceil((c.un || 24) / por)), col = Math.max(4, Math.min(12, Math.round(Math.sqrt(tot)))), lin = Math.ceil(tot / col), ace = c.un ? Math.max(1, Math.round(c.u / por)) : 0, W = col * 9 + 9, H = lin * 11 + 22, on = {}, s = 7, i, k; if (por > 1) junta = Math.max(junta, por);
+    for (i = 0; i < c.codigo.length; i++) s = s * 31 + c.codigo.charCodeAt(i) & 0xffff;
+    for (i = 0; i < ace && i < tot; i++) { do { s = (s * 75 + 74) % 65537; k = s % tot; } while (on[k]); on[k] = 1; }
+    var j = ''; alt = Math.max(alt, H); for (i = 0; i < tot; i++) j += '<rect x="' + (6 + (i % col) * 9) + '" y="' + (12 + Math.floor(i / col) * 11) + '" width="6" height="7" rx="1" fill="' + (on[i] ? '#F2D184' : '#3B5684') + '"/>';
+    return '<button type="button" data-cnv="numCondo" data-v="' + esc(c.codigo) + '" aria-pressed="' + (n.condo === c.codigo) + '"' + (n.condo && n.condo !== c.codigo ? ' class="fraco"' : '') + '><span class="pr"><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px" aria-hidden="true"><rect x="' + (W / 2 - 6) + '" y="0" width="12" height="8" fill="#0F2646"/><rect y="5" width="' + W + '" height="' + (H - 5) + '" rx="1.5" fill="#0F2646"/>' + j + '<rect x="' + (W / 2 - 3) + '" y="' + (H - 8) + '" width="6" height="8" fill="#C9A46A"/></svg></span><b>' + c.n + '</b><small>' + (c.n === 1 ? 'conversa' : 'conversas') + '</small><strong>' + esc(c.nome) + '</strong><small>' + (c.un ? c.u + ' de ' + c.un + ' unidades' : 'unidades sem cadastro') + '</small></button>';
+  }).join('') + '</div>';
+  return (l.length ? h.replace(/class="pr"/g, 'class="pr" style="height:' + alt + 'px"') : '<p>Nenhuma conversa ligada a um condomínio no período.</p>') + '<p class="sub">A posição da janela não indica o apartamento.' + (junta ? ' Em prédio grande, cada janela vale mais de uma unidade.' : '') + (o.condos.length > 6 ? ' Aparecem os 6 que mais chamaram; todos estão em Barras.' : '') + '</p>';
+}
+/* três colunas ligadas: quem chamou, por onde e de qual condomínio */
+function cnvNumCaminho(o) {
+  var n = CNV.n, top = o.condos.slice(0, 5).map(function (c) { return c.codigo; }), cC = function (x) { return !x.c ? 'z:' : top.indexOf(x.c) >= 0 ? 'z:' + x.c : 'z:*'; }, cel = faixa() === 'celular';
+  var cols = [['q', function (x) { return 'q:' + x.q; }], ['k', function (x) { return 'k:' + x.k; }], ['z', cC]]; if (cel) cols = n.aba === 'quem' ? cols.slice(0, 2) : cols.slice(1);
+  var nome = function (id) { var a = id.charAt(0), v = id.slice(2); return a === 'q' ? CNV_QUEM[v] : a === 'k' ? CNV_CANAL[v] : v === '*' ? 'Outros condomínios' : o.nomeC(v); };
+  var W = cel ? 340 : 760, H = 250, mE = cel ? 124 : 170, mD = cel ? 112 : 170, G = 14, pos = {}, col = cols.map(function (c) { var t = cnvConta(o.l, c[1]); return Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }).map(function (k) { return { id: k, n: t[k] }; }); });
+  var mais = Math.max.apply(null, col.map(function (c) { return c.length; })), esc1 = (H - (mais - 1) * G) / o.total;
+  col.forEach(function (c, i) { var y = (H - o.total * esc1 - (c.length - 1) * G) / 2, x = mE + i * (W - mE - mD - 8) / (cols.length - 1); c.forEach(function (z) { pos[z.id] = { x: x, y: y, h: Math.max(2, z.n * esc1), e: 0, s: 0, n: z.n, i: i }; y += z.n * esc1 + G; }); });
+  var sel = n.no && pos[n.no] ? n.no : '', fitas = '', i, passa = function (x) { return !sel || cols.some(function (c) { return c[1](x) === sel; }); };
+  for (i = 0; i < cols.length - 1; i++) {
+    var par = {}; o.l.forEach(function (x) { var a = cols[i][1](x), b = cols[i + 1][1](x), k = a + '|' + b, y = par[k] || (par[k] = { a: a, b: b, n: 0, m: 0 }); y.n++; if (passa(x)) y.m++; });
+    col[i].forEach(function (a) { col[i + 1].forEach(function (b) {
+      var p = par[a.id + '|' + b.id]; if (!p) return; var A = pos[a.id], B = pos[b.id], h = p.n * esc1, x1 = A.x + 8, x2 = B.x, mx = (x1 + x2) / 2, fita = function (hh, cor, op) { return '<path d="M' + x1 + ' ' + (A.y + A.s) + 'C' + mx + ' ' + (A.y + A.s) + ' ' + mx + ' ' + (B.y + B.e) + ' ' + x2 + ' ' + (B.y + B.e) + 'v' + hh + 'C' + mx + ' ' + (B.y + B.e + hh) + ' ' + mx + ' ' + (A.y + A.s + hh) + ' ' + x1 + ' ' + (A.y + A.s + hh) + 'Z" fill="' + cor + '" opacity="' + op + '"/>'; };
+      fitas += fita(h, '#B9C6DE', .55) + (sel && p.m ? fita(p.m * esc1, '#C9A46A', .85) : ''); A.s += h; B.e += h;
+    }); });
+  }
+  var nos = Object.keys(pos).map(function (id) {
+    var p = pos[id], ult = p.i === cols.length - 1, nm = nome(id), tx = ult ? p.x + 14 : p.i ? p.x + 14 : p.x - 8, cy = p.y + p.h / 2, anc = !p.i ? 'end' : 'start', lim = cel ? 15 : 22, ps = [], cur = ''; nm.split(' ').forEach(function (w) { if ((cur + ' ' + w).trim().length > lim && cur) { ps.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); ps.push(cur); ps = ps.slice(0, 2);
+    var w = Math.max.apply(null, ps.map(function (z, i) { return z.length + (i === ps.length - 1 ? 1 + String(p.n).length : 0); })) * 6.7 + 8;
+    return '<g data-cnv="numNo" data-v="' + esc(id) + '" role="button" tabindex="0" aria-pressed="' + (sel === id) + '" aria-label="' + esc(nm) + ', ' + p.n + '"><rect x="' + (!p.i ? 0 : p.x - 6) + '" y="' + Math.min(p.y - G / 2, cy - 16) + '" width="' + (!p.i ? p.x + 14 : ult ? W - p.x + 6 : w + 26) + '" height="' + Math.max(32, p.h + G) + '" fill="transparent"/><rect x="' + p.x + '" y="' + p.y + '" width="8" height="' + p.h + '" rx="1.5" fill="#0F2646"/>' + (p.i && !ult ? '<rect x="' + (tx - 4) + '" y="' + (cy - 10) + '" width="' + w + '" height="20" rx="5" fill="#fff"/>' : '') +
+      '<text text-anchor="' + anc + '" fill="#1B2A41" font-size="12.5"' + (sel === id ? ' font-weight="700"' : '') + '>' + ps.map(function (z, i) { return '<tspan x="' + tx + '" y="' + (cy + 4.5 + (i - (ps.length - 1) / 2) * 14) + '">' + esc(z) + (i === ps.length - 1 ? ' <tspan font-weight="700">' + p.n + '</tspan>' : '') + '</tspan>'; }).join('') + '</text></g>';
+  }).join('');
+  var txt = ''; if (sel) {
+    var l = o.l.filter(passa), mai = function (f, r) { var t = cnvConta(l, f), k = Object.keys(t).sort(function (a, b) { return t[b] - t[a]; })[0]; return r + ': ' + nome(k) + ' (' + cnvPct(t[k], l.length) + '%).'; }, a = sel.charAt(0);
+    txt = nome(sel) + ': ' + l.length + (l.length === 1 ? ' conversa, ' : ' conversas, ') + cnvPct(l.length, o.total) + '% do total. ' + (a !== 'q' ? mai(function (x) { return 'q:' + x.q; }, 'Quem mais usa') + ' ' : '') + (a !== 'k' ? mai(function (x) { return 'k:' + x.k; }, 'Por onde mais chega') + ' ' : '') + (a !== 'z' ? mai(cC, 'Condomínio que mais aparece') : '');
+  }
+  return (cel ? '<div class="cnv-seg">' + [['quem', 'Quem e canal'], ['condo', 'Canal e condomínio']].map(function (x) { return '<button type="button" class="cnv-bt" data-cnv="numAba" data-v="' + x[0] + '" aria-pressed="' + (n.aba === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '<svg class="cnv-cam" viewBox="0 -8 ' + W + ' ' + (H + 16) + '" role="group" aria-label="Caminho das conversas">' + fitas + nos + '</svg><p aria-live="polite">' + esc(txt || 'Largura da fita é a quantidade de conversas.') + '</p>';
+}
+var CNV_RAMPA = ['#EFE8DA', '#BFCBE2', '#8FA3CB', '#5A74A8', '#2F4B80', '#0F2646'];
+function cnvNumRelogio(o) {
+  var n = CNV.n, mx = Math.max.apply(null, o.gr.map(function (l) { return Math.max.apply(null, l); }).concat(1)), R = 130, r0 = 38, dr = (R - r0) / 7, h = '', pt = function (r, a) { a = a * Math.PI / 12 - Math.PI / 2; return (150 + r * Math.cos(a)).toFixed(2) + ' ' + (150 + r * Math.sin(a)).toFixed(2); };
+  o.gr.forEach(function (l, d) { l.forEach(function (v, k) { var a = r0 + d * dr, b = a + dr - 1.5, c = v ? Math.max(1, Math.ceil(v / mx * 5)) : 0; h += '<path d="M' + pt(a, k + .04) + 'A' + a + ' ' + a + ' 0 0 1 ' + pt(a, k + .96) + 'L' + pt(b, k + .96) + 'A' + b + ' ' + b + ' 0 0 0 ' + pt(b, k + .04) + 'Z" fill="' + CNV_RAMPA[c] + '"' + (n.sem >= 0 && n.sem !== d ? ' opacity=".25"' : '') + ' data-cnv="numHora" data-v="' + d + ',' + k + '"><title>' + CNV_SEML[(d + 1) % 7] + ', ' + k + 'h: ' + v + '</title></path>'; }); });
+  var A = R + 4, pk = n.sem >= 0 ? o.gr[n.sem].indexOf(Math.max.apply(null, o.gr[n.sem])) : o.pico, tx = n.hora ? CNV_SEML[(n.hora[0] + 1) % 7] + ', das ' + n.hora[1] + 'h às ' + (n.hora[1] + 1) + 'h: ' + o.gr[n.hora[0]][n.hora[1]] + (o.gr[n.hora[0]][n.hora[1]] === 1 ? ' conversa.' : ' conversas.') : n.sem >= 0 ? CNV_SEML[(n.sem + 1) % 7] + ': ' + o.gr[n.sem].reduce(function (a, b) { return a + b; }, 0) + ' conversas no período.' : cnvPct(o.fora, o.total) + '% chegam no fim de semana ou fora das 8h às 18h.';
+  return '<svg class="cnv-rel" viewBox="-14 0 328 300" role="img" aria-label="Horário das conversas: pico às ' + o.pico + 'h; ' + cnvPct(o.fora, o.total) + '% fora do horário comercial">' + h + '<path d="M' + pt(A, 8) + 'A' + A + ' ' + A + ' 0 0 1 ' + pt(A, 18) + '" fill="none" stroke="#C9A46A" stroke-width="3"/><text x="150" y="152" class="g">' + pk + 'h</text><text x="150" y="167">pico</text><text x="150" y="11">0h</text><text x="296" y="154">6h</text><text x="150" y="297">12h</text><text x="0" y="154">18h</text></svg>' +
+    '<div class="cnv-rl"><span>0</span>' + CNV_RAMPA.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '<span>' + mx + '</span><i class="hc"></i><span>8h às 18h</span></div><div class="cnv-seg cnv-dias">' + [1, 2, 3, 4, 5, 6, 0].map(function (s, i) { return '<button type="button" class="cnv-bt" data-cnv="numSem" data-v="' + i + '" aria-pressed="' + (n.sem === i) + '">' + CNV_SEM[s] + '</button>'; }).join('') + '</div><p aria-live="polite">' + tx + '</p>';
+}
+function cnvNumTempo(o) { var m = Math.max.apply(null, o.t.concat(1)); return ['Esperando por nós', 'Esperando resposta', 'Lembrar depois'].map(function (r, i) { return [r, cnvDur(o.t[i]), o.t[i] / m * 100]; }); }
+function cnvNumBarras(l) { return '<div class="cnv-brs">' + l.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><i><u style="width:' + (x[2] ? Math.max(.5, x[2]) : 0) + '%"></u></i></div>'; }).join('') + '</div>'; }
+/* as mesmas contas em lista: modo Barras e PDF */
+function cnvNumBlocos(o) {
+  var bar = function (l) { var m = Math.max.apply(null, l.map(function (x) { return x[1]; }).concat(1)); return l.map(function (x) { return [x[0], String(x[1]).replace('.', ',') + (x[2] === undefined ? ' (' + cnvPct(x[1], o.total) + '%)' : x[2]), x[1] / m * 100]; }); }, gr = function (f, nm) { var t = cnvConta(o.l, f); return Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }).map(function (k) { return [nm(k), t[k]]; }); };
+  var fh = [[0, 8, 'Antes das 8h'], [8, 12, '8h às 12h'], [12, 18, '12h às 18h'], [18, 24, 'Depois das 18h']].map(function (f) { return [f[2], o.horas.slice(f[0], f[1]).reduce(function (a, b) { return a + b; }, 0)]; }), n = CNV.n, dias;
+  if (n.dias === 7) dias = o.dias.map(function (x) { return [CNV_SEML[x.d.getDay()] + ', ' + ('0' + x.d.getDate()).slice(-2) + '/' + ('0' + (x.d.getMonth() + 1)).slice(-2), x.c, ' (' + x.r + (x.r === 1 ? ' resolvida)' : ' resolvidas)')]; });
+  else dias = [0, 1, 2, 3].map(function (w) { var l = o.dias.slice(w * 7, w * 7 + 7), s = function (k) { return l.reduce(function (a, x) { return a + x[k]; }, 0); }; return ['Semana de ' + ('0' + l[0].d.getDate()).slice(-2) + '/' + ('0' + (l[0].d.getMonth() + 1)).slice(-2), s('c'), ' (' + s('r') + ' resolvidas)']; });
+  var cs = n.condo ? o.condos.filter(function (c) { return c.codigo === n.condo; }) : o.condos;
+  return [{ id: 'resumo', titulo: 'Resumo', linhas: [['Conversas novas', String(o.total)], ['De condôminos', o.cond + ' (' + cnvPct(o.cond, o.total) + '%)'], ['Primeira resposta (metade sai antes disso)', o.resp < 0 ? 'ainda sem resposta' : cnvDur(o.resp)], ['Resolvidas', o.fim + ' (' + cnvPct(o.fim, o.total) + '%)'], ['Esperando por nós agora', String(o.espera.length)]] },
+    { id: 'dia', titulo: n.dias === 7 ? 'Por dia' : 'Por semana', sub: 'Conversas novas. Entre parênteses, as resolvidas.', linhas: bar(dias) },
+    { id: 'quem', titulo: 'Quem chamou', sub: 'Parte do total do período.', linhas: bar(gr(function (x) { return x.q; }, function (k) { return CNV_QUEM[k]; })) },
+    { id: 'onde', titulo: 'Por onde chegou', sub: 'E-mail, eCondos e Nitidez entram na terceira etapa.', linhas: bar(gr(function (x) { return x.k; }, function (k) { return CNV_CANAL[k]; })) },
+    { id: 'condo', titulo: 'Condomínios', sub: 'Conversas novas de cada um.', linhas: bar(gr(function (x) { return x.c; }, o.nomeC)) },
+    { id: 'cem', titulo: 'A cada 100 unidades', sub: 'Compara prédios de tamanhos diferentes.', linhas: bar(cs.filter(function (c) { return c.un; }).map(function (c) { return [c.nome, Math.round(c.n / c.un * 1000) / 10, ' conversas']; }).sort(function (a, b) { return b[1] - a[1]; })) },
+    { id: 'hora', titulo: 'Horário', sub: cnvPct(o.fora, o.total) + '% no fim de semana ou fora das 8h às 18h.', linhas: bar(fh) },
+    { id: 'tempo', titulo: 'Tempo em cada situação', sub: 'Média por conversa.', linhas: cnvNumTempo(o) }].filter(function (b) { return b.linhas.length; });
+}
+function cnvNumPdf() {
+  var o = CNV.nc, n = CNV.n; if (!o || !o.total) return avisar('Não há conversas com este filtro para o relatório.', true);
+  var bl = cnvNumBlocos(o), dt = function (d) { return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); };
+  cnvJan('Gerar PDF', 'Só números, sem nomes nem mensagens', '<div>' + bl.map(function (b) { return '<label class="cnv-chk"><input type="checkbox" data-m="' + b.id + '" checked> ' + b.titulo + '</label>'; }).join('') + '</div>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvNv">Ver o relatório</button></div>', function (r) {
+    r.querySelector('#cnvNv').addEventListener('click', function () {
+      var ms = cnvMarcadas(r); if (!cnvAviso(r, ms.length ? '' : 'Marque pelo menos uma parte.')) return;
+      var d = { periodo: dt(o.dias[0].d) + ' a ' + dt(o.dias[o.dias.length - 1].d), filtro: (n.quem === 'c' ? 'Só condôminos' : n.quem === 'o' ? 'Outros contatos' : 'Todos os contatos') + ', ' + (n.condo ? o.nomeC(n.condo) : 'todos os condomínios'), codigo: n.condo, blocos: bl.filter(function (b) { return ms.indexOf(b.id) >= 0; }).map(function (b) { return { titulo: b.titulo, linhas: b.linhas }; }) };
+      GV.origem = null; api('conversas.numerosPdf', Object.assign({ previa: true }, d)).then(function (x) {
+        if (!x.ok) return cnvAviso(r, x.mensagem); if (CNV.tela !== 'numeros') return;
+        cnvJan('Conferir o relatório', x.nome, '<iframe class="cnv-folhaA4" sandbox="" title="Relatório"></iframe>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvNb">Baixar o PDF</button></div>', function (j) {
+          j.querySelector('iframe').srcdoc = x.html.replace('<style>', '<style>body{padding:14px!important}');
+          j.querySelector('#cnvNb').addEventListener('click', function () { gravar('conversas.numerosPdf', d).then(function (y) { if (!y.ok) return cnvAviso(j, y.mensagem); fecharCamadas(); cnvBaixar(y); }); });
+        });
+      });
+    });
+  });
+}
+function cnvBaixar(y) { var a = document.createElement('a'); a.href = URL.createObjectURL(b64ParaBlob(y.dados, 'application/pdf')); a.download = y.nome; document.body.appendChild(a); a.click(); a.remove(); avisar('PDF baixado.'); }
+function cnvNumToque(a, v) {
+  var n = CNV.n;
+  if (a === 'numDias') { n.dias = +v; n.dia = null; } if (a === 'numQuem') { n.quem = v; n.no = ''; } if (a === 'numVis') n.vis = v; if (a === 'numDia') n.dia = +v; if (a === 'numAba') { n.aba = v; n.no = ''; }
+  if (a === 'numCondo') { n.condo = n.condo === v ? '' : v; n.no = ''; } if (a === 'numNo') n.no = n.no === v ? '' : v; if (a === 'numSem') { n.sem = n.sem === +v ? -1 : +v; n.hora = null; } if (a === 'numHora') { n.hora = v.split(',').map(Number); n.sem = -1; } else if (a !== 'numSem' && a !== 'numDia' && a !== 'numNo') n.hora = null;
+  cnvNumPintar(); var f = cnvEl('.cnv-num [data-cnv="' + a + '"][data-v="' + String(v).replace(/"/g, '\\"') + '"]'); if (f && f.focus) f.focus({ preventScroll: true });
+}
+document.addEventListener('change', function (e) { if (e.target.id === 'cnvNc') { CNV.n.condo = e.target.value; CNV.n.no = ''; cnvNumPintar(); $('cnvNc').focus({ preventScroll: true }); } });
+document.addEventListener('keydown', function (e) { // desenho também funciona pelo teclado
+  var b = e.target.closest && e.target.closest('svg [data-cnv]'); if (!b || modAtual !== 'conversas') return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cnvToque(b.getAttribute('data-cnv'), b); }
+  if (b.getAttribute('data-cnv') === 'numDia' && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); var i = +b.getAttribute('data-v') + (e.key === 'ArrowRight' ? 1 : -1); if (i >= 0 && i < CNV.n.dias) cnvNumToque('numDia', String(i)); }
+});
 
 /* ================= Módulos e endereços (v1.30, Etapa D.1) =================
    Casca única: todo módulo abre na área principal, com a lateral e o cabeçalho de sempre, e tem endereço
@@ -9390,7 +9682,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('conversas.pagina conversas.ficha conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('conversas.numeros conversas.pagina conversas.ficha conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
