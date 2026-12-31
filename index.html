@@ -3557,7 +3557,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.141';
+var VERSAO_SITE = '1.142';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -21435,21 +21435,27 @@ function faAbrirInstantaneo() {
   return true;
 }
 function faDepoisMotor() { faLinha(false); faInstGuardar(); }
-/** Consultas do jeito que a regra do banco aceita: ambiente inteiro, ou por condomínio (livre / só a empresa / o que o posto vê). */
+/** Consultas do jeito que a regra do banco aceita: ambiente inteiro, ou por condomínio (livre / só a empresa / o que o posto vê).
+ *  v1.142 (regras v3.1): soma o que foi direcionado à pessoa e o que foi direcionado a um posto da empresa dela. */
 function faConsultas(e) {
   var F = CNR.F, col = F.collection(CNR.db, 'tarefas'), qs = [];
   var base = function () { return [F.where('ambienteId', '==', CNR.amb), F.where('modulo', '==', 'manutencao'), F.where('status', '==', 'aberta')]; };
-  var add = function (cs, emp) {
+  var add = function (cs, campo, valor) {
     for (var i = 0; i < (cs || []).length; i += 10) {
       var l = cs.slice(i, i + 10), f = base();
       f.push(l.length === 1 ? F.where('condominioId', '==', l[0]) : F.where('condominioId', 'in', l));
-      if (emp) f.push(F.where('empresaId', '==', emp));
+      if (campo) f.push(F.where(campo, '==', valor));
       qs.push(F.query.apply(null, [col].concat(f)));
     }
   };
   e = e || {};
   if (e.livres === 'todos') qs.push(F.query.apply(null, [col].concat(base())));
-  else { add(e.livres); if (e.empresaId) add(e.daEmpresa, e.empresaId); add(e.postoCondominios); }
+  else {
+    add(e.livres); if (e.empresaId) add(e.daEmpresa, 'empresaId', e.empresaId);
+    if (CNR.uid) add(e.direcionadas, 'direcionadoUid', CNR.uid); // v1.142: direcionada a mim, de qualquer empresa
+    add(e.postoCondominios);
+    if (e.empresaId) add(e.postoDirecionadas, 'direcionadoPostoEmpresaId', e.empresaId); // v1.142: direcionada a um posto da minha empresa
+  }
   return qs;
 }
 /** Lê todas as consultas (servidor; se uma for recusada, nada é usado) e junta sem repetir. */
