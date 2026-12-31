@@ -2055,7 +2055,7 @@ body.mod-outro .sugerir-flut{display:none}
   .janela.integrada>.mod-cab small{font-size:.8125em}
 }
 
-/* ================= Conversas (v1.144) ================= */
+/* ================= Conversas (v1.145) ================= */
 html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6CC}
 .cnv{height:100%;display:grid;grid-template-columns:4.6em minmax(17em,21em) minmax(0,1fr);background:#fff;color:var(--texto)}
 .janela.gestao.integrada.cnv-jan{background:#fff}
@@ -2107,7 +2107,7 @@ html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6
 .cnv-conv{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--creme)}
 .cnv-cab{background:#fff;border-bottom:1px solid var(--linha);padding:.6em 1em}
 .cnv-cab-1{display:flex;align-items:center;gap:.6em;min-height:28px}
-.cnv-cab-1 .cnv-ico{display:none}
+.cnv-cab-1>.cnv-ico{display:none}
 .cnv-cab-1 h2{margin:0;font-size:1em;font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cnv-cab-1 h2 b{font-weight:600;color:var(--azul)}
 .cnv-cab-2{display:flex;align-items:center;gap:.4em;margin-top:.35em}
@@ -2179,8 +2179,78 @@ html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6
 .cnv-visor{position:fixed;inset:0;z-index:95;background:rgba(8,16,30,.94);display:flex;align-items:center;justify-content:center}
 .cnv-visor img{max-width:100%;max-height:100%}
 .cnv-visor button{position:absolute;top:calc(.6em + var(--topo-seg));right:.6em}
+/* v1.145: disposição da prévia aprovada. Botões menores nas três colunas (28 px no computador, 34 px no toque, com área de 44 px); anexo e enviar ficam em 44 px. */
+.cnv{--cb:28px}
+.cnv .so-cel,.cnv .so-estreito{display:none}
+.cnv-lt .cnv-ico,.cnv-cab .cnv-ico,.cnv-pe .cnv-ico:not(.gr),.cnv-ct .cnv-ico{position:relative;width:calc(var(--cb) + 4px);height:var(--cb);border-radius:.55em}
+.cnv-lt .cnv-ico svg,.cnv-cab .cnv-ico svg,.cnv-pe .cnv-ico:not(.gr) svg,.cnv-ct .cnv-ico svg{width:17px;height:17px}
+.cnv-ico.gr{border-color:var(--azul);border-radius:.75em}.cnv-ico.gr.cnv-env{border-color:var(--cnv-msg)}.cnv-pe.nota .cnv-ico.gr.cnv-env{border-color:var(--cnv-nota)}
+.cnv-ico.ouro{border-color:var(--ouro)}
+.cnv-ico:disabled{opacity:.35}
+.cnv-lt h1{font-size:1.4em}
+.cnv-lt-l{gap:.3em}.cnv-lt-b{margin-top:.55em}.cnv-lt-b .cnv-busca{flex:1;margin:0;min-width:0}
+.cnv-lt .cnv-busca input{min-height:36px}
+.cnv-cab .cnv-bt,.cnv-pe .cnv-bt,.cnv-ct .cnv-bt,.cnv-m .cnv-bt{position:relative;min-height:var(--cb);padding:0 .75em;font-size:.8125rem;border-radius:.6em}
+.cnv-bt.verde{border-color:var(--cnv-msg);color:var(--cnv-msg)}
+.cnv-quem{min-width:0;flex:1}
+.cnv-fone{display:block;color:var(--suave2);font-size:.8125em;margin-top:.1em}
+.cnv-mul{position:relative;min-height:24px;border:0;background:none;color:var(--vinho);font-weight:600;font-size:.8125em;display:inline-flex;align-items:center;gap:.3em;padding:.1em 0}.cnv-mul svg{width:1.2em;height:1.2em}
+.cnv-cab .cnv-sit,.cnv-cab .cnv-com{position:relative;min-height:var(--cb)}
+.cnv-pe .cnv-modos{margin-bottom:.5em}.cnv-pe .cnv-modo{position:relative;min-height:var(--cb);padding:0 .55em;font-size:.8125em;font-weight:400;border-radius:.55em}
+.cnv-ferr{display:inline-flex;gap:.3em}
+.cnv-cx{position:relative;flex:1;min-width:0;display:flex}
+.cnv-pe .cnv-esc textarea{min-height:94px;padding-right:3em}
+.cnv-in{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;color:var(--azul);display:flex;align-items:center;justify-content:center;padding:0}.cnv-in.emo{top:4px;bottom:auto}.cnv-in svg{width:21px;height:21px}
+.cnv-in.ouvindo,.cnv .cnv-ico.ouvindo,.janela .cnv-ico.ouvindo{color:#fff;background:var(--vinho);border-radius:.75em}
+.cnv-esc-b{justify-content:space-between}
+.cnv-sug{border:1px solid var(--ouro);border-radius:.75em;background:#fff;margin-bottom:.5em;max-height:15em;overflow-y:auto;padding:.25em}
+.cnv-sug .cnv-op{border:0}
+.cnv-rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .6em}.cnv-rp b{color:var(--azul);font-weight:600}.cnv-rp i{font-style:normal;color:var(--suave2);font-size:.875em}.cnv-rp small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnv-urg{display:inline-flex;color:#8A2E2E}.cnv-urg svg{width:17px;height:17px}
+.cnv-p{width:19px;height:19px;border:1.5px solid var(--azul);border-radius:50%;font-size:.6875rem;font-weight:700;color:var(--azul);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cnv-it p.un{font-size:.8125em;white-space:normal}
+.cnv-it p.est.mal{color:#8A2E2E}
+.cnv-sub{display:none;margin:0;color:var(--suave2)}
+.cnv-m .rot{display:flex;flex-direction:row;justify-content:flex-start;text-align:left;align-items:center;gap:.35em}.cnv-m .rot svg{width:15px;height:15px;flex:none}
+.cnv-m.lig{background:#EEF1F9;border-color:#CBD3E6}.cnv-m.lig .rot{color:var(--azul)}
+.cnv-m.prog{background:#fff;border:1.5px dashed var(--cnv-msg);padding-right:.85em}.cnv-m.prog .rot{color:var(--cnv-msg)}.cnv-m.prog.mal{border-color:var(--vinho)}.cnv-m.prog.mal .rot{color:var(--vinho)}.cnv-m.prog .cnv-bts{margin:.5em 0 .25em}
+.cnv-sorri{position:absolute;top:50%;left:100%;transform:translateY(-50%);margin-left:4px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--suave2);display:none;align-items:center;justify-content:center;padding:0}.cnv-m.saiu .cnv-sorri{left:auto;right:100%;margin:0 4px 0 0}.cnv-sorri svg{width:19px;height:19px}
+@media (hover:hover){.cnv-m:hover .cnv-sorri,.cnv-sorri:focus-visible{display:flex}}
+.cnv-ct .cnv-ct-t{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:.6em}.cnv-ct-t b{font-weight:600;color:var(--suave2)}
+.cnv-mini{display:flex;gap:.2em;padding-bottom:.8em;margin-bottom:.8em;border-bottom:1px solid var(--linha)}.cnv-ct .cnv-mini .cnv-ico{border-color:transparent}.cnv-mini .cnv-ico.mal{color:var(--vinho)}
+.cnv-l{display:flex;align-items:center;gap:.6em;min-height:32px}.cnv-l>span:first-child{color:var(--suave2)}.cnv-l .esp{flex:1}
+.cnv-ct .cnv-h{margin-top:1.3em;margin-bottom:.4em}.cnv-ct .cnv-h h3{margin:0;font-size:1.0625em}
+.cnv-txt{position:relative;border:0;background:none;color:var(--texto);padding:.25em 0;display:inline-flex;align-items:center;gap:.4em}.cnv-txt svg{width:15px;height:15px;color:var(--suave2)}
+.cnv-v{margin:.1em 0 .5em}.cnv-v.fraco{color:var(--suave2);font-size:.875em}
+.cnv-un{display:flex;gap:.7em;align-items:center;width:calc(100% + 1em);margin:0 -.5em;border:0;background:none;text-align:left;padding:.45em .5em;min-height:44px;border-radius:.65em;color:var(--texto)}.cnv-un small{display:block;color:var(--suave2)}.cnv-un[aria-checked="true"]{background:var(--ouro-fundo)}
+.cnv-un i{width:18px;height:18px;border:1.5px solid var(--azul);border-radius:50%;flex:none;display:grid;place-items:center;background:#fff}.cnv-un[aria-checked="true"] i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--azul)}
+.cnv-nt{display:flex;align-items:flex-start;gap:.1em;background:#EEF1F9;border-radius:.75em;padding:.6em .4em .6em .75em;margin-bottom:.45em}.cnv-nt p{flex:1;min-width:0;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.cnv-nt small{display:block;color:var(--suave2);margin-top:.15em}.cnv-ct .cnv-nt .cnv-ico{border:0;background:none}
+.cnv-seg{margin:.2em 0 .6em}.cnv-ct .cnv-seg .cnv-bt{border-color:var(--linha)}.cnv-ct .cnv-seg .cnv-bt[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.cnv-ct .cnv-sel{min-height:32px;padding:.2em .6em;font-size:.875em;margin-bottom:.5em}
+.cnv-lt-i{list-style:none;margin:.4em 0 0;padding:0}.cnv-lt-i li{position:relative;padding:0 0 1.1em 1.5em}.cnv-lt-i li::before{content:"";position:absolute;left:0;top:.3em;width:11px;height:11px;border:2px solid var(--azul);border-radius:50%;background:#fff;z-index:1}.cnv-lt-i li.ab::before{background:var(--ouro)}.cnv-lt-i li::after{content:"";position:absolute;left:5px;top:.8em;bottom:-.3em;width:1.5px;background:var(--ouro);opacity:.6}.cnv-lt-i li:last-child::after{display:none}
+.cnv-lt-i small{display:block;color:var(--suave2)}.cnv-lt-i b{display:block;color:var(--azul);font-weight:600}.cnv-lt-i span{display:block;overflow-wrap:anywhere}.cnv-lt-i .on{color:var(--suave2);font-size:.875em}.cnv-lt-i .cnv-bts{margin-top:.4em}
+.cnv-chk{display:flex;align-items:center;gap:.65em;min-height:44px}.cnv-chk input[type="checkbox"]{width:20px;height:20px;flex:none;accent-color:var(--azul);margin:0}
+.cnv-esq{max-height:40vh;overflow-y:auto}.cnv-esi{border:1px solid var(--linha);border-radius:.7em;padding:.2em .7em}.cnv-esi img,.cnv-esi .ic{width:48px;height:48px;border-radius:.4em;object-fit:cover;flex:none}.cnv-esi .ic{display:flex;align-items:center;justify-content:center;background:var(--creme);color:var(--azul)}.cnv-esi .ic svg{width:22px}.cnv-esi label>span:last-child{min-width:0;overflow-wrap:anywhere;padding:.3em 0}.cnv-esi small{display:block;color:var(--suave2)}.cnv-et{margin-bottom:.5em}
+.cnv-2{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.cnv-2>*{min-width:0}.cnv-2 .campo{width:100%}
+.cnv-onde{background:var(--creme);border-radius:.7em;padding:.6em .8em;font-size:.875em;overflow-wrap:anywhere}.cnv-onde small{display:block;color:var(--suave2)}
+.cnv-cmic{display:flex;gap:.5em;align-items:flex-start}.cnv-cmic .campo{flex:1;min-width:0}
+.cnv-uw{display:flex;gap:.6em}.cnv-uw>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35em}.cnv-uw .campo{width:100%}
+.cnv-folhaA4{width:100%;height:52vh;border:1px solid var(--linha);border-radius:.6em;background:#fff}
+.cnv-abre-ct{border-color:var(--azul)}
+[hidden].cnv-et,.cnv-bt[hidden],.cnv-sug[hidden]{display:none}
+@media (min-width:1280px){.cnv.det .cnv-abre-ct,.cnv.det .cnv-mul{display:none}}
+.cnv-ensaio .cnv-bt{min-height:var(--cb);position:relative;font-size:.8125rem;padding:0 .75em}.cnv-ct .cnv-sel{width:auto;max-width:100%}
+@media (max-width:1279px){.cnv-recolhe{display:none!important}}
+@media (max-width:1023px),(pointer:coarse){
+  .cnv,.cnv-folha{--cb:34px}
+  .cnv-lt .cnv-ico::after,.cnv-cab .cnv-ico::after,.cnv-pe .cnv-ico:not(.gr)::after,.cnv-ct .cnv-ico::after,.cnv-cab .cnv-bt::after,.cnv-pe .cnv-bt::after,.cnv-ct .cnv-bt::after,.cnv-m .cnv-bt::after,.cnv-ensaio .cnv-bt::after,.cnv-pe .cnv-modo::after,.cnv-cab .cnv-sit::after,.cnv-cab .cnv-com::after,.cnv-mul::after,.cnv-txt::after{content:"";position:absolute;inset:-6px -3px}
+  .cnv-mul::after,.cnv-txt::after{inset:-11px -4px}
+  .cnv-lt .cnv-busca input{min-height:44px}
+  .cnv-pe .cnv-acoes,.cnv-ct .cnv-bts{gap:.6em .45em}
+  .cnv-cab .cnv-com{overflow:visible}
+}
 @media (min-width:1280px){.cnv.det{grid-template-columns:4.6em minmax(17em,20em) minmax(0,1fr) 19em}.cnv.det .cnv-contato{display:block}}
-@media (min-width:768px) and (max-width:1023px){.cnv{grid-template-columns:4.6em minmax(0,1fr)}.cnv-lista{border:0}.cnv-conv{display:none}.cnv.aberta .cnv-conv{display:flex}.cnv.aberta .cnv-lista{display:none}.cnv-cab-1 .cnv-ico{display:inline-flex}}
+@media (min-width:768px) and (max-width:1023px){.cnv{grid-template-columns:4.6em minmax(0,1fr)}.cnv-lista{border:0}.cnv-conv{display:none}.cnv.aberta .cnv-conv{display:flex}.cnv.aberta .cnv-lista{display:none}.cnv-cab-1>.cnv-ico{display:inline-flex}}
 @media (max-width:767px){
   body.cnv-tela .barra-baixo{display:none}
   body.cnv-tela .cnr-selo,body.cnv-aberta .aviso{bottom:calc(12em + var(--baixo-seg))}
@@ -2193,8 +2263,12 @@ html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6
   .cnv-conv{display:none}
   .cnv.aberta .cnv-trilho,.cnv.aberta .cnv-lista{display:none}
   .cnv.aberta .cnv-conv{display:flex;flex:1}
+  .cnv-sub{display:block}
+  .cnv .so-cel{display:inline-flex}.cnv span.so-cel{display:inline}.cnv .so-pc,.cnv .so-largo{display:none}.cnv .so-estreito{display:inline-flex}
+  .cnv-fone{display:none}.cnv-cab-1{align-items:flex-start}.cnv-cab-1 h2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .cnv-pe .cnv-esc textarea{min-height:94px}
   .cnv-cab{padding:calc(.4em + var(--topo-seg)) .75em .4em}
-  .cnv-cab-1 .cnv-ico{display:inline-flex}
+  .cnv-cab-1>.cnv-ico{display:inline-flex}
   .cnv-cab-2{margin-top:.2em}
   .cnv-msgs{padding:.75em}
   .cnv-m{max-width:88%}
@@ -3717,7 +3791,7 @@ button.cnt-card:hover{border-color:var(--ouro)}
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.144';
+var VERSAO_SITE = '1.145';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -5829,10 +5903,11 @@ function bdDesenhar() {
   el.innerHTML = h + '<div class="bd-cols">' + pg + ac + rt + '</div>';
 }
 
-/* ================= Conversas (v1.144) =================
+/* ================= Conversas (v1.145) =================
+   v1.145: etapa 1 do atendimento, com a disposição da prévia aprovada em 31/12/2026 (motor: Conversas_Atendimento.gs).
    Mensagens do WhatsApp dentro do app (motor: Conversas.gs). O site só fala com o motor: token da Meta e banco ficam no servidor.
    Modo "ensaio": pessoas fictícias, nada sai do app. Situação muda sozinha no motor; aqui só se mostra. */
-var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0 };
+var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0, resp: [], urg: [], pag: {}, ficha: {}, lt: { quem: 'pessoa', un: '' } };
 function cnvI(p, op) { return '<svg viewBox="0 0 24 24" fill="' + (op || 'none') + '" stroke="' + (op ? 'none' : 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
 var CNI = {
   entrada: cnvI('<path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/>'),
@@ -5865,6 +5940,19 @@ var CNI = {
   dois: cnvI('<path d="M2.5 12.5L7 17l8.5-9M11 16l1 1 9.5-9.5"/>'),
   espera: cnvI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h3.5"/>'),
   coluna: cnvI('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M14.5 5v14"/>'),
+  raio: cnvI('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+  salvar: cnvI('<path d="M3.5 6h6l2 2.5h9V19h-17z"/><path d="M12 11v5M9.8 14l2.2 2.2 2.2-2.2"/>'),
+  pdf: cnvI('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>'),
+  ligou: cnvI('<path d="M6 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2 4.5 1.5V18a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/><path d="M20 4l-5 5M15 5v4h4"/>'),
+  casa: cnvI('<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>'),
+  email: cnvI('<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/>'),
+  multa: cnvI('<path d="M6 3.5h8l4 4v13H6z"/><path d="M12 10v4.5M12 17.2h.01"/>'),
+  pasta: cnvI('<path d="M3.5 6h6l2 2.5h9V19h-17z"/>'),
+  lapis: cnvI('<path d="M5 19l1-4L16 5l3 3L9 18z"/>'),
+  lixo: cnvI('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>'),
+  ampliar: cnvI('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  urg: cnvI('<path d="M12 4.5L21 19.5H3z"/><path d="M12 10.5v4M12 17h.01"/>'),
+  relogio: cnvI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   zap: '<svg class="cnv-zap" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M12 1.5A10.4 10.4 0 0 0 3 17.1L1.5 22.5l5.5-1.4A10.4 10.4 0 1 0 12 1.5z"/><path fill="#fff" d="M8.6 6.7c-.3 0-.7.1-1 .5-.4.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.3 3.6 5.7 4.9 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4l-2.2-1.1c-.3-.1-.6-.2-.8.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.5.1-.7l.5-.6.3-.6v-.6l-1-2.4c-.3-.5-.5-.5-.7-.5z"/></svg>'
 };
 var CNV_SIT = { nos: 'Por nós', eles: 'Por eles', depois: 'Depois', feitas: 'Feitas' };
@@ -5895,6 +5983,12 @@ function cnvOnde(c) {
   if (!c.conhecido) return 'Número sem cadastro';
   return [c.unidade || c.empresa, c.condominio].filter(Boolean).join(' - ');
 }
+/* segunda linha da lista: AP 72 - RESIDENCIAL AURORA - AURO - MORA */
+function cnvLinha2(c) { return c.unidade ? [c.unidade, c.condominio, c.codigo, c.vinculo].filter(Boolean).join(' - ').toUpperCase() : cnvOnde(c); }
+function cnvTrata(c) { return c.chamarDe || String(c.nome || c.nomePerfil || '').split(' ')[0]; }
+function cnvBt(a, i, r, x) { return '<button type="button" class="cnv-ico' + ((x && x.c) ? ' ' + x.c : '') + '" data-cnv="' + a + '"' + ((x && x.v) ? ' data-v="' + esc(x.v) + '"' : '') + ((x && x.off) ? ' disabled' : '') + ' aria-label="' + r + '" title="' + r + '">' + CNI[i] + '</button>'; }
+function cnvIsoLocal(d) { var z = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function cnvDiaHora(q) { return cnvDia(q).toLowerCase() + ', ' + cnvHora(q); }
 function cnvTempo(min) { return min < 1 ? 'agora' : min < 60 ? 'há ' + Math.floor(min) + ' min' : min < 1440 ? 'há ' + Math.floor(min / 60) + ' h' : 'há ' + Math.floor(min / 1440) + (min < 2880 ? ' dia' : ' dias'); }
 function cnvEspera(c) { return c.situacao === 'nos' && c.esperaDesde ? Math.max(0, (Date.now() - new Date(c.esperaDesde)) / 60000) : 0; }
 function cnvPonto(c) {
@@ -5905,8 +5999,9 @@ function cnvPonto(c) {
 function cnvPessoa(e) { var p = (CNV.equipe || []).filter(function (x) { return x.email === e; })[0]; return !e ? '' : e === CNV.eu ? 'você' : p ? p.nome : 'outra pessoa'; }
 function cnvEstado(c) {
   var com = c.com ? '. Com ' + cnvPessoa(c.com) : '';
+  if (c.urgente && c.situacao !== 'feitas') return { t: 'Urgente, ' + c.urgente.nome.charAt(0).toLowerCase() + c.urgente.nome.slice(1) + '. ' + (c.situacao === 'nos' ? 'Esperando ' + cnvTempo(cnvEspera(c)) : c.situacao === 'depois' ? 'Volta ' + cnvDia(c.lembrarEm, 1) : 'Esperando por eles') + com, mal: true };
   if (c.falhou) return { t: 'Mensagem não entregue' + com, mal: true };
-  if (c.situacao === 'nos') return { t: 'Esperando por nós ' + cnvTempo(cnvEspera(c)) + com };
+  if (c.situacao === 'nos') return { t: 'Esperando ' + cnvTempo(cnvEspera(c)) + com };
   if (c.situacao === 'depois') return { t: 'Volta ' + cnvDia(c.lembrarEm, 1).replace(/^(\d\d\/)/, 'em $1') + com };
   return { t: (c.situacao === 'feitas' ? 'Concluída' : 'Esperando por eles') + com };
 }
@@ -5940,7 +6035,7 @@ function cnvCarregar(alvo) {
   });
 }
 function cnvInicio(r) {
-  CNV.modoMotor = r.modo; CNV.eu = r.eu; CNV.equipe = r.equipe || []; CNV.modelos = r.modelos || []; CNV.avisoModelos = r.avisoModelos || ''; CNV.cortado = r.cortado; CNV.ate = r.ate;
+  CNV.modoMotor = r.modo; CNV.eu = r.eu; CNV.equipe = r.equipe || []; CNV.modelos = r.modelos || []; CNV.avisoModelos = r.avisoModelos || ''; CNV.resp = r.respostas || []; CNV.urg = r.urgencias || []; CNV.cortado = r.cortado; CNV.ate = r.ate;
   CNV.mapa = {}; (r.conversas || []).forEach(function (c) { CNV.mapa[c.id] = c; });
 }
 /* conversa antiga, fora da lista carregada (veio de um aviso) */
@@ -6011,17 +6106,17 @@ function cnvLista() {
   else l = l.filter(function (c) { return cnvPassa(c, CNV.filtro); });
   var quando = function (c) { return (c.ultima && c.ultima.quando) || c.criadaEm || ''; };
   return l.sort(function (a, b) {
+    var ua = a.urgente && a.situacao === 'nos' ? 1 : 0, ub = b.urgente && b.situacao === 'nos' ? 1 : 0; if (ua !== ub) return ub - ua; // urgente no alto
     if (CNV.ordem === 'espera') { var d = cnvEspera(b) - cnvEspera(a); if (d) return d; }
     return quando(a) < quando(b) ? 1 : -1;
   });
 }
 function cnvPintar() { cnvPintarTopo(); cnvPintarLista(); cnvPintarConversa(); }
 function cnvPintarTopo() {
-  var ens = CNV.modoMotor === 'ensaio', b = function (a, ic, rot, on) { return '<button type="button" class="cnv-ico" data-cnv="' + a + '" aria-label="' + rot + '" title="' + rot + '" aria-pressed="' + !!on + '">' + CNI[ic] + '</button>'; };
-  var tem = Object.keys(CNV.mapa).length;
-  cnvEl('.cnv-lt').innerHTML = '<div class="cnv-lt-l"><h1>Conversas</h1>' + b('nova', 'nova', 'Nova conversa') + b('filtrar', 'filtro', 'Filtrar por condomínio', CNV.condo) +
-    (CNV.equipe.length > 1 ? b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) : '') + b('ordenar', 'ordem', CNV.ordem === 'espera' ? 'Ordem: quem espera há mais tempo' : 'Ordem: mais recentes', CNV.ordem === 'espera') + '</div>' +
-    '<label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>';
+  var ens = CNV.modoMotor === 'ensaio', tem = Object.keys(CNV.mapa).length, b = function (a, ic, rot, on, cl) { return '<button type="button" class="cnv-ico' + (cl || '') + '" data-cnv="' + a + '" aria-label="' + rot + '" title="' + rot + '" aria-pressed="' + !!on + '">' + CNI[ic] + '</button>'; };
+  var ord = function (cl) { return b('ordenar', 'ordem', CNV.ordem === 'espera' ? 'Ordem: quem espera há mais tempo' : 'Ordem: mais recentes', CNV.ordem === 'espera', cl); };
+  cnvEl('.cnv-lt').innerHTML = '<div class="cnv-lt-l"><h1>Conversas</h1>' + b('filtrar', 'filtro', 'Filtrar por condomínio', CNV.condo) + ord(' so-pc') + b('regLigacao', 'ligou', 'Registrar ligação recebida') + b('nova', 'nova', 'Nova conversa') + '</div>' +
+    '<div class="cnv-lt-l cnv-lt-b"><label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>' + b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) + ord(' so-cel') + '</div>';
   var v = cnvEl('.cnv-ensaio'); if (v) v.remove();
   if (ens || CNV.modoMotor === 'teste') cnvEl('.cnv-lt').insertAdjacentHTML('afterend', '<div class="cnv-ensaio' + (ens ? '' : ' teste') + '">' +
     (ens ? '<b>Ensaio.</b> Pessoas fictícias, nada sai do app.<div class="cnv-bts">' + (tem ? '<button class="cnv-bt claro" data-cnv="ensLimpar">Recomeçar o ensaio</button>' : '<button class="cnv-bt claro" data-cnv="ensCriar">Criar conversas de ensaio</button>') + '</div>'
@@ -6042,8 +6137,8 @@ function cnvPintarItens() {
   l.forEach(function (c) {
     var u = c.ultima || {}, e = cnvEstado(c), a = CNV.q && CNV.achados[c.id];
     h += '<button type="button" class="cnv-it" data-cnv="abrir" data-id="' + esc(c.id) + '" aria-current="' + (c.id === CNV.sel) + '"><span class="cnv-it-1"><b>' + esc(cnvNome(c)) + '</b>' + CNI.zap + '<span class="esp"></span>' +
-      (c.novas ? '<span class="cnv-nv" aria-label="' + c.novas + (c.novas > 1 ? ' novas' : ' nova') + '">' + c.novas + '</span>' : '') + cnvPonto(c) + '<time>' + (u.quando ? cnvDia(u.quando, 1) : '') + '</time></span>' +
-      '<p class="un">' + esc(cnvOnde(c)) + '</p><p' + (c.novas ? ' class="novo"' : '') + '>' + esc(a || (u.sentido === 'saiu' ? 'Nós: ' : '') + (u.texto || 'Sem mensagens ainda')) + '</p><p class="est' + (e.mal ? ' mal' : '') + '">' + esc(e.t) + '</p></button>';
+      (c.novas ? '<span class="cnv-nv" aria-label="' + c.novas + (c.novas > 1 ? ' novas' : ' nova') + '">' + c.novas + '</span>' : '') + (c.urgente && c.situacao !== 'feitas' ? '<span class="cnv-urg" role="img" aria-label="Urgente">' + CNI.urg + '</span>' : '') + (c.tipo === 'prestador' || c.prestador ? '<span class="cnv-p" title="Prestador" aria-label="Prestador">P</span>' : '') + cnvPonto(c) + '<time>' + (u.quando ? cnvDia(u.quando, 1) : '') + '</time></span>' +
+      '<p class="un">' + esc(cnvLinha2(c)) + '</p><p' + (c.novas ? ' class="novo"' : '') + '>' + esc(a || (u.sentido === 'saiu' ? 'Nós: ' : '') + (u.texto || 'Sem mensagens ainda')) + '</p><p class="est' + (e.mal ? ' mal' : '') + '">' + esc(e.t) + '</p></button>';
   });
   if (CNV.cortado && !CNV.q) h += '<div class="cnv-vazio">Aparecem as 300 mais recentes. Use a busca para achar as antigas.</div>';
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
@@ -6065,9 +6160,9 @@ function cnvBuscar(v) {
 function cnvAbrir(id, semHist) {
   if (CNV.sel === id) return;
   cnvGuardarRasc(); cnvGravCancelar();
-  var antes = CNV.sel; CNV.sel = id; CNV.modo = 'msg'; CNV.cita = null; CNV.mexeu = Date.now();
+  var antes = CNV.sel; CNV.sel = id; CNV.modo = 'msg'; CNV.cita = null; CNV.mexeu = Date.now(); CNV.lt = { quem: 'pessoa', un: '' };
   var novo = !semHist && faixa() !== 'computador' && !antes; if (novo) CNV.hist = true; cnvUrl(id, novo);
-  cnvPintarItens(); cnvPintarConversa(); cnvLer();
+  cnvPintarItens(); cnvPintarConversa(); cnvLer(); cnvFicha();
   api('conversas.abrir', { id: id }).then(function (r) {
     if (!r.ok) { if (CNV.sel === id) avisar(r.mensagem, true); return; }
     cnvPor(r.conversa); var g = CNV.msgs[id] || (CNV.msgs[id] = { l: [] });
@@ -6096,11 +6191,13 @@ function cnvPintarConversa() {
 }
 function cnvPintarCab() {
   var c = cnvSel(), el = cnvEl('.cnv-cab'); if (!c || !el) return;
-  var fim = c.situacao === 'feitas', on = cnvOnde(c), ic = function (a, i, r, cl) { return '<button type="button" class="cnv-ico' + (cl || '') + '" data-cnv="' + a + '" aria-label="' + r + '" title="' + r + '">' + CNI[i] + '</button>'; };
-  el.innerHTML = '<div class="cnv-cab-1">' + ic('fechar', 'voltar', 'Voltar para a lista') + '<h2 title="' + esc(cnvNome(c) + (on ? ' - ' + on : '')) + '"><b>' + esc(cnvNome(c)) + '</b>' + (on ? ' - ' + esc(on) : '') + '</h2></div>' +
-    '<div class="cnv-cab-2"><button type="button" class="cnv-sit" data-cnv="situacao" aria-haspopup="true">' + cnvPonto(c) + CNV_SIT[c.situacao] + CNI.abaixo + '</button>' +
+  var fim = c.situacao === 'feitas', on = cnvOnde(c), fi = CNV.ficha[c.id], mul = fi && fi.notificacoes && fi.notificacoes.length;
+  el.innerHTML = '<div class="cnv-cab-1">' + cnvBt('fechar', 'voltar', 'Voltar para a lista') + '<div class="cnv-quem"><h2 title="' + esc(cnvNome(c) + (on ? ' - ' + on : '')) + '"><b>' + esc(cnvNome(c)) + '</b>' + (on ? ' - ' + esc(on) : '') + '</h2>' +
+    (c.nome || c.nomePerfil ? '<small class="cnv-fone">' + esc(cnvFone(c.telefone)) + '</small>' : '') + (mul ? '<button type="button" class="cnv-mul" data-cnv="multas">' + CNI.multa + (fi.notificacoes.some(function (n) { return /multa/i.test(n.tipo); }) ? 'Tem multa' : 'Tem notificação') + '</button>' : '') + '</div></div>' +
+    '<div class="cnv-cab-2"><button type="button" class="cnv-sit" data-cnv="situacao" aria-haspopup="true">' + cnvPonto(c) + (/^(nos|eles)$/.test(c.situacao) ? '<span class="so-pc">Esperando ' + CNV_SIT[c.situacao].toLowerCase() + '</span><span class="so-cel">' + CNV_SIT[c.situacao] + '</span>' : CNV_SIT[c.situacao]) + CNI.abaixo + '</button>' +
     '<button type="button" class="cnv-com" data-cnv="com" aria-label="Quem atende: ' + esc(cnvPessoa(c.com) || 'ninguém ainda') + '">' + CNI.pessoas + esc(c.com ? (c.com === CNV.eu ? 'Você' : cnvPessoa(c.com)) : 'Ninguém') + '</button><span class="esp"></span>' +
-    ic('contato', 'pessoa', 'Contato e tarefas') + (fim ? ic('reabrir', 'reabrir', 'Reabrir o atendimento') : ic('concluir', 'concluir', 'Concluir atendimento', ' ok')) + '</div>';
+    cnvBt('contato', 'pessoa', 'Contato e linha do tempo', { c: 'cnv-abre-ct' }) + (fim ? cnvBt('reabrir', 'reabrir', 'Reabrir o atendimento') : cnvBt('concluir', 'concluir', 'Concluir atendimento', { c: 'ok' })) + '</div>';
+  var pg = JSON.stringify(c.programada || ''), ms = cnvEl('.cnv-msgs'); if (ms && ms._pg !== undefined && ms._pg !== pg) cnvPintarMsgs(true);
   var fx = '', sem = !c.unidade && !c.tipo;
   if (sem && (c.opcoes || []).length > 1) fx = '<div class="cnv-aviso">Esta pessoa tem mais de uma unidade. De qual é o assunto?<div class="cnv-bts">' + c.opcoes.map(function (o) { return '<button class="cnv-bt claro" data-cnv="unidade" data-v="' + esc(o.vinculoId) + '">' + esc([o.unidade, o.condominio].filter(Boolean).join(' - ')) + '</button>'; }).join('') + '</div></div>';
   else if (!c.conhecido) fx = '<div class="cnv-aviso">Número sem cadastro.<div class="cnv-bts"><button class="cnv-bt claro" data-cnv="cadastrar">Cadastrar</button>' + (cnvJanelaAberta(c) ? '<button class="cnv-bt claro" data-cnv="pedirDados">Pedir os dados</button>' : '') + '</div></div>';
@@ -6125,7 +6222,8 @@ function cnvArqHtml(m) {
 }
 function cnvMsgHtml(m, porId) {
   if (m.tipo === 'registro') return '<div class="cnv-reg">' + cnvHora(m.quando) + ', ' + esc(m.texto) + '</div>';
-  var nota = m.tipo === 'nota', h = '<div class="cnv-m ' + (nota ? 'nota' : m.sentido) + (m.reacao ? ' com-rea' : '') + '" data-msg="' + esc(m.id) + '">';
+  var nota = m.tipo === 'nota', lig = m.tipo === 'ligacao', h = '<div class="cnv-m ' + (nota ? 'nota' : m.sentido) + (lig ? ' lig' : '') + (m.reacao || m.reacaoNossa ? ' com-rea' : '') + '" data-msg="' + esc(m.id) + '">';
+  if (lig) h += '<div class="rot">' + CNI.fone + (m.sentido === 'entrou' ? 'Ligação recebida' : 'Ligação feita') + '</div>';
   if (nota) h += '<div class="rot">Nota interna, só a equipe vê</div>';
   if (m.respondeA) h += '<div class="cit">' + esc(porId[m.respondeA] ? cnvCurto(porId[m.respondeA]) : 'Resposta a uma mensagem anterior') + '</div>';
   h += cnvArqHtml(m);
@@ -6134,9 +6232,10 @@ function cnvMsgHtml(m, porId) {
   if (m.texto) h += '<p class="tx">' + cnvTexto(m.texto) + '</p>';
   var st = '';
   if (m.sentido === 'saiu') st = m.estado === 'enviando' ? CNI.espera + 'enviando' : m.estado === 'falhou' ? '' : '<span class="' + (m.estado === 'lida' ? 'lida' : '') + '" role="img" aria-label="' + ({ lida: 'Lida', entregue: 'Entregue' }[m.estado] || 'Enviada') + '" title="' + ({ lida: 'Lida', entregue: 'Entregue' }[m.estado] || 'Enviada') + '" style="display:inline-flex">' + (m.estado === 'lida' || m.estado === 'entregue' ? CNI.dois : CNI.um) + '</span>';
-  h += '<div class="pe">' + cnvHora(m.quando) + (m.autorNome && m.sentido !== 'entrou' ? ', ' + esc(m.autorNome) : '') + (m.modelo ? ', texto modelo' : '') + st + '</div>';
+  h += '<div class="pe">' + cnvHora(m.quando) + (m.autorNome && (m.sentido !== 'entrou' || lig) ? ', ' + (lig ? 'anotada por ' : '') + esc(m.autorNome) : '') + (m.modelo ? ', texto modelo' : '') + (m.programada ? ', programada' : '') + (lig ? '' : st) + '</div>' + (m.salvo ? '<div class="pe">' + CNI.pasta + 'Salvo na pasta da unidade</div>' : '') + ((m.levadas || []).length ? '<div class="pe">Na tarefa ' + esc(m.levadas.join(', ')) + '</div>' : '');
   if (m.estado === 'falhou') h += '<div class="pe falha">Não foi entregue. ' + esc(m.erro || '') + '</div>' + (m.refazer ? '<div class="cnv-bts" style="margin:.3em 0"><button class="cnv-bt claro" data-cnv="refazer" data-id="' + esc(m.id) + '">Tentar de novo</button><button class="cnv-bt claro" data-cnv="descartar" data-id="' + esc(m.id) + '">Descartar</button></div>' : '');
-  if (m.reacao) h += '<span class="rea" aria-label="Reação ' + esc(m.reacao) + '">' + esc(m.reacao) + '</span>';
+  if (m.reacao || m.reacaoNossa) h += '<span class="rea" aria-label="Reação ' + esc([m.reacao, m.reacaoNossa].filter(Boolean).join(' ')) + '">' + esc([m.reacao, m.reacaoNossa].filter(Boolean).join(' ')) + '</span>';
+  if (!m.tmp && !nota && !lig && cnvSel() && cnvJanelaAberta(cnvSel())) h += '<button type="button" class="cnv-sorri" data-cnv="reagir" data-id="' + esc(m.id) + '" aria-label="Reagir" title="Reagir">' + CNI.emoji + '</button>';
   if (!m.tmp) h += '<button type="button" class="cnv-mais" data-cnv="maisMsg" data-id="' + esc(m.id) + '" aria-label="Opções da mensagem">' + CNI.abaixo + '</button>';
   return h + '</div>';
 }
@@ -6149,7 +6248,8 @@ function cnvPintarMsgs(fim) {
   g.l.forEach(function (m) { porId[m.id] = m; });
   el.innerHTML = (g.temMais ? '<button class="cnv-bt" style="align-self:center" data-cnv="antigas">Ver mais antigas</button>' : '') + g.l.map(function (m) {
     var d = cnvDiaDe(m.quando), s = d !== dia ? '<div class="cnv-dia">' + cnvDia(m.quando) + '</div>' : ''; dia = d; return s + cnvMsgHtml(m, porId);
-  }).join('') + (g.l.length ? '' : '<div class="cnv-vazio">Nenhuma mensagem ainda.</div>');
+  }).join('') + (g.l.length ? '' : '<div class="cnv-vazio">Nenhuma mensagem ainda.</div>') + cnvProgHtml(cnvSel());
+  el._pg = JSON.stringify((cnvSel() || {}).programada || '');
   el.scrollTop = perto ? el.scrollHeight : CNV.subindo ? topo + el.scrollHeight - alt : topo;
   CNV.subindo = false; CNV.noFim = perto; cnvFotos();
 }
@@ -6213,15 +6313,17 @@ function cnvPintarPe() {
   var nota = CNV.modo === 'nota', ab = cnvJanelaAberta(c), ens = CNV.modoMotor === 'ensaio', cit = CNV.cita && cnvMsg(CNV.cita);
   el.className = 'cnv-pe' + (nota ? ' nota' : ''); el._ab = ab;
   var h = '<div class="cnv-modos"><button type="button" class="cnv-modo" data-cnv="modo" data-v="msg" aria-pressed="' + !nota + '">Mensagem</button><button type="button" class="cnv-modo nota" data-cnv="modo" data-v="nota" aria-pressed="' + nota + '">Nota interna</button><span class="esp"></span>' +
-    '<button type="button" class="cnv-ico" data-cnv="emoji" aria-label="Emojis" title="Emojis">' + CNI.emoji + '</button></div>';
+    '<span class="cnv-ferr so-largo">' + CNV_FERR.map(function (f) { return cnvBt(f[0], f[1], f[2], { c: 'ouro' }); }).join('') + '</span>' + cnvBt('pilha', 'menu', 'Mais ações', { c: 'ouro so-estreito' }) + '</div>';
   if (cit && !nota) h += '<div class="cnv-cita"><span>Respondendo a: ' + esc(cnvCurto(cit)) + '</span><button type="button" class="cnv-ico" data-cnv="tirarCita" aria-label="Não citar">' + IC.fechar + '</button></div>';
   if (!nota && !ab) h += '<div class="cnv-aviso" style="border:0;border-radius:.7em">' + (c.janelaAte ? 'Passaram 24 horas desde a última mensagem da pessoa. Agora só dá para enviar um texto modelo.' : 'Para começar a conversa, envie um texto modelo.') + '<div class="cnv-bts"><button class="cnv-bt cheio" data-cnv="modelos">Escolher texto modelo</button></div></div>';
-  else h += '<div class="cnv-esc"><textarea id="cnvTexto" maxlength="4000" aria-label="' + (nota ? 'Nota interna' : 'Mensagem') + '" placeholder="' + (nota ? 'Só a equipe vê' : c.tipo ? 'Escreva para a pessoa' : 'Escreva para o morador') + '"></textarea><div class="cnv-esc-b">' +
-    (nota ? '' : '<button type="button" class="cnv-ico" data-cnv="anexar" aria-label="Anexar" title="Anexar">' + CNI.clipe + '</button>') +
-    '<button type="button" class="cnv-ico cnv-env" data-cnv="enviar" aria-label="' + (nota ? 'Enviar nota interna' : 'Enviar mensagem') + '" title="' + (nota ? 'Enviar nota interna' : 'Enviar') + ' (Ctrl + Enter)">' + CNI.enviar + '</button></div></div>';
-  h += '<div class="cnv-bts cnv-acoes"><button class="cnv-bt" data-cnv="tarefas">Tarefas</button><button class="cnv-bt" data-cnv="lembrar">Lembrar</button>' + (ens ? '<button class="cnv-bt claro" data-cnv="ensResponder">Responder como morador</button>' : '') + '</div>';
+  else h += '<div class="cnv-sug" hidden></div><div class="cnv-esc"><div class="cnv-cx"><textarea id="cnvTexto" maxlength="4000" aria-label="' + (nota ? 'Nota interna' : 'Mensagem') + '" placeholder="' + (nota ? 'Só a equipe vê' : c.tipo ? 'Escreva para a pessoa' : 'Escreva para o morador') + '"></textarea>' +
+    '<button type="button" class="cnv-in emo" data-cnv="emoji" aria-label="Emojis" title="Emojis">' + CNI.emoji + '</button>' + (temMicro() ? '<button type="button" class="cnv-in" id="cnvMic" aria-label="Ditar" title="Ditar">' + CNI.mic + '</button>' : '') + '</div><div class="cnv-esc-b">' +
+    (nota ? '' : '<button type="button" class="cnv-ico gr" data-cnv="anexar" aria-label="Anexar" title="Anexar">' + CNI.clipe + '</button>') +
+    '<button type="button" class="cnv-ico gr cnv-env" data-cnv="enviar" aria-label="' + (nota ? 'Enviar nota interna' : 'Enviar mensagem') + '" title="' + (nota ? 'Enviar nota interna' : 'Enviar') + ' (Ctrl + Enter)">' + CNI.enviar + '</button></div></div>';
+  h += '<div class="cnv-bts cnv-acoes"><button class="cnv-bt so-pc" data-cnv="novaTarefa">Nova tarefa</button><button class="cnv-bt so-pc" data-cnv="ligarTarefa">Ligar à tarefa</button><button class="cnv-bt so-cel" data-cnv="tarefas">Tarefas</button><button class="cnv-bt" data-cnv="lembrar">Lembrar</button>' +
+    (nota ? '' : '<button class="cnv-bt verde" data-cnv="agendar" id="cnvMaisTarde" hidden>' + CNI.relogio + 'Enviar mais tarde</button>') + (ens ? '<button class="cnv-bt claro" data-cnv="ensResponder">Responder como morador</button>' : '') + '</div>';
   el.innerHTML = h;
-  var t = $('cnvTexto'); if (t) { t.value = CNV.rasc[c.id + CNV.modo] || ''; if (foco) t.focus(); }
+  var t = $('cnvTexto'); if (t) { t.value = CNV.rasc[c.id + CNV.modo] || ''; if (foco) t.focus(); if ($('cnvMic')) ligarMicrofone($('cnvMic'), t, { max: 4000, rot: 'Ditar' }); cnvDigitou(); }
 }
 function cnvEnviar() {
   var t = $('cnvTexto'), c = cnvSel(); if (!t || !c) return;
@@ -6233,7 +6335,7 @@ function cnvEnviar() {
   }
   cnvMandar(texto);
 }
-function cnvLimparTexto() { var t = $('cnvTexto'); if (t) { t.value = ''; } CNV.rasc[CNV.sel + CNV.modo] = ''; }
+function cnvLimparTexto() { var t = $('cnvTexto'); if (t) { t.value = ''; cnvDigitou(); } CNV.rasc[CNV.sel + CNV.modo] = ''; }
 function cnvMandar(texto) {
   var d = { id: CNV.sel, texto: texto }; if (CNV.cita) d.respondeA = CNV.cita;
   cnvLimparTexto(); if (CNV.cita) { CNV.cita = null; cnvPintarPe(); }
@@ -6272,7 +6374,7 @@ function cnvMandarNota(texto) {
     cnvJuntar(id, [r.mensagem]); if (CNV.sel === id) { cnvPintarMsgs(true); CNV.modo = 'msg'; cnvEl('.cnv-pe').innerHTML = ''; cnvPintarPe(); } avisar('Nota enviada. Só a equipe vê.');
   }, function () { CNV.rasc[id + 'nota'] = texto; });
 }
-function cnvInserir(x) { var t = $('cnvTexto'); if (!t) return; var i = t.selectionStart, f = t.selectionEnd; t.value = t.value.slice(0, i) + x + t.value.slice(f); t.focus(); t.selectionStart = t.selectionEnd = i + x.length; cnvGuardarRasc(); }
+function cnvInserir(x) { var t = $('cnvTexto'); if (!t) return; var i = t.selectionStart, f = t.selectionEnd; t.value = t.value.slice(0, i) + x + t.value.slice(f); t.focus(); t.selectionStart = t.selectionEnd = i + x.length; cnvGuardarRasc(); cnvDigitou(); }
 
 /* ---- anexos ---- */
 var CNV_ACEITA = { foto: [/^image\/(jpeg|png)$/, 5], video: [/^video\/(mp4|3gpp)$/, 16], audio: [/^audio\/(ogg|mpeg|mp4|aac|amr)$/, 16], documento: [/^(application\/(pdf|msword|vnd\.(ms-excel|ms-powerpoint|openxmlformats-officedocument\..+))|text\/plain)$/, 16] };
@@ -6362,6 +6464,7 @@ function cnvMenu(bt, html, fn) {
   abrirMenu(bt, html, function (m) {
     var r = bt.getBoundingClientRect();
     if (r.bottom + m.offsetHeight + 16 > window.innerHeight) m.style.top = Math.max(8, r.top - m.offsetHeight - 8) + 'px';
+    m.style.top = Math.max(8, Math.min(parseFloat(m.style.top) || 8, window.innerHeight - m.offsetHeight - 8)) + 'px';
     var x = Math.max(8, Math.min(r.left, window.innerWidth - m.offsetWidth - 8)); m.style.right = 'auto'; m.style.left = x + 'px';
     m.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var a = b.getAttribute('data-a'); fecharCamadas(); fn(a); });
   });
@@ -6384,7 +6487,8 @@ function cnvSituacao(s, quando) {
 }
 function cnvMenuSituacao(bt) {
   var c = cnvSel(), p = c.janelaAte, txt = cnvJanelaAberta(c) ? 'Escreva à vontade até ' + cnvDia(p).toLowerCase() + ', ' + cnvHora(p) + '. Depois, só texto modelo.' : 'Agora, só texto modelo.';
-  cnvMenu(bt, '<div class="menu-vazio" style="white-space:normal;max-width:18em">' + esc(cnvEstado(c).t) + '.<br>' + txt + '</div>' + cnvItem('nos', 'Esperando por nós', c.situacao === 'nos') + cnvItem('eles', 'Esperando por eles', c.situacao === 'eles') + cnvItem('depois', 'Depois, com lembrete', c.situacao === 'depois') + cnvItem('feitas', 'Concluir atendimento', c.situacao === 'feitas'), function (a) {
+  cnvMenu(bt, '<div class="menu-vazio" style="white-space:normal;max-width:18em">' + esc(cnvEstado(c).t) + '.<br>' + txt + '</div>' + cnvItem('nos', 'Esperando por nós', c.situacao === 'nos') + cnvItem('eles', 'Esperando por eles', c.situacao === 'eles') + cnvItem('depois', 'Depois, com lembrete', c.situacao === 'depois') + cnvItem('feitas', 'Concluir atendimento', c.situacao === 'feitas') + (c.situacao === 'feitas' ? '' : c.urgente ? cnvItem('naoUrg', 'Não é urgente') : cnvItem('urg', 'Tratar como urgente')) + cnvItem('palavras', 'Palavras de urgência'), function (a) {
+    if (a === 'naoUrg') return cnvAplicar('urgente', { tirar: true }, 'Marca de urgente retirada.'); if (a === 'urg') return cnvAplicar('urgente', {}, 'Marcada como urgente.'); if (a === 'palavras') return cnvUrgPalavras();
     if (a === 'depois') return cnvLembrar(); if (a !== c.situacao) cnvSituacao(a);
   });
 }
@@ -6393,7 +6497,7 @@ function cnvLembrar() {
   var ops = [['Amanhã, 8h', d(1, 8)], ['Em 3 dias, 8h', d(3, 8)], ['Segunda, 8h', d(seg, 8)]]; if (seg === 1) ops.splice(2, 1);
   if (new Date().getHours() < 14) ops.unshift(['Hoje, 16h', d(0, 16)]);
   var am = d(1, 8);
-  abrirJanela('Lembrar', 'A conversa volta para "Por nós" na hora marcada, ou antes, se a pessoa escrever', '<div class="jan-corpo"><div class="cnv-ops">' + ops.map(function (o, i) { return '<button class="cnv-op" data-i="' + i + '">' + o[0] + '</button>'; }).join('') +
+  abrirJanela('Lembrar', 'A conversa volta para "Por nós" na hora marcada, ou antes, se a pessoa escrever', '<div class="jan-corpo"><p class="cnv-sub">A conversa volta para "Por nós" na hora marcada, ou antes, se a pessoa escrever.</p><div class="cnv-ops">' + ops.map(function (o, i) { return '<button class="cnv-op" data-i="' + i + '">' + o[0] + '</button>'; }).join('') +
     '</div><label><span class="cnv-rot">Outro dia e hora</span><input type="datetime-local" class="campo" id="cnvQd" value="' + am.getFullYear() + '-' + z(am.getMonth() + 1) + '-' + z(am.getDate()) + 'T08:00"></label><div class="cnv-bts"><button class="cnv-bt" id="cnvQdSim">Lembrar neste dia</button></div></div>', 'centro', function (r) {
     r.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]'), q = b ? ops[+b.getAttribute('data-i')][1] : e.target.closest('#cnvQdSim') ? new Date(r.querySelector('#cnvQd').value) : null;
@@ -6405,18 +6509,62 @@ function cnvLembrar() {
 
 /* ---- contato e tarefas ---- */
 function cnvContatoHtml(c) {
-  var l = function (r, v) { return v ? '<dt>' + r + '</dt><dd>' + esc(v) + '</dd>' : ''; }, ts = c.tarefas || [];
-  return '<div class="cnv-ct"><h3 style="margin-top:0">Contato</h3><dl>' + l('Nome', c.nome || c.nomePerfil) + l('Telefone', cnvFone(c.telefone)) + l('Unidade', c.unidade) + l('Condomínio', c.condominio) + l('Vínculo', c.vinculo) + l('Empresa', c.empresa) + (c.tipo === 'prestador' ? l('Tipo', 'Prestador') : '') + '</dl>' +
-    '<div class="cnv-bts">' + (c.telefone ? '<a class="cnv-bt" style="text-decoration:none" href="tel:+' + esc(String(c.telefone).replace(/\D/g, '')) + '">' + CNI.fone + 'Ligar</a>' : '') + '<button class="cnv-bt" data-cnv="cadastrar">' + (c.conhecido ? 'Trocar contato' : 'Cadastrar') + '</button>' + ((c.opcoes || []).length > 1 ? '<button class="cnv-bt" data-cnv="trocarUnidade">Outra unidade</button>' : '') + '</div>' +
-    '<h3>Tarefas</h3>' + (ts.length ? ts.map(function (t) {
-      return '<div class="cnv-tar"><button type="button" data-cnv="verTarefa" data-v="' + esc(t.id) + '">' + esc(t.titulo) + '<small>' + esc(t.id) + (t.fim ? ', concluída' : ', em andamento') + '</small></button>' + (t.ensaio && !t.fim ? '<button type="button" class="cnv-ico" data-cnv="ensConcluir" data-v="' + esc(t.id) + '" aria-label="Concluir a tarefa do ensaio" title="Concluir a tarefa do ensaio">' + CNI.concluir + '</button>' : '') +
-        '<button type="button" class="cnv-ico" data-cnv="desligar" data-v="' + esc(t.id) + '" aria-label="Desligar a tarefa desta conversa" title="Desligar a tarefa desta conversa">' + CNI.desligar + '</button></div>';
-    }).join('') : '<p style="color:var(--suave);margin:.2em 0 .7em">Nenhuma tarefa ligada a esta conversa.</p>') +
-    '<div class="cnv-bts"><button class="cnv-bt" data-cnv="novaTarefa">Nova tarefa</button>' + (CNV.modoMotor === 'ensaio' ? '' : '<button class="cnv-bt" data-cnv="ligarTarefa">Ligar à tarefa</button>') + '</div></div>';
+  var fi = CNV.ficha[c.id] || {}, em = (fi.emails || []).length, mu = (fi.notificacoes || []).length, pr = c.tipo === 'prestador', ops = (c.opcoes || []).length ? c.opcoes : c.unidade ? [c] : [];
+  var h = '<div class="cnv-ct"><div class="cnv-ct-t"><b>' + esc(pr ? 'Prestador' : c.vinculo || (c.conhecido ? 'Contato' : 'Sem cadastro')) + '</b>' + cnvBt('contato', 'coluna', 'Recolher a coluna', { c: 'cnv-recolhe' }) + '</div>' +
+    '<div class="cnv-mini">' + cnvBt('cadastrar', 'pessoa', c.conhecido ? 'Trocar o contato' : 'Cadastrar') + (pr ? '' : cnvBt('casa', 'casa', 'Unidade e vínculo')) + cnvBt('emails', 'email', em ? 'E-mail' : 'Sem e-mail no cadastro', { off: !em }) + (pr ? '' : cnvBt('multas', 'multa', mu ? 'Notificações da unidade: ' + mu : 'Sem notificações', { off: !mu, c: mu ? 'mal' : '' })) + cnvBt('salvarAnexos', 'pasta', 'Arquivos da conversa') + '</div>';
+  if (!c.conhecido) h += '<div class="cnv-bts" style="margin-bottom:.8em"><button class="cnv-bt" data-cnv="cadastrar">Cadastrar</button></div>';
+  h += '<div class="cnv-l"><span>Chamar de</span><button type="button" class="cnv-txt" data-cnv="chamar">' + esc(cnvTrata(c) || 'Escolher') + CNI.lapis + '</button></div>' +
+    '<div class="cnv-l"><span>Tipo de contato</span><button class="cnv-bt" data-cnv="maisTipo">+ tipo</button></div><p class="cnv-v">' + esc(pr ? 'Prestador' + (c.empresa ? ', ' + c.empresa : '') : c.tipo === 'outro' ? 'Outro' : (c.conhecido ? 'Condômino' : 'A definir') + (c.prestador ? ' e prestador' + (c.empresa ? ', ' + c.empresa : '') : '')) + '</p>';
+  if (!pr) h += '<div class="cnv-l"><span>Unidade do assunto</span><button class="cnv-bt" data-cnv="maisUnidade">+ unidade</button></div><div role="radiogroup" aria-label="Unidade do assunto">' + (ops.map(function (o) {
+    var on = !!c.unidade && (o === c || o.vinculoId === c.vinculoId);
+    return '<button type="button" class="cnv-un" role="radio" aria-checked="' + on + '"' + (on ? '' : ' data-cnv="unidade" data-v="' + esc(o.vinculoId) + '"') + '><i></i><span>' + esc([o.condominio, o.unidade].filter(Boolean).join(', ')) + (o.vinculo ? '<small>' + esc(o.vinculo) + '</small>' : '') + '</span></button>';
+  }).join('') || '<p class="cnv-v fraco">Nenhuma unidade ligada.</p>') + '</div>';
+  h += '<div class="cnv-l cnv-h"><h3>Notas</h3><button class="cnv-bt" data-cnv="maisNota">+ nota</button></div>' + ((c.notas || []).map(function (n) {
+    return '<div class="cnv-nt"><p>' + esc(n.texto) + '<small>' + esc(n.por) + ', ' + new Date(n.em).toLocaleDateString('pt-BR') + '</small></p>' + cnvBt('editaNota', 'lapis', 'Editar a nota', { v: n.id }) + cnvBt('apagaNota', 'lixo', 'Apagar a nota', { v: n.id }) + '</div>';
+  }).join('') || '<p class="cnv-v fraco">Só a equipe vê. Não entram em PDF.</p>');
+  var lt = cnvLinha(c, 'tudo'), q = CNV.lt.quem;
+  h += '<div class="cnv-l cnv-h"><h3>Linha do tempo</h3><span class="esp"></span>' + cnvBt('ltAmpliar', 'ampliar', 'Ampliar a linha do tempo') + cnvBt('ltPdf', 'pdf', 'Exportar a linha do tempo em PDF', { off: !lt.length }) + '</div><div class="cnv-bts cnv-seg"><button class="cnv-bt" data-cnv="ltQuem" data-v="pessoa" aria-pressed="' + (q === 'pessoa') + '">Desta pessoa</button>' +
+    (c.idUnidade ? '<button class="cnv-bt" data-cnv="ltQuem" data-v="unidade" aria-pressed="' + (q === 'unidade') + '">Da unidade</button>' : '') + '</div>';
+  if (q === 'pessoa' && ops.length > 1) h += '<select class="campo cnv-sel" id="cnvLtUn" aria-label="Unidade"><option value="">Todas as unidades</option>' + ops.map(function (o) { return '<option' + (CNV.lt.un === o.unidade ? ' selected' : '') + '>' + esc(o.unidade) + '</option>'; }).join('') + '</select>';
+  h += '<p class="cnv-v fraco">' + (q === 'pessoa' ? 'Só o que envolve esta pessoa.' : 'Tudo da unidade, com outros moradores e notificações.') + '</p>';
+  return h + (lt.length ? cnvLinhaHtml(lt.slice(0, 12)) + (lt.length > 12 ? '<div class="cnv-bts"><button class="cnv-bt" data-cnv="ltAmpliar">Ver os ' + lt.length + ' registros</button></div>' : '') : '<p class="cnv-v">Nada registrado ainda.</p>') + '</div>';
+}
+/* ---- linha do tempo: atendimentos e tarefas da conversa; "Da unidade" soma os outros moradores e as notificações ---- */
+function cnvLinha(c, tipo) {
+  var l = [], fi = CNV.ficha[c.id] || {}, uni = CNV.lt.quem === 'unidade' && c.idUnidade;
+  var de = function (x, outro) {
+    (x.atendimentos || []).forEach(function (a) { l.push({ q: a.desde, aberto: !a.fim, k: 'conversa', tipo: 'Conversa' + (outro ? ' com outro morador' : ''), texto: a.texto, onde: [a.condominio, a.unidade].filter(Boolean).join(', '), un: a.unidade }); });
+    (x.tarefas || []).forEach(function (t) { l.push({ q: t.desde || '', aberto: !t.fim, k: 'tarefa', tipo: t.categoria || 'Tarefa', texto: t.titulo, onde: [t.condo ? nomeCondo(t.condo) : x.condominio, t.condo ? '' : x.unidade].filter(Boolean).join(', '), un: x.unidade, tarefa: outro ? '' : t.id, t: t }); });
+  };
+  de(c); if (uni) { l = l.filter(function (x) { return !x.un || x.un === c.unidade; }); (fi.unidade || []).forEach(function (x) { de(x, true); }); (fi.notificacoes || []).forEach(function (n) { l.push({ q: n.quando, k: 'tarefa', tipo: n.tipo, texto: n.assunto, onde: [c.condominio, c.unidade].filter(Boolean).join(', ') }); }); }
+  else if (CNV.lt.un) l = l.filter(function (x) { return x.un === CNV.lt.un; });
+  var visto = {};
+  return l.filter(function (x) { var k = x.t && x.t.id; if (k && visto[k]) return false; if (k) visto[k] = 1; return tipo === 'tudo' || x.k === tipo; }).sort(function (a, b) { return a.q < b.q ? 1 : -1; });
+}
+function cnvLinhaHtml(l) {
+  return '<ol class="cnv-lt-i">' + l.map(function (x) {
+    return '<li' + (x.aberto ? ' class="ab"' : '') + '><small>' + (x.q ? cnvDia(x.q) + ', ' + cnvHora(x.q) : 'Sem data') + (x.aberto ? ', em aberto' : '') + '</small><b>' + esc(x.tipo) + '</b><span>' + esc(x.texto || 'Sem texto') + '</span>' + (x.onde ? '<span class="on">' + esc(x.onde) + '</span>' : '') +
+      (x.tarefa ? '<div class="cnv-bts"><button class="cnv-bt claro" data-cnv="verTarefa" data-v="' + esc(x.tarefa) + '">Abrir tarefa</button>' + (x.aberto ? '<button class="cnv-bt verde" data-cnv="fimTarefa" data-v="' + esc(x.tarefa) + '">Concluir</button>' : '') + cnvBt('desligar', 'desligar', 'Desligar a tarefa desta conversa', { v: x.tarefa }) + '</div>' : '') + '</li>';
+  }).join('') + '</ol>';
+}
+function cnvLinhaGrande() {
+  var c = cnvSel(), k = 'tudo';
+  abrirJanela('Linha do tempo', cnvNome(c) + (CNV.lt.quem === 'unidade' ? ', toda a unidade' : ''), '<div class="jan-corpo"><div class="cnv-bts" id="cnvGk">' + [['tudo', 'Tudo'], ['conversa', 'Conversas'], ['tarefa', 'Tarefas']].map(function (x) { return '<button type="button" class="cnv-modo" data-k="' + x[0] + '" aria-pressed="' + (x[0] === k) + '">' + x[1] + '</button>'; }).join('') + '</div><div id="cnvGl"></div><div class="cnv-bts"><button class="cnv-bt" id="cnvGp"></button></div></div>', 'centro', function (r) {
+    var l, pinta = function () { l = cnvLinha(c, k); r.querySelector('#cnvGl').innerHTML = l.length ? cnvLinhaHtml(l) : '<p style="margin:0">Nada aqui.</p>'; var b = r.querySelector('#cnvGp'); b.textContent = 'Exportar em PDF (' + l.length + (l.length === 1 ? ' registro)' : ' registros)'); b.disabled = !l.length; };
+    r.querySelector('#cnvGk').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; k = b.getAttribute('data-k'); Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); pinta(); });
+    r.querySelector('#cnvGp').addEventListener('click', function () { cnvLinhaPdf(l); }); pinta();
+  });
+}
+function cnvLinhaPdf(l) {
+  cnvPdfVer({ tipo: 'linha', mostra: CNV.lt.quem, itens: l.slice().reverse().map(function (x) { return { quando: (x.q ? new Date(x.q).toLocaleDateString('pt-BR') + ', ' + cnvHora(x.q) : 'Sem data') + (x.aberto ? ', em aberto' : ''), tipo: x.tipo, texto: x.texto, onde: x.onde }; }) });
+}
+function cnvFicha() { // e-mail, notificações e o resto da unidade: lidos uma vez por conversa
+  var id = CNV.sel, c = cnvSel(), k = c && (c.vinculoId || '') + (c.idUnidade || ''), f = CNV.ficha[id]; if (!c || (f && f._k === k)) return;
+  api('conversas.ficha', { id: id }).then(function (r) { if (!r.ok) return; r._k = k; CNV.ficha[id] = r; if (CNV.sel === id && cnvAberto()) { cnvPintarCab(); cnvPintarContato(); } });
 }
 function cnvPintarContato() {
-  var c = cnvSel(); if (!c) return; var h = cnvContatoHtml(c);
-  cnvEl('.cnv-contato').innerHTML = h; var f = document.querySelector('#camadas .cnv-folha'); if (f) f.innerHTML = h;
+  var c = cnvSel(); if (!c) return; var h = cnvContatoHtml(c), co = cnvEl('.cnv-contato'), tp = co.scrollTop; co.innerHTML = h; co.scrollTop = tp;
+  var f = document.querySelector('#camadas .cnv-folha'); if (f) f.innerHTML = h;
 }
 function cnvContato() {
   if (window.innerWidth >= 1280) { CNV.det = !CNV.det; cnvEl('.cnv').classList.toggle('det', CNV.det); return; }
@@ -6446,7 +6594,7 @@ function cnvCadastrar() {
 }
 function cnvCadNovo() {
   var c = cnvSel(), tipo = 'morador', un = null, l = [], seq = 0, tm = 0;
-  abrirJanela('Cadastrar', cnvFone(c.telefone) + '. O cadastro fica nesta conversa', '<div class="jan-corpo"><label><span class="cnv-rot">Nome</span><input class="campo" id="cnvKn" maxlength="80" value="' + esc(c.nome || c.nomePerfil || '') + '"></label><div class="cnv-bts" id="cnvKt">' + [['morador', 'Condômino'], ['prestador', 'Prestador'], ['outro', 'Outro']].map(function (t) { return '<button type="button" class="cnv-modo" data-t="' + t[0] + '" aria-pressed="' + (t[0] === tipo) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+  abrirJanela('Cadastrar', cnvFone(c.telefone) + '. O cadastro fica nesta conversa', '<div class="jan-corpo"><p class="cnv-sub">O cadastro fica nesta conversa.</p><label><span class="cnv-rot">Nome</span><input class="campo" id="cnvKn" maxlength="80" value="' + esc(c.nome || c.nomePerfil || '') + '"></label><div class="cnv-bts" id="cnvKt">' + [['morador', 'Condômino'], ['prestador', 'Prestador'], ['outro', 'Outro']].map(function (t) { return '<button type="button" class="cnv-modo" data-t="' + t[0] + '" aria-pressed="' + (t[0] === tipo) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
     '<div id="cnvKm" class="cnv-ops"><label><span class="cnv-rot">Condomínio</span><select class="campo" id="cnvKc"><option value="">Escolha</option>' + cnvOpCondo('') + '</select></label><label><span class="cnv-rot">Número da unidade</span><input class="campo" inputmode="numeric" id="cnvKu" autocomplete="off"></label><div class="cnv-ops" id="cnvKl"></div><label><span class="cnv-rot">Vínculo</span><select class="campo" id="cnvKv"><option value="">Não sei</option><option>Mora</option><option>Dono</option><option>Mora e é dono</option><option>Inquilino</option></select></label></div>' +
     '<label id="cnvKp" hidden><span class="cnv-rot">Empresa</span><input class="campo" id="cnvKe" maxlength="80"></label><p class="cnv-erro" id="cnvKx" hidden></p><div class="cnv-bts"><button class="cnv-bt cheio" id="cnvKs">Salvar</button></div></div>', 'centro', function (r) {
     var g = function (i) { return r.querySelector('#' + i); }, busca = function () {
@@ -6473,22 +6621,23 @@ function cnvNova() {
 function cnvNovaTarefa() {
   var c = cnvSel(), g = CNV.msgs[c.id], ult = g && g.l.filter(function (m) { return m.sentido === 'entrou' && m.texto; }).slice(-1)[0], txt = ult ? ult.texto : '';
   if (CNV.modoMotor === 'ensaio') {
-    abrirJanela('Nova tarefa do ensaio', 'Não cria tarefa de verdade', '<div class="jan-corpo"><label><span class="cnv-rot">Título</span><input class="campo" id="cnvTt" maxlength="120" value="' + esc(txt.slice(0, 80)) + '"></label><div class="cnv-bts"><button class="cnv-bt cheio" id="cnvTs">Criar tarefa</button></div></div>', 'centro', function (r) {
-      r.querySelector('#cnvTs').addEventListener('click', function () { cnvAplicar('ensaioTarefa', { id: c.id, titulo: r.querySelector('#cnvTt').value }, 'Tarefa criada e ligada à conversa.').then(function (x) { if (x.ok) fecharCamadas(); }); });
+    abrirJanela('Nova tarefa do ensaio', 'Não cria tarefa de verdade', '<div class="jan-corpo"><p class="cnv-sub">Não cria tarefa de verdade.</p><label><span class="cnv-rot">Título</span><input class="campo" id="cnvTt" maxlength="120" value="' + esc(txt.slice(0, 80)) + '"></label><div class="cnv-bts"><button class="cnv-bt cheio" id="cnvTs">Criar tarefa</button></div></div>', 'centro', function (r) {
+      r.querySelector('#cnvTs').addEventListener('click', function () { cnvAplicar('ensaioTarefa', { id: c.id, titulo: r.querySelector('#cnvTt').value }, 'Tarefa criada e ligada à conversa.').then(function (x) { if (x.ok) cnvLevar(x.conversa.tarefas.slice(-1)[0].id, true); }); });
     }); return;
   }
   fecharCamadas();
-  abrirNova({ descricao: txt, condo: c.codigo || undefined, aoCriar: function (n) { cnvAplicar('tarefaLigar', { id: c.id, tarefa: n.id }, 'Tarefa ' + n.id + ' ligada à conversa.'); } });
+  abrirNova({ descricao: txt, condo: c.codigo || undefined, aoCriar: function (n) { cnvAplicar('tarefaLigar', { id: c.id, tarefa: n.id }, 'Tarefa ' + n.id + ' ligada à conversa.').then(function (x) { if (x.ok && cnvAberto()) cnvLevar(n.id, true); }); } });
 }
 function cnvLigarTarefa() {
-  var c = cnvSel(), todas = ((S.dados && S.dados.tarefas) || []).filter(function (t) { return !(c.tarefas || []).some(function (x) { return x.id === t.id; }); });
+  var c = cnvSel(), ens = CNV.modoMotor === 'ensaio', fict = {}; if (ens) Object.keys(CNV.mapa).forEach(function (k) { (CNV.mapa[k].tarefas || []).forEach(function (t) { if (t.ensaio) fict[t.id] = t; }); }); // no ensaio, só tarefas fictícias
+  var todas = (ens ? Object.keys(fict).map(function (k) { return { id: k, titulo: fict[k].titulo, condo: '' }; }) : (S.dados && S.dados.tarefas) || []).filter(function (t) { return !(c.tarefas || []).some(function (x) { return x.id === t.id; }); });
   abrirJanela('Ligar à tarefa', cnvNome(c), '<div class="jan-corpo"><label><span class="cnv-rot">Buscar</span><input class="campo" type="search" id="cnvLq" autocomplete="off"></label><div class="cnv-ops" id="cnvLl"></div></div>', 'centro', function (r) {
     var pinta = function () {
-      var q = cnvLimpo(r.querySelector('#cnvLq').value).trim(), l = todas.filter(function (t) { return q ? cnvLimpo([t.id, t.titulo, nomeCondo(t.condo)].join(' ')).indexOf(q) >= 0 : !c.codigo || t.condo === c.codigo; });
-      r.querySelector('#cnvLl').innerHTML = l.slice(0, 12).map(function (t) { return '<button class="cnv-op" data-t="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><small>' + esc(t.id + ', ' + nomeCondo(t.condo)) + '</small></button>'; }).join('') || '<p style="margin:0">Nenhuma tarefa aberta encontrada.</p>';
+      var q = cnvLimpo(r.querySelector('#cnvLq').value).trim(), l = todas.filter(function (t) { return q ? cnvLimpo([t.id, t.titulo, nomeCondo(t.condo)].join(' ')).indexOf(q) >= 0 : ens || !c.codigo || t.condo === c.codigo; });
+      r.querySelector('#cnvLl').innerHTML = l.slice(0, 12).map(function (t) { return '<button class="cnv-op" data-t="' + esc(t.id) + '"><b>' + esc(t.titulo) + '</b><small>' + esc([t.id, t.condo && nomeCondo(t.condo)].filter(Boolean).join(', ')) + '</small></button>'; }).join('') || '<p style="margin:0">Nenhuma tarefa aberta encontrada.</p>';
     };
     r.querySelector('#cnvLq').addEventListener('input', pinta); pinta();
-    r.querySelector('#cnvLl').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) cnvAplicar('tarefaLigar', { id: c.id, tarefa: b.getAttribute('data-t') }, 'Tarefa ligada à conversa.').then(function (x) { if (x.ok) fecharCamadas(); }); });
+    r.querySelector('#cnvLl').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; var tid = b.getAttribute('data-t'); (ens ? cnvAplicar('ensaioTarefa', { id: c.id, ligar: tid }, 'Tarefa ligada à conversa.') : cnvAplicar('tarefaLigar', { id: c.id, tarefa: tid }, 'Tarefa ligada à conversa.')).then(function (x) { if (x.ok) cnvLevar(tid, true); }); });
   });
 }
 
@@ -6510,12 +6659,36 @@ function cnvToque(a, b) {
     case 'fechar': if (CNV.hist) history.back(); else cnvFechar(); break;
     case 'situacao': cnvMenuSituacao(b); break;
     case 'com': cnvMenu(b, '<div class="menu-vazio">Quem atende</div>' + CNV.equipe.map(function (p) { return cnvItem(p.email, p.email === CNV.eu ? 'Você' : p.nome, c.com === p.email); }).join(''), function (x) { if (x !== c.com) cnvAplicar('com', { com: x }); }); break;
-    case 'contato': case 'tarefas': if (a === 'tarefas' && window.innerWidth >= 1280 && CNV.det) cnvNovaOuLigar(b); else cnvContato(); break;
+    case 'contato': cnvContato(); break;
+    case 'tarefas': cnvNovaOuLigar(b); break;
     case 'concluir': cnvSituacao('feitas'); break;
     case 'reabrir': cnvSituacao('nos'); break;
     case 'unidade': cnvAplicar('vincular', { vinculoId: v }); break;
     case 'trocarUnidade': cnvMenu(b, c.opcoes.map(function (o) { return cnvItem(o.vinculoId, [o.unidade, o.condominio].filter(Boolean).join(' - '), o.vinculoId === c.vinculoId); }).join(''), function (x) { cnvAplicar('vincular', { vinculoId: x }); }); break;
     case 'cadastrar': cnvCadastrar(); break;
+    case 'pilha': cnvMenu(b, CNV_FERR.map(function (f) { return '<button class="menu-item" data-a="' + f[0] + '">' + CNI[f[1]].replace('<svg', '<svg width="20" height="20"') + f[2] + '</button>'; }).join(''), function (x) { cnvToque(x, cnvEl('[data-cnv="pilha"]')); }); break;
+    case 'telefone': cnvTelefone(b); break;
+    case 'prontas': cnvProntas(); break;
+    case 'salvarAnexos': cnvSalvarAnexos(); break;
+    case 'exportar': cnvExportar(); break;
+    case 'agendar': cnvAgendarEnvio(); break;
+    case 'progJa': cnvProgJa(); break;
+    case 'progEditar': cnvAgendarEnvio(c.programada); break;
+    case 'progNao': cnvAplicar('agendaCancelar', {}, 'Envio cancelado.'); break;
+    case 'regLigacao': cnvEscolheLigacao(); break;
+    case 'reagir': cnvReagir(b, id); break;
+    case 'multas': case 'emails': cnvVerFicha(b, a); break;
+    case 'casa': case 'maisUnidade': cnvMaisUnidade(); break;
+    case 'chamar': cnvChamarDe(); break;
+    case 'maisTipo': cnvMaisTipo(b); break;
+    case 'maisNota': cnvNotaContato(null); break;
+    case 'editaNota': cnvNotaContato(v); break;
+    case 'apagaNota': cnvApagaNota(v); break;
+    case 'ltQuem': CNV.lt.quem = v; cnvPintarContato(); break;
+    case 'ltAmpliar': cnvLinhaGrande(); break;
+    case 'ltPdf': cnvLinhaPdf(cnvLinha(c, 'tudo')); break;
+    case 'fimTarefa': if (/^ENSAIO/.test(v)) cnvAplicar('ensaioTarefa', { concluir: v }, 'Tarefa concluída. A conversa voltou para "Por nós".'); else if (tarefaPorId(v)) confirmarConcluir(v); else { fecharCamadas(); abrirTarefa(v); } break;
+    case 'levar': cnvLevar(v); break;
     case 'cadNovo': cnvCadNovo(); break;
     case 'pedirDados': CNV.modo = 'msg'; cnvEl('.cnv-pe').innerHTML = ''; CNV.rasc[c.id + 'msg'] = CNV_DADOS; cnvPintarPe(); $('cnvTexto').focus(); break;
     case 'modo': if (v !== CNV.modo) { cnvGuardarRasc(); cnvEl('.cnv-pe').innerHTML = ''; CNV.modo = v; cnvPintarPe(); if ($('cnvTexto')) $('cnvTexto').focus(); } break;
@@ -6534,7 +6707,11 @@ function cnvToque(a, b) {
     case 'descartar': CNV.msgs[CNV.sel].l = CNV.msgs[CNV.sel].l.filter(function (x) { return x.id !== id; }); cnvPintarMsgs(); break;
     case 'maisMsg':
       m = cnvMsg(id); if (!m) return;
-      cnvMenu(b, (m.tipo !== 'nota' && cnvJanelaAberta(c) ? cnvItem('citar', 'Responder citando') : '') + (m.texto ? cnvItem('copiar', 'Copiar o texto') : '') + (m.arquivo ? cnvItem('abrir', 'Abrir o arquivo') : ''), function (x) {
+      cnvMenu(b, (!/^(nota|ligacao)$/.test(m.tipo) && cnvJanelaAberta(c) ? cnvItem('reagir', 'Reagir') + cnvItem('citar', 'Responder citando') : '') + (m.texto ? cnvItem('copiar', 'Copiar o texto') : '') + (m.arquivo ? cnvItem('abrir', 'Abrir o arquivo') + cnvItem('salvar', 'Salvar na pasta da unidade') : '') + (m.tipo !== 'nota' ? cnvItem('levar', 'Levar para uma tarefa') : '') + (m.sentido === 'entrou' && !c.urgente ? cnvItem('urg', 'Tratar como urgente') : ''), function (x) {
+        if (x === 'reagir') cnvReagir(cnvEl('[data-msg="' + id + '"] .cnv-mais'), id);
+        if (x === 'salvar') cnvSalvarAnexos(id);
+        if (x === 'levar') cnvLevar('', false, id);
+        if (x === 'urg') cnvAplicar('urgente', {}, 'Marcada como urgente.');
         if (x === 'citar') { CNV.cita = id; cnvGuardarRasc(); cnvEl('.cnv-pe').innerHTML = ''; CNV.modo = 'msg'; cnvPintarPe(); $('cnvTexto').focus(); }
         if (x === 'copiar') navigator.clipboard.writeText(m.texto).then(function () { avisar('Texto copiado.'); }, function () { avisar('Não consegui copiar.', true); });
         if (x === 'abrir') { if (m.tipo === 'foto' && CNV.midia[id] && CNV.midia[id].url) cnvVisor(id); else cnvAbrirMidia(id); }
@@ -6552,19 +6729,295 @@ function cnvToque(a, b) {
       }); break;
   }
 }
-function cnvNovaOuLigar(b) { if (CNV.modoMotor === 'ensaio') return cnvNovaTarefa(); cnvMenu(b, cnvItem('n', 'Nova tarefa') + cnvItem('l', 'Ligar à tarefa'), function (x) { if (x === 'n') cnvNovaTarefa(); else cnvLigarTarefa(); }); }
+function cnvNovaOuLigar(b) { cnvMenu(b, cnvItem('n', 'Nova tarefa') + cnvItem('l', 'Ligar à tarefa'), function (x) { if (x === 'n') cnvNovaTarefa(); else cnvLigarTarefa(); }); }
 function cnvEnsLimpar() {
-  abrirJanela('Recomeçar o ensaio?', 'Apaga só as conversas fictícias', '<div class="jan-corpo"><p style="margin:0">As cinco pessoas do ensaio voltam como no começo. Nenhuma conversa de verdade é tocada.</p><div class="cnv-bts"><button class="cnv-bt" id="cnvZs">Recomeçar</button></div></div>', 'centro', function (r) {
+  abrirJanela('Recomeçar o ensaio?', 'Apaga só as conversas fictícias', '<div class="jan-corpo"><p class="cnv-sub">Apaga só as conversas fictícias.</p><p style="margin:0">As pessoas do ensaio voltam como no começo. As respostas prontas que você escreveu ficam. Nenhuma conversa de verdade é tocada.</p><div class="cnv-bts"><button class="cnv-bt" id="cnvZs">Recomeçar</button></div></div>', 'centro', function (r) {
     r.querySelector('#cnvZs').addEventListener('click', function () {
-      gravar('conversas.ensaioLimpar', {}).then(function (x) { if (!x.ok) throw x; return gravar('conversas.ensaioCriar', {}); }).then(function (x) {
-        if (!x.ok) throw x; CNV.geracao = (CNV.geracao || 0) + 1; CNV.msgs = {}; CNV.rasc = {}; CNV.sel = null; cnvUrl(''); cnvInicio(x); fecharCamadas(); cnvPintar();
+      gravar('conversas.ensaioLimpar', { criar: true }).then(function (x) {
+        if (!x.ok) throw x; CNV.geracao = (CNV.geracao || 0) + 1; CNV.msgs = {}; CNV.rasc = {}; CNV.ficha = {}; CNV.sel = null; cnvUrl(''); cnvInicio(x); fecharCamadas(); cnvPintar();
       }).catch(function (x) { avisar(x && x.mensagem, true); });
     });
   });
 }
+/* ================= Ferramentas do atendimento (v1.145) ================= */
+var CNV_FERR = [['telefone', 'fone', 'Ligar'], ['prontas', 'raio', 'Respostas prontas'], ['salvarAnexos', 'salvar', 'Salvar anexos'], ['exportar', 'pdf', 'Exportar em PDF']];
+function cnvJan(tit, sub, corpo, fn) { var c = cnvSel(); abrirJanela(tit, sub, '<div class="jan-corpo">' + (sub && !(c && sub === cnvNome(c)) ? '<p class="cnv-sub">' + esc(sub) + '.</p>' : '') + corpo + '</div>', 'centro', fn); }
+function cnvAviso(r, t) { var e = r.querySelector('.cnv-erro'); e.textContent = t || ''; e.hidden = !t; return !t; }
+var CNV_ERR = '<p class="cnv-erro" role="alert" hidden></p>';
+function cnvDitar(id) { return temMicro() ? '<button type="button" class="cnv-ico" id="' + id + '" aria-label="Ditar" title="Ditar">' + CNI.mic + '</button>' : ''; }
+function cnvDigitou() {
+  var t = $('cnvTexto'), b = $('cnvMaisTarde'); if (!t) return;
+  if (b) b.hidden = !t.value.trim() || !cnvJanelaAberta(cnvSel()) || !!cnvSel().programada;
+  cnvSugerir(t);
+}
+
+/* ---- respostas prontas: "/" na mensagem ou pelo botão ---- */
+function cnvPreencher(tx, c) {
+  var h = new Date().getHours(), eu = cnvPessoaNome(CNV.eu), v = { 'saudação': h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite', nome: cnvTrata(c), unidade: c.unidade || '', 'condomínio': c.condominio || '', atendente: eu };
+  Object.keys(v).forEach(function (k) { tx = v[k] ? tx.split('[' + k + ']').join(v[k]) : tx.replace(new RegExp(',? ?\\[' + k + '\\]', 'g'), ''); });
+  return tx;
+}
+function cnvPessoaNome(e) { var p = (CNV.equipe || []).filter(function (x) { return x.email === e; })[0]; return p ? String(p.nome).split(' ')[0] : ''; }
+function cnvPagina(c) {
+  var k = c.codigo || ''; if (CNV.pag[k]) return Promise.resolve(CNV.pag[k]); if (!k) return Promise.resolve([]);
+  return api('conversas.pagina', { codigo: k }).then(function (r) { return r.ok ? (CNV.pag[k] = r.pagina || []) : []; }, function () { return []; });
+}
+function cnvMinhas(c) { return CNV.resp.filter(function (x) { return !x.codigo || x.codigo === c.codigo; }); }
+function cnvUsar(x, trocar) {
+  var c = cnvSel(), tx = cnvPreencher(x.texto, c); fecharCamadas();
+  if (!cnvJanelaAberta(c)) return avisar('Passaram 24 horas. Agora só dá para enviar texto modelo.', true);
+  if (CNV.modo !== 'msg') { cnvGuardarRasc(); cnvEl('.cnv-pe').innerHTML = ''; CNV.modo = 'msg'; cnvPintarPe(); }
+  var t = $('cnvTexto'); if (trocar) { var i = t.selectionStart, a = t.value.slice(0, i).replace(/\/[^\s\/]*$/, ''); t.value = a + t.value.slice(i); t.selectionStart = t.selectionEnd = a.length; }
+  cnvInserir(tx);
+}
+function cnvProntas() {
+  var c = cnvSel(), m = cnvMinhas(c), pg = CNV.pag[c.codigo || ''] || null, li = function (l, k) { return l.map(function (x, i) { return '<button class="cnv-op cnv-rp" data-k="' + k + '" data-i="' + i + '"><b>' + esc(x.nome) + '</b><i>/' + esc(x.atalho) + '</i><small>' + esc(x.resumo || x.texto) + '</small></button>'; }).join(''); };
+  cnvJan('Respostas prontas', 'Toque para colocar na mensagem. Você revisa antes de enviar', '<div class="cnv-ops"><b class="cnv-rot">Da página do morador</b><div class="cnv-ops" id="cnvRg"></div><b class="cnv-rot">Escritas pela equipe</b>' + (li(m, 'm') || '<p style="margin:0">Nenhuma ainda.</p>') + '</div><div class="cnv-bts"><button class="cnv-bt" id="cnvRa">Ajustar respostas prontas</button></div>', function (r) {
+    var g = r.querySelector('#cnvRg'), pinta = function (l) { pg = l; g.innerHTML = li(l, 'p') || '<p style="margin:0">' + (c.codigo ? 'A página deste condomínio não está aberta.' : 'Escolha antes a unidade.') + '</p>'; };
+    if (pg) pinta(pg); else { g.textContent = 'Lendo…'; cnvPagina(c).then(pinta); }
+    r.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) cnvUsar((b.getAttribute('data-k') === 'p' ? pg : m)[+b.getAttribute('data-i')]); else if (e.target.closest('#cnvRa')) cnvAjustarProntas(); });
+  });
+}
+function cnvAjustarProntas() {
+  cnvJan('Ajustar respostas prontas', 'Escreva "/" e o atalho na mensagem para usar', '<div class="cnv-ops">' + (CNV.resp.map(function (x) { return '<button class="cnv-op cnv-rp" data-r="' + esc(x.id) + '"><b>' + esc(x.nome) + '</b><i>/' + esc(x.atalho) + '</i><small>' + esc((x.codigo ? (nomeCondo(x.codigo) || x.codigo) : 'Todos os condomínios') + (x.ensaio ? ', exemplo do ensaio' : '')) + '</small></button>'; }).join('') || '<p style="margin:0">Nenhuma ainda.</p>') + '</div><div class="cnv-bts"><button class="cnv-bt cheio" data-r="">Nova resposta</button><button class="cnv-bt" id="cnvRv">Voltar</button></div>', function (r) {
+    r.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) cnvEditarPronta(CNV.resp.filter(function (x) { return x.id === b.getAttribute('data-r'); })[0]); else if (e.target.closest('#cnvRv')) cnvProntas(); });
+  });
+}
+function cnvEditarPronta(x) {
+  var nova = !x, conf = false; x = x || { nome: '', atalho: '', texto: '', codigo: '' };
+  cnvJan(nova ? 'Nova resposta pronta' : 'Editar resposta pronta', 'O app troca os campos pelos dados da conversa', '<label><span class="cnv-rot">Nome</span><input class="campo" id="cnvPn" maxlength="60" value="' + esc(x.nome) + '"></label><label><span class="cnv-rot">Atalho, depois da barra</span><input class="campo" id="cnvPa" maxlength="20" autocapitalize="none" value="' + esc(x.atalho) + '"></label>' +
+    '<label><span class="cnv-rot">Vale para</span><select class="campo" id="cnvPc"><option value="">Todos os condomínios</option>' + (x.codigo && !nomeCondo(x.codigo) || x.codigo === 'AURO' ? '<option value="' + esc(x.codigo) + '" selected>' + esc(x.codigo) + '</option>' : '') + cnvOpCondo(x.codigo) + '</select></label>' +
+    '<label><span class="cnv-rot">Texto</span><textarea class="campo" id="cnvPt" rows="6" maxlength="3000">' + esc(x.texto) + '</textarea></label><div><span class="cnv-rot">Incluir</span><div class="cnv-bts">' + ['saudação', 'nome', 'unidade', 'condomínio', 'atendente'].map(function (k) { return '<button type="button" class="cnv-modo" data-in="[' + k + ']">' + k + '</button>'; }).join('') + cnvDitar('cnvPm') + '</div></div>' + CNV_ERR +
+    '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvPs">Salvar</button>' + (nova ? '' : '<button class="cnv-bt" id="cnvPx">Apagar</button>') + '</div>', function (r) {
+    var g = function (i) { return r.querySelector('#' + i); }, fim = function (q, dito) { if (!q.ok) return cnvAviso(r, q.mensagem); CNV.resp = q.respostas; cnvAjustarProntas(); avisar(dito); };
+    if (g('cnvPm')) ligarMicrofone(g('cnvPm'), g('cnvPt'), { max: 3000, rot: 'Ditar o texto' });
+    r.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-in]'), t = g('cnvPt'); if (b) { var i = t.selectionStart, k = b.getAttribute('data-in'); t.value = t.value.slice(0, i) + k + t.value.slice(t.selectionEnd); t.focus(); t.selectionStart = t.selectionEnd = i + k.length; }
+      if (e.target.closest('#cnvPs')) gravar('conversas.respostaSalvar', { rid: x.id, nome: g('cnvPn').value, atalho: g('cnvPa').value, texto: t.value, codigo: g('cnvPc').value }).then(function (q) { fim(q, 'Resposta salva.'); });
+      if (e.target.closest('#cnvPx')) { if (!conf) { conf = true; g('cnvPx').textContent = 'Toque de novo para apagar'; return; } gravar('conversas.respostaApagar', { rid: x.id }).then(function (q) { fim(q, 'Resposta apagada.'); }); }
+    });
+  });
+}
+function cnvSugerir(t) {
+  var box = cnvEl('.cnv-sug'), c = cnvSel(); if (!box) return;
+  var m = CNV.modo === 'msg' && document.activeElement === t && /(?:^|\s)\/([^\s\/]*)$/.exec(t.value.slice(0, t.selectionStart));
+  if (!m) { box.hidden = true; CNV.sug = null; return; }
+  if (!CNV.pag[c.codigo || ''] && c.codigo && CNV.pagLendo !== c.codigo) { CNV.pagLendo = c.codigo; cnvPagina(c).then(function () { if ($('cnvTexto') === t) cnvSugerir(t); }); }
+  var q = cnvLimpo(m[1]), l = cnvMinhas(c).concat(CNV.pag[c.codigo || ''] || []).filter(function (x) { return !q || x.atalho.indexOf(q) === 0 || cnvLimpo(x.nome).indexOf(q) >= 0; }).slice(0, 6);
+  CNV.sug = l.length ? { l: l, i: 0 } : null; cnvSugPinta();
+}
+function cnvSugPinta() {
+  var box = cnvEl('.cnv-sug'), s = CNV.sug; box.hidden = !s; if (!s) return;
+  box.innerHTML = s.l.map(function (x, i) { return '<button type="button" class="cnv-op cnv-rp" data-s="' + i + '" aria-pressed="' + (i === s.i) + '"><b>' + esc(x.nome) + '</b><i>/' + esc(x.atalho) + '</i><small>' + esc(x.resumo || x.texto) + '</small></button>'; }).join('');
+  if (!box._ok) { box._ok = 1; box.addEventListener('mousedown', function (e) { e.preventDefault(); }); box.addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) { var x = CNV.sug.l[+b.getAttribute('data-s')]; CNV.sug = null; box.hidden = true; cnvUsar(x, true); } }); }
+}
+function cnvSugTecla(e) {
+  var s = CNV.sug, k = e.key; if (!s || e.ctrlKey || e.metaKey) return false;
+  if (k === 'ArrowDown' || k === 'ArrowUp') s.i = (s.i + (k === 'ArrowDown' ? 1 : s.l.length - 1)) % s.l.length;
+  else if (k === 'Enter' || k === 'Tab') { var x = s.l[s.i]; e.preventDefault(); CNV.sug = null; cnvEl('.cnv-sug').hidden = true; cnvUsar(x, true); return true; }
+  else if (k === 'Escape') CNV.sug = null; else return false;
+  e.preventDefault(); e.stopPropagation(); cnvSugPinta(); return true;
+}
+
+/* ---- enviar mais tarde ---- */
+function cnvProgHtml(c) {
+  var p = c && c.programada; if (!p) return '';
+  var tit = p.erro ? 'Não saiu. ' + p.erro : p.segurada ? 'Segurada: a pessoa escreveu antes' : 'Programada para ' + cnvDiaHora(p.para);
+  return '<div class="cnv-m saiu prog' + (p.erro ? ' mal' : '') + '"><div class="rot">' + CNI.relogio + esc(tit) + '</div><p class="tx">' + cnvTexto(p.texto) + '</p><div class="pe">' + esc(p.autorNome) + (p.segurar && !p.segurada && !p.erro ? ', espera se a pessoa escrever antes' : '') + '</div><div class="cnv-bts"><button class="cnv-bt verde" data-cnv="progJa">Enviar agora</button><button class="cnv-bt" data-cnv="progEditar">Editar</button><button class="cnv-bt" data-cnv="progNao">Cancelar</button></div></div>';
+}
+function cnvProgJa() { var c = cnvSel(), tx = c.programada.texto; cnvAplicar('agendaCancelar', {}).then(function (r) { if (r.ok) cnvFila('conversas.enviar', { id: c.id, texto: tx }, { tipo: 'texto', texto: tx }); }); }
+function cnvAgendarEnvio(p) {
+  var c = cnvSel(), t = $('cnvTexto'), lim = new Date(c.janelaAte), q = new Date(), tx = p ? p.texto : t.value.trim(); q.setHours(8, 0, 0, 0); if (q <= new Date()) q.setDate(q.getDate() + 1);
+  if (q >= lim) q = new Date(Math.max(Date.now() + 600000, Math.min(lim - 600000, Date.now() + 3600000)));
+  if (p && !p.segurada && !p.erro) q = new Date(p.para);
+  var iso = cnvIsoLocal(q);
+  cnvJan('Enviar mais tarde', cnvNome(c), '<label><span class="cnv-rot">Mensagem</span><textarea class="campo" id="cnvAt" rows="4" maxlength="4000">' + esc(tx) + '</textarea></label><div class="cnv-2"><label><span class="cnv-rot">Dia</span><input type="date" class="campo" id="cnvAd" value="' + iso.slice(0, 10) + '"></label><label><span class="cnv-rot">Hora</span><input type="time" class="campo" id="cnvAh" value="' + iso.slice(11) + '"></label></div>' +
+    '<p style="margin:0;color:var(--suave2)">Pelo prazo de 24 horas da Meta, até ' + cnvDiaHora(lim) + '.</p><label class="cnv-chk"><input type="checkbox" id="cnvAs"' + (!p || p.segurar ? ' checked' : '') + '> Se o morador escrever antes, segurar o envio e me avisar</label>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvAg">Programar o envio</button></div>', function (r) {
+    r.querySelector('#cnvAg').addEventListener('click', function () {
+      var d = r.querySelector('#cnvAd').value, h = r.querySelector('#cnvAh').value, w = new Date(d + 'T' + h), x = r.querySelector('#cnvAt').value.trim();
+      if (!cnvAviso(r, !x ? 'Escreva a mensagem.' : !d || !h || isNaN(w) ? 'Escolha o dia e a hora.' : w <= new Date() ? 'Esse horário já passou.' : w >= lim ? 'Escolha um horário antes de ' + cnvDiaHora(lim) + '.' : '')) return;
+      gravar('conversas.agendar', { id: c.id, texto: x, para: w.toISOString(), segurar: r.querySelector('#cnvAs').checked }).then(function (q) {
+        if (!q.ok) return cnvAviso(r, q.mensagem); fecharCamadas(); cnvPor(q.conversa); if (!p) cnvLimparTexto(); cnvPintarLista(); cnvPintarCab(); cnvAgendar(true); cnvDigitou(); avisar('Programada para ' + cnvDiaHora(w) + '.');
+      });
+    });
+  });
+}
+
+/* ---- urgências, reações ---- */
+function cnvUrgPalavras() {
+  var l = CNV.urg.map(function (x) { return Object.assign({}, x); }), li = function (x) { return '<div class="cnv-uw"><label class="cnv-chk"><input type="checkbox" data-u="ligada"' + (x.ligada ? ' checked' : '') + ' aria-label="Ligada"></label><div><input class="campo" data-u="nome" maxlength="40" placeholder="Assunto" aria-label="Assunto" value="' + esc(x.nome) + '"><textarea class="campo" data-u="palavras" rows="2" placeholder="Palavras, separadas por vírgula" aria-label="Palavras">' + esc(x.palavras) + '</textarea></div></div>'; };
+  cnvJan('Palavras de urgência', 'Mensagem com uma delas sobe na lista, em vermelho. O app compara palavras, não entende o sentido', '<div class="cnv-ops" id="cnvUl">' + l.map(li).join('') + '</div>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt" id="cnvUm">Outro assunto</button><button class="cnv-bt cheio" id="cnvUs">Salvar</button></div>', function (r) {
+    r.querySelector('#cnvUm').addEventListener('click', function () { l.push({}); r.querySelector('#cnvUl').insertAdjacentHTML('beforeend', li({ nome: '', palavras: '', ligada: true })); });
+    r.querySelector('#cnvUs').addEventListener('click', function () {
+      var n = Array.prototype.map.call(r.querySelectorAll('.cnv-uw'), function (d, i) { var g = function (k) { return d.querySelector('[data-u="' + k + '"]'); }; return { id: l[i].id, nome: g('nome').value.trim(), palavras: g('palavras').value.trim(), ligada: g('ligada').checked }; }).filter(function (x) { return x.nome || x.palavras; });
+      gravar('conversas.urgenciasSalvar', { lista: n }).then(function (q) { if (!q.ok) return cnvAviso(r, q.mensagem); CNV.urg = q.urgencias; fecharCamadas(); avisar('Palavras salvas.'); });
+    });
+  });
+}
+function cnvReagir(b, id) {
+  var m = cnvMsg(id), conv = CNV.sel; if (!m || !b) return;
+  cnvMenu(b, '<div class="cnv-emo">' + ['👍', '🙏', '❤️', '😊', '👏', '✅'].map(function (x) { return '<button data-a="' + x + '" aria-label="Reagir com ' + x + '">' + x + '</button>'; }).join('') + '</div>' + (m.reacaoNossa ? cnvItem('-', 'Tirar a minha reação') : ''), function (x) {
+    gravar('conversas.reagir', { id: conv, msg: id, emoji: x === '-' ? '' : x }).then(function (r) { if (!r.ok) return avisar(r.mensagem, true); cnvJuntar(conv, [r.mensagem]); if (CNV.sel === conv) cnvPintarMsgs(); });
+  });
+}
+
+/* ---- ligação ---- */
+function cnvTelefone(b) {
+  var c = cnvSel(), n = String(c.telefone || '').replace(/\D/g, '');
+  cnvMenu(b, (n ? '<a class="menu-item" href="tel:+' + n + '" data-a="ligar">Ligar para ' + esc(cnvFone(n)) + '</a>' + cnvItem('copiar', 'Copiar o número') : '') + cnvItem('rec', 'Registrar ligação recebida') + cnvItem('fez', 'Registrar ligação feita'), function (x) {
+    if (x === 'copiar') navigator.clipboard.writeText('+' + n).then(function () { avisar('Número copiado.'); }, function () { avisar('Não consegui copiar.', true); });
+    if (x === 'rec' || x === 'fez') cnvRegLigacao(c, x === 'fez');
+  });
+}
+function cnvEscolheLigacao() {
+  var ens = CNV.modoMotor === 'ensaio', cods = {}, base = [], seq = 0, tm = 0; Object.keys(CNV.mapa).forEach(function (k) { var c = CNV.mapa[k]; if (c.codigo) cods[c.codigo] = c.condominio; });
+  cnvJan('Registrar ligação recebida', 'Quem ligou?', '<label><span class="cnv-rot">Condomínio</span><select class="campo" id="cnvLc"><option value="">Todos</option>' + (ens ? Object.keys(cods).map(function (k) { return '<option value="' + esc(k) + '">' + esc(cods[k]) + '</option>'; }).join('') : cnvOpCondo('')) + '</select></label><label><span class="cnv-rot">Nome, unidade, telefone ou empresa</span><input type="search" class="campo" id="cnvLb" autocomplete="off"></label><div class="cnv-ops" id="cnvLr"></div><div class="cnv-bts"><button class="cnv-bt claro" id="cnvLs">Pessoa sem cadastro</button></div>', function (r) {
+    var g = function (i) { return r.querySelector('#' + i); }, l = [], pinta = function () {
+      var q = cnvLimpo(g('cnvLb').value).trim(), dig = q.replace(/\D/g, ''), cod = g('cnvLc').value, tem = {};
+      l = Object.keys(CNV.mapa).map(function (k) { return CNV.mapa[k]; }).filter(function (c) { return (!cod || c.codigo === cod) && (!q || q.split(/\s+/).every(function (p) { return cnvLimpo([cnvNome(c), c.unidade, c.empresa, c.condominio].join(' ')).indexOf(p) >= 0; }) || (dig.length >= 4 && String(c.telefone).indexOf(dig) >= 0)); }).sort(function (a, b) { return ((a.ultima || {}).quando || '') < ((b.ultima || {}).quando || '') ? 1 : -1; });
+      l.forEach(function (c) { tem[String(c.telefone).slice(-8)] = 1; }); l = l.concat(q ? base.filter(function (k) { return k.telefone && !tem[String(k.telefone).slice(-8)]; }) : []).slice(0, 5);
+      g('cnvLr').innerHTML = l.map(function (c, i) { return '<button class="cnv-op" data-i="' + i + '"><b>' + esc(cnvNome(c)) + '</b><small>' + esc([c.unidade || c.empresa, c.condominio].filter(Boolean).join(' - ') || cnvFone(c.telefone)) + '</small></button>'; }).join('') || '<p style="margin:0">Ninguém encontrado.' + (cod ? ' Tente em todos os condomínios.' : '') + '</p>';
+    }, busca = function () { base = []; pinta(); clearTimeout(tm); var v = g('cnvLb').value.trim(), n = ++seq; if (ens || v.length < 2) return; tm = setTimeout(function () { api('conversas.buscarContato', { q: v, codigo: g('cnvLc').value }).then(function (x) { if (n === seq && x.ok) { base = x.contatos || []; pinta(); } }); }, 350); };
+    g('cnvLb').addEventListener('input', busca); g('cnvLc').addEventListener('change', busca); pinta();
+    g('cnvLr').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) cnvRegLigacao(l[+b.getAttribute('data-i')], false); });
+    g('cnvLs').addEventListener('click', function () { var v = g('cnvLb').value.trim(), so = /^[\d\s()+-]+$/.test(v); cnvRegLigacao({ novo: true, nome: so ? '' : v, telefone: so ? v : '' }, false); });
+  });
+}
+function cnvRegLigacao(c, feita) {
+  var nov = c.novo;
+  cnvJan(feita ? 'Registrar ligação feita' : 'Registrar ligação recebida', nov ? 'Pessoa sem cadastro' : cnvNome(c), (nov ? '<label><span class="cnv-rot">Nome</span><input class="campo" id="cnvGn" maxlength="80" value="' + esc(c.nome) + '"></label><label><span class="cnv-rot">Telefone com DDD</span><input type="tel" class="campo" id="cnvGt" value="' + esc(c.telefone) + '"></label>' : '') +
+    '<div><label class="cnv-rot" for="cnvGx">O que foi conversado</label><div class="cnv-cmic"><textarea class="campo" id="cnvGx" rows="4" maxlength="4000"></textarea>' + cnvDitar('cnvGm') + '</div></div><label><span class="cnv-rot">Quando</span><input type="datetime-local" class="campo" id="cnvGq" value="' + cnvIsoLocal(new Date()) + '"></label><p style="margin:0;color:var(--suave2)">Nada é enviado para a pessoa.' + (feita ? '' : ' A conversa fica em "Por nós".') + '</p>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvGs">Registrar</button></div>', function (r) {
+    var g = function (i) { return r.querySelector('#' + i); }; if (g('cnvGm')) ligarMicrofone(g('cnvGm'), g('cnvGx'), { max: 4000, rot: 'Ditar' });
+    g('cnvGs').addEventListener('click', function () {
+      if (!cnvAviso(r, !g('cnvGx').value.trim() ? 'Conte o que foi conversado.' : '')) return;
+      var d = { texto: g('cnvGx').value.trim(), feita: !!feita }, q = new Date(g('cnvGq').value); if (!isNaN(q) && Date.now() - q > 60000) d.quando = q.toISOString(); else if (q > new Date()) return cnvAviso(r, 'A ligação não pode ser no futuro.');
+      if (c.id) d.id = c.id; else { d.telefone = nov ? g('cnvGt').value : c.telefone; d.nome = nov ? g('cnvGn').value : c.nome; d.vinculoId = c.vinculoId; }
+      gravar('conversas.ligacao', d).then(function (x) { if (!x.ok) return cnvAviso(r, x.mensagem); fecharCamadas(); cnvPor(x.conversa); cnvJuntar(x.conversa.id, [x.mensagem]); cnvPintarLista(); if (CNV.sel === x.conversa.id) { cnvPintarCab(); cnvPintarMsgs(true); cnvPintarContato(); } else cnvAbrir(x.conversa.id); avisar('Ligação registrada.'); });
+    });
+  });
+}
+
+/* ---- contato: chamar de, tipo, notas, unidade ---- */
+function cnvVerFicha(b, q) {
+  var f = CNV.ficha[CNV.sel] || {};
+  if (q === 'emails') return cnvMenu(b, (f.emails || []).map(function (e) { return cnvItem(e, 'Copiar ' + e); }).join(''), function (e) { navigator.clipboard.writeText(e).then(function () { avisar('E-mail copiado.'); }, function () { avisar(e); }); });
+  cnvJan('Notificações da unidade', cnvOnde(cnvSel()), '<div class="cnv-ops">' + (f.notificacoes || []).map(function (n) { return '<div class="cnv-op"><b>' + esc(n.tipo) + '</b><small>' + esc([n.assunto, n.quando && new Date(n.quando).toLocaleDateString('pt-BR')].filter(Boolean).join(', ')) + '</small></div>'; }).join('') + '</div>');
+}
+function cnvPedir(tit, sub, rot, val, max, longo, fn) {
+  cnvJan(tit, sub, '<div><label class="cnv-rot" for="cnvYv">' + rot + '</label>' + (longo ? '<div class="cnv-cmic"><textarea class="campo" id="cnvYv" rows="3" maxlength="' + max + '">' + esc(val) + '</textarea>' + cnvDitar('cnvYm') + '</div>' : '<input class="campo" id="cnvYv" maxlength="' + max + '" value="' + esc(val) + '">') + '</div><div class="cnv-bts"><button class="cnv-bt cheio" id="cnvYs">Salvar</button></div>', function (r) {
+    var m = r.querySelector('#cnvYm'); if (m) ligarMicrofone(m, r.querySelector('#cnvYv'), { max: max, rot: 'Ditar' });
+    r.querySelector('#cnvYs').addEventListener('click', function () { fn(r.querySelector('#cnvYv').value.trim()).then(function (x) { if (x && x.ok) fecharCamadas(); }); });
+  });
+}
+function cnvChamarDe() { var c = cnvSel(); cnvPedir('Chamar de', 'Como a pessoa gosta de ser chamada. Não aparece em PDF', 'Nome', c.chamarDe || cnvTrata(c), 40, false, function (v) { return cnvAplicar('contatoMudar', { id: c.id, chamarDe: v }, 'Salvo.'); }); }
+function cnvNotaContato(nid) { var c = cnvSel(), n = (c.notas || []).filter(function (x) { return x.id === nid; })[0]; cnvPedir(n ? 'Editar nota' : 'Nova nota', 'Só a equipe vê. Não entra em PDF', 'Nota sobre ' + esc(cnvTrata(c) || 'a pessoa'), n ? n.texto : '', 500, true, function (v) { return cnvAplicar('contatoMudar', { id: c.id, nid: nid || undefined, nota: v }, 'Nota salva.'); }); }
+function cnvApagaNota(nid) { var c = cnvSel(), n = (c.notas || []).filter(function (x) { return x.id === nid; })[0]; if (n) cnvAplicar('contatoMudar', { apagar: nid }, 'Nota apagada.', function () { cnvAplicar('contatoMudar', { id: c.id, nota: n.texto }); }); }
+function cnvMaisTipo(b) {
+  var c = cnvSel(); if (!c.conhecido) return cnvCadastrar();
+  if (c.tipo) return cnvMenu(b, cnvItem('t', 'Trocar o tipo, no cadastro'), cnvCadNovo);
+  cnvMenu(b, c.prestador ? cnvItem('n', 'Não é prestador') : cnvItem('p', 'Também é prestador'), function (x) {
+    if (x === 'n') return cnvAplicar('contatoMudar', { prestador: false }, 'Tipo atualizado.');
+    cnvPedir('Também é prestador', cnvNome(c), 'Empresa ou serviço', '', 80, false, function (v) { return cnvAplicar('contatoMudar', { id: c.id, prestador: true, empresa: v }, 'Tipo atualizado.'); });
+  });
+}
+function cnvMaisUnidade() {
+  var c = cnvSel(); if (!c.conhecido) return cnvCadastrar();
+  var un = null, l = [], seq = 0, tm = 0;
+  cnvJan('Mais uma unidade', cnvNome(c), '<label><span class="cnv-rot">Condomínio</span><select class="campo" id="cnvWc"><option value="">Escolha</option>' + cnvOpCondo(c.codigo) + '</select></label><label><span class="cnv-rot">Número da unidade</span><input class="campo" inputmode="numeric" id="cnvWu" autocomplete="off"></label><div class="cnv-ops" id="cnvWl"></div><label><span class="cnv-rot">Vínculo</span><select class="campo" id="cnvWv"><option value="">Não sei</option><option>Mora</option><option>Dono</option><option>Mora e é dono</option><option>Inquilino</option></select></label>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvWs">Salvar</button></div>', function (r) {
+    var g = function (i) { return r.querySelector('#' + i); }, busca = function () {
+      un = null; clearTimeout(tm); var cod = g('cnvWc').value, q = g('cnvWu').value.replace(/\D/g, ''), n = ++seq; if (!cod || !q) { g('cnvWl').innerHTML = ''; return; }
+      tm = setTimeout(function () { api('tarefas.unidadesBuscar', { codigo: cod, q: q }).then(function (x) {
+        if (n !== seq) return; l = x.unidades || [];
+        g('cnvWl').innerHTML = l.slice(0, 8).map(function (u, i) { return '<button type="button" class="cnv-op" data-u="' + i + '" aria-pressed="false">AP ' + esc(String(u.unidade).replace(/^AP\s*/i, '')) + (u.torre ? ', Torre ' + esc(u.torre) : '') + '</button>'; }).join('') || '<p style="margin:0">Esta unidade não está na lista do condomínio.</p>';
+      }); }, 300);
+    };
+    g('cnvWc').addEventListener('change', busca); g('cnvWu').addEventListener('input', busca);
+    g('cnvWl').addEventListener('click', function (e) { var b = e.target.closest('[data-u]'); if (!b) return; un = l[+b.getAttribute('data-u')]; Array.prototype.forEach.call(g('cnvWl').children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+    g('cnvWs').addEventListener('click', function () { if (cnvAviso(r, un ? '' : 'Escolha a unidade na lista.')) cnvAplicar('unidadeMais', { id: c.id, idUnidade: un.id, vinculo: g('cnvWv').value }, 'Unidade incluída. Toque nela para mudar o assunto.').then(function (x) { if (x.ok) fecharCamadas(); }); });
+  });
+}
+
+/* ---- escolher mensagens e arquivos ---- */
+function cnvEscolha(l, marcada, extra) {
+  return '<div class="cnv-ops cnv-esq">' + l.map(function (m) {
+    var k = CNV.midia[m.id], im = m.tipo === 'foto' && k && k.url;
+    return '<div class="cnv-esi"><label class="cnv-chk"><input type="checkbox" data-m="' + esc(m.id) + '"' + (m.id === marcada ? ' checked' : '') + '>' + (m.arquivo ? (im ? '<img src="' + k.url + '" alt="">' : '<span class="ic">' + CNI[{ foto: 'foto', video: 'play', audio: 'mic' }[m.tipo] || 'doc'] + '</span>') : '') + '<span>' + esc((m.arquivo && m.tipo !== 'foto' && m.arquivo.nome) || cnvCurto(m)) + '<small>' + (m.sentido === 'entrou' ? 'Morador' : 'Nós') + ', ' + cnvDia(m.quando).toLowerCase() + ', ' + cnvHora(m.quando) + (m.salvo ? ', já salvo' : '') + '</small></span></label>' + (extra ? extra(m) : '') + '</div>';
+  }).join('') + '</div>';
+}
+function cnvMarcadas(r) { return Array.prototype.filter.call(r.querySelectorAll('[data-m]'), function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-m'); }); }
+function cnvTodas(r) { var l = r.querySelectorAll('[data-m]'), v = !Array.prototype.every.call(l, function (x) { return x.checked; }); Array.prototype.forEach.call(l, function (x) { x.checked = v; }); }
+function cnvSalvarAnexos(so) {
+  var c = cnvSel(), g = CNV.msgs[c.id], l = ((g && g.l) || []).filter(function (m) { return m.arquivo && m.arquivo.estado === 'pronto' && !m.tmp; }).reverse();
+  if (!l.length) return cnvJan('Salvar anexos', cnvNome(c), '<p style="margin:0">Esta conversa ainda não tem arquivos.</p>');
+  if (!c.unidade) return avisar('Escolha antes a unidade do assunto.', true);
+  var tema = 'cadastro';
+  cnvJan('Salvar anexos', 'Na pasta da unidade', '<div class="cnv-bts"><button class="cnv-bt" id="cnvSt">Marcar todos</button></div>' + cnvEscolha(l, so) + (g.temMais ? '<small>Arquivos mais antigos: toque em "Ver mais antigas" na conversa.</small>' : '') +
+    '<div><span class="cnv-rot">Tema</span><div class="cnv-bts" id="cnvSk">' + [['cadastro', 'Cadastro'], ['reforma', 'Plano de reforma'], ['outro', 'Outro']].map(function (x) { return '<button type="button" class="cnv-modo" data-k="' + x[0] + '" aria-pressed="' + (x[0] === tema) + '">' + x[1] + '</button>'; }).join('') + '</div></div><label><span class="cnv-rot" id="cnvSr">Documento</span><input class="campo" id="cnvSa" maxlength="80" placeholder="Ex.: contrato de locação"></label><div class="cnv-2"><div><span class="cnv-rot">Unidade</span><p class="cnv-v">' + esc(c.unidade) + '</p></div><label><span class="cnv-rot">Data</span><input type="date" class="campo" id="cnvSd" value="' + cnvIsoLocal(new Date()).slice(0, 10) + '"></label></div><div class="cnv-onde" id="cnvSo"></div>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvSs">Salvar</button></div>', function (r) {
+    var q = function (i) { return r.querySelector('#' + i); }, lim = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 \-]+/g, ' ').replace(/ +/g, ' ').trim(); }, pinta = function () {
+      var d = q('cnvSd').value, un = lim(c.unidade.replace(/,/g, '')), as = lim((tema === 'reforma' ? 'Plano de reforma ' : '') + q('cnvSa').value) || '...';
+      q('cnvSo').innerHTML = '<small>Vai para</small>' + esc(['UNIDADES', un, { cadastro: 'CADASTRO', reforma: 'REFORMAS > ' + d.slice(0, 7), outro: 'OUTROS' }[tema]].join(' > ')) + '<small>Com o nome</small>' + esc([c.codigo, { cadastro: 'CADASTRO', reforma: 'REFORMA', outro: 'OUTROS' }[tema], un + ' ' + as, d.replace(/-/g, '')].join(' - '));
+    };
+    r.addEventListener('input', pinta); pinta(); q('cnvSt').addEventListener('click', function () { cnvTodas(r); });
+    q('cnvSk').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; tema = b.getAttribute('data-k'); Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); q('cnvSr').textContent = tema === 'reforma' ? 'Detalhe, se quiser' : 'Documento'; pinta(); });
+    q('cnvSs').addEventListener('click', function () {
+      var ms = cnvMarcadas(r); if (!cnvAviso(r, !ms.length ? 'Marque pelo menos um arquivo.' : tema !== 'reforma' && !q('cnvSa').value.trim() ? 'Escreva qual é o documento.' : !q('cnvSd').value ? 'Escolha a data.' : '')) return;
+      gravar('conversas.salvarAnexos', { id: c.id, msgs: ms, tema: tema, assunto: q('cnvSa').value, data: q('cnvSd').value }).then(function (x) {
+        if (!x.ok) return cnvAviso(r, x.mensagem);
+        x.salvas.forEach(function (id, i) { var m = (CNV.msgs[c.id].l.filter(function (y) { return y.id === id; })[0] || {}); m.salvo = x.nomes[i]; }); if (CNV.sel === c.id) cnvPintarMsgs(); cnvAgendar(true);
+        cnvJan(x.nomes.length > 1 ? x.nomes.length + ' anexos salvos' : 'Anexo salvo', x.simulado ? 'Ensaio: nada foi gravado no Drive' : x.pasta, (x.simulado ? '<p style="margin:0">Na conversa de verdade ficaria em ' + esc(x.pasta) + '.</p>' : '') + '<div class="cnv-ops">' + x.nomes.map(function (n) { return '<div class="cnv-op">' + esc(n) + '</div>'; }).join('') + '</div>' + (x.link ? '<div class="cnv-bts"><a class="cnv-bt" target="_blank" rel="noopener noreferrer" href="' + esc(x.link) + '">Abrir a pasta</a></div>' : ''));
+      });
+    });
+  });
+}
+function cnvLevar(tid, nova, so) {
+  var c = cnvSel(), ts = (c.tarefas || []).filter(function (t) { return !t.fim; }); if (!tid && !ts.length) return avisar('Crie ou ligue antes uma tarefa a esta conversa.', true);
+  tid = tid || ts[ts.length - 1].id; var g = CNV.msgs[c.id], l = ((g && g.l) || []).filter(function (m) { return !m.tmp && ['nota', 'registro'].indexOf(m.tipo) < 0 && (m.levadas || []).indexOf(tid) < 0; }).slice(-30);
+  if (!l.length) { fecharCamadas(); return; }
+  var manut = function () { return ((c.tarefas || []).filter(function (t) { return t.id === tid; })[0] || {}).categoria === 'Manutenção'; };
+  cnvJan('O que vai para a tarefa', 'Nada vai junto sem você marcar', (ts.length > 1 && !nova ? '<label><span class="cnv-rot">Tarefa</span><select class="campo" id="cnvVt">' + ts.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === tid ? ' selected' : '') + '>' + esc(t.titulo) + '</option>'; }).join('') + '</select></label>' : '<p style="margin:0"><b>' + esc((c.tarefas.filter(function (t) { return t.id === tid; })[0] || {}).titulo || tid) + '</b></p>') +
+    '<div class="cnv-bts"><button class="cnv-bt" id="cnvVa">Marcar tudo</button></div>' + cnvEscolha(l, so, function (m) { return m.tipo === 'foto' ? '<select class="campo cnv-et" data-e="' + esc(m.id) + '" aria-label="Etapa da foto"' + (manut() ? '' : ' hidden') + '><option>Antes</option><option>Durante</option><option>Depois</option><option>Documento</option></select>' : ''; }) + '<p style="margin:0;color:var(--suave2)">Textos viram um andamento, com "Morador" no lugar do nome. Arquivos vão para Anexos.</p>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvVs">Levar</button>' + (nova ? '<button class="cnv-bt" id="cnvVn">Não levar nada</button>' : '') + '</div>', function (r) {
+    var q = function (i) { return r.querySelector('#' + i); };
+    q('cnvVa').addEventListener('click', function () { cnvTodas(r); }); if (q('cnvVn')) q('cnvVn').addEventListener('click', fecharCamadas);
+    if (q('cnvVt')) q('cnvVt').addEventListener('change', function () { tid = this.value; Array.prototype.forEach.call(r.querySelectorAll('[data-e]'), function (x) { x.hidden = !manut(); }); });
+    q('cnvVs').addEventListener('click', function () {
+      var ms = cnvMarcadas(r), et = {}; if (!cnvAviso(r, ms.length ? '' : 'Marque o que vai.')) return; if (manut()) Array.prototype.forEach.call(r.querySelectorAll('[data-e]'), function (x) { et[x.getAttribute('data-e')] = x.value; });
+      cnvAplicar('levar', { id: c.id, tarefa: tid, msgs: ms, etapas: et }, CNV.modoMotor === 'ensaio' ? 'Levado para a tarefa do ensaio.' : 'Levado para a tarefa.').then(function (x) { if (x.ok) fecharCamadas(); });
+    });
+  });
+}
+
+/* ---- exportar em PDF ---- */
+function cnvExportar() {
+  var c = cnvSel(), g = CNV.msgs[c.id], l = ((g && g.l) || []).filter(function (m) { return !m.tmp && m.tipo !== 'registro'; }); if (!l.length) return avisar('Ainda não há mensagens para exportar.', true);
+  var ops = function (s) { return l.map(function (m, i) { return '<option value="' + i + '"' + (i === s ? ' selected' : '') + '>' + esc(cnvDia(m.quando) + ', ' + cnvHora(m.quando) + ': ' + (m.tipo === 'nota' ? 'nota interna' : cnvCurto(m).slice(0, 40))) + '</option>'; }).join(''); };
+  cnvJan('Exportar conversa', cnvNome(c), '<label><span class="cnv-rot">De</span><select class="campo" id="cnvEd">' + ops(0) + '</select></label><label><span class="cnv-rot">Até</span><select class="campo" id="cnvEa">' + ops(l.length - 1) + '</select></label>' + (g.temMais ? '<small>Para incluir mensagens mais antigas, toque antes em "Ver mais antigas" na conversa.</small>' : '') +
+    '<label class="cnv-chk"><input type="checkbox" id="cnvEf" checked> Mostrar as fotos</label><label class="cnv-chk"><input type="checkbox" id="cnvEn"> Incluir as notas internas da equipe</label><p style="margin:0;color:var(--suave2)">As notas do contato e o "Chamar de" nunca entram no PDF.</p>' + CNV_ERR + '<div class="cnv-bts"><button class="cnv-bt cheio" id="cnvEv"></button></div>', function (r) {
+    var q = function (i) { return r.querySelector('#' + i); }, sel = function () { return [+q('cnvEd').value, +q('cnvEa').value]; }, pinta = function () { var s = sel(), n = l.slice(s[0], s[1] + 1).filter(function (m) { return q('cnvEn').checked || m.tipo !== 'nota'; }).length; q('cnvEv').textContent = 'Ver o relatório (' + n + (n === 1 ? ' mensagem)' : ' mensagens)'); q('cnvEv').disabled = !n; };
+    r.addEventListener('change', pinta); pinta();
+    q('cnvEv').addEventListener('click', function () { var s = sel(); if (cnvAviso(r, s[0] > s[1] ? '"De" precisa vir antes de "Até".' : '')) cnvPdfVer({ tipo: 'conversa', de: l[s[0]].id, ate: l[s[1]].id, fotos: q('cnvEf').checked, notas: q('cnvEn').checked }); });
+  });
+}
+function cnvPdfVer(d) {
+  var c = cnvSel(); d.id = c.id; GV.origem = null;
+  api('conversas.exportar', Object.assign({ previa: true }, d)).then(function (x) {
+    if (!x.ok) return avisar(x.mensagem, true); if (!cnvAberto() || CNV.sel !== c.id) return;
+    cnvJan('Conferir antes de exportar', x.nome, '<iframe class="cnv-folhaA4" sandbox="" title="Relatório"></iframe><div class="cnv-bts"><button class="cnv-bt cheio" data-x="0">Baixar o PDF</button>' + (x.podePasta ? '<button class="cnv-bt" data-x="1">Salvar na pasta da unidade</button>' : '') + '</div>' + (x.podePasta ? '<small>Pasta: ' + esc(x.pasta) + '</small>' : '') + CNV_ERR, function (r) {
+      r.querySelector('iframe').srcdoc = x.html.replace('<style>', '<style>body{padding:14px!important}');
+      r.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-x]'); if (!b) return;
+        gravar('conversas.exportar', Object.assign({ pasta: b.getAttribute('data-x') === '1' }, d)).then(function (y) {
+          if (!y.ok) return cnvAviso(r, y.mensagem); fecharCamadas(); cnvAgendar(true);
+          if (y.link) return avisar('PDF salvo na pasta da unidade.', false, { rotulo: 'Abrir', seg: 9, fn: function () { window.open(y.link, '_blank', 'noopener'); } });
+          var a = document.createElement('a'); a.href = URL.createObjectURL(b64ParaBlob(y.dados, 'application/pdf')); a.download = y.nome; document.body.appendChild(a); a.click(); a.remove(); avisar('PDF baixado.');
+        });
+      });
+    });
+  });
+}
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-cnv]'); if (b && !b.disabled && modAtual === 'conversas') cnvToque(b.getAttribute('data-cnv'), b); });
-document.addEventListener('input', function (e) { if (e.target.id === 'cnvBusca') cnvBuscar(e.target.value); });
-document.addEventListener('keydown', function (e) { if (e.target.id === 'cnvTexto' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cnvEnviar(); } });
+document.addEventListener('input', function (e) { if (e.target.id === 'cnvBusca') cnvBuscar(e.target.value); if (e.target.id === 'cnvTexto') cnvDigitou(); });
+document.addEventListener('change', function (e) { if (e.target.id === 'cnvLtUn') { CNV.lt.un = e.target.value; cnvPintarContato(); } });
+document.addEventListener('keydown', function (e) { if (e.target.id === 'cnvTexto' && cnvSugTecla(e)) return; if (e.target.id === 'cnvTexto' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cnvEnviar(); } });
 document.addEventListener('load', function (e) { var el = e.target.closest && e.target.closest('.cnv-msgs'); if (el && CNV.noFim) el.scrollTop = el.scrollHeight; }, true); // a foto abriu: continua no fim da conversa
 document.addEventListener('scroll', function (e) { var el = e.target; if (el.classList && el.classList.contains('cnv-msgs')) CNV.noFim = el.scrollHeight - el.scrollTop - el.clientHeight < 120; }, true);
 document.addEventListener('visibilitychange', function () { if (!document.hidden && cnvAberto()) { cnvLer(); cnvAgendar(true); } });
@@ -8937,7 +9390,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('conversas.pagina conversas.ficha conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
