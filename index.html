@@ -3809,6 +3809,16 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
   .janela.n2-busca-jan .jan-corpo{padding-bottom:1em}
   #n2R{max-height:min(56dvh,30em)}
 }
+/* ---------- v1.151 (Navegação nova · ajustes de 01/01/2027) ---------- */
+/* a tela Módulos rola dentro da própria área (como os outros módulos) */
+/* a área que rola ocupa a largura toda (a roda do mouse vale em qualquer ponto da tela); o conteúdo é que tem largura máxima */
+.n2-tela{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-width:none}
+.n2-tela>*{max-width:57em}
+/* celular: Conversas em tela cheia, sem o cabeçalho do topo (a barra de baixo já sai hoje) */
+@media (max-width:767px){
+  body.nav2.cnv-tela:not(.cnv-solta) .topo{display:none}
+  body.nav2.cnv-tela:not(.cnv-solta) .janela.gestao.integrada.cnv-jan{padding-top:var(--topo-seg,0px)}
+}
 </style>
 </head>
 <body>
@@ -3971,7 +3981,7 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.150';
+var VERSAO_SITE = '1.151';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -24263,6 +24273,24 @@ nav2Desenhar = function () {
     Array.prototype.forEach.call(document.querySelectorAll(NAV2B_CRIAR), function (b) { b.setAttribute('aria-haspopup', 'dialog'); });
     nav2Marca();
   } catch (e) {}
+};
+
+/* ================= v1.151 (Navegação nova · ajustes do Willian de 01/01/2027, 03h23): atrás do MESMO interruptor (nav.json) =================
+   1) A tela Módulos não rolava (desde a 1.149): correção só no CSS (.n2-tela passa a ser a área que rola).
+   2) Na barra (celular) e na coluna (tablet), em Manutenção o 2º destino passa a ser Conversas para quem tem o módulo Conversas;
+      quem não tem continua com Agenda (ou Concluídas), como antes. A Agenda segue na tela Módulos e na lateral.
+   3) No celular, o módulo Conversas abre sem o cabeçalho do topo (logo, lupa, sininho, foto): só CSS, em body.nav2.cnv-tela.
+   Não edita a N1a nem o módulo Conversas: embrulha nav2Par. Sem chamada ao motor. */
+var nav2ParBase = nav2Par;
+nav2Par = function (inv, ctx) {
+  var par = nav2ParBase(inv, ctx);
+  try {
+    if (ctx.indexOf('cat:') === 0 && (ctx === 'cat:' || norm(ctx.slice(4)) === 'MANUTENCAO')) {
+      var c = inv.filter(function (x) { return x.acao === 'conversas'; })[0];
+      if (c) par[1] = nav2ItemAcao(c);
+    }
+  } catch (e) {}
+  return par;
 };
 
 iniciar();

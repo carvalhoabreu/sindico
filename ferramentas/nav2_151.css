@@ -1,0 +1,10 @@
+/* ---------- v1.151 (Navegação nova · ajustes de 01/01/2027) ---------- */
+/* a tela Módulos rola dentro da própria área (como os outros módulos) */
+/* a área que rola ocupa a largura toda (a roda do mouse vale em qualquer ponto da tela); o conteúdo é que tem largura máxima */
+.n2-tela{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-width:none}
+.n2-tela>*{max-width:57em}
+/* celular: Conversas em tela cheia, sem o cabeçalho do topo (a barra de baixo já sai hoje) */
+@media (max-width:767px){
+  body.nav2.cnv-tela:not(.cnv-solta) .topo{display:none}
+  body.nav2.cnv-tela:not(.cnv-solta) .janela.gestao.integrada.cnv-jan{padding-top:var(--topo-seg,0px)}
+}
