@@ -1,0 +1,55 @@
+/* ---------- v1.150 (Navegação nova · N1b): Criar contextual, ambiente no nome, Configurações na foto, busca ----------
+   Tudo depende de body.nav2 ou de elementos que só existem com a navegação nova ligada: desligado, nada muda. */
+body.nav2 #bbNova,body.nav2 #icNova{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+/* ambiente no nome: a seta só para quem tem mais de um (perfil simples segue com o menu de hoje na marca) */
+body.nav2:not(.nav2-simples) .marca .marca-chev{display:none}
+body.nav2 .marca.n2-varios .marca-chev{display:inline-flex}
+body.nav2 .marca.n2-varios{cursor:pointer}
+.menu.n2-amb{min-width:15em;max-width:calc(100vw - 24px)}
+.menu.n2-amb .menu-item{min-height:44px}
+.n2-amb-ok{width:18px;height:18px;flex:none;color:var(--azul);line-height:0}
+.menu.n2-amb .menu-item[aria-checked="true"]{font-weight:600}
+/* busca: lupa no topo (celular e tablet) e campo no alto da lateral (computador) */
+#n2Lupa{color:var(--azul)}
+@media (min-width:1024px){#n2Lupa{display:none}}
+#nav2LatTopo{padding-bottom:.75em}
+.n2-busca-bt{display:flex;align-items:center;gap:.6em;width:100%;min-height:44px;padding:0 .8em;border-radius:.75em;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#fff;font-size:.9375em;text-align:left}
+.n2-busca-bt svg{flex:none;color:var(--ouro-claro)}
+.n2-busca-bt span{flex:1;color:#DCE2EE}
+.n2-busca-bt kbd{font:inherit;font-size:.75em;font-weight:600;padding:.15em .5em;border:1px solid rgba(255,255,255,.3);border-radius:.45em;color:var(--ouro-claro);white-space:nowrap}
+.n2-busca-bt:hover{border-color:var(--ouro)}
+.n2-busca-bt:focus-visible,.n2-op:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+html[data-lateral="recolhida"] .n2-busca-bt{justify-content:center;padding:0}
+html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] .n2-busca-bt kbd{display:none}
+/* folha do Criar */
+.n2-folha .mp-lista{gap:.5em}
+.n2-folha .mp-lin{min-height:56px;background:#fff;border:1px solid var(--linha2)}
+.n2-folha .mp-lin:hover,.n2-folha .mp-lin:focus-visible{border-color:var(--ouro)}
+.n2-folha .mp-lin .ico{color:var(--azul)}
+.n2-folha .mp-lin .ico svg,.n2-op .ico svg{stroke:currentColor;width:18px;height:18px}
+.n2-folha .mp-lin small{display:block;color:var(--suave)}
+.n2-folha .n2-sep{height:1px;background:var(--linha2);margin:.25em 0}
+.n2-folha .mp-lin.n2-outros{background:var(--creme);border-style:dashed;border-color:var(--linha)}
+/* janela da busca */
+.n2-busca{gap:.5em}
+.n2-bq{display:flex;align-items:center;gap:.55em;min-height:48px;padding:0 .95em;border:1.5px solid var(--linha);border-radius:999px;background:#fff;color:var(--suave)}
+.n2-bq:focus-within{border-color:var(--azul)}
+.n2-bq input{flex:1;min-width:0;height:44px;border:none;background:none;font:inherit;font-size:1em;color:var(--texto);outline:none;-webkit-appearance:none;appearance:none}
+.n2-bs{margin:0;padding:0 .3em;font-size:.8125em;color:var(--suave);min-height:1.3em}
+.n2-bs:empty{display:none}
+#n2R{display:flex;flex-direction:column;gap:.2em;max-height:min(52vh,27em);overflow-y:auto}
+.n2-op{display:flex;align-items:center;gap:.7em;min-height:48px;padding:.4em .7em;border-radius:.7em;cursor:pointer;color:var(--texto)}
+.n2-op .ico{width:2em;height:2em;border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center;flex:none;color:var(--azul)}
+.n2-op .tx{flex:1;min-width:0}
+.n2-op b{display:block;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.n2-op small{display:block;font-size:.8125em;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n2-op:hover{background:var(--creme)}
+.n2-op[aria-selected="true"]{background:var(--creme);box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.n2-op-urg{flex:none;font-size:.6875em;font-weight:700;padding:.15em .55em;border-radius:999px;background:var(--vinho-fundo);color:var(--vinho)}
+.n2-rt{padding:.7em .7em .15em;font-size:.6875em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5C27}
+@media (max-width:767px){
+  .janela.centro.n2-busca-jan{top:0;bottom:auto;border-radius:0 0 1.25em 1.25em;max-height:88vh;max-height:88dvh;padding-top:var(--topo-seg,0px)}
+  .janela.n2-busca-jan .alca{display:none}
+  .janela.n2-busca-jan .jan-corpo{padding-bottom:1em}
+  #n2R{max-height:min(56dvh,30em)}
+}
