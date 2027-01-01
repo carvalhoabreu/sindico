@@ -1,0 +1,50 @@
+/* ---------- v1.149 (Navegação nova · N1a): casca atrás do interruptor ----------
+   Tudo aqui depende de body.nav2 (ou de elementos que só existem com a navegação nova ligada): desligado, nada muda. */
+body.nav2 .bb{position:relative;min-width:0;min-height:48px;font-size:.6875rem;gap:2px;padding:0 1px;letter-spacing:-.01em}
+@media (max-width:379px){body.nav2 .bb{font-size:.65625rem}}
+body.nav2 .bb .n2-r{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+body.nav2 .bb.nova span.mais{width:40px;height:40px;margin-top:-6px;box-shadow:0 2px 8px rgba(15,38,70,.22)}
+body.nav2 .barra-baixo{padding-left:2px;padding-right:2px;gap:0}
+.n2-ico{position:relative;display:inline-flex;line-height:0}
+.n2-selo{position:absolute;top:-5px;left:calc(100% - 7px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--azul);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;box-shadow:0 0 0 2px #fff;white-space:nowrap}
+.n2-urg{position:absolute;bottom:-2px;left:calc(100% - 5px);width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 2px #fff}
+body.nav2 .bb:focus-visible,body.nav2 .n2-mod:focus-visible{outline:2px solid var(--ouro);outline-offset:-2px;border-radius:.5em}
+/* tablet: coluna de ícones */
+body.nav2 .coluna-icones{gap:.35em;overflow-y:auto;scrollbar-width:none}
+body.nav2 .coluna-icones .ic{flex:none;min-height:48px}
+body.nav2 .coluna-icones .n2-selo,body.nav2 .coluna-icones .n2-urg{box-shadow:0 0 0 2px var(--azul)}
+body.nav2 .coluna-icones .n2-selo{background:var(--ouro);color:var(--azul)}
+/* computador: lateral por grupos (a de hoje fica escondida, não removida) */
+body.nav2 .lateral>.lat-titulo,body.nav2 .lateral>.lat-item,body.nav2 #latSoVoce,body.nav2 #emBreve,body.nav2 #latGestao{display:none}
+#nav2Lat,#nav2LatRod{display:flex;flex-direction:column;gap:.25em}
+#nav2Lat .n2-grp{display:flex;flex-direction:column;gap:.25em;padding-top:1.1em}
+#nav2Lat .lat-titulo{padding-bottom:.35em}
+#nav2LatRod{padding-top:.5em;border-top:1px solid rgba(255,255,255,.12)}
+#nav2LatRod[hidden]{display:none}
+#nav2Lat .lat-item svg,#nav2LatRod .lat-item svg{flex:none;color:var(--ouro)}
+#nav2Lat .lat-item .cat-urg{position:static;flex:none;border-color:transparent}
+html[data-lateral="recolhida"] #nav2Lat .n2-grp{padding-top:0}
+html[data-lateral="recolhida"] #nav2Lat .n2-grp>.lat-titulo{display:block}
+html[data-lateral="recolhida"] #nav2Lat .lat-item .cat-urg{position:absolute;top:.35em;left:.35em}
+/* tela Módulos */
+.n2-tela{padding:.5em 1.5em 2em;gap:.75em;max-width:60em}
+.n2-tela h2.mp-rot{margin:.9em 0 0}
+.n2-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:.6em}
+.n2-mod{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.3em;min-height:6em;padding:.75em;border:1.5px solid var(--linha);border-radius:.875em;background:#fff;color:var(--azul);text-align:left}
+.n2-mod:hover{border-color:var(--ouro)}
+.n2-mod b{font-size:.9375em;line-height:1.2}
+.n2-mod small{font-size:.75em;color:var(--suave);line-height:1.3}
+.n2-mod-ic{width:2.25em;height:2.25em;border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center;color:var(--azul)}
+.n2-mod.atual{background:var(--azul);border-color:var(--azul);color:#fff}
+.n2-mod.atual small{color:var(--ouro-claro)}
+.n2-mod.atual .n2-mod-ic{background:rgba(255,255,255,.12);color:var(--ouro-claro)}
+.n2-mod .n2-urg{position:absolute;top:.75em;right:.75em;left:auto;bottom:auto;width:10px;height:10px}
+.n2-tela .mp-lin{background:#fff;border:1px solid var(--linha2)}
+.n2-tela .mp-lin .ico{color:var(--azul)}
+.n2-pe{margin:.75em 0 0;font-size:.75em;color:var(--suave);text-align:center}
+.n2-pe a{color:inherit}
+@media (max-width:767px){
+  .n2-tela{padding:.25em .875em 1.5em}
+  .n2-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:no-preference){.n2-mod{transition:border-color .15s}}
