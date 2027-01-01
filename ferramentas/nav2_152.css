@@ -1,0 +1,74 @@
+/* ---------- v1.152 (Navegação nova · N1c): Início por perfil, buscar em tudo, Criar no Início ----------
+   Tudo depende de body.nav2 ou de elementos que só existem com a navegação nova ligada: desligado, nada muda. */
+/* Início: a área rola como a tela Módulos (.n2-tela); aqui só o ritmo das seções */
+.n2i{gap:1.25em;padding-bottom:2.5em}
+.n2i>*{width:100%}
+.n2i-sec{display:flex;flex-direction:column;gap:.6em}
+.n2i-cab{display:flex;align-items:center;gap:.6em;min-height:1.5em}
+.n2i-cab h2.mp-rot{margin:0}
+.n2i-n{min-width:1.6em;padding:.05em .5em;border-radius:999px;background:var(--azul);color:#fff;font-size:.6875em;font-weight:700;line-height:1.6;text-align:center}
+.n2i .mp-lin{min-height:56px}
+.n2i .mp-lin b{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.n2i .mp-lin small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.1em}
+.n2i .mp-lin:hover,.n2i .mp-lin:focus-visible{border-color:var(--ouro)}
+.n2i .mp-lin .ico svg{stroke:currentColor;width:18px;height:18px}
+.n2i .mp-lin>svg:last-child{flex:none}
+.n2i-tag{flex:none;font-size:.6875em;font-weight:700;padding:.2em .6em;border-radius:999px;background:var(--ouro-fundo);color:#6B4E16;white-space:nowrap}
+.n2i-tag.urg{background:var(--vinho-fundo);color:var(--vinho)}
+.n2-mod .n2i-tag-c{margin-top:.1em}
+.n2i-vazio{margin:0;padding:.9em 1em;border:1px dashed var(--linha);border-radius:.75em;color:var(--suave);font-size:.9375em;background:rgba(255,255,255,.5)}
+.n2i-resto{margin:0;padding:0 .3em;font-size:.8125em;color:var(--suave)}
+.n2i-nota{margin:0;padding:.7em .9em;border-radius:.75em;background:var(--ouro-fundo);color:#5A4213;font-size:.875em}
+.n2i-mais{align-self:flex-start;width:auto!important;min-height:44px;padding:0 1.1em;border-radius:.75em;border:1.5px solid var(--azul);background:none;color:var(--azul);font-weight:600;font-size:.9375em}
+.n2i-mais:hover{background:#fff}
+.n2i .n2-pe{margin-top:0}
+/* Equipe local: dois botões grandes */
+.n2i-bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em}
+.n2i-bigs.um{grid-template-columns:minmax(0,1fr)}
+.n2i-big{display:flex;flex-direction:column;align-items:flex-start;gap:.7em;min-height:8.5em;padding:1.1em;border-radius:1.1em;border:none;background:var(--azul);color:#fff;text-align:left;box-shadow:var(--sombra)}
+.n2i-big+.n2i-big{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
+.n2i-bigs.um .n2i-big{flex-direction:row;align-items:center;min-height:5.5em}
+.n2i-big-ic{width:3em;height:3em;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(255,255,255,.12);color:var(--ouro-claro)}
+.n2i-big+.n2i-big .n2i-big-ic{background:var(--creme);color:var(--azul)}
+.n2i-big-tx{display:block;min-width:0}
+.n2i-big b{display:block;font-size:1.125em;line-height:1.2}
+.n2i-big small{display:block;margin-top:.25em;font-size:.8125em;line-height:1.3;color:#DCE2EE}
+.n2i-big+.n2i-big small{color:var(--suave)}
+.n2i-big:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+/* Gestor e Líder: abertas por condomínio */
+.n2i-conds{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:.5em}
+.n2i-cond{display:flex;flex-direction:column;gap:.15em;padding:.7em .9em;border-radius:.75em;background:#fff;border:1px solid var(--linha2)}
+.n2i-cond b{color:var(--azul);font-size:.9375em}
+.n2i-cond span{color:var(--suave);font-size:.8125em}
+/* Criar no cabeçalho do Início: só no computador (no celular e no tablet o Criar está na barra e na coluna) */
+.n2i-criar{display:none;margin-left:auto;flex:none} /* tamanho: o padrão dos botões da 1.148 (28 px no computador, com a área de toque estendida) */
+.n2i-criar svg{flex:none}
+@media (min-width:1024px){.janela.integrada.n2i-jan>.mod-cab{display:flex;align-items:center;gap:1em}.n2i-criar{display:inline-flex}}
+@media (max-width:767px){
+  .n2i{gap:1.1em}
+  .n2i-big{min-height:7.5em;padding:.95em}
+  .n2i-big b{font-size:1.0625em}
+  .n2i-conds{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:379px){.n2i-big small{display:none}.n2i-big{min-height:6.5em}}
+/* buscar em tudo: a chave fica logo abaixo do campo */
+.n2-tudo-l{display:flex}
+.n2-tudo{display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:0 .9em 0 .8em;border-radius:999px;border:1.5px solid var(--linha);background:#fff;color:var(--azul);font-size:.875em;font-weight:600}
+.n2-tudo svg{flex:none;color:var(--suave)}
+.n2-tudo i{position:relative;width:2.3em;height:1.3em;border-radius:999px;background:var(--linha);flex:none}
+.n2-tudo i::after{content:"";position:absolute;top:.15em;left:.15em;width:1em;height:1em;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,38,70,.3)}
+.n2-tudo[aria-checked="true"]{border-color:var(--azul);background:var(--creme)}
+.n2-tudo[aria-checked="true"] svg{color:var(--azul)}
+.n2-tudo[aria-checked="true"] i{background:var(--azul)}
+.n2-tudo[aria-checked="true"] i::after{left:1.15em;background:var(--ouro-claro)}
+.n2-tudo:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+/* com a chave, a janela fica presa no alto (tablet e computador): ligar e desligar não muda a janela de lugar */
+@media (min-width:768px){.janela.centro.n2-busca-jan.n2-tudo-jan{top:9vh;transform:translate(-50%,0);max-height:calc(91vh - 2em)}}
+#n2RT{display:flex;flex-direction:column;gap:.2em;max-height:min(48vh,26em);overflow-y:auto;overscroll-behavior:contain}
+#n2RT[hidden]{display:none}
+.n2-op-urg.pri{background:var(--ouro-fundo);color:#6B4E16}
+.n2-op-urg.feita{background:var(--verde-fundo);color:#14573F}
+@media (max-width:767px){#n2RT{max-height:min(50dvh,28em)}}
+@media (prefers-reduced-motion:no-preference){.n2-tudo i::after{transition:left .15s}.n2i-mais,.n2i .mp-lin{transition:border-color .15s,background-color .15s}}
+/* celular estreito, perfil simples: a seta da marca encostava na lupa (vinha da 1.150); o toque na marca segue abrindo o menu */
+@media (max-width:399px){body.nav2.nav2-simples .marca .marca-chev{display:none}}
