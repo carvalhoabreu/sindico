@@ -2332,6 +2332,8 @@ body.cnv-solta .topo,body.cnv-solta .lateral,body.cnv-solta .coluna-icones,body.
 .cnv-it p.est{white-space:normal}
 
 /* v1.158: lista da portaria */
+.cnv-chv{display:block}.cnv-chv small{display:block;color:var(--suave2);font-size:.875em}.cnv-chv .campo{margin:.3em 0 .25em}.cnv-chv .cnv-rot{margin:0}.cnv-chv .cnv-chv-e{color:var(--vinho)}.cnv-chv .cnv-chv-e.ok{color:var(--cnv-msg)}.cnv-chv-o{-webkit-text-security:disc;text-security:disc}.cnv-chv-n{margin:0;color:var(--suave2)}
+.cnv-chv-t{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4em}.cnv-chv-t[hidden]{display:none}.cnv-chv-t li{padding-left:.75em;border-left:3px solid var(--linha);color:var(--azul)}.cnv-chv-t li.ok{border-left-color:var(--cnv-msg)}.cnv-chv-t li.mal{border-left-color:var(--vinho);color:var(--vinho)}
 .cnv-port{padding:.75em .9em;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:.55em}.cnv-port h2{margin:0;font-size:1.05em;color:var(--azul)}.cnv-port small{color:var(--suave2)}.cnv-port .cnv-bts{margin:0}.cnv-port .cnv-bt{min-height:28px;padding:.2em .7em}.cnv-port .cnv-bt[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}@media (max-width:767px){.cnv-port .cnv-bt{min-height:34px;position:relative}.cnv-port .cnv-bt::after{content:"";position:absolute;inset:-5px 0}}
 .cnv-port-cel{display:none!important}@media (max-width:767px){.cnv-tri.port{display:none}.cnv-port-cel{display:inline-flex!important}button.cnv-conf.cnv-port-cel{display:flex!important}}
 /* v1.157: Tratar, Avisos e quadro */
@@ -2575,6 +2577,13 @@ body.cnv-noite .cnv-rel .g{fill:var(--azul)}
 body.cnv-noite .cnv-rl{color:var(--suave2)}
 body.cnv-noite .cnv-rl .hc{background:var(--ouro)}
 body.cnv-noite .cnv-brs u{background:#131D2D}
+body.cnv-noite .cnv-chv small{color:var(--suave2)}
+body.cnv-noite .cnv-chv .cnv-chv-e{color:var(--vinho)}
+body.cnv-noite .cnv-chv .cnv-chv-e.ok{color:var(--cnv-msg)}
+body.cnv-noite .cnv-chv-n{color:var(--suave2)}
+body.cnv-noite .cnv-chv-t li{border-left:3px solid var(--linha);color:var(--azul)}
+body.cnv-noite .cnv-chv-t li.ok{border-left-color:#5FB98C}
+body.cnv-noite .cnv-chv-t li.mal{border-left-color:#E07B7B;color:var(--vinho)}
 body.cnv-noite .cnv-port{border-bottom:1px solid var(--linha)}
 body.cnv-noite .cnv-port h2{color:var(--azul)}
 body.cnv-noite .cnv-port small{color:var(--suave2)}
@@ -4355,7 +4364,7 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.158';
+var VERSAO_SITE = '1.159';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -7875,7 +7884,7 @@ function cnvAjustes() {
   var tecla = lerLocal('cnvTecla') === 'enter' ? 'enter' : 'ctrl', sujo = false, off = lerLocal('cnvNotaNao') === '1', d1 = new Date(), dono = !!CNV.pode.listas, lis = cnvListaQual(); d1.setDate(1);
   cnvJan('Configurar Conversas', 'Vale para toda a equipe, menos onde diz "neste aparelho"', (dono ? '<fieldset class="cnv-fs"><legend>O que aparece, neste aparelho</legend><div class="cnv-segm" id="cnvJl">' + [['', 'Conversas reais'], ['teste', 'Número de teste'], ['ensaio', 'Exemplos']].map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-pressed="' + (x[0] === lis) + '">' + x[1] + '</button>'; }).join('') + '</div><p>São listas separadas. Só você escolhe; o resto da equipe vê sempre as conversas reais.</p></fieldset>' : '') + '<fieldset class="cnv-fs"><legend>Canais de entrada</legend>' + ch('whatsapp', 'WhatsApp', cnvReal() ? (CNV.zap ? 'Mensagens do seu número' : 'Ainda não está ligado ao seu número') : CNV.modoMotor === 'teste' ? 'Mensagens do número de teste' : 'No ensaio, só pessoas fictícias') + (dono ? ch('email', 'E-mail', 'Sua caixa de entrada do Gmail. Quem está no cadastro entra sozinho; os outros esperam em "E-mails para conferir"') + (cnvAj('email') ? '' : '<label id="cnvJi" hidden><span class="cnv-rot">Trazer o que chegou desde</span><input type="date" class="campo" id="cnvJini" max="' + cnvIsoLocal(new Date()).slice(0, 10) + '" value="' + cnvIsoLocal(d1).slice(0, 10) + '"></label>') : '') + (dono ? Object.keys(CNV_APPS).map(function (k) { return ch(k, CNV_APPS[k].n, 'Ocorrências que os moradores abrem lá. São lidas no seu navegador; nada muda no aplicativo'); }).join('') + (cnvAj('econdos') && cnvAj('nitidez') ? '' : '<label id="cnvJa" hidden><span class="cnv-rot">Trazer as ocorrências abertas desde</span><input type="date" class="campo" id="cnvJapp" max="' + cnvIsoLocal(new Date()).slice(0, 10) + '" value="' + cnvIsoLocal(d1).slice(0, 10) + '"></label>') : '') + ch('ligacao', 'Ligação', 'Botão para registrar ligação recebida ou feita') +
       '<p>Desligar um canal não apaga nada: as conversas e tarefas já abertas continuam.</p></fieldset>' +
-    '<div class="cnv-bts"><button type="button" class="cnv-bt" data-ir="prontas">Ajustar respostas prontas</button><button type="button" class="cnv-bt" data-ir="urg">Assuntos urgentes</button></div>' +
+    '<div class="cnv-bts"><button type="button" class="cnv-bt" data-ir="prontas">Ajustar respostas prontas</button><button type="button" class="cnv-bt" data-ir="urg">Assuntos urgentes</button>' + (dono ? '<button type="button" class="cnv-bt" data-ir="chaves">Chaves do WhatsApp</button>' : '') + '</div>' +
     '<fieldset class="cnv-fs"><legend>Enviar mais tarde</legend><label><span class="cnv-rot">Horário sugerido</span><input type="time" class="campo" data-k="horaTarde" value="' + esc(cnvAj('horaTarde')) + '"></label>' + ch('fimDeSemana', 'Permitir também sábado e domingo') + '</fieldset>' +
     '<fieldset class="cnv-fs"><legend>Nota interna</legend>' + ch('confirmaNota', 'Pedir confirmação ao enviar nota interna') + '<p>Aparece na primeira nota do dia de cada pessoa.' + (off ? ' Neste aparelho você pediu para não perguntar mais. Salvar com a opção marcada volta a perguntar.' : '') + '</p></fieldset>' +
     '<fieldset class="cnv-fs"><legend>Aparência, neste aparelho</legend><div class="cnv-segm" id="cnvJm">' + [['claro', 'Claro'], ['noite', 'Noturno'], ['auto', 'Automático']].map(function (x) { return '<button type="button" data-m="' + x[0] + '" aria-pressed="' + (x[0] === cnvTemaQual()) + '">' + x[1] + '</button>'; }).join('') + '</div><p>Muda na hora e vale só para você. Automático segue o aparelho. Comunicados e relatórios em PDF continuam em papel branco.</p></fieldset>' +
@@ -7894,7 +7903,7 @@ function cnvAjustes() {
       if (b.hasAttribute('data-l')) { if (b.getAttribute('data-l') === lis) return; if (sujo) return cnvAviso(r, 'Salve antes o que você mudou aqui.'); return cnvTrocarLista(b.getAttribute('data-l')); }
       if (b.hasAttribute('data-t')) { tecla = b.getAttribute('data-t'); sujo = true; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); return dica(); }
       if (sujo) return cnvAviso(r, 'Salve antes o que você mudou aqui.');
-      if (b.getAttribute('data-ir') === 'urg') cnvUrgPalavras(); else cnvAjustarProntas();
+      if (b.getAttribute('data-ir') === 'chaves') cnvChaves(); else if (b.getAttribute('data-ir') === 'urg') cnvUrgPalavras(); else cnvAjustarProntas();
     });
     q('cnvJs').addEventListener('click', function () {
       var a = {}; Array.prototype.forEach.call(r.querySelectorAll('[data-k]'), function (x) { a[x.getAttribute('data-k')] = x.type === 'checkbox' ? x.checked : /^(vinho|feitasDias)$/.test(x.getAttribute('data-k')) ? +x.value : x.value; });
@@ -7906,6 +7915,54 @@ function cnvAjustes() {
         CNV.aj = x.ajustes; if (x.conferir !== undefined) CNV.conferir = x.conferir; fecharCamadas(); cnvPintarTopo(); cnvPintarLista(); if (cnvSel()) { cnvPintarCab(); cnvPintarPe(); } avisar(liga ? 'E-mail ligado. Trazendo as mensagens, pode levar alguns minutos.' : 'Ajustes salvos.'); if (liga) { CNV.maisMail = true; cnvFaixaMail(); cnvPuxarMail(true); }
       });
     });
+  });
+}
+
+/* ---- chaves do WhatsApp (v1.159, motor 1.26.0): só o síndico. O valor só vai; nunca volta do motor nem fica guardado no aparelho.
+   O campo é de texto com bolinhas (.cnv-chv-o), para o navegador não oferecer salvar como senha. ---- */
+var CNV_CHV = [
+  ['TOKEN', 'Chave de acesso', 'Token gerado no painel da Meta. Começa com EAA. A provisória vence em cerca de um dia.'],
+  ['PHONE_ID', 'Identificação do número', 'Phone number ID. Só algarismos; não é o telefone.'],
+  ['WABA_ID', 'Identificação da conta', 'WhatsApp Business Account ID. Só algarismos.'],
+  ['GANCHO', 'Senha do receptor', 'A mesma guardada no cofre do Google como GANCHO_SEGREDO.']];
+function cnvChaves() { api('conversas.chaves', {}).then(function (q) { if (!q.ok) return avisar(q.mensagem, true); cnvChavesTela(q); }); }
+function cnvChvLinha(x) {
+  if (!x || !x.tem) return '<small class="cnv-chv-e">Falta preencher</small>';
+  var d = x.em ? new Date(x.em) : null, z = function (n) { return ('0' + n).slice(-2); };
+  return '<small class="cnv-chv-e ok">Preenchida' + (d ? ' em ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ', ' + z(d.getHours()) + ':' + z(d.getMinutes()) : '') + (x.final ? ', termina em ' + esc(x.final) : '') + '</small>';
+}
+function cnvChavesTela(q) {
+  var tem = CNV_CHV.some(function (k) { return q.chaves[k[0]].tem; });
+  cnvJan('Chaves do WhatsApp', q.numero === 'oficial' ? 'Ligação do número oficial. Só você vê esta tela' : 'Ligação do número de teste. Só você vê esta tela',
+    '<p class="cnv-chv-n">Cole e toque em Salvar. Depois de salva, a chave não aparece mais, nem para você. Campo em branco fica como está.</p>' +
+    CNV_CHV.map(function (k) { return '<label class="cnv-chv"><span class="cnv-rot">' + k[1] + '</span><span data-e="' + k[0] + '">' + cnvChvLinha(q.chaves[k[0]]) + '</span><input type="text" class="campo' + (/TOKEN|GANCHO/.test(k[0]) ? ' cnv-chv-o' : '') + '" data-c="' + k[0] + '" data-semmic autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="1100" placeholder="' + (q.chaves[k[0]].tem ? 'Colar outra para trocar' : 'Colar aqui') + '"><small>' + k[2] + '</small></label>'; }).join('') +
+    CNV_ERR + '<ul class="cnv-chv-t" role="status" hidden></ul><div class="cnv-bts"><button type="button" class="cnv-bt cheio" id="cnvCs">Salvar</button><button type="button" class="cnv-bt" id="cnvCt"' + (tem ? '' : ' hidden') + '>Testar a ligação</button><button type="button" class="cnv-bt" id="cnvCx"' + (tem ? '' : ' hidden') + '>Apagar as chaves</button><button type="button" class="cnv-bt" id="cnvCv">Voltar</button></div>', function (r) {
+    var g = function (i) { return r.querySelector('#' + i); }, conf = false, campos = r.querySelectorAll('[data-c]'), lim = function () { Array.prototype.forEach.call(campos, function (c) { c.value = ''; }); };
+    var mostra = function (x) {
+      var um = false; CNV.zap = x.zap; cnvPintarLista();
+      Array.prototype.forEach.call(campos, function (c) { var k = c.getAttribute('data-c'), e = x.chaves[k]; um = um || e.tem; c.placeholder = e.tem ? 'Colar outra para trocar' : 'Colar aqui'; r.querySelector('[data-e="' + k + '"]').innerHTML = cnvChvLinha(e); });
+      g('cnvCt').hidden = g('cnvCx').hidden = !um; conf = false; g('cnvCx').textContent = 'Apagar as chaves';
+    };
+    var lista = function (l) { var u = r.querySelector('.cnv-chv-t'); u.hidden = !l.length; u.innerHTML = l.map(function (i) { return '<li class="' + (i.ok === true ? 'ok' : i.ok === false ? 'mal' : '') + '">' + esc(i.texto) + '</li>'; }).join(''); if (l.length) u.scrollIntoView({ block: 'nearest' }); };
+    var testar = function () {
+      var b = g('cnvCt'), solta = ocupar(b, 'Testando…'); cnvAviso(r, ''); lista([]);
+      api('conversas.chavesTestar', {}).then(function (x) { solta(); if (!x.ok) return cnvAviso(r, x.mensagem); lista(x.itens); }, function () { solta(); });
+    };
+    g('cnvCs').addEventListener('click', function () {
+      var d = {}; Array.prototype.forEach.call(campos, function (c) { if (c.value.trim()) d[c.getAttribute('data-c')] = c.value.trim(); });
+      if (!Object.keys(d).length) return cnvAviso(r, 'Cole pelo menos uma chave.');
+      cnvAviso(r, ''); lista([]);
+      gravar('conversas.chavesSalvar', d).then(function (x) {
+        if (!x.ok) { cnvAviso(r, x.mensagem); var c = x.campo && r.querySelector('[data-c="' + x.campo + '"]'); if (c) c.focus(); return; }
+        lim(); mostra(x); avisar('Chaves salvas.'); testar();
+      });
+    });
+    g('cnvCt').addEventListener('click', testar);
+    g('cnvCx').addEventListener('click', function () {
+      if (!conf) { conf = true; g('cnvCx').textContent = 'Toque de novo para apagar'; return; }
+      gravar('conversas.chavesApagar', {}).then(function (x) { if (!x.ok) return cnvAviso(r, x.mensagem); lim(); lista([]); mostra(x); avisar('Chaves apagadas. O WhatsApp está desligado do app.'); });
+    });
+    g('cnvCv').addEventListener('click', function () { lim(); cnvAjustes(); });
   });
 }
 
@@ -10658,7 +10715,7 @@ function novaPeloCompartilhado(busca, raiz) {
    o que foi digitado continua e aparece "Não foi salvo · Tentar de novo".
    Cada gravação leva um idCliente: se o mesmo pedido chegar duas vezes ao motor, ele grava uma vez só. */
 var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
-('conversas.emailLer conversas.emailTriagem conversas.numeros conversas.pagina conversas.ficha conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
+('conversas.chaves conversas.chavesTestar conversas.emailLer conversas.emailTriagem conversas.numeros conversas.pagina conversas.ficha conversas.inicio conversas.mudancas conversas.abrir conversas.buscar conversas.buscarContato conversas.midia tarefas.moradores tarefas.notUnidadeConferir tarefas.notEmails portal.inicio portal.banco portal.postosFicha portal.pedidos portal.gestao portal.equipeLocalPrevia portal.historicoCadastro portal.equipe portal.permissoes portal.configuracoes ' +
  'tarefas.inicio tarefas.abrir tarefas.concluidas tarefas.miniaturas tarefas.anexoBaixar tarefas.minhasSugestoes tarefas.pedidoOpcoes ' +
  'tarefas.pedidoPrevia tarefas.pedidoFoto tarefas.catAdmin tarefas.loteListar tarefas.lotePrevia tarefas.mudancas tarefas.insRoteiros ' +
  'tarefas.insOpcoes tarefas.prgListar tarefas.prgOpcoes tarefas.relInicio tarefas.relResumo tarefas.relCumprimento tarefas.relDesempenho tarefas.relAssunto ' +
