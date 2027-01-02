@@ -2331,6 +2331,31 @@ body.cnv-solta .topo,body.cnv-solta .lateral,body.cnv-solta .coluna-icones,body.
   .cnv-lt .cnv-lt-l{gap:.15em}.cnv-lt h1{font-size:1.1em;letter-spacing:-.01em}.cnv-salva{bottom:calc(-1.5em - var(--baixo-seg));margin:0 -1em calc(-1.5em - var(--baixo-seg));padding:.8em 1em calc(1em + var(--baixo-seg))}}
 .cnv-it p.est{white-space:normal}
 
+/* v1.157: Tratar, Avisos e quadro */
+.cnv.pnl .cnv-lista>:not(.cnv-painel){display:none}.cnv-painel{flex:1;overflow-y:auto;min-height:0;outline:0;padding:.75em .9em 1.2em}
+.cnv-pn-c{display:flex;align-items:center;gap:.4em;margin-bottom:.4em}.cnv-pn-c>div{flex:1;min-width:0}.cnv-pn-c h2{margin:0;font-size:1.25em;font-weight:600;color:var(--azul)}.cnv-pn-c small{display:block;color:var(--suave);font-size:.8125em}
+.cnv-painel .cnv-bt,.cnv-volta .cnv-bt{position:relative;min-height:var(--cb);padding:0 .7em;font-size:.8125rem;border-radius:.6em}.cnv-painel .cnv-ico,.cnv-qd .cnv-ico{position:relative;width:calc(var(--cb) + 4px);height:var(--cb)}
+.cnv-painel .cnv-ico svg,.cnv-qd .cnv-ico svg{width:17px;height:17px}.cnv-painel .cnv-conf{width:100%;margin:.3em 0;border-radius:.7em}
+.cnv-painel h3{margin:1.1em 0 .1em;font-size:.875em;font-weight:600;color:var(--azul)}.cnv-painel h3 span{font-weight:400;color:var(--suave)}
+.cnv-painel h3.u,.cnv-col-c.u h2{color:#8A2E2E}.cnv-painel h3.d,.cnv-col-c.d h2{color:#74541A}.cnv-painel h3.p,.cnv-col-c.p h2{color:#4B2E83}
+.cnv-av{display:flex;align-items:center;gap:.3em;border-bottom:1px solid var(--linha)}.cnv-av>button:first-child{flex:1;min-width:0;border:0;background:none;text-align:left;padding:.6em .1em;min-height:48px;color:var(--texto);overflow-wrap:anywhere}
+.cnv-av b{display:block;font-weight:600;color:var(--azul);font-size:.9375em}.cnv-av small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--suave);font-size:.8125em}
+.cnv-av>button[aria-current="true"]{background:var(--ouro-fundo);border-radius:.5em;padding-left:.5em}.cnv-painel .cnv-av+.cnv-bt{margin-top:.5em}
+.cnv-com svg{flex:none}@media (max-width:380px){.cnv-cab-2{gap:.3em}.cnv-cab-2 .cnv-com{padding-left:.5em;padding-right:.5em}}
+.cnv-volta{padding:.5em .9em 0;background:#fff}.cnv-volta svg{width:16px;height:16px}
+.cnv-qd{display:flex;flex-direction:column;overflow:hidden}.cnv-qd .cnv-num-cab{flex:none;gap:.35em}.cnv-qd .cnv-num-cab small{display:block;color:var(--suave);font-size:.8125em}.cnv-qd .esp{flex:1}
+.cnv-cols{flex:1;min-height:0;display:flex;gap:.75em;padding:.9em;overflow-x:auto;scroll-snap-type:x proximity}
+.cnv-col{flex:1 0 16.5em;max-width:21em;min-width:0;display:flex;flex-direction:column;min-height:0;background:#DDEBE0;border-radius:.9em;scroll-snap-align:center}
+.cnv-col-c{display:flex;align-items:center;gap:.5em;padding:.6em .9em}.cnv-col[data-cat] .cnv-col-c{cursor:grab}.cnv-col-c h2{margin:0;flex:1;min-width:0;font-size:.9375em;font-weight:600;color:var(--azul);overflow-wrap:anywhere}.cnv-col-c span{color:var(--suave);font-size:.8125em}
+.cnv-col-l{flex:1;min-height:3.5em;overflow-y:auto;padding:0 .5em .6em;display:flex;flex-direction:column;gap:.5em}.cnv-col-l>p{margin:.3em .4em;color:var(--suave);font-size:.875em}
+.cnv-card,.cnv-col .cnv-av{background:#fff;border:1px solid var(--linha);border-radius:.75em;padding:.55em .65em;flex:none}.cnv-card.volta{background:#FFF8E1;border-color:#E3CFA4}.cnv-card.indo,.cnv-col-c.indo{opacity:.45}
+.cnv-card .ab{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--texto);cursor:pointer}.cnv-card .ab b{font-weight:600;color:var(--azul);font-size:.9375em}
+.cnv-card small{display:block;color:var(--suave);font-size:.8125em}.cnv-card p{margin:.15em 0;font-size:.875em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.cnv-card p.novo{font-weight:600}
+.cnv-card-p{display:flex;gap:.35em;align-items:center;margin-top:.4em}.cnv-card-p select{flex:1;min-width:0;min-height:var(--cb);border:1px solid var(--linha);border-radius:.5em;background:#fff;color:var(--texto);font-size:.8125em;padding:0 .4em}
+.cnv-card.ant{box-shadow:0 -4px 0 0 var(--ouro)}.cnv-card.dep{box-shadow:0 4px 0 0 var(--ouro)}.cnv-col.alvo{outline:2px solid var(--ouro)}
+.cnv-org{display:flex;align-items:center;gap:.35em;margin-bottom:.5em}.cnv-org .campo{flex:1;min-width:0}.cnv-org b{flex:1;padding:0 .6em;font-weight:600}.cnv-org .cnv-ico{width:36px;height:44px}
+@media (max-width:1023px),(pointer:coarse){.cnv-painel .cnv-ico::after,.cnv-painel .cnv-bt::after,.cnv-qd .cnv-ico::after,.cnv-qd .cnv-bt::after{content:"";position:absolute;inset:-5px}}
+@media (max-width:767px){.cnv.qd .cnv-trilho{display:flex}.cnv-col{flex:0 0 84%;max-width:none}.cnv-tri{padding:.35em 0;font-size:.6875em}.cnv-trilho{gap:0}.cnv-trilho .cnv-tri{flex:1 1 0;min-width:0}.cnv-trilho .cnv-tri b{gap:.2em}}
 /* noite:ini */
 body.cnv-noite .cnv,body.cnv-noite #camadas{--azul:#DCE7F7;--azul2:#fff;--texto:#E1E7F0;--texto2:#BDC8D9;--suave:#A6B3C8;--suave2:#BDC8D9;--linha:#2C3A52;--linha2:#26344B;--creme:#0E1726;--creme2:#22304A;--ouro-fundo:#40351D;--ouro-claro:#E3C894;--vinho:#FFA3A3;--vinho-fundo:#3D2230;--cnv-msg:#84D6AA;--cnv-msg-f:#1A3D30;--cnv-nota:#E8CB90;--cnv-nota-f:#40351D;color-scheme:dark}
 body.cnv-noite #camadas .janela,body.cnv-noite #camadas .menu{background:#172234;color:var(--texto);border-color:var(--linha)}
@@ -2547,6 +2572,32 @@ body.cnv-noite .cnv-rel .g{fill:var(--azul)}
 body.cnv-noite .cnv-rl{color:var(--suave2)}
 body.cnv-noite .cnv-rl .hc{background:var(--ouro)}
 body.cnv-noite .cnv-brs u{background:#131D2D}
+body.cnv-noite .cnv-painel{outline:0}
+body.cnv-noite .cnv-pn-c h2{color:var(--azul)}
+body.cnv-noite .cnv-pn-c small{color:var(--suave)}
+body.cnv-noite .cnv-painel h3{color:var(--azul)}
+body.cnv-noite .cnv-painel h3 span{color:var(--suave)}
+body.cnv-noite .cnv-painel h3.u,body.cnv-noite .cnv-col-c.u h2{color:#FFA3A3}
+body.cnv-noite .cnv-painel h3.d,body.cnv-noite .cnv-col-c.d h2{color:#E8CB90}
+body.cnv-noite .cnv-painel h3.p,body.cnv-noite .cnv-col-c.p h2{color:#C9B6F2}
+body.cnv-noite .cnv-av{border-bottom:1px solid var(--linha)}
+body.cnv-noite .cnv-av>button:first-child{border:0;background:none;color:var(--texto)}
+body.cnv-noite .cnv-av b{color:var(--azul)}
+body.cnv-noite .cnv-av small{color:var(--suave)}
+body.cnv-noite .cnv-av>button[aria-current="true"]{background:var(--ouro-fundo)}
+body.cnv-noite .cnv-volta{background:#172234}
+body.cnv-noite .cnv-qd .cnv-num-cab small{color:var(--suave)}
+body.cnv-noite .cnv-col{background:#14202F}
+body.cnv-noite .cnv-col-c h2{color:var(--azul)}
+body.cnv-noite .cnv-col-c span{color:var(--suave)}
+body.cnv-noite .cnv-col-l>p{color:var(--suave)}
+body.cnv-noite .cnv-card,body.cnv-noite .cnv-col .cnv-av{background:#172234;border:1px solid var(--linha)}
+body.cnv-noite .cnv-card.volta{background:#33301F;border-color:#7D6735}
+body.cnv-noite .cnv-card .ab{border:0;background:none;color:var(--texto)}
+body.cnv-noite .cnv-card .ab b{color:var(--azul)}
+body.cnv-noite .cnv-card small{color:var(--suave)}
+body.cnv-noite .cnv-card-p select{border:1px solid var(--linha);background:#172234;color:var(--texto)}
+body.cnv-noite .cnv-col.alvo{outline:2px solid var(--ouro)}
 body.cnv-noite .cnv .voz-bt,body.cnv-noite #camadas .voz-bt{background:#22304A;border-color:#4A5A75;color:#DCE7F7}
 body.cnv-noite .cnv .voz-bt svg,body.cnv-noite #camadas .voz-bt svg{stroke:#DCE7F7}
 body.cnv-noite .cnv .campo,body.cnv-noite .cnv select{background-color:#0E1726;border-color:#4A5A75;color:var(--texto)}
@@ -4297,7 +4348,7 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.156';
+var VERSAO_SITE = '1.157';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6417,7 +6468,7 @@ function bdDesenhar() {
    v1.145: etapa 1 do atendimento, com a disposição da prévia aprovada em 31/12/2026 (motor: Conversas_Atendimento.gs).
    Mensagens do WhatsApp dentro do app (motor: Conversas.gs). O site só fala com o motor: token da Meta e banco ficam no servidor.
    Modo "ensaio": pessoas fictícias, nada sai do app. Situação muda sozinha no motor; aqui só se mostra. */
-var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0, resp: [], urg: [], pag: {}, ficha: {}, lt: { quem: 'pessoa', un: '' }, aj: {}, pode: {}, tela: '', zap: true, conferir: 0, mail: {}, abertos: {} };
+var CNV = { mapa: {}, msgs: {}, filtro: 'entrada', com: '', condo: '', ordem: 'recentes', q: '', achados: {}, sel: null, modo: 'msg', rasc: {}, cita: null, det: true, fila: {}, midia: {}, tmp: 0, resp: [], urg: [], pag: {}, ficha: {}, lt: { quem: 'pessoa', un: '' }, aj: {}, pode: {}, cats: [], meu: { cols: [], cards: [], vistos: {} }, painel: '', maisG: '', voltaQ: '', tela: '', zap: true, conferir: 0, mail: {}, abertos: {} };
 function cnvI(p, op) { return '<svg viewBox="0 0 24 24" fill="' + (op || 'none') + '" stroke="' + (op ? 'none' : 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
 var CNI = {
   entrada: cnvI('<path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/>'),
@@ -6463,6 +6514,11 @@ var CNI = {
   ampliar: cnvI('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   urg: cnvI('<path d="M12 4.5L21 19.5H3z"/><path d="M12 10.5v4M12 17h.01"/>'),
   numeros: cnvI('<path d="M4 20h16M7 16.5V11M12 16.5V5M17 16.5V8.5"/>'),
+  quadro: cnvI('<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>'),
+  lista: cnvI('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),
+  cima: cnvI('<path d="M6 15l6-6 6 6"/>'),
+  tratar: cnvI('<path d="M12 4v10M8 10.500l4 4 4-4M4 15v5h16v-5"/>'),
+  avisos: cnvI('<path d="M4 5h16v10h-6l-2 3-2-3H4zM12 7.500v3M12 12.500v.01"/>'),
   lua: cnvI('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>'),
   sol: cnvI('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'),
   ajustes: cnvI('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
@@ -6558,19 +6614,20 @@ function cnvMontar(arg) {
   if (CNV.ate) cnvPintar();
   cnvCarregar(alvo);
 }
-function cnvSair() { document.body.classList.remove('cnv-tela', 'cnv-aberta', 'cnv-solta', 'cnv-noite'); CNV.tela = ''; clearTimeout(CNV.relogio); cnvGuardarRasc(); CNV.sel = null; CNV.hist = false; cnvGravCancelar(); }
+function cnvSair() { document.body.classList.remove('cnv-tela', 'cnv-aberta', 'cnv-solta', 'cnv-noite'); CNV.tela = CNV.painel = CNV.voltaQ = ''; clearTimeout(CNV.relogio); cnvGuardarRasc(); CNV.sel = null; CNV.hist = false; cnvGravCancelar(); }
 function cnvCarregar(alvo) {
   var g = CNV.geracao;
   return api('conversas.inicio', {}).then(function (r) {
     if (!cnvAberto() || g !== CNV.geracao) return; // trocou de lista no meio
     if (!r.ok) { cnvEl('.cnv-itens').innerHTML = '<div class="cnv-vazio">' + esc(r.mensagem || 'Não consegui abrir as conversas.') + '<div class="cnv-bts"><button class="cnv-bt" data-cnv="recarregar">Tentar de novo</button></div></div>'; return; }
     cnvInicio(r); cnvTema(); cnvPintar(); alvo = String(alvo || '').trim();
-    if (alvo === 'numeros') { if (CNV.pode.numeros) cnvNumeros(true); else cnvUrl(''); } else if (alvo) { if (CNV.mapa[alvo]) cnvAbrir(alvo, true); else cnvAbrirSolta(alvo); }
+    if (alvo === 'numeros') { if (CNV.pode.numeros) cnvNumeros(true); else cnvUrl(''); } else if (alvo === 'quadro' || alvo === 'avisos') cnvTela(alvo, true); else if (!alvo && lerLocal('cnvVista') === 'quadro') cnvTela('quadro', true); else if (alvo) { if (CNV.mapa[alvo]) cnvAbrir(alvo, true); else cnvAbrirSolta(alvo); }
     cnvAgendar(); cnvPuxarMail(); cnvReceberApp();
   });
 }
 function cnvInicio(r) {
   CNV.modoMotor = r.modo; CNV.eu = r.eu; CNV.equipe = r.equipe || []; CNV.modelos = r.modelos || []; CNV.avisoModelos = r.avisoModelos || ''; CNV.resp = r.respostas || []; CNV.urg = r.urgencias || []; CNV.cortado = r.cortado; CNV.ate = r.ate; CNV.aj = r.ajustes || {}; CNV.pode = r.pode || {}; CNV.zap = r.zap !== false; CNV.conferir = r.conferir || 0;
+  CNV.cats = r.categorias || []; CNV.meu = r.meu || { cols: [], cards: [], vistos: {} };
   CNV.mapa = {}; (r.conversas || []).forEach(function (c) { CNV.mapa[c.id] = c; });
 }
 /* conversa antiga, fora da lista carregada (veio de um aviso) */
@@ -6651,7 +6708,7 @@ function cnvPintarTopo() {
   var ens = CNV.modoMotor === 'ensaio', tem = Object.keys(CNV.mapa).length, b = function (a, ic, rot, on, cl) { return '<button type="button" class="cnv-ico' + (cl || '') + '" data-cnv="' + a + '" aria-label="' + rot + '" title="' + rot + '"' + (/^(filtrar|filtrarCom|ordenar)$/.test(a) ? ' aria-pressed="' + !!on + '"' : '') + '>' + CNI[ic] + '</button>'; };
   var ord = function (cl) { return b('ordenar', 'ordem', CNV.ordem === 'espera' ? 'Ordem: quem espera há mais tempo' : 'Ordem: mais recentes', CNV.ordem === 'espera', cl); };
   cnvEl('.cnv-lt').innerHTML = '<div class="cnv-lt-l"><h1>Conversas</h1>' + b('tema', cnvEscuro() ? 'sol' : 'lua', cnvEscuro() ? 'Usar modo claro' : 'Usar modo noturno', 0, ' so-cel') + b('filtrar', 'filtro', 'Filtrar por condomínio', CNV.condo) + ord(' so-pc') + (cnvAj('ligacao') ? b('regLigacao', 'ligou', 'Registrar ligação recebida') : '') + b('nova', 'nova', 'Nova conversa') + (CNV.pode.numeros ? b('numeros', 'numeros', 'Números', 0, ' so-cel') : '') + (CNV.pode.ajustes ? b('ajustes', 'ajustes', 'Ajustes', 0, ' so-cel') : '') + '</div>' +
-    '<div class="cnv-lt-l cnv-lt-b"><label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>' + b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) + ord(' so-cel') + (cnvSolta() ? '' : b('janela', 'janela', 'Abrir o Conversas em outra janela', 0, ' so-comp')) + '</div>';
+    '<div class="cnv-lt-l cnv-lt-b"><label class="cnv-busca">' + CNI.lupa + '<span class="sr">Buscar conversa</span><input type="search" id="cnvBusca" placeholder="Buscar" autocomplete="off" value="' + esc(CNV.q) + '"></label>' + b('filtrarCom', 'pessoas', 'Filtrar por quem atende', CNV.com) + b('verQuadro', 'quadro', 'Ver em quadro') + ord(' so-cel') + (cnvSolta() ? '' : b('janela', 'janela', 'Abrir o Conversas em outra janela', 0, ' so-comp')) + '</div>';
   var v = cnvEl('.cnv-ensaio'); if (v) v.remove(); v = cnvEl('.cnv-off'); if (v) v.remove();
   if (!cnvAj('whatsapp') && (!cnvReal() || CNV.zap)) cnvEl('.cnv-itens').insertAdjacentHTML('beforebegin', '<div class="cnv-off">O WhatsApp está desligado em Ajustes. Mensagem nova fica guardada e só aparece aqui quando ele for ligado.</div>');
   var sair = cnvListaQual() && CNV.pode.listas ? '<button class="cnv-bt claro" data-cnv="listaReal">Conversas reais</button>' : '';
@@ -6662,10 +6719,11 @@ function cnvPintarTopo() {
 }
 function cnvPintarLista() {
   var b = cnvBase(), f = [['entrada', 'Entrada'], ['nos', 'Por nós'], ['eles', 'Por eles'], ['depois', 'Depois'], ['feitas', 'Feitas']];
+  var px = function (a, ic, n, rot, on) { return '<button type="button" class="cnv-tri" data-cnv="' + a + '" aria-pressed="' + on + '"><b>' + CNI[ic] + n + '</b><span>' + rot + '</span></button>'; };
   cnvEl('.cnv-trilho').innerHTML = '<button type="button" class="cnv-tri mnu" data-cnv="menuApp">' + '<b>' + CNI.menu + '</b><span>Menu</span></button>' + f.map(function (x) {
     var n = b.filter(function (c) { return cnvPassa(c, x[0]); }).length;
-    return '<button type="button" class="cnv-tri" data-cnv="filtro" data-v="' + x[0] + '" aria-pressed="' + (CNV.filtro === x[0] && !CNV.tela) + '"><b>' + CNI[x[0]] + n + '</b><span>' + x[1] + '</span></button>';
-  }).join('') + '<span class="cnv-tri-e"></span><button type="button" class="cnv-tri base" data-cnv="tema" aria-label="' + (cnvEscuro() ? 'Usar modo claro' : 'Usar modo noturno') + '"><b>' + CNI[cnvEscuro() ? 'sol' : 'lua'] + '</b><span>' + (cnvEscuro() ? 'Claro' : 'Noturno') + '</span></button>' + [['numeros', 'Números'], ['ajustes', 'Ajustes']].map(function (x) { return CNV.pode[x[0]] ? '<button type="button" class="cnv-tri base" data-cnv="' + x[0] + '"' + (x[0] === 'numeros' ? ' aria-pressed="' + (CNV.tela === 'numeros') + '"' : '') + '><b>' + CNI[x[0]] + '</b><span>' + x[1] + '</span></button>' : ''; }).join('');
+    return '<button type="button" class="cnv-tri" data-cnv="filtro" data-v="' + x[0] + '" aria-pressed="' + (CNV.filtro === x[0] && !CNV.tela && !CNV.painel) + '"><b>' + CNI[x[0]] + n + '</b><span>' + x[1] + '</span></button>' + (x[0] === 'entrada' ? px('tratar', 'tratar', cnvTratarN(), 'Tratar', CNV.painel === 'tratar') : '');
+  }).join('') + px('avisos', 'avisos', cnvAvisosN(), 'Avisos', CNV.painel === 'avisos' || CNV.tela === 'avisos') + '<span class="cnv-tri-e"></span><button type="button" class="cnv-tri base" data-cnv="tema" aria-label="' + (cnvEscuro() ? 'Usar modo claro' : 'Usar modo noturno') + '"><b>' + CNI[cnvEscuro() ? 'sol' : 'lua'] + '</b><span>' + (cnvEscuro() ? 'Claro' : 'Noturno') + '</span></button>' + [['numeros', 'Números'], ['ajustes', 'Ajustes']].map(function (x) { return CNV.pode[x[0]] ? '<button type="button" class="cnv-tri base" data-cnv="' + x[0] + '"' + (x[0] === 'numeros' ? ' aria-pressed="' + (CNV.tela === 'numeros') + '"' : '') + '><b>' + CNI[x[0]] + '</b><span>' + x[1] + '</span></button>' : ''; }).join('');
   cnvPintarItens();
 }
 function cnvPintarItens() {
@@ -6680,6 +6738,7 @@ function cnvPintarItens() {
   });
   if (CNV.cortado && !CNV.q) h += '<div class="cnv-vazio">Aparecem as 300 mais recentes. Use a busca para achar as antigas.</div>';
   if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  cnvPainelPintar(); cnvQdPintar();
 }
 var cnvBuscaT = 0;
 function cnvBuscar(v) {
@@ -6713,11 +6772,11 @@ function cnvLer() {
   var c = cnvSel(); if (!c || !c.novas || document.hidden) return;
   c.novas = 0; cnvPintarItens(); api('conversas.lida', { id: c.id });
 }
-function cnvFechar() { cnvGuardarRasc(); cnvGravCancelar(); CNV.sel = null; cnvUrl(''); cnvPintarItens(); cnvPintarConversa(); }
+function cnvFechar() { var q = CNV.voltaQ; CNV.voltaQ = ''; cnvGuardarRasc(); cnvGravCancelar(); CNV.sel = null; cnvUrl(''); cnvPintarItens(); cnvPintarConversa(); if (q) cnvTela(q, true); }
 function cnvPop() { // voltar do celular fecha a conversa e fica na lista
   var id = cnvDaUrl();
   CNV.hist = false;
-  if (!cnvAberto()) return; if (id === 'numeros') { cnvNumeros(true); return; } if (CNV.tela) cnvNumSair(); // o voltar sai dos Números
+  if (!cnvAberto()) return; if (id === 'numeros') { cnvNumeros(true); return; } if (id === 'quadro' || id === 'avisos') { cnvTela(id, true); return; } if (CNV.tela) cnvNumSair(); // o voltar sai dos Números
   if (!cnvAberto() || id === (CNV.sel || '')) return;
   if (id && CNV.mapa[id]) cnvAbrir(id, true); else cnvFechar();
 }
@@ -6735,7 +6794,7 @@ function cnvPintarCab() {
     (c.nome || c.nomePerfil ? '<small class="cnv-fone">' + esc(cnvFone(c.telefone) || (c.emails || [])[0] || '') + '</small>' : '') + (mul ? '<button type="button" class="cnv-mul" data-cnv="multas">' + CNI.multa + (fi.notificacoes.some(function (n) { return /multa/i.test(n.tipo); }) ? 'Tem multa' : 'Tem notificação') + '</button>' : '') + '</div></div>' +
     '<div class="cnv-cab-2"><button type="button" class="cnv-sit" data-cnv="situacao" aria-haspopup="true">' + cnvPonto(c) + (/^(nos|eles)$/.test(c.situacao) ? '<span class="so-pc">Esperando ' + CNV_SIT[c.situacao].toLowerCase() + '</span><span class="so-cel">' + CNV_SIT[c.situacao] + '</span>' : CNV_SIT[c.situacao]) + CNI.abaixo + '</button>' +
     '<button type="button" class="cnv-com" data-cnv="com" aria-label="Quem atende: ' + esc(cnvPessoa(c.com) || 'ninguém ainda') + '">' + CNI.pessoas + esc(c.com ? (c.com === CNV.eu ? 'Você' : cnvPessoa(c.com)) : 'Ninguém') + '</button><span class="esp"></span>' +
-    cnvBt('contato', 'pessoa', 'Contato e linha do tempo', { c: 'cnv-abre-ct' }) + (fim ? cnvBt('reabrir', 'reabrir', 'Reabrir o atendimento') : cnvBt('concluir', 'concluir', 'Concluir atendimento', { c: 'ok' })) + '</div>';
+    cnvBt('categoria', 'quadro', 'Categoria: ' + esc((cnvCols().filter(function (x) { return x.id === cnvCatDe(c); })[0] || {}).nome), { c: cnvCatDe(c) ? 'on' : '' }) + cnvBt('contato', 'pessoa', 'Contato e linha do tempo', { c: 'cnv-abre-ct' }) + (fim ? cnvBt('reabrir', 'reabrir', 'Reabrir o atendimento') : cnvBt('concluir', 'concluir', 'Concluir atendimento', { c: 'ok' })) + '</div>';
   var pg = JSON.stringify(c.programada || ''), ms = cnvEl('.cnv-msgs'); if (ms && ms._pg !== undefined && ms._pg !== pg) cnvPintarMsgs(true);
   var fx = '', sem = !c.unidade && !c.tipo;
   if (sem && (c.opcoes || []).length > 1) fx = '<div class="cnv-aviso">Esta pessoa tem mais de uma unidade. De qual é o assunto?<div class="cnv-bts">' + c.opcoes.map(function (o) { return '<button class="cnv-bt claro" data-cnv="unidade" data-v="' + esc(o.vinculoId) + '">' + esc([o.unidade, o.condominio].filter(Boolean).join(' - ')) + '</button>'; }).join('') + '</div></div>';
@@ -7191,6 +7250,19 @@ function cnvToque(a, b) {
     case 'recarregar': cnvCarregar(cnvDaUrl()); break;
     case 'menuApp': abrirMenuPortal(); break;
     case 'numeros': cnvNumeros(); break;
+    case 'tratar': cnvPainel('tratar'); break;
+    case 'avisos': if (lerLocal('cnvAvQ') === '1') cnvTela('avisos'); else cnvPainel('avisos'); break;
+    case 'avisosVer': if (CNV.tela) { guardarLocal('cnvAvQ', ''); cnvPainel('avisos'); } else cnvTela('avisos'); break;
+    case 'avisosMais': CNV.maisG = CNV.maisG === v ? '' : v; cnvPainelPintar(); break;
+    case 'avisoAbrir': cnvAvisoAbrir(v); break;
+    case 'avisoVisto': cnvAvisoVisto(id, v); break;
+    case 'painelSai': cnvPainel(''); break;
+    case 'verQuadro': cnvTela('quadro'); break;
+    case 'quadroSai': if (CNV.tela === 'quadro') guardarLocal('cnvVista', ''); cnvUrl(''); cnvNumSair(); break;
+    case 'qdAbrir': cnvAbrirDe(id); break;
+    case 'qdMove': (function () { var k = cnvCatDe(CNV.mapa[id]), l = cnvCards().filter(function (x) { return cnvCatDe(x) === k; }).map(function (x) { return x.id; }), o = l[l.indexOf(id) + (+v)]; if (o) cnvQdPoe(id, k, o, +v > 0); })(); break;
+    case 'organizar': cnvOrganizar(); break;
+    case 'categoria': cnvMenuCat(b); break;
     case 'numFechar': cnvNumFechar(); break;
     case 'numDeNovo': CNV.tela = ''; cnvEl('.cnv-num').remove(); cnvNumeros(true); break;
     case 'numPdf': cnvNumPdf(); break;
@@ -7198,7 +7270,7 @@ function cnvToque(a, b) {
     case 'ajustes': cnvAjustes(); break;
     case 'tema': cnvTemaGuardar(cnvEscuro() ? 'claro' : 'noite'); break;
     case 'janela': cnvJanela(); break;
-    case 'filtro': if (CNV.tela) { cnvUrl(''); cnvNumSair(); } if (CNV.sel && faixa() !== 'computador') { CNV.hist = false; cnvFechar(); } CNV.filtro = v; if (CNV.q) { CNV.q = ''; $('cnvBusca').value = ''; } cnvPintarLista(); cnvEl('.cnv-itens').scrollTop = 0; break;
+    case 'filtro': CNV.painel = ''; CNV.voltaQ = ''; if (CNV.tela) { if (CNV.tela === 'quadro') guardarLocal('cnvVista', ''); cnvUrl(''); cnvNumSair(); } if (CNV.sel && faixa() !== 'computador') { CNV.hist = false; cnvFechar(); } CNV.filtro = v; if (CNV.q) { CNV.q = ''; $('cnvBusca').value = ''; } cnvPintarLista(); cnvEl('.cnv-itens').scrollTop = 0; break;
     case 'limparFiltro': CNV.com = CNV.condo = ''; cnvPintarTopo(); cnvPintarLista(); break;
     case 'ordenar': CNV.ordem = CNV.ordem === 'espera' ? 'recentes' : 'espera'; cnvPintarTopo(); cnvPintarItens(); avisar(CNV.ordem === 'espera' ? 'Primeiro quem espera há mais tempo.' : 'Primeiro as mais recentes.'); break;
     case 'filtrar':
@@ -7206,7 +7278,7 @@ function cnvToque(a, b) {
       cnvMenu(b, cnvItem('', 'Todos os condomínios', !CNV.condo) + Object.keys(cs).sort().map(function (n) { return cnvItem(n, n, CNV.condo === n); }).join(''), function (x) { CNV.condo = x; cnvPintarTopo(); cnvPintarLista(); }); break;
     case 'filtrarCom': cnvMenu(b, cnvItem('', 'Todos que atendem', !CNV.com) + CNV.equipe.map(function (p) { return cnvItem(p.email, p.email === CNV.eu ? 'Você' : p.nome, CNV.com === p.email); }).join('') + cnvItem('-', 'Ninguém ainda', CNV.com === '-'), function (x) { CNV.com = x; cnvPintarTopo(); cnvPintarLista(); }); break;
     case 'nova': cnvNova(); break;
-    case 'abrir': cnvAbrir(id); break;
+    case 'abrir': CNV.voltaQ = ''; cnvAbrir(id); cnvVoltaBt(); break;
     case 'fechar': if (CNV.hist) history.back(); else cnvFechar(); break;
     case 'situacao': cnvMenuSituacao(b); break;
     case 'com': cnvMenu(b, '<div class="menu-vazio">Quem atende</div>' + CNV.equipe.map(function (p) { return cnvItem(p.email, p.email === CNV.eu ? 'Você' : p.nome, c.com === p.email); }).join(''), function (x) { if (x !== c.com) cnvAplicar('com', { com: x }); }); break;
@@ -7624,7 +7696,7 @@ function cnvFaixaMail() {
     if (CNV.pode.listas) cnvEl('.cnv-itens').insertAdjacentHTML('beforebegin', '<div class="cnv-off cnv-conf">O e-mail está desligado.<div class="cnv-bts"><button type="button" class="cnv-bt" data-cnv="ajustes">Ligar em Ajustes</button></div></div>');
     return;
   }
-  if (CNV.pode.email) cnvEl('.cnv-itens').insertAdjacentHTML('beforebegin', '<button type="button" class="cnv-conf' + (n ? ' tem' : '') + '" data-cnv="conferir">' + CNI.email + '<span>' + (CNV.maisMail ? 'Lendo os e-mails…' : 'E-mails para conferir') + '</span><b>' + (n >= 100 ? '99+' : n) + '</b></button>');
+  cnvPintarLista();
 }
 
 /* ---- bandeja: o motor não decidiu sozinho ---- */
@@ -7813,6 +7885,198 @@ function cnvAjustes() {
   });
 }
 
+/* ================= Conversas: Tratar, Avisos e quadro (v1.157, motor 1.24.0) =================
+   Tratar: o que chegou e precisa de destino. Avisos: o mais importante agora, em lista ou em 4 colunas. Quadro: conversas abertas por categoria.
+   Tudo é calculado com a lista que a tela já tem. Ordem das colunas, lugar dos cards e avisos vistos são de cada pessoa (conversas.meuSalvar). */
+function cnvMarca(c) { return String((c.ultima || {}).quando || c.criadaEm || '1'); }
+function cnvMeuGuardar(d) { api('conversas.meuSalvar', d).then(function (r) { if (!r.ok && cnvAberto()) avisar(r.mensagem || 'Não consegui guardar.', true); }); }
+function cnvNaLista(t) { return Object.keys(CNV.mapa).map(function (k) { return CNV.mapa[k]; }).filter(t); }
+
+/* ---- o que entra em cada lugar ---- */
+function cnvTratarL() {
+  var vivas = cnvNaLista(function (c) { return c.situacao === 'nos'; }), oc = vivas.filter(function (c) { return c.ocoApp; });
+  return { mail: cnvReal() && cnvAj('email') && CNV.pode.email ? CNV.conferir || 0 : 0, oco: oc, sem: vivas.filter(function (c) { return !c.conhecido && !c.ocoApp; }) };
+}
+function cnvTratarN() { var t = cnvTratarL(); return t.mail + t.oco.length + t.sem.length; }
+var CNV_ASSUNTOS = [['elevador', 'Elevador', /elevador/], ['agua', 'Falta de água', /(falta|sem|acabou|cad[eê]).{0,12}agua|agua.{0,12}(acabou|cortada|nao (chega|sai))/], ['energia', 'Falta de energia', /(falta|sem|acabou).{0,12}(energia|luz)|apag[ao]/], ['gas', 'Cheiro de gás', /cheiro.{0,12}gas|gas.{0,12}(vaza|forte)/], ['portao', 'Portão', /portao/], ['interfone', 'Interfone', /interfone/], ['vazamento', 'Vazamento', /vaza(ndo|mento)|infiltra/], ['barulho', 'Barulho', /barulho|som alto/], ['internet', 'Internet', /internet|wi-?fi/], ['limpeza', 'Limpeza', /sujeira|limpeza|lixo/]];
+var CNV_LOCAL = /\b(portaria|porteir[oa]|guarita|zelador(a|ia)?|administracao( local)?)\b/, CNV_DECIDE = /\b(aprova\w*|autoriza\w*|liberacao|orcamentos?|contratos?|assinar|assinatura)\b/;
+function cnvAvisos() {
+  var vis = {}, V = CNV.meu.vistos, txt = function (c) { return cnvLimpo((c.ultima || {}).texto); }, dele = function (c) { return (c.ultima || {}).sentido === 'entrou'; };
+  var curto = function (c) { // tira o cumprimento e deixa a frase que interessa
+    var t = String((c.ultima || {}).texto || 'Sem texto'), l = t.split(/(?:[.!?]\s+|,\s+(?=[A-ZÀ-Ú]))/).filter(function (x) { return x && !/^(bom dia|boa (tarde|noite)|oi|ol[aá]|tudo bem)\b.{0,18}$/i.test(x.trim()); }).join('. ') || t;
+    return l.length > 72 ? l.slice(0, 70).replace(/\s\S*$/, '') + '…' : l;
+  };
+  var quem = function (c) { var o = cnvOnde(c); return cnvNome(c) + (o && o !== cnvNome(c) ? ', ' + o : '') + (c.com && c.com !== CNV.eu ? '. Com ' + cnvPessoa(c.com) : ''); };
+  var pega = function (teste, tit, sub) {
+    return cnvNaLista(function (c) { return c.situacao !== 'feitas' && !vis[c.id] && V[c.id] !== cnvMarca(c) && teste(c); }).sort(function (a, b) { return cnvEspera(b) - cnvEspera(a); })
+      .map(function (c) { vis[c.id] = 1; return { k: c.id, id: c.id, m: cnvMarca(c), t: tit(c), s: sub ? sub(c) : quem(c) }; });
+  };
+  var nos = function (c) { return c.situacao === 'nos'; };
+  var u = pega(function (c) { return nos(c) && c.urgente; }, function (c) { return c.urgente.nome; }, function (c) { return quem(c) + '. Esperando ' + cnvTempo(cnvEspera(c)); });
+  var p = pega(function (c) { return nos(c) && c.tipo !== 'administradora' && CNV_LOCAL.test(cnvLimpo([c.nome, c.nomePerfil, c.empresa, c.unidade].join(' | '))); }, curto);
+  var d = pega(function (c) { return nos(c) && dele(c) && CNV_DECIDE.test(txt(c)); }, curto);
+  var g = {}, pr = pega(function (c) { return c.falhou; }, function () { return 'Mensagem não entregue'; });
+  cnvNaLista(function (c) { return nos(c) && !vis[c.id] && dele(c) && c.codigo; }).forEach(function (c) {
+    var t = txt(c), a = CNV_ASSUNTOS.filter(function (x) { return x[2].test(t); })[0]; if (!a) return;
+    var k = 'g_' + String(c.codigo).replace(/\W/g, '') + '_' + a[0]; (g[k] = g[k] || { k: k, a: a[1], o: c.condominio, l: [] }).l.push(c);
+  });
+  Object.keys(g).forEach(function (k) {
+    var x = g[k], m = x.l.length + '|' + x.l.map(cnvMarca).sort().pop(); if (x.l.length < 2) return;
+    x.l.forEach(function (c) { vis[c.id] = 1; }); if (V[k] !== m) pr.push({ k: k, ids: x.l.map(function (c) { return c.id; }), m: m, t: x.a + ': ' + x.l.length + ' pessoas', s: x.o });
+  });
+  pr = pr.concat(pega(function (c) { return nos(c) && cnvEspera(c) / 60 >= cnvAj('vinho'); }, function (c) { return 'Sem resposta ' + cnvTempo(cnvEspera(c)); }));
+  return [{ n: 'Urgentes', c: 'u', l: u }, { n: 'Para decidir', c: 'd', l: d }, { n: 'Portaria e administração local', c: 'p', l: p }, { n: 'Problemas', c: 'x', l: pr }];
+}
+function cnvAvisosN() { return cnvAvisos().reduce(function (n, g) { return n + g.l.length; }, 0); }
+
+/* ---- painel no lugar da lista ---- */
+function cnvPainel(qual) { // '' volta para a lista
+  if (qual && CNV.tela) { cnvUrl(''); cnvNumSair(); }
+  if (qual && CNV.sel && faixa() !== 'computador') { CNV.hist = false; CNV.voltaQ = false; cnvFechar(); }
+  CNV.painel = qual; CNV.maisG = ''; cnvPintarLista(); var e = cnvEl('.cnv-painel'); if (qual && e) e.focus();
+}
+function cnvPainelPintar() {
+  var e = cnvEl('.cnv-painel'), raiz = cnvEl('.cnv'), h = ''; raiz.classList.toggle('pnl', !!CNV.painel);
+  if (!CNV.painel) { if (e) e.remove(); return; }
+  if (!e) { cnvEl('.cnv-lista').insertAdjacentHTML('beforeend', '<div class="cnv-painel" tabindex="-1"></div>'); e = cnvEl('.cnv-painel'); }
+  if (CNV.painel === 'tratar') {
+    var t = cnvTratarL(), n = t.mail + t.oco.length + t.sem.length, gr = function (tit, l, sub) {
+      return l.length ? '<h3>' + tit + ' <span>' + l.length + '</span></h3>' + l.slice(0, CNV.maisG === tit ? 99 : 5).map(function (c) { return '<div class="cnv-av"><button type="button" data-cnv="abrir" data-id="' + esc(c.id) + '"' + (c.id === CNV.sel ? ' aria-current="true"' : '') + '><b>' + esc(cnvNome(c)) + '</b><small>' + esc(sub(c)) + '</small></button></div>'; }).join('') + cnvMaisN(tit, l.length, 5) : '';
+    };
+    h = cnvPainelCab('Tratar', n ? 'Chegou e falta dar destino' : 'Tudo tratado', '') +
+      (cnvReal() && cnvAj('email') && CNV.pode.email ? '<button type="button" class="cnv-conf' + (t.mail ? ' tem' : '') + '" data-cnv="conferir">' + CNI.email + '<span>' + (CNV.maisMail ? 'Lendo os e-mails…' : 'E-mails para conferir') + '</span><b>' + (t.mail >= 100 ? '99+' : t.mail) + '</b></button>' : '') +
+      gr('Ocorrências dos aplicativos', t.oco, function (c) { return CNV_APPS[c.ocoApp].n + '. ' + cnvOnde(c) + '. ' + ((c.ultima || {}).texto || ''); }) +
+      gr('Falta cadastrar', t.sem, function (c) { return ((c.ultima || {}).texto || 'Sem mensagens ainda'); }) + (n ? '' : '<div class="cnv-vazio">Nada esperando destino.</div>');
+  } else {
+    var G = cnvAvisos(), q = G.reduce(function (s, g) { return s + g.l.length; }, 0);
+    h = cnvPainelCab('Avisos', q ? 'O mais importante agora' : 'Tudo em dia', cnvBt('avisosVer', 'quadro', 'Ver avisos em quadro')) +
+      G.map(function (g) { return g.l.length ? '<h3 class="' + g.c + '">' + g.n + ' <span>' + g.l.length + '</span></h3>' + g.l.slice(0, CNV.maisG === g.n ? 99 : 3).map(cnvAvisoH).join('') + cnvMaisN(g.n, g.l.length, 3) : ''; }).join('') + (q ? '' : '<div class="cnv-vazio">Nada importante agora.</div>');
+  }
+  if (e._h !== h) { e._h = h; e.innerHTML = h; }
+}
+function cnvMaisN(g, n, max) { return n > max ? '<button type="button" class="cnv-bt claro" data-cnv="avisosMais" data-v="' + esc(g) + '">' + (CNV.maisG === g ? 'Ver menos' : 'Mais ' + (n - max)) + '</button>' : ''; }
+function cnvPainelCab(t, s, bt) { return '<div class="cnv-pn-c"><div><h2>' + t + '</h2><small>' + s + '</small></div>' + bt + '<button type="button" class="cnv-bt" data-cnv="painelSai">Ver conversas</button></div>'; }
+function cnvAvisoH(x) {
+  return '<div class="cnv-av"><button type="button" data-cnv="avisoAbrir" data-v="' + esc(x.ids ? x.ids.join(' ') : x.id) + '"' + (x.id && x.id === CNV.sel ? ' aria-current="true"' : '') + '><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></button>' +
+    '<button type="button" class="cnv-ico" data-cnv="avisoVisto" data-id="' + esc(x.k) + '" data-v="' + esc(x.m) + '" aria-label="Tirar dos avisos: ' + esc(x.t) + '" title="Visto. Volta se chegar mensagem nova">' + CNI.um + '</button></div>';
+}
+function cnvAvisoVisto(k, m) {
+  var v = CNV.meu.vistos, antes = v[k]; delete v[k]; v[k] = m; cnvMeuGuardar({ vistos: v }); cnvPintarLista();
+  avisar('Tirado dos avisos.', false, { rotulo: 'Desfazer', seg: 7, fn: function () { delete v[k]; if (antes) v[k] = antes; cnvMeuGuardar({ vistos: v }); if (cnvAberto()) cnvPintarLista(); } });
+}
+function cnvAvisoAbrir(v) {
+  var ids = v.split(' ').filter(function (i) { return CNV.mapa[i]; }); if (!ids.length) return; if (ids.length === 1) return cnvAbrirDe(ids[0]);
+  cnvJan('Mesmo assunto', CNV.mapa[ids[0]].condominio, '<div class="cnv-ops">' + ids.map(function (i) { var c = CNV.mapa[i]; return '<button type="button" class="cnv-op" data-i="' + esc(i) + '"><b>' + esc(cnvNome(c) + (c.unidade ? ', ' + c.unidade : '')) + '</b><small>' + esc((c.ultima || {}).texto || '') + '</small></button>'; }).join('') + '</div>', function (r) {
+    r.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) { fecharCamadas(); cnvAbrirDe(b.getAttribute('data-i')); } });
+  });
+}
+/* abre a conversa e lembra de voltar para o quadro */
+function cnvAbrirDe(id) { var t = CNV.tela; if (t) { cnvNumSair(); CNV.voltaQ = t; } cnvAbrir(id); cnvVoltaBt(); }
+function cnvVoltaBt() {
+  var v = cnvEl('.cnv-volta'); if (v) v.remove(); if (!CNV.voltaQ || !CNV.sel || faixa() !== 'computador') return;
+  cnvEl('.cnv-conv').insertAdjacentHTML('afterbegin', '<div class="cnv-volta"><button type="button" class="cnv-bt" data-cnv="fechar">' + CNI.voltar + (CNV.voltaQ === 'quadro' ? 'Voltar ao quadro' : 'Voltar aos avisos') + '</button></div>');
+}
+
+/* ---- quadro: conversas por categoria, e avisos em 4 colunas ---- */
+function cnvTela(qual, semHist) {
+  if (CNV.tela === qual) return; if (CNV.tela) cnvNumSair();
+  cnvGuardarRasc(); cnvGravCancelar(); CNV.voltaQ = ''; CNV.painel = ''; if (CNV.sel) { CNV.sel = null; CNV.hist = false; cnvPintarConversa(); }
+  CNV.tela = qual; CNV.histN = false; cnvUrl(qual); guardarLocal(qual === 'quadro' ? 'cnvVista' : 'cnvAvQ', qual === 'quadro' ? 'quadro' : '1');
+  cnvEl('.cnv').classList.add('num', 'qd'); cnvEl('.cnv').insertAdjacentHTML('beforeend', '<div class="cnv-num cnv-qd" tabindex="-1"></div>'); cnvPintarLista(); cnvEl('.cnv-num').focus();
+}
+function cnvCols() { // a ordem da pessoa; categoria nova entra no fim
+  var l = [{ id: '', nome: 'Sem categoria' }].concat(CNV.cats), o = CNV.meu.cols, p = function (x) { var i = o.indexOf(x.id); return i < 0 ? (x.id ? 99 : -1) : i; };
+  return l.map(function (x, i) { return [p(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+}
+function cnvCatDe(c) { return CNV.cats.some(function (x) { return x.id === c.categoria; }) ? c.categoria : ''; }
+function cnvCards() { // conversa que ainda não foi arrumada entra no alto, a mais recente primeiro
+  var o = CNV.meu.cards, m = {}; o.forEach(function (x, i) { m[x] = i; });
+  return cnvBase().filter(function (c) { return c.situacao !== 'feitas'; }).sort(function (a, b) { var x = m[a.id] === undefined ? -1 : m[a.id], y = m[b.id] === undefined ? -1 : m[b.id]; return x - y || (cnvMarca(a) < cnvMarca(b) ? 1 : -1); });
+}
+function cnvQdPintar() {
+  var e = cnvEl('.cnv-qd'), h, f = document.activeElement; if (!e || CNV.arr || (f && f.tagName === 'SELECT' && e.contains(f))) return;
+  var cab = function (t, s, bt) { return '<div class="cnv-num-cab"><div><h1>' + t + '</h1>' + (s ? '<small>' + s + '</small>' : '') + '</div><span class="esp"></span>' + bt + '</div>'; };
+  if (CNV.tela === 'avisos') {
+    var G = cnvAvisos(), q = G.reduce(function (s, g) { return s + g.l.length; }, 0);
+    h = cab('Avisos', q ? 'O mais importante agora' : 'Tudo em dia', cnvBt('avisosVer', 'lista', 'Ver avisos em lista') + '<button type="button" class="cnv-bt" data-cnv="quadroSai">Ver conversas</button>') +
+      '<div class="cnv-cols">' + G.map(function (g) { return '<section class="cnv-col" aria-label="' + g.n + '"><div class="cnv-col-c ' + g.c + '"><h2>' + g.n + '</h2><span>' + g.l.length + '</span></div><div class="cnv-col-l">' + (g.l.map(cnvAvisoH).join('') || '<p>Nada aqui agora.</p>') + '</div></section>'; }).join('') + '</div>';
+  } else {
+    var cs = cnvCols(), cards = cnvCards(), toque = faixa() !== 'computador' || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
+    h = cab('Quadro', CNV.condo || CNV.com ? 'Com filtro' : '', cnvBt('filtrar', 'filtro', 'Filtrar por condomínio', { c: CNV.condo ? 'on' : '' }) + cnvBt('filtrarCom', 'pessoas', 'Filtrar por quem atende', { c: CNV.com ? 'on' : '' }) + cnvBt('nova', 'nova', 'Nova conversa') + cnvBt('organizar', 'ajustes', 'Organizar as categorias') + cnvBt('quadroSai', 'lista', 'Ver em lista')) +
+      '<div class="cnv-cols">' + cs.map(function (k) {
+        var l = cards.filter(function (c) { return cnvCatDe(c) === k.id; });
+        return '<section class="cnv-col" data-cat="' + esc(k.id) + '" aria-label="' + esc(k.nome) + '"><div class="cnv-col-c" draggable="true"><h2>' + esc(k.nome) + '</h2><span>' + l.length + '</span></div><div class="cnv-col-l">' + (l.map(function (c, i) {
+          var u = c.ultima || {}, at = (c.atendimentos || [])[(c.atendimentos || []).length - 1], volta = c.situacao === 'nos' && u.sentido === 'entrou' && at && at.resp && !at.fim;
+          return '<div class="cnv-card' + (volta ? ' volta' : '') + '" draggable="true" data-id="' + esc(c.id) + '"><button type="button" class="ab" data-cnv="qdAbrir" data-id="' + esc(c.id) + '"><span class="cnv-it-1"><b>' + esc(cnvNome(c)) + '</b>' + (cnvAj('icoOrigem') ? cnvIcoOrigem(c) : '') + '<span class="esp"></span>' + (c.urgente ? '<span class="cnv-urg" role="img" aria-label="Urgente">' + CNI.urg + '</span>' : '') + cnvPonto(c) + '<time>' + (u.quando ? cnvDia(u.quando, 1) : '') + '</time></span>' +
+            '<small>' + esc(cnvOnde(c)) + '</small><p' + (c.novas ? ' class="novo"' : '') + '>' + esc((u.sentido === 'saiu' ? 'Nós: ' : '') + (u.texto || 'Sem mensagens ainda')) + '</p><small class="est">' + (volta ? 'A pessoa respondeu. ' : '') + esc(cnvEstado(c).t) + '</small></button>' +
+            '<div class="cnv-card-p"><select aria-label="Categoria de ' + esc(cnvNome(c)) + '">' + cs.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === k.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>'; }).join('') + '</select>' +
+            (toque ? '<button type="button" class="cnv-ico" data-cnv="qdMove" data-id="' + esc(c.id) + '" data-v="-1" aria-label="Subir ' + esc(cnvNome(c)) + '"' + (i ? '' : ' disabled') + '>' + CNI.cima + '</button><button type="button" class="cnv-ico" data-cnv="qdMove" data-id="' + esc(c.id) + '" data-v="1" aria-label="Descer ' + esc(cnvNome(c)) + '"' + (i < l.length - 1 ? '' : ' disabled') + '>' + CNI.abaixo + '</button>' : '') + '</div></div>';
+        }).join('') || '<p>' + (toque ? 'Nenhum card. Mude a categoria de um card para ele vir para cá.' : 'Nenhum card. Arraste um para cá.') + '</p>') + '</div></section>';
+      }).join('') + '</div>';
+  }
+  if (e._h === h) return; var c0 = e.querySelector('.cnv-cols'), x = c0 ? c0.scrollLeft : 0, ys = Array.prototype.map.call(e.querySelectorAll('.cnv-col-l'), function (y) { return y.scrollTop; });
+  e._h = h; e.innerHTML = h; e.querySelector('.cnv-cols').scrollLeft = x; Array.prototype.forEach.call(e.querySelectorAll('.cnv-col-l'), function (y, i) { y.scrollTop = ys[i] || 0; });
+}
+/* põe o card na categoria, antes ou depois de outro; sem outro, no fim */
+function cnvQdPoe(id, cat, outro, depois) {
+  var c = CNV.mapa[id], l = cnvCards().map(function (x) { return x.id; }).filter(function (x) { return x !== id; }), i = outro ? l.indexOf(outro) : -1; if (!c || outro === id) return;
+  if (i < 0) l.push(id); else l.splice(i + (depois ? 1 : 0), 0, id);
+  CNV.meu.cards.forEach(function (x) { if (l.indexOf(x) < 0 && CNV.mapa[x] && CNV.mapa[x].situacao !== 'feitas') l.push(x); }); // fora do filtro: não perde o lugar
+  CNV.meu.cards = l.slice(0, 300); cnvMeuGuardar({ cards: CNV.meu.cards });
+  if (cnvCatDe(c) !== cat) cnvCategoria(id, cat); else cnvQdPintar();
+}
+function cnvCategoria(id, cat) {
+  var c = CNV.mapa[id], antes = c.categoria || ''; c.categoria = cat; cnvQdPintar();
+  return cnvAplicar('categoria', { id: id, categoria: cat }, 'Categoria: ' + (cnvCols().filter(function (x) { return x.id === cat; })[0] || {}).nome + '.').then(function (r) { if (!r.ok && CNV.mapa[id]) { CNV.mapa[id].categoria = antes; cnvQdPintar(); } return r; });
+}
+function cnvMenuCat(b) {
+  var c = cnvSel(), a = cnvCatDe(c);
+  cnvMenu(b, '<div class="menu-vazio">Categoria no quadro</div>' + cnvCols().map(function (x) { return cnvItem('c:' + x.id, x.nome, a === x.id); }).join('') + (CNV.pode.ajustes ? '<button class="menu-item" data-a="org">Organizar categorias</button>' : ''), function (x) { if (x === 'org') return cnvOrganizar(); x = x.slice(2); if (x !== a) cnvCategoria(c.id, x); });
+}
+function cnvOrganizar() {
+  var l = cnvCols().map(function (x) { return { id: x.id, nome: x.nome, v: 1 }; }), pode = !!CNV.pode.ajustes, mudou = false;
+  cnvJan('Organizar o quadro', 'A ordem é só sua' + (pode ? '; os nomes valem para toda a equipe' : ''), '<div id="cnvOl"></div>' + (pode ? '<div class="cnv-bts"><button type="button" class="cnv-bt" id="cnvOn">+ categoria</button></div><p class="cnv-v fraco" style="margin:0">Tirar uma categoria não apaga conversa: elas voltam para Sem categoria.</p>' : '') + CNV_ERR + '<div class="cnv-salva"><button class="cnv-bt cheio" id="cnvOs">Salvar</button></div>', function (r) {
+    var el = r.querySelector('#cnvOl'), pinta = function () {
+      el.innerHTML = l.map(function (x, i) { var n = esc(x.nome || 'nova categoria'); return '<div class="cnv-org">' + cnvOrgBt(i, -1, 'cima', 'Mover ' + n + ' para antes', !i) + cnvOrgBt(i, 1, 'abaixo', 'Mover ' + n + ' para depois', i === l.length - 1) + (x.id === '' && x.v || !pode ? '<b>' + n + '</b>' : '<input class="campo" maxlength="30" data-n="' + i + '" aria-label="Nome da categoria" value="' + esc(x.nome) + '">' + cnvOrgBt(i, 0, 'lixo', 'Tirar ' + n)) + '</div>'; }).join('');
+    };
+    r.addEventListener('input', function (e) { var n = e.target.getAttribute('data-n'); if (n !== null) { l[+n].nome = e.target.value; mudou = true; } });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-o]'); if (!b) return; var i = +b.getAttribute('data-o'), d = +b.getAttribute('data-d'), x = l[i];
+      l.splice(i, 1); if (d) l.splice(i + d, 0, x); else mudou = true; pinta(); var f = el.querySelector('[data-o="' + (i + d) + '"][data-d="' + d + '"]'); if (f) f.focus();
+    });
+    if (pode) r.querySelector('#cnvOn').addEventListener('click', function () { l.push({ nome: '' }); mudou = true; pinta(); el.querySelector('[data-n="' + (l.length - 1) + '"]').focus(); });
+    r.querySelector('#cnvOs').addEventListener('click', function () {
+      var fim = function (cats) {
+        var j = 0; CNV.cats = cats; CNV.meu.cols = l.map(function (x) { return x.v && !x.id ? '' : pode && mudou ? cats[j++].id : x.id; }); cnvMeuGuardar({ cols: CNV.meu.cols }); fecharCamadas(); cnvPintarLista(); if (cnvSel()) cnvPintarCab(); avisar('Quadro organizado.');
+      };
+      if (!mudou) return fim(CNV.cats);
+      gravar('conversas.categoriasSalvar', { lista: l.filter(function (x) { return !(x.v && !x.id); }).map(function (x) { return { id: x.id, nome: x.nome.trim() }; }) }).then(function (x) { if (!x.ok) return cnvAviso(r, x.mensagem); fim(x.categorias); });
+    });
+    pinta();
+  });
+}
+function cnvOrgBt(i, d, ic, rot, off) { return '<button type="button" class="cnv-ico" data-o="' + i + '" data-d="' + d + '" aria-label="' + rot + '" title="' + rot + '"' + (off ? ' disabled' : '') + '>' + CNI[ic] + '</button>'; }
+/* arrastar, só no computador: card dentro e entre colunas; coluna pelo título */
+(function () {
+  var limpa = function () { Array.prototype.forEach.call(document.querySelectorAll('.cnv-cols .ant,.cnv-cols .dep,.cnv-cols .alvo'), function (x) { x.classList.remove('ant', 'dep', 'alvo'); }); };
+  var onde = function (e) { var q = e.target.closest && e.target.closest('.cnv-qd .cnv-col[data-cat]'), k = q && e.target.closest('.cnv-card'), b = k && k.getBoundingClientRect(); return q && { q: q, k: k, d: b && e.clientY > b.top + b.height / 2 }; };
+  document.addEventListener('dragstart', function (e) {
+    var q = e.target.closest && e.target.closest('.cnv-qd .cnv-card,.cnv-qd .cnv-col[data-cat] .cnv-col-c'); if (!q) return;
+    CNV.arr = q.classList.contains('cnv-card') ? { id: q.getAttribute('data-id') } : { col: q.parentNode.getAttribute('data-cat') }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ' '); q.classList.add('indo');
+  });
+  document.addEventListener('dragover', function (e) {
+    var o = CNV.arr && onde(e); if (!o) return; e.preventDefault(); limpa();
+    if (CNV.arr.col !== undefined || !o.k) o.q.classList.add('alvo'); else if (o.k.getAttribute('data-id') !== CNV.arr.id) o.k.classList.add(o.d ? 'dep' : 'ant');
+  });
+  document.addEventListener('drop', function (e) {
+    var a = CNV.arr, o = a && onde(e); if (!o) return; e.preventDefault(); CNV.arr = null; limpa(); var cat = o.q.getAttribute('data-cat');
+    if (a.col === undefined) { if (o.k && o.k.getAttribute('data-id') === a.id) return; return cnvQdPoe(a.id, cat, o.k && o.k.getAttribute('data-id'), o.d); }
+    if (a.col === cat) return; var l = cnvCols().map(function (x) { return x.id; }), i = l.indexOf(cat); l.splice(l.indexOf(a.col), 1); l.splice(i, 0, a.col); CNV.meu.cols = l; cnvMeuGuardar({ cols: l }); cnvQdPintar();
+  });
+  document.addEventListener('dragend', function () { if (!CNV.arr && !document.querySelector('.cnv-qd .indo')) return; CNV.arr = null; limpa(); Array.prototype.forEach.call(document.querySelectorAll('.cnv-qd .indo'), function (x) { x.classList.remove('indo'); }); if (cnvAberto()) cnvQdPintar(); });
+  document.addEventListener('change', function (e) { var k = e.target.closest && e.target.closest('.cnv-qd .cnv-card select') && e.target.closest('.cnv-card'); if (k) { e.target.blur(); cnvCategoria(k.getAttribute('data-id'), e.target.value); } });
+})();
+
 /* ================= Conversas em janela separada (v1.146), só no computador =================
    Outra janela do navegador, com o mesmo acesso. Se já estiver aberta, só volta para a frente e não perde o que foi escrito. */
 function cnvSolta() { try { return new URLSearchParams(location.search).get('janela') === '1'; } catch (e) { return false; } }
@@ -7832,7 +8096,7 @@ function cnvJanela() {
 var CNV_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], CNV_SEML = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 var CNV_QUEM = { condomino: 'Condôminos', prestador: 'Prestadores e fornecedores', outro: 'Outros contatos', sem: 'Sem cadastro' }, CNV_CANAL = { w: 'WhatsApp', e: 'E-mail', l: 'Ligação', c: 'eCondos', n: 'Nitidez' };
 function cnvNumeros(semHist) {
-  if (CNV.tela === 'numeros') return;
+  if (CNV.tela === 'numeros') return; if (CNV.tela) cnvNumSair(); CNV.painel = ''; CNV.voltaQ = '';
   cnvGuardarRasc(); cnvGravCancelar(); if (CNV.sel) { CNV.sel = null; CNV.hist = false; cnvPintarItens(); cnvPintarConversa(); }
   CNV.tela = 'numeros'; CNV.n = CNV.n || { dias: 7, quem: '', condo: '', vis: 'visual', aba: 'quem' }; CNV.n.no = ''; CNV.n.dia = null; CNV.n.sem = -1;
   CNV.histN = !semHist; cnvUrl('numeros', !semHist);
@@ -7842,7 +8106,7 @@ function cnvNumeros(semHist) {
     if (CNV.tela === 'numeros' && cnvAberto()) cnvNumPintar();
   });
 }
-function cnvNumSair() { CNV.tela = ''; CNV.histN = false; var e = cnvEl('.cnv-num'); if (e) e.remove(); cnvEl('.cnv').classList.remove('num'); cnvPintarLista(); }
+function cnvNumSair() { CNV.tela = ''; CNV.histN = false; var e = cnvEl('.cnv-num'); if (e) e.remove(); cnvEl('.cnv').classList.remove('num', 'qd'); cnvPintarLista(); }
 function cnvNumFechar() { if (CNV.histN) return history.back(); cnvUrl(''); cnvNumSair(); }
 function cnvPct(a, b) { return b ? Math.round(a / b * 100) : 0; }
 function cnvDur(min) { return min < 60 ? Math.round(min) + ' min' : min < 2880 ? cnvHoras(Math.round(min / 6) / 10) : cnvHoras(Math.round(min / 60)); }
@@ -10376,7 +10640,7 @@ var API_LEITURA = {}, API_SILENCIOSA = {}, API_PROPRIA = {}, API_COM_FILA = {};
  'tarefas.relBaixar tarefas.relatorioLista tarefas.empresaImagens evolucao.lista contatos.buscar contatos.ficha contatos.porCondominio contatos.unidades contatos.moradores contatos.fichaUnidade contatos.numero contatos.aConferir contatos.postos contatos.resumo contatos.naoIdentificados contatos.estado contatos.unidadesParaConferir tarefas.unidadesBuscar ressarcimentos.config ressarcimentos.resumo ressarcimentos.revisao ressarcimentos.acompanhamento ' +
  'ressarcimentos.painel ressarcimentos.receitas ressarcimentos.batimentoLer perfil.lista perfil.condominio perfil.completar perfil.perguntas condominios.lista condominios.abrir condominios.nf condominios.canal bomdia.painel agenda.dia agenda.meuDia agenda.opcoes agenda.tarefasAbertas agenda.visitasDoCondominio tarefas.solOpcoes tarefas.solMinhas tarefas.pinOpcoes portal.visibilidade portal.visibilidadePrevia tarefas.chamaveis tarefas.videoFotos tarefas.notEsteira tarefas.notPedidos tarefas.notValOpcoes tarefas.notValidacoes tarefas.notPdf tarefas.notPainel tarefas.notAssuntos tarefas.notAssuntoTexto tarefas.notPraticas tarefas.notRatificar').split(' ').forEach(function (a) { API_LEITURA[a] = 1; });
 /* Gravam sem botão (marcar como lido, registrar o aparelho): levam idCliente, mas não mexem na tela. */
-['conversas.lida', 'portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
+['conversas.lida', 'conversas.meuSalvar', 'portal.lerAvisos', 'tarefas.lerAlertas', 'portal.registrarPush', 'contatos.atualizarAgora'].forEach(function (a) { API_SILENCIOSA[a] = 1; });
 /* Envio de anexos: já tem fila no aparelho, idCliente e retomada próprios (v1.10). */
 ['tarefas.anexoIniciar', 'tarefas.anexoParte'].forEach(function (a) { API_PROPRIA[a] = 1; });
 /* Têm fila própria sem sinal (a tela do módulo já avisa "Guardado no aparelho"): sem o aviso central de erro. */
