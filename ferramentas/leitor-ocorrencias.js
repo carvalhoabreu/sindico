@@ -26,7 +26,7 @@
     await ate(function () { return txt(m.querySelector('.home-occurrence-description')); }, 4000); await espera(300); // a descrição chega um pouco depois do título
     var de = m.querySelector('.home-occurrence-description'), mais = de && todos('.btn-link', de).filter(function (b) { return /^ver mais/i.test(txt(b)); })[0]; if (mais) { mais.click(); await espera(250); }
     var q = todos('.home-occurrence-meta-row', m).map(txt).map(function (t) { return /Aberta em.*?(\d{2}\/\d{2}\/\d{2,4} \d{2}:\d{2})/.exec(t); }).filter(Boolean)[0];
-    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText || '').replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: todos('ul.files-scroll > li', m).filter(function (li) { return !li.closest('.home-occurrence-chat-area') && !li.querySelector('upload-button') && li.querySelector('a, img'); }).length };
+    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText.trim() || de.textContent).replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: todos('ul.files-scroll > li', m).filter(function (li) { return !li.closest('.home-occurrence-chat-area') && !li.querySelector('upload-button') && li.querySelector('a, img'); }).length };
   }
 
   /* o bloco de ocorrências só existe quando o condomínio escolhido no alto usa ocorrências: troca para ele, lê e volta ao que estava */
