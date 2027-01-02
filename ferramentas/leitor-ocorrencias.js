@@ -49,6 +49,7 @@
       if (r && r.quando) { itens.push(r); cod.push(novas[i].cod); S.abertas++; } else S.falhas++;
     }
     if (!itens.length) { S.fase = 'pronto'; return; }
+    S.resumo = { comTexto: itens.filter(function (x) { return x.texto; }).length, comUnidade: itens.filter(function (x) { return x.unidade; }).length, comAutor: itens.filter(function (x) { return x.autor; }).length, anexos: itens.reduce(function (t, x) { return t + x.anexos; }, 0), condominios: itens.map(function (x) { return x.condominio; }).filter(function (x, i, l) { return l.indexOf(x) === i; }) };
     botao(o); S.fase = 'esperando o clique para entregar';
   }
   function botao(o) {
@@ -77,7 +78,7 @@
       if (S.lendo) return 'já está lendo';
       var canal = { 'app.econdos.com.br': 'econdos', 'app.nitidezsecurity.com.br': 'nitidez' }[location.hostname] || (o && o.canal); dest = String(o && o.app || '');
       if (!canal || !/^\d{4}-\d{2}-\d{2}$/.test(o.desde || '') || !/^https?:\/\/[^?#]+\/$/.test(dest)) return 'faltam desde e app';
-      itens = []; cod = []; S.lendo = true; S.erro = ''; S.feito = null; S.abertas = S.falhas = S.naLista = S.desdeData = S.jaEntregues = 0;
+      itens = []; cod = []; S.lendo = true; S.erro = ''; S.feito = null; S.resumo = null; S.abertas = S.falhas = S.naLista = S.desdeData = S.jaEntregues = 0;
       rodar({ desde: o.desde, canal: canal }).catch(function (e) { S.erro = e.message; S.fase = 'falhou'; }).then(function () { S.lendo = false; }); return 'lendo';
     },
     estado: function () { return JSON.parse(JSON.stringify(S)); }
