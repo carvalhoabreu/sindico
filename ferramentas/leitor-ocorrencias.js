@@ -1,5 +1,6 @@
-/* leitor-ocorrencias.js — Conversas (site 1.156, motor 1.23.0). Roda DENTRO da página inicial do eCondos ou da Nitidez (mesma plataforma), no navegador do síndico.
+/* leitor-ocorrencias.js — Conversas (site 1.158, motor 1.25.0). Roda DENTRO da página inicial do eCondos ou da Nitidez (mesma plataforma), no navegador do síndico.
  * Só lê: abre cada ocorrência da lista "Ocorrências abertas" e fecha. Nunca responde, encerra, exclui, aprova nem muda nada lá.
+ * Anexos: leva só o endereço de cada arquivo (foto, vídeo ou documento); o arquivo continua lá. Para vídeo e documento, abre a visualização e fecha.
  * As ocorrências vão direto desta aba para a aba do app (postMessage, só para o endereço do app). Fora dela só saem contagens.
  * Uso: ocoLeitor.ler({ desde: '2027-01-01', app: 'https://…/sindico/', condominio: 'Max Clube' }) → acompanhe ocoLeitor.estado(). Com algo para entregar aparece um botão
  * no alto da página; um clique de verdade nele abre o app (o navegador só deixa abrir janela com clique).
@@ -20,13 +21,28 @@
   function modal() { return document.querySelector('app-home-open-occurrence-modal'); }
   async function fechar() { var b = document.querySelector('modal-container .btn-close'); if (b) b.click(); return ate(function () { return !modal(); }, 6000); }
 
+  /* anexos da ocorrência, sem os das mensagens nem o botão de enviar */
+  function anexosLi(m) { return todos('ul.files-scroll > li', m).filter(function (li) { return !li.closest('.home-occurrence-chat-area') && !li.querySelector('upload-button') && li.querySelector('a, img'); }); }
+  function certo(u) { u = String(u || '').split(/[?#]/)[0]; return /^https:\/\/files\.econdos\.com\.br\/./.test(u) ? u : ''; }
+  function sairVisor() { var f = todos('.close-lightbox').filter(function (e) { return e.offsetParent; })[0]; if (f) f.click(); return !f; }
+  async function arquivo(li) {
+    var img = li && li.querySelector('img'), a = li && li.querySelector('a'), s = certo(img && img.src); if (!li) return '';
+    if (/-thumbnail\.[a-z0-9]+$/i.test(s) && !li.querySelector('.play-icon')) return s.replace(/-thumbnail(\.[a-z0-9]+)$/i, '$1'); // foto: o original é o mesmo nome sem "-thumbnail"
+    if (!a || a.getAttribute('href')) return '';
+    a.click(); // só o próprio arquivo: Apagar e Encerrar ficam ao lado e nunca são tocados
+    var u = await ate(function () { return todos('video, video source, .media-view a[href]').filter(function (e) { return e.tagName === 'SOURCE' || e.offsetParent; }).map(function (e) { return certo(e.src || e.href || e.currentSrc); }).filter(Boolean)[0]; }, 6000);
+    if (!(await ate(sairVisor, 6000))) throw new Error('A visualização de um anexo não fechou.');
+    await espera(200); return u || '';
+  }
+
   async function abrir(el, x) {
     el.querySelector('.home-pending-item-row-hit').click();
     var m = await ate(function () { var d = modal(); return d && txt(d.querySelector('.home-occurrence-title')) && /\d{2}\/\d{2}\/\d{2,4} \d{2}:\d{2}/.test(txt(d)) ? d : null; }, 12000); if (!m) return null;
     await ate(function () { var d = modal(); return d && txt(d.querySelector('.home-occurrence-description')); }, 4000); await espera(300); m = modal(); if (!m) return null; // a página redesenha a janela quando o texto chega
     var de = m.querySelector('.home-occurrence-description'), mais = de && todos('.btn-link', de).filter(function (b) { return /^ver mais/i.test(txt(b)); })[0]; if (mais) { mais.click(); await espera(250); }
     var q = todos('.home-occurrence-meta-row', m).map(txt).map(function (t) { return /Aberta em.*?(\d{2}\/\d{2}\/\d{2,4} \d{2}:\d{2})/.exec(t); }).filter(Boolean)[0];
-    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText.trim() || de.textContent).replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: todos('ul.files-scroll > li', m).filter(function (li) { return !li.closest('.home-occurrence-chat-area') && !li.querySelector('upload-button') && li.querySelector('a, img'); }).length };
+    var lis = anexosLi(m), arqs = []; for (var i = 0; i < Math.min(lis.length, 10); i++) { var u = await arquivo(anexosLi(modal())[i]); if (u) arqs.push({ u: u }); }
+    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText.trim() || de.textContent).replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: lis.length, arquivos: arqs };
   }
 
   /* o bloco de ocorrências só existe quando o condomínio escolhido no alto usa ocorrências: troca para ele, lê e volta ao que estava */
@@ -62,7 +78,7 @@
       if (r && r.quando) { itens.push(r); cod.push(novas[i].cod); S.abertas++; } else S.falhas++;
     }
     if (!itens.length) { S.fase = 'pronto'; return; }
-    S.resumo = { comTexto: itens.filter(function (x) { return x.texto; }).length, comUnidade: itens.filter(function (x) { return x.unidade; }).length, comAutor: itens.filter(function (x) { return x.autor; }).length, anexos: itens.reduce(function (t, x) { return t + x.anexos; }, 0), condominios: itens.map(function (x) { return x.condominio; }).filter(function (x, i, l) { return l.indexOf(x) === i; }) };
+    S.resumo = { comTexto: itens.filter(function (x) { return x.texto; }).length, comUnidade: itens.filter(function (x) { return x.unidade; }).length, comAutor: itens.filter(function (x) { return x.autor; }).length, anexos: itens.reduce(function (t, x) { return t + x.anexos; }, 0), arquivos: itens.reduce(function (t, x) { return t + x.arquivos.length; }, 0), condominios: itens.map(function (x) { return x.condominio; }).filter(function (x, i, l) { return l.indexOf(x) === i; }) };
     botao(o); S.fase = 'esperando o clique para entregar';
   }
   function botao(o) {
