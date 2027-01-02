@@ -2127,7 +2127,7 @@ html{--cnv-msg:#1F6B45;--cnv-msg-f:#E1F3EA;--cnv-nota:#74541A;--cnv-nota-f:#F3E6
 .cnv-m.entrou{border-bottom-left-radius:.25em}
 .cnv-m.nota{align-self:flex-end;background:var(--cnv-nota-f);border-color:#E3CFA4}
 .cnv-m .tx{white-space:pre-wrap;margin:0}
-.cnv-m a{color:#16508C}
+.cnv-m a{color:#16508C}.cnv-m a.cnv-bt{color:inherit}.cnv-m.mail>.cnv-bts{margin:.5em 0 .25em}
 .cnv-m .pe{margin-top:.25em;font-size:.8125em;color:var(--suave2);display:flex;flex-wrap:wrap;align-items:center;gap:.35em}
 .cnv-m .pe svg{width:16px;height:16px}
 .cnv-m .pe .lida{color:#1769AA}
@@ -4066,7 +4066,7 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.155';
+var VERSAO_SITE = '1.156';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -6265,7 +6265,7 @@ function cnvFone(t) {
 function cnvNome(c) { return c.nome || c.nomePerfil || cnvFone(c.telefone) || (c.emails || [])[0] || 'Sem nome'; }
 function cnvOnde(c) {
   if (!c.unidade && (c.opcoes || []).length > 1) return c.opcoes.length + ' unidades, falta escolher';
-  if (!c.conhecido) return c.telefone ? 'Número sem cadastro' : 'E-mail sem cadastro';
+  if (!c.conhecido) return c.telefone ? 'Número sem cadastro' : (c.emails || []).length || !c.unidade ? 'E-mail sem cadastro' : [c.unidade, c.condominio, 'sem cadastro'].filter(Boolean).join(' - ');
   return [c.unidade || c.empresa, c.condominio].filter(Boolean).join(' - ');
 }
 /* segunda linha da lista: AP 72 - RESIDENCIAL AURORA - AURO - MORA */
@@ -6323,7 +6323,7 @@ function cnvCarregar(alvo) {
     if (!r.ok) { cnvEl('.cnv-itens').innerHTML = '<div class="cnv-vazio">' + esc(r.mensagem || 'Não consegui abrir as conversas.') + '<div class="cnv-bts"><button class="cnv-bt" data-cnv="recarregar">Tentar de novo</button></div></div>'; return; }
     cnvInicio(r); cnvPintar(); alvo = String(alvo || '').trim();
     if (alvo === 'numeros') { if (CNV.pode.numeros) cnvNumeros(true); else cnvUrl(''); } else if (alvo) { if (CNV.mapa[alvo]) cnvAbrir(alvo, true); else cnvAbrirSolta(alvo); }
-    cnvAgendar(); cnvPuxarMail();
+    cnvAgendar(); cnvPuxarMail(); cnvReceberApp();
   });
 }
 function cnvInicio(r) {
@@ -6496,7 +6496,7 @@ function cnvPintarCab() {
   var pg = JSON.stringify(c.programada || ''), ms = cnvEl('.cnv-msgs'); if (ms && ms._pg !== undefined && ms._pg !== pg) cnvPintarMsgs(true);
   var fx = '', sem = !c.unidade && !c.tipo;
   if (sem && (c.opcoes || []).length > 1) fx = '<div class="cnv-aviso">Esta pessoa tem mais de uma unidade. De qual é o assunto?<div class="cnv-bts">' + c.opcoes.map(function (o) { return '<button class="cnv-bt claro" data-cnv="unidade" data-v="' + esc(o.vinculoId) + '">' + esc([o.unidade, o.condominio].filter(Boolean).join(' - ')) + '</button>'; }).join('') + '</div></div>';
-  else if (!c.conhecido) fx = '<div class="cnv-aviso">' + (c.telefone ? 'Número' : 'E-mail') + ' sem cadastro.<div class="cnv-bts"><button class="cnv-bt claro" data-cnv="cadastrar">Cadastrar</button>' + ((cnvTemMsg(c) && cnvJanelaAberta(c)) || cnvTemMail() ? '<button class="cnv-bt claro" data-cnv="pedirDados">Pedir os dados</button>' : '') + '</div></div>';
+  else if (!c.conhecido) fx = '<div class="cnv-aviso">' + (c.telefone ? 'Número' : (c.emails || []).length ? 'E-mail' : 'Pessoa') + ' sem cadastro.<div class="cnv-bts"><button class="cnv-bt claro" data-cnv="cadastrar">Cadastrar</button>' + ((cnvTemMsg(c) && cnvJanelaAberta(c)) || cnvTemMail() ? '<button class="cnv-bt claro" data-cnv="pedirDados">Pedir os dados</button>' : '') + '</div></div>';
   var f = cnvEl('.cnv-faixa'); if (f._h !== fx) { f._h = fx; f.innerHTML = fx; }
 }
 
@@ -6506,7 +6506,7 @@ function cnvTexto(t) {
   h = h.replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, function (x, a, u) { var fim = /[.,;:!?)]+$/.exec(u); fim = fim ? fim[0] : ''; if (fim) u = u.slice(0, -fim.length); return a + '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>' + fim; });
   return h.replace(/(^|[\s(])\*([^\s*][^*\n]*)\*(?=$|[\s.,;:!?)])/g, '$1<b>$2</b>');
 }
-function cnvCurto(m) { return m.texto || (m.arquivo && m.arquivo.nome) || { foto: 'Foto', video: 'Vídeo', audio: 'Áudio', documento: 'Documento' }[m.tipo] || 'Mensagem'; }
+function cnvCurto(m) { return m.texto || (m.arquivo && m.arquivo.nome) || { foto: 'Foto', video: 'Vídeo', audio: 'Áudio', documento: 'Documento', ocorrencia: 'Ocorrência' }[m.tipo] || 'Mensagem'; }
 function cnvArqHtml(m) {
   var a = m.arquivo, k = CNV.midia[m.id], ic = { foto: 'foto', video: 'play', audio: 'mic', documento: 'doc' }[m.tipo] || 'doc';
   if (!a) return '';
@@ -6518,14 +6518,14 @@ function cnvArqHtml(m) {
 }
 function cnvMsgHtml(m, porId) {
   if (m.tipo === 'registro') return '<div class="cnv-reg">' + cnvHora(m.quando) + ', ' + esc(m.texto) + '</div>';
-  var nota = m.tipo === 'nota', lig = m.tipo === 'ligacao', h = '<div class="cnv-m ' + (nota ? 'nota' : m.sentido) + (lig ? ' lig' : '') + (m.reacao || m.reacaoNossa ? ' com-rea' : '') + (m.tipo === 'email' ? ' mail' : '') + '" data-msg="' + esc(m.id) + '">';
+  var nota = m.tipo === 'nota', lig = m.tipo === 'ligacao', h = '<div class="cnv-m ' + (nota ? 'nota' : m.sentido) + (lig ? ' lig' : '') + (m.reacao || m.reacaoNossa ? ' com-rea' : '') + (m.tipo === 'email' || m.tipo === 'ocorrencia' ? ' mail' : '') + '" data-msg="' + esc(m.id) + '">';
   if (lig) h += '<div class="rot">' + CNI.fone + (m.sentido === 'entrou' ? 'Ligação recebida' : 'Ligação feita') + '</div>';
   if (nota) h += '<div class="rot">Nota interna, só a equipe vê</div>';
   if (m.respondeA && m.tipo !== 'email') h += '<div class="cit">' + esc(porId[m.respondeA] ? cnvCurto(porId[m.respondeA]) : 'Resposta a uma mensagem anterior') + '</div>';
   h += cnvArqHtml(m);
   if (m.tipo === 'localizacao' && m.lat) h += '<a class="cnv-arq" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps?q=' + Number(m.lat) + ',' + Number(m.lng) + '">Abrir a localização no mapa</a>';
   if (m.tipo === 'nao_suportado' && !m.texto) h += '<p class="tx">Mensagem que o app não sabe mostrar. Peça para a pessoa enviar de outro jeito.</p>';
-  if (m.tipo === 'email') h += cnvMailHtml(m); else if (m.texto) h += '<p class="tx">' + cnvTexto(m.texto) + '</p>';
+  if (m.tipo === 'email') h += cnvMailHtml(m); else if (m.tipo === 'ocorrencia') h += cnvOcoHtml(m); else if (m.texto) h += '<p class="tx">' + cnvTexto(m.texto) + '</p>';
   var st = '';
   if (m.sentido === 'saiu') st = m.estado === 'enviando' ? CNI.espera + 'enviando' : m.estado === 'falhou' ? '' : '<span class="' + (m.estado === 'lida' ? 'lida' : '') + '" role="img" aria-label="' + ({ lida: 'Lida', entregue: 'Entregue' }[m.estado] || 'Enviada') + '" title="' + ({ lida: 'Lida', entregue: 'Entregue' }[m.estado] || 'Enviada') + '" style="display:inline-flex">' + (m.estado === 'lida' || m.estado === 'entregue' ? CNI.dois : CNI.um) + '</span>';
   h += '<div class="pe">' + cnvHora(m.quando) + (m.autorNome && (m.sentido !== 'entrou' || lig) ? ', ' + (lig ? 'anotada por ' : '') + esc(m.autorNome) : '') + (m.doEmail ? ', anexo do e-mail' + (m.deNome ? ' de ' + esc(m.deNome) : '') : '') + (m.modelo ? ', texto modelo' : '') + (m.programada ? ', programada' : '') + (lig ? '' : st) + '</div>' + (m.salvo ? '<div class="pe">' + CNI.pasta + 'Salvo na pasta da unidade</div>' : '') + ((m.levadas || []).length ? '<div class="pe">Na tarefa ' + esc(m.levadas.join(', ')) + '</div>' : '');
@@ -6781,8 +6781,8 @@ function cnvAplicar(acao, d, dito, desfaz) {
   });
 }
 function cnvSituacao(s, quando) {
-  var c = cnvSel(), id = c.id, ant = c.situacao, lemb = c.lembrarEm;
-  cnvAplicar('situacao', { situacao: s, lembrarEm: quando }, s === 'feitas' ? 'Atendimento concluído.' : s === 'depois' ? 'Volta ' + cnvDia(quando, 1).replace(/^(\d\d\/)/, 'em $1') + ', às ' + cnvHora(quando) + '.' : 'Mudou para ' + CNV_SIT[s] + '.',
+  var c = cnvSel(), id = c.id, ant = c.situacao, lemb = c.lembrarEm, ap = CNV_APPS[c.ocoApp];
+  cnvAplicar('situacao', { situacao: s, lembrarEm: quando }, s === 'feitas' ? 'Atendimento concluído.' + (ap ? ' Encerre também no ' + ap.n + '.' : '') : s === 'depois' ? 'Volta ' + cnvDia(quando, 1).replace(/^(\d\d\/)/, 'em $1') + ', às ' + cnvHora(quando) + '.' : 'Mudou para ' + CNV_SIT[s] + '.',
     ant !== s && (ant !== 'depois' || new Date(lemb) > new Date()) ? function () { cnvAplicar('situacao', { id: id, situacao: ant, lembrarEm: lemb || undefined }); } : null);
 }
 function cnvMenuSituacao(bt) {
@@ -7019,7 +7019,7 @@ function cnvToque(a, b) {
     case 'descartar': CNV.msgs[CNV.sel].l = CNV.msgs[CNV.sel].l.filter(function (x) { return x.id !== id; }); cnvPintarMsgs(); break;
     case 'maisMsg':
       m = cnvMsg(id); if (!m) return;
-      cnvMenu(b, (m.tipo === 'email' && m.sentido === 'entrou' && cnvTemMail() ? cnvItem('respMail', 'Responder este e-mail') : '') + (m.fio ? '<a class="menu-item" target="_blank" rel="noopener noreferrer" href="' + cnvGmail(m.fio) + '">Abrir no Gmail</a>' : '') + (!/^(nota|ligacao)$/.test(m.tipo) && m.origem !== 'email' && cnvJanelaAberta(c) ? cnvItem('reagir', 'Reagir') + cnvItem('citar', 'Responder citando') : '') + (m.texto ? cnvItem('copiar', 'Copiar o texto') : '') + (m.arquivo ? cnvItem('abrir', 'Abrir o arquivo') + cnvItem('salvar', 'Salvar na pasta da unidade') : '') + (m.tipo !== 'nota' ? cnvItem('levar', 'Levar para uma tarefa') : '') + (m.sentido === 'entrou' && !c.urgente ? cnvItem('urg', 'Tratar como urgente') : ''), function (x) {
+      cnvMenu(b, (m.tipo === 'email' && m.sentido === 'entrou' && cnvTemMail() ? cnvItem('respMail', 'Responder este e-mail') : '') + (m.tipo === 'ocorrencia' && CNV_APPS[m.app] ? '<a class="menu-item" target="_blank" rel="noopener noreferrer" href="' + CNV_APPS[m.app].u + '/home">Abrir no ' + CNV_APPS[m.app].n + '</a>' : '') + (m.fio ? '<a class="menu-item" target="_blank" rel="noopener noreferrer" href="' + cnvGmail(m.fio) + '">Abrir no Gmail</a>' : '') + (!/^(nota|ligacao|ocorrencia)$/.test(m.tipo) && m.origem !== 'email' && cnvJanelaAberta(c) ? cnvItem('reagir', 'Reagir') + cnvItem('citar', 'Responder citando') : '') + (m.texto ? cnvItem('copiar', 'Copiar o texto') : '') + (m.arquivo ? cnvItem('abrir', 'Abrir o arquivo') + cnvItem('salvar', 'Salvar na pasta da unidade') : '') + (m.tipo !== 'nota' ? cnvItem('levar', 'Levar para uma tarefa') : '') + (m.sentido === 'entrou' && !c.urgente ? cnvItem('urg', 'Tratar como urgente') : ''), function (x) {
         if (x === 'reagir') cnvReagir(cnvEl('[data-msg="' + id + '"] .cnv-mais'), id);
         if (x === 'salvar') cnvSalvarAnexos(id);
         if (x === 'respMail') { CNV.mail[c.id] = { anexos: (CNV.mail[c.id] || { anexos: [] }).anexos, alvo: id }; cnvGuardarRasc(); cnvEl('.cnv-pe').innerHTML = ''; CNV.modo = 'email'; cnvPintarPe(); $('cnvTexto').focus(); }
@@ -7356,7 +7356,7 @@ function cnvModoPadrao(c) {
   return cnvTemMail() && (!cnvTemMsg(c) || u.tipo === 'email') ? 'email' : cnvTemMsg(c) ? 'msg' : 'nota';
 }
 function cnvIcoOrigem(c) {
-  var u = c.ultima || {}; if (u.tipo === 'ligacao') return CNI.origemFone;
+  var u = c.ultima || {}; if (u.tipo === 'ligacao') return CNI.origemFone; if (c.ocoApp && CNV_APPS[c.ocoApp] && (u.tipo === 'ocorrencia' || (!c.telefone && !(c.emails || []).length))) return cnvIcoApp(c.ocoApp);
   return u.tipo === 'email' || (!c.janelaAte && (c.emails || []).length) ? CNI.origemMail : c.telefone ? CNI.zap : '';
 }
 function cnvGmail(fio) { return 'https://mail.google.com/mail/u/0/#all/' + encodeURIComponent(fio); }
@@ -7478,9 +7478,54 @@ function cnvMandarMail(texto) {
     CNV.mail[id] = k; CNV.rasc[id + 'email'] = texto; if (CNV.sel === id) { if ($('cnvTexto') && CNV.modo === 'email') $('cnvTexto').value = texto; cnvMailPinta(); } avisar('Não consegui ler um dos anexos.', true);
   });
 }
+/* ================= Ocorrências do eCondos e da Nitidez (v1.156) =================
+   O leitor (ferramentas/leitor-ocorrencias.js) roda na aba do aplicativo, só lê, abre esta tela em ?m=conversas&receber=<app> e entrega por postMessage.
+   Só vale o que vem da janela que abriu esta e do endereço certo. O motor guarda cada uma uma vez e devolve só contagens. */
+var CNV_APPS = { econdos: { n: 'eCondos', u: 'https://app.econdos.com.br', l: 'E', cor: '#1F6FB5' }, nitidez: { n: 'Nitidez', u: 'https://app.nitidezsecurity.com.br', l: 'N', cor: '#5B3FA0' } };
+function cnvIcoApp(k) { var a = CNV_APPS[k]; return '<svg class="cnv-zap" viewBox="0 0 24 24" role="img" aria-label="' + a.n + '"><rect x="2" y="2" width="20" height="20" rx="5" fill="' + a.cor + '"/><path d="' + (k === 'econdos' ? 'M16 7H8.5v10H16M8.5 12H15' : 'M8 17.5v-11l8 11v-11') + '" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+function cnvOcoHtml(m) {
+  var a = CNV_APPS[m.app] || { n: 'aplicativo', u: '' }, t = m.texto || '', longo = t.length > 900 || t.split('\n').length > 14, ab = CNV.abertos[m.id];
+  return '<div class="ass">' + (CNV_APPS[m.app] ? cnvIcoApp(m.app) : '') + '<b>' + esc(m.assunto || 'Ocorrência') + '</b></div><small class="qm">Ocorrência aberta no ' + a.n + ' por ' + esc([m.deNome, m.unidadeApp].filter(Boolean).join(', ')) + '</small>' +
+    (t ? '<p class="tx' + (longo && !ab ? ' curto' : '') + '">' + cnvTexto(t) + '</p>' : '') + (longo ? '<button type="button" class="cnv-bt claro" data-cnv="mailTudo" data-id="' + esc(m.id) + '">' + (ab ? 'Mostrar menos' : 'Ver tudo') + '</button>' : '') +
+    (m.nAnexos ? '<small class="qm">' + m.nAnexos + (m.nAnexos > 1 ? ' anexos ficaram no ' : ' anexo ficou no ') + a.n + '</small>' : '') +
+    (a.u ? '<div class="cnv-bts"><a class="cnv-bt" target="_blank" rel="noopener noreferrer" href="' + a.u + '/home">Abrir no ' + a.n + '</a></div>' : '');
+}
+function cnvReceberApp() {
+  var k = '', a, de = window.opener; try { k = new URLSearchParams(location.search).get('receber') || ''; } catch (e) {}
+  a = CNV_APPS.hasOwnProperty(k) ? CNV_APPS[k] : null; if (!a || CNV.recebe) return; CNV.recebe = true;
+  var url = function () { try { var q = new URLSearchParams(location.search); q.delete('receber'); history.replaceState(history.state, '', location.pathname + '?' + q.toString()); } catch (e) {} };
+  cnvJan('Ocorrências do ' + a.n, '', '<p class="cnv-v" id="cnvRq" role="status" style="margin:0"></p>', function (r) {
+    var diz = function (t) { var e = r.querySelector('#cnvRq'); if (e) e.innerHTML = t; }, feito = false, prazo, manda = function (o) { try { de.postMessage(o, a.u); } catch (e) {} };
+    var fim = function (o, t) { feito = true; clearTimeout(prazo); window.removeEventListener('message', ouve); url(); CNV.recebe = false; diz(t); if (de) manda(o); };
+    var ouve = function (e) {
+      if (feito || e.source !== de || e.origin !== a.u || !e.data || e.data.t !== 'cnv-itens' || !Array.isArray(e.data.itens)) return;
+      window.removeEventListener('message', ouve); clearTimeout(prazo);
+      var l = e.data.itens, s = { lidas: 0, novas: 0, ja: 0, antigas: 0, daCasa: 0, falhas: 0, semCondominio: [] }, um = function (i) {
+        if (i >= l.length) return pronto();
+        diz('Guardando ' + Math.min(l.length, i + 20) + ' de ' + l.length + '…');
+        gravar('conversas.ocoReceber', { app: k, itens: l.slice(i, i + 20) }).then(function (x) {
+          if (!x.ok) return fim({ t: 'cnv-feito', ok: false, mensagem: x.mensagem, feito: s }, esc(x.mensagem) + (s.novas ? ' Antes disso, entraram ' + s.novas + '.' : ''));
+          Object.keys(s).forEach(function (z) { s[z] = Array.isArray(s[z]) ? s[z].concat((x[z] || []).filter(function (y) { return s[z].indexOf(y) < 0; })) : s[z] + (x[z] || 0); }); um(i + 20);
+        });
+      };
+      var pronto = function () {
+        var n = function (v, a1, b1) { return v ? '<br>' + v + ' ' + (v === 1 ? a1 : b1) : ''; };
+        fim({ t: 'cnv-feito', ok: true, feito: s }, '<b>' + (s.novas ? s.novas + (s.novas === 1 ? ' ocorrência nova entrou' : ' ocorrências novas entraram') + ' nas conversas.' : 'Nenhuma ocorrência nova.') + '</b>' + n(s.ja, 'já estava aqui.', 'já estavam aqui.') + n(s.daCasa, 'foi aberta pela administração e não entrou.', 'foram abertas pela administração e não entraram.') +
+          n(s.falhas, 'não entrou. Confira no ' + a.n + '.', 'não entraram. Confira no ' + a.n + '.') + (s.semCondominio.length ? '<br>Condomínio não reconhecido: ' + esc(s.semCondominio.join(', ')) : ''));
+        if (s.novas) cnvAgendar(true);
+      };
+      um(0);
+    };
+    if (!CNV.pode.listas || !cnvAj(k)) return fim({ t: 'cnv-feito', ok: false, mensagem: 'canal desligado' }, 'O canal ' + a.n + ' está desligado. Ligue em Ajustes, Canais de entrada.');
+    if (!de) return fim(null, 'Esta tela recebe as ocorrências lidas no ' + a.n + ' e é aberta pela leitura. Não há nada para fazer aqui.');
+    diz('Esperando o ' + a.n + '…'); window.addEventListener('message', ouve); manda({ t: 'cnv-pronto' });
+    prazo = setTimeout(function () { fim({ t: 'cnv-feito', ok: false, mensagem: 'sem resposta' }, 'O ' + a.n + ' não respondeu. Feche esta janela e leia de novo.'); }, 60000);
+  });
+}
+
 /* ================= Ajustes do módulo (v1.146) =================
    Só o que já funciona. O que é da equipe vai para o motor; tecla de envio é deste aparelho. */
-function cnvAj(k) { var p = { whatsapp: true, email: false, ligacao: true, horaTarde: '08:00', fimDeSemana: false, confirmaNota: true, icoOrigem: true, padraoContato: true, novaCom: '', vinho: 4, feitasDias: 0 }; return CNV.aj && CNV.aj[k] !== undefined ? CNV.aj[k] : p[k]; }
+function cnvAj(k) { var p = { whatsapp: true, email: false, econdos: false, nitidez: false, ligacao: true, horaTarde: '08:00', fimDeSemana: false, confirmaNota: true, icoOrigem: true, padraoContato: true, novaCom: '', vinho: 4, feitasDias: 0 }; return CNV.aj && CNV.aj[k] !== undefined ? CNV.aj[k] : p[k]; }
 function cnvEnterEnvia() { return lerLocal('cnvTecla') === 'enter' && faixa() === 'computador'; }
 function cnvHoras(n) { return String(n).replace('.', ',') + ' h'; }
 function cnvCores(v) { return [['p0', 'chegou agora'], ['p1', cnvHoras(v / 4)], ['p2', cnvHoras(v / 2)], ['p4', cnvHoras(v)], ['p8', cnvHoras(v * 2) + ' ou mais']].map(function (x) { return '<span><i class="cnv-pt ' + x[0] + '"></i>' + x[1] + '</span>'; }).join(''); }
@@ -7488,8 +7533,8 @@ function cnvAjustes() {
   var ch = function (k, rot, sub) { return '<label class="cnv-chk"><input type="checkbox" data-k="' + k + '"' + (cnvAj(k) ? ' checked' : '') + '><span>' + rot + (sub ? '<small>' + sub + '</small>' : '') + '</span></label>'; };
   var se = function (k, l) { return '<select class="campo" data-k="' + k + '" id="cnvJ' + k + '">' + l.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(cnvAj(k)) ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>'; };
   var tecla = lerLocal('cnvTecla') === 'enter' ? 'enter' : 'ctrl', sujo = false, off = lerLocal('cnvNotaNao') === '1', d1 = new Date(), dono = !!CNV.pode.listas, lis = cnvListaQual(); d1.setDate(1);
-  cnvJan('Configurar Conversas', 'Vale para toda a equipe, menos onde diz "neste aparelho"', (dono ? '<fieldset class="cnv-fs"><legend>O que aparece, neste aparelho</legend><div class="cnv-segm" id="cnvJl">' + [['', 'Conversas reais'], ['teste', 'Número de teste'], ['ensaio', 'Exemplos']].map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-pressed="' + (x[0] === lis) + '">' + x[1] + '</button>'; }).join('') + '</div><p>São listas separadas. Só você escolhe; o resto da equipe vê sempre as conversas reais.</p></fieldset>' : '') + '<fieldset class="cnv-fs"><legend>Canais de entrada</legend>' + ch('whatsapp', 'WhatsApp', cnvReal() ? (CNV.zap ? 'Mensagens do seu número' : 'Ainda não está ligado ao seu número') : CNV.modoMotor === 'teste' ? 'Mensagens do número de teste' : 'No ensaio, só pessoas fictícias') + (dono ? ch('email', 'E-mail', 'Sua caixa de entrada do Gmail. Quem está no cadastro entra sozinho; os outros esperam em "E-mails para conferir"') + (cnvAj('email') ? '' : '<label id="cnvJi" hidden><span class="cnv-rot">Trazer o que chegou desde</span><input type="date" class="campo" id="cnvJini" max="' + cnvIsoLocal(new Date()).slice(0, 10) + '" value="' + cnvIsoLocal(d1).slice(0, 10) + '"></label>') : '') + ch('ligacao', 'Ligação', 'Botão para registrar ligação recebida ou feita') +
-      '<p>Desligar um canal não apaga nada: as conversas e tarefas já abertas continuam. eCondos e Nitidez ainda vão chegar.</p></fieldset>' +
+  cnvJan('Configurar Conversas', 'Vale para toda a equipe, menos onde diz "neste aparelho"', (dono ? '<fieldset class="cnv-fs"><legend>O que aparece, neste aparelho</legend><div class="cnv-segm" id="cnvJl">' + [['', 'Conversas reais'], ['teste', 'Número de teste'], ['ensaio', 'Exemplos']].map(function (x) { return '<button type="button" data-l="' + x[0] + '" aria-pressed="' + (x[0] === lis) + '">' + x[1] + '</button>'; }).join('') + '</div><p>São listas separadas. Só você escolhe; o resto da equipe vê sempre as conversas reais.</p></fieldset>' : '') + '<fieldset class="cnv-fs"><legend>Canais de entrada</legend>' + ch('whatsapp', 'WhatsApp', cnvReal() ? (CNV.zap ? 'Mensagens do seu número' : 'Ainda não está ligado ao seu número') : CNV.modoMotor === 'teste' ? 'Mensagens do número de teste' : 'No ensaio, só pessoas fictícias') + (dono ? ch('email', 'E-mail', 'Sua caixa de entrada do Gmail. Quem está no cadastro entra sozinho; os outros esperam em "E-mails para conferir"') + (cnvAj('email') ? '' : '<label id="cnvJi" hidden><span class="cnv-rot">Trazer o que chegou desde</span><input type="date" class="campo" id="cnvJini" max="' + cnvIsoLocal(new Date()).slice(0, 10) + '" value="' + cnvIsoLocal(d1).slice(0, 10) + '"></label>') : '') + (dono ? Object.keys(CNV_APPS).map(function (k) { return ch(k, CNV_APPS[k].n, 'Ocorrências que os moradores abrem lá. São lidas no seu navegador; nada muda no aplicativo'); }).join('') + (cnvAj('econdos') && cnvAj('nitidez') ? '' : '<label id="cnvJa" hidden><span class="cnv-rot">Trazer as ocorrências abertas desde</span><input type="date" class="campo" id="cnvJapp" max="' + cnvIsoLocal(new Date()).slice(0, 10) + '" value="' + cnvIsoLocal(d1).slice(0, 10) + '"></label>') : '') + ch('ligacao', 'Ligação', 'Botão para registrar ligação recebida ou feita') +
+      '<p>Desligar um canal não apaga nada: as conversas e tarefas já abertas continuam.</p></fieldset>' +
     '<div class="cnv-bts"><button type="button" class="cnv-bt" data-ir="prontas">Ajustar respostas prontas</button><button type="button" class="cnv-bt" data-ir="urg">Assuntos urgentes</button></div>' +
     '<fieldset class="cnv-fs"><legend>Enviar mais tarde</legend><label><span class="cnv-rot">Horário sugerido</span><input type="time" class="campo" data-k="horaTarde" value="' + esc(cnvAj('horaTarde')) + '"></label>' + ch('fimDeSemana', 'Permitir também sábado e domingo') + '</fieldset>' +
     '<fieldset class="cnv-fs"><legend>Nota interna</legend>' + ch('confirmaNota', 'Pedir confirmação ao enviar nota interna') + '<p>Aparece na primeira nota do dia de cada pessoa.' + (off ? ' Neste aparelho você pediu para não perguntar mais. Salvar com a opção marcada volta a perguntar.' : '') + '</p></fieldset>' +
@@ -7499,9 +7544,9 @@ function cnvAjustes() {
       '<label><span class="cnv-rot">Cores da bolinha pelo tempo de espera</span>' + se('vinho', [2, 4, 8, 24].map(function (h) { return [h, 'Vinho em ' + h + ' h']; })) + '</label><div class="cnv-cores" id="cnvJc">' + cnvCores(cnvAj('vinho')) + '</div>' +
       '<label><span class="cnv-rot">Conversa respondida, sem retorno da pessoa</span>' + se('feitasDias', [[0, 'Fica até alguém concluir'], [1, 'Vai para Feitas em 1 dia'], [3, 'Vai para Feitas em 3 dias'], [7, 'Vai para Feitas em 7 dias']]) + '</label><p>Com tarefa aberta, envio programado ou assunto urgente, ela não sai sozinha. Se a pessoa escrever, volta para a entrada.</p></fieldset>' +
     '<fieldset class="cnv-fs"><legend>O que cada pessoa vê</legend><p>Fica em Perfis de acesso, junto com o posto de cada um.</p></fieldset>' + CNV_ERR + '<div class="cnv-salva"><button class="cnv-bt cheio" id="cnvJs">Salvar</button></div>', function (r) {
-    var q = function (i) { return r.querySelector('#' + i); }, dica = function () { q('cnvJx').textContent = tecla === 'enter' ? 'Enter envia e Shift + Enter pula linha. No celular, o envio continua pelo botão.' : 'Enter pula linha e Ctrl + Enter envia.'; };
+    var q = function (i) { return r.querySelector('#' + i); }, appNovo = function () { return Object.keys(CNV_APPS).filter(function (k) { var x = r.querySelector('[data-k="' + k + '"]'); return x && x.checked && !cnvAj(k); }).length; }, dica = function () { q('cnvJx').textContent = tecla === 'enter' ? 'Enter envia e Shift + Enter pula linha. No celular, o envio continua pelo botão.' : 'Enter pula linha e Ctrl + Enter envia.'; };
     r.classList.add('cnv-ajj'); dica();
-    r.addEventListener('change', function (e) { sujo = true; if (e.target.getAttribute('data-k') === 'email' && q('cnvJi')) q('cnvJi').hidden = !e.target.checked; if (e.target.id === 'cnvJvinho') q('cnvJc').innerHTML = cnvCores(+e.target.value); });
+    r.addEventListener('change', function (e) { sujo = true; if (e.target.getAttribute('data-k') === 'email' && q('cnvJi')) q('cnvJi').hidden = !e.target.checked; if (q('cnvJa')) q('cnvJa').hidden = !appNovo(); if (e.target.id === 'cnvJvinho') q('cnvJc').innerHTML = cnvCores(+e.target.value); });
     r.addEventListener('click', function (e) {
       var b = e.target.closest('[data-t],[data-ir],[data-l]'); if (!b) return;
       if (b.hasAttribute('data-l')) { if (b.getAttribute('data-l') === lis) return; if (sujo) return cnvAviso(r, 'Salve antes o que você mudou aqui.'); return cnvTrocarLista(b.getAttribute('data-l')); }
@@ -7512,8 +7557,8 @@ function cnvAjustes() {
     q('cnvJs').addEventListener('click', function () {
       var a = {}; Array.prototype.forEach.call(r.querySelectorAll('[data-k]'), function (x) { a[x.getAttribute('data-k')] = x.type === 'checkbox' ? x.checked : /^(vinho|feitasDias)$/.test(x.getAttribute('data-k')) ? +x.value : x.value; });
       if (!a.horaTarde) return cnvAviso(r, 'Escolha o horário sugerido.');
-      var liga = a.email && !cnvAj('email'); if (liga && !q('cnvJini').value) return cnvAviso(r, 'Escolha desde quando trazer os e-mails.');
-      gravar('conversas.ajustesSalvar', { ajustes: a, emailInicio: liga ? q('cnvJini').value : undefined }).then(function (x) {
+      var liga = a.email && !cnvAj('email'); if (liga && !q('cnvJini').value) return cnvAviso(r, 'Escolha desde quando trazer os e-mails.'); if (appNovo() && !q('cnvJapp').value) return cnvAviso(r, 'Escolha desde quando trazer as ocorrências.');
+      gravar('conversas.ajustesSalvar', { ajustes: a, emailInicio: liga ? q('cnvJini').value : undefined, appInicio: appNovo() ? q('cnvJapp').value : undefined }).then(function (x) {
         if (!x.ok) return cnvAviso(r, x.mensagem);
         guardarLocal('cnvTecla', tecla); if (a.confirmaNota) guardarLocal('cnvNotaNao', '0');
         CNV.aj = x.ajustes; if (x.conferir !== undefined) CNV.conferir = x.conferir; fecharCamadas(); cnvPintarTopo(); cnvPintarLista(); if (cnvSel()) { cnvPintarCab(); cnvPintarPe(); } avisar(liga ? 'E-mail ligado. Trazendo as mensagens, pode levar alguns minutos.' : 'Ajustes salvos.'); if (liga) { CNV.maisMail = true; cnvFaixaMail(); cnvPuxarMail(true); }
@@ -7539,7 +7584,7 @@ function cnvJanela() {
 /* ================= Números (v1.146) =================
    Uma linha por atendimento, sem nome nem texto (motor: Conversas_Numeros.gs). Filtrar não chama o servidor. */
 var CNV_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], CNV_SEML = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-var CNV_QUEM = { condomino: 'Condôminos', prestador: 'Prestadores e fornecedores', outro: 'Outros contatos', sem: 'Sem cadastro' }, CNV_CANAL = { w: 'WhatsApp', e: 'E-mail', l: 'Ligação' };
+var CNV_QUEM = { condomino: 'Condôminos', prestador: 'Prestadores e fornecedores', outro: 'Outros contatos', sem: 'Sem cadastro' }, CNV_CANAL = { w: 'WhatsApp', e: 'E-mail', l: 'Ligação', c: 'eCondos', n: 'Nitidez' };
 function cnvNumeros(semHist) {
   if (CNV.tela === 'numeros') return;
   cnvGuardarRasc(); cnvGravCancelar(); if (CNV.sel) { CNV.sel = null; CNV.hist = false; cnvPintarItens(); cnvPintarConversa(); }
@@ -7672,7 +7717,7 @@ function cnvNumBlocos(o) {
   return [{ id: 'resumo', titulo: 'Resumo', linhas: [['Conversas novas', String(o.total)], ['De condôminos', o.cond + ' (' + cnvPct(o.cond, o.total) + '%)'], ['Primeira resposta (metade sai antes disso)', o.resp < 0 ? 'ainda sem resposta' : cnvDur(o.resp)], ['Resolvidas', o.fim + ' (' + cnvPct(o.fim, o.total) + '%)'], ['Esperando por nós agora', String(o.espera.length)]] },
     { id: 'dia', titulo: n.dias === 7 ? 'Por dia' : 'Por semana', sub: 'Conversas novas. Entre parênteses, as resolvidas.', linhas: bar(dias) },
     { id: 'quem', titulo: 'Quem chamou', sub: 'Parte do total do período.', linhas: bar(gr(function (x) { return x.q; }, function (k) { return CNV_QUEM[k]; })) },
-    { id: 'onde', titulo: 'Por onde chegou', sub: 'eCondos e Nitidez ainda não entram na conta.', linhas: bar(gr(function (x) { return x.k; }, function (k) { return CNV_CANAL[k]; })) },
+    { id: 'onde', titulo: 'Por onde chegou', linhas: bar(gr(function (x) { return x.k; }, function (k) { return CNV_CANAL[k]; })) },
     { id: 'condo', titulo: 'Condomínios', sub: 'Conversas novas de cada um.', linhas: bar(gr(function (x) { return x.c; }, o.nomeC)) },
     { id: 'cem', titulo: 'A cada 100 unidades', sub: 'Compara prédios de tamanhos diferentes.', linhas: bar(cs.filter(function (c) { return c.un; }).map(function (c) { return [c.nome, Math.round(c.n / c.un * 1000) / 10, ' conversas']; }).sort(function (a, b) { return b[1] - a[1]; })) },
     { id: 'hora', titulo: 'Horário', sub: cnvPct(o.fora, o.total) + '% no fim de semana ou fora das 8h às 18h.', linhas: bar(fh) },
