@@ -1,7 +1,7 @@
 /* leitor-ocorrencias.js — Conversas (site 1.156, motor 1.23.0). Roda DENTRO da página inicial do eCondos ou da Nitidez (mesma plataforma), no navegador do síndico.
  * Só lê: abre cada ocorrência da lista "Ocorrências abertas" e fecha. Nunca responde, encerra, exclui, aprova nem muda nada lá.
  * As ocorrências vão direto desta aba para a aba do app (postMessage, só para o endereço do app). Fora dela só saem contagens.
- * Uso: ocoLeitor.ler({ desde: '2027-01-01', app: 'https://…/sindico/' }) → acompanhe ocoLeitor.estado(). Com algo para entregar aparece um botão
+ * Uso: ocoLeitor.ler({ desde: '2027-01-01', app: 'https://…/sindico/', condominio: 'Max Clube' }) → acompanhe ocoLeitor.estado(). Com algo para entregar aparece um botão
  * no alto da página; um clique de verdade nele abre o app (o navegador só deixa abrir janela com clique).
  * Guarda neste navegador só um código por ocorrência entregue, sem nome nem texto, para não abrir de novo no dia seguinte.
  */
@@ -23,14 +23,27 @@
   async function abrir(el, x) {
     el.querySelector('.home-pending-item-row-hit').click();
     var m = await ate(function () { var d = modal(); return d && txt(d.querySelector('.home-occurrence-title')) && /\d{2}\/\d{2}\/\d{2,4} \d{2}:\d{2}/.test(txt(d)) ? d : null; }, 12000); if (!m) return null;
-    await espera(250);
+    await ate(function () { return txt(m.querySelector('.home-occurrence-description')); }, 4000); await espera(300); // a descrição chega um pouco depois do título
     var de = m.querySelector('.home-occurrence-description'), mais = de && todos('.btn-link', de).filter(function (b) { return /^ver mais/i.test(txt(b)); })[0]; if (mais) { mais.click(); await espera(250); }
     var q = todos('.home-occurrence-meta-row', m).map(txt).map(function (t) { return /Aberta em.*?(\d{2}\/\d{2}\/\d{2,4} \d{2}:\d{2})/.exec(t); }).filter(Boolean)[0];
-    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText || '').replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: todos('files-scroll img, files-scroll a, files-scroll .file', m).length };
+    return { condominio: x.condominio, unidade: x.unidade, autor: x.autor, quando: q ? q[1] : '', titulo: txt(m.querySelector('.home-occurrence-title')), texto: de ? (de.innerText || '').replace(/\n?\s*ver (mais|menos)\s*$/i, '').trim().slice(0, 6000) : '', anexos: todos('ul.files-scroll > li', m).filter(function (li) { return !li.closest('.home-occurrence-chat-area') && !li.querySelector('upload-button') && li.querySelector('a, img'); }).length };
   }
 
+  /* o bloco de ocorrências só existe quando o condomínio escolhido no alto usa ocorrências: troca para ele, lê e volta ao que estava */
+  function noAlto() { return txt(document.querySelector('.condoname')); }
+  async function trocar(nome) {
+    if (noAlto().toUpperCase() === nome.toUpperCase()) return;
+    var a = todos('a[data-testid^=navbar-user-condo]').filter(function (x) { return txt(x).toUpperCase() === nome.toUpperCase(); })[0]; if (!a) throw new Error('Não achei ' + nome + ' na lista de condomínios.');
+    a.click(); if (!(await ate(function () { return noAlto().toUpperCase() === nome.toUpperCase(); }, 20000))) throw new Error('O condomínio não trocou.');
+    await espera(4000);
+  }
   async function rodar(o) {
     if (modal()) throw new Error('Há uma janela aberta na página. Feche e leia de novo.');
+    var antes = noAlto(); if (!antes) throw new Error('Página sem acesso aberto. Entre no sistema e leia de novo.');
+    if (o.condominio) { S.fase = 'escolhendo o condomínio'; await trocar(o.condominio); }
+    try { await ler(o); } finally { if (noAlto() !== antes) await trocar(antes); }
+  }
+  async function ler(o) {
     var tudo = todos('button').filter(function (b) { return /^Filtrar pendências de todos/.test(txt(b)); })[0];
     if (tudo) { S.fase = 'juntando os condomínios'; tudo.click(); await espera(1500); await ate(function () { return !/Carregando pendências/.test(document.body.textContent); }, 60000); }
     else if (!todos('button').some(function (b) { return /^Filtrar apenas/.test(txt(b)); })) throw new Error('Não achei o filtro de todos os condomínios. Abra a página inicial.');
@@ -79,7 +92,7 @@
       var canal = { 'app.econdos.com.br': 'econdos', 'app.nitidezsecurity.com.br': 'nitidez' }[location.hostname] || (o && o.canal); dest = String(o && o.app || '');
       if (!canal || !/^\d{4}-\d{2}-\d{2}$/.test(o.desde || '') || !/^https?:\/\/[^?#]+\/$/.test(dest)) return 'faltam desde e app';
       itens = []; cod = []; S.lendo = true; S.erro = ''; S.feito = null; S.resumo = null; S.abertas = S.falhas = S.naLista = S.desdeData = S.jaEntregues = 0;
-      rodar({ desde: o.desde, canal: canal }).catch(function (e) { S.erro = e.message; S.fase = 'falhou'; }).then(function () { S.lendo = false; }); return 'lendo';
+      rodar({ desde: o.desde, canal: canal, condominio: o.condominio || '' }).catch(function (e) { S.erro = e.message; S.fase = 'falhou'; }).then(function () { S.lendo = false; }); return 'lendo';
     },
     estado: function () { return JSON.parse(JSON.stringify(S)); }
   };
