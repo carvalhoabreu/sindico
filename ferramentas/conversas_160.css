@@ -1,0 +1,50 @@
+/* ---------- v1.160: Conversas em tela ampla no computador; cabeçalho mais baixo ----------
+   Tudo depende de body.nav2 (navegação nova): desligada, nada muda.
+   1) Cabeçalho mais baixo em todos os módulos (computador e celular), com toque de 44 px em tela de toque.
+   2) Em Conversas, no computador (body.cnl), o cabeçalho sai e logo, sininho e usuário ficam no menu lateral. */
+@media (min-width:1024px){
+  body.nav2:not(.cnl) .topo{padding:calc(.3em + var(--topo-seg)) 1.5em .3em}
+  body.nav2:not(.cnl) .topo .marca img.marca-h{height:2.25em}
+  body.nav2:not(.cnl) .topo .avatar{width:2.25em;height:2.25em}
+}
+@media (max-width:767px){
+  body.nav2 .topo{padding:calc(.25em + var(--topo-seg)) 1em .25em}
+  body.nav2 .topo .marca img.marca-h{height:2.125em}
+  body.nav2 .topo .selo{top:0}
+}
+body.cnl .topo{display:none}
+body.cnl .lateral{padding-top:0}
+body.cnl .lat-rodape{display:none}
+#cnlAlto{flex:none;position:sticky;top:0;z-index:2;background:var(--azul);margin:0 -.875em;padding:.75em .875em}
+#cnlAlto .marca{width:100%;gap:.75em;padding:0;border-radius:.75em;color:#fff}
+#cnlAlto .marca.clicavel:hover{background:rgba(255,255,255,.07)}
+#cnlAlto .marca img.marca-h{display:none}
+#cnlAlto .cnl-simb{flex:none;width:2.75em;height:2.75em;border-radius:.75em;background:#fff;display:flex;align-items:center;justify-content:center}
+#cnlAlto .cnl-simb img{width:2.2em;height:auto;border:0;border-radius:0;background:none;display:block}
+#cnlAlto .marca-nomes{position:static;width:auto;height:auto;clip:auto;overflow:visible;display:flex;flex-direction:column;align-items:flex-start;gap:.1em;flex:1;min-width:0}
+#cnlAlto .marca-nome{color:#fff;font-size:1.0625em;line-height:1.2}
+#cnlAlto .marca-sub{color:#C9D1E0;font-size:.75em;font-weight:400;letter-spacing:0;text-transform:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#cnlPe{flex:none;display:flex;flex-direction:column;gap:.25em;position:sticky;bottom:2.975em;z-index:2;background:var(--azul);margin:0 -.875em;padding:.4em .875em}
+#cnlPe::before{content:"";position:absolute;top:0;left:.875em;right:.875em;border-top:1px solid rgba(255,255,255,.12)}
+body.cnl .lat-recolher{margin-top:0}
+#cnlPe>button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:.75em;width:100%;height:auto;min-height:44px;padding:0 .8em;border:0;border-radius:.75em;background:none;color:#fff;font-size:.9375em;font-weight:600;text-align:left}
+#cnlPe>button:hover{background:rgba(255,255,255,.07)}
+#cnlPe #btSino svg{flex:none}#cnlPe #btSino svg path{stroke:var(--ouro)}
+#cnlPe .cnl-rot{flex:1}
+#cnlPe .selo{position:static;min-width:1.7em;height:1.7em;font-size:.8em;background:#F6E9E6;color:#8A2E2E}
+#cnlPe .perfil{gap:.65em;padding:0 .5em}
+#cnlPe .avatar{width:2.1em;height:2.1em}
+#cnlPe .perfil-txt{display:flex;min-width:0;flex:1}
+#cnlPe .perfil-txt b{color:#fff;font-size:1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnlPe .perfil-txt small{color:#C9D1E0;font-size:.8em}
+html[data-lateral="recolhida"] :is(#cnlAlto,#cnlPe){margin-left:-.625em;margin-right:-.625em;padding-left:.625em;padding-right:.625em}
+html[data-lateral="recolhida"] #cnlAlto .marca{justify-content:center}
+html[data-lateral="recolhida"] #cnlAlto :is(.marca-nomes,.marca-chev),html[data-lateral="recolhida"] #cnlPe :is(.cnl-rot,.perfil-txt){display:none}
+html[data-lateral="recolhida"] #cnlPe>button{justify-content:center;padding:0;gap:0}
+html[data-lateral="recolhida"] #cnlPe .selo{position:absolute;top:.1em;right:.05em;min-width:1.5em;height:1.5em;font-size:.6875em;box-shadow:0 0 0 2px var(--azul)}
+.menu .cnl-tela{display:flex;padding:.15em .75em .5em}
+.menu .cnl-tela .telas-grupo{flex:1}
+.menu .cnl-tela button{flex:1;min-height:36px;padding:0 .4em}
+body.cnv-noite .menu .cnl-tela .telas-grupo{background:#0F1A2B}
+body.cnv-noite .menu .cnl-tela button{color:#DCE5F5}
+body.cnv-noite .menu .cnl-tela button[aria-pressed="true"]{background:#2C4A7C;color:#fff}

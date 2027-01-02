@@ -4202,6 +4202,56 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 @media (prefers-reduced-motion:no-preference){.n2-tudo i::after{transition:left .15s}.n2i-mais,.n2i .mp-lin{transition:border-color .15s,background-color .15s}}
 /* celular estreito, perfil simples: a seta da marca encostava na lupa (vinha da 1.150); o toque na marca segue abrindo o menu */
 @media (max-width:399px){body.nav2.nav2-simples .marca .marca-chev{display:none}}
+/* ---------- v1.160: Conversas em tela ampla no computador; cabeçalho mais baixo ----------
+   Tudo depende de body.nav2 (navegação nova): desligada, nada muda.
+   1) Cabeçalho mais baixo em todos os módulos (computador e celular), com toque de 44 px em tela de toque.
+   2) Em Conversas, no computador (body.cnl), o cabeçalho sai e logo, sininho e usuário ficam no menu lateral. */
+@media (min-width:1024px){
+  body.nav2:not(.cnl) .topo{padding:calc(.3em + var(--topo-seg)) 1.5em .3em}
+  body.nav2:not(.cnl) .topo .marca img.marca-h{height:2.25em}
+  body.nav2:not(.cnl) .topo .avatar{width:2.25em;height:2.25em}
+}
+@media (max-width:767px){
+  body.nav2 .topo{padding:calc(.25em + var(--topo-seg)) 1em .25em}
+  body.nav2 .topo .marca img.marca-h{height:2.125em}
+  body.nav2 .topo .selo{top:0}
+}
+body.cnl .topo{display:none}
+body.cnl .lateral{padding-top:0}
+body.cnl .lat-rodape{display:none}
+#cnlAlto{flex:none;position:sticky;top:0;z-index:2;background:var(--azul);margin:0 -.875em;padding:.75em .875em}
+#cnlAlto .marca{width:100%;gap:.75em;padding:0;border-radius:.75em;color:#fff}
+#cnlAlto .marca.clicavel:hover{background:rgba(255,255,255,.07)}
+#cnlAlto .marca img.marca-h{display:none}
+#cnlAlto .cnl-simb{flex:none;width:2.75em;height:2.75em;border-radius:.75em;background:#fff;display:flex;align-items:center;justify-content:center}
+#cnlAlto .cnl-simb img{width:2.2em;height:auto;border:0;border-radius:0;background:none;display:block}
+#cnlAlto .marca-nomes{position:static;width:auto;height:auto;clip:auto;overflow:visible;display:flex;flex-direction:column;align-items:flex-start;gap:.1em;flex:1;min-width:0}
+#cnlAlto .marca-nome{color:#fff;font-size:1.0625em;line-height:1.2}
+#cnlAlto .marca-sub{color:#C9D1E0;font-size:.75em;font-weight:400;letter-spacing:0;text-transform:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#cnlPe{flex:none;display:flex;flex-direction:column;gap:.25em;position:sticky;bottom:2.975em;z-index:2;background:var(--azul);margin:0 -.875em;padding:.4em .875em}
+#cnlPe::before{content:"";position:absolute;top:0;left:.875em;right:.875em;border-top:1px solid rgba(255,255,255,.12)}
+body.cnl .lat-recolher{margin-top:0}
+#cnlPe>button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:.75em;width:100%;height:auto;min-height:44px;padding:0 .8em;border:0;border-radius:.75em;background:none;color:#fff;font-size:.9375em;font-weight:600;text-align:left}
+#cnlPe>button:hover{background:rgba(255,255,255,.07)}
+#cnlPe #btSino svg{flex:none}#cnlPe #btSino svg path{stroke:var(--ouro)}
+#cnlPe .cnl-rot{flex:1}
+#cnlPe .selo{position:static;min-width:1.7em;height:1.7em;font-size:.8em;background:#F6E9E6;color:#8A2E2E}
+#cnlPe .perfil{gap:.65em;padding:0 .5em}
+#cnlPe .avatar{width:2.1em;height:2.1em}
+#cnlPe .perfil-txt{display:flex;min-width:0;flex:1}
+#cnlPe .perfil-txt b{color:#fff;font-size:1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnlPe .perfil-txt small{color:#C9D1E0;font-size:.8em}
+html[data-lateral="recolhida"] :is(#cnlAlto,#cnlPe){margin-left:-.625em;margin-right:-.625em;padding-left:.625em;padding-right:.625em}
+html[data-lateral="recolhida"] #cnlAlto .marca{justify-content:center}
+html[data-lateral="recolhida"] #cnlAlto :is(.marca-nomes,.marca-chev),html[data-lateral="recolhida"] #cnlPe :is(.cnl-rot,.perfil-txt){display:none}
+html[data-lateral="recolhida"] #cnlPe>button{justify-content:center;padding:0;gap:0}
+html[data-lateral="recolhida"] #cnlPe .selo{position:absolute;top:.1em;right:.05em;min-width:1.5em;height:1.5em;font-size:.6875em;box-shadow:0 0 0 2px var(--azul)}
+.menu .cnl-tela{display:flex;padding:.15em .75em .5em}
+.menu .cnl-tela .telas-grupo{flex:1}
+.menu .cnl-tela button{flex:1;min-height:36px;padding:0 .4em}
+body.cnv-noite .menu .cnl-tela .telas-grupo{background:#0F1A2B}
+body.cnv-noite .menu .cnl-tela button{color:#DCE5F5}
+body.cnv-noite .menu .cnl-tela button[aria-pressed="true"]{background:#2C4A7C;color:#fff}
 </style>
 </head>
 <body>
@@ -4364,7 +4414,7 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.159';
+var VERSAO_SITE = '1.160';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
@@ -25949,6 +25999,82 @@ nav2Aplicar = function () {
   try { if (NAV2C.primeira && !$('app').hidden && nav2Deve() && modAtual === 'tarefas' && rotAtivo() && nav2cNav().inicio !== 'local') NAV2C.primeira = false; } catch (e) {}
   return navmAplicarBase.apply(this, arguments);
 };
+
+/* ================= v1.160: Conversas em tela ampla (computador) =================
+   Pedido do Willian Carvalho, 02/01/2027. Atrás do MESMO interruptor da navegação nova (NAV2.on). Só site.
+   Em Conversas, na faixa computador, o cabeçalho do app sai e os botões DE VERDADE (marca, sininho, conta) mudam para
+   o menu lateral; ao sair do módulo, estreitar a janela ou desligar a navegação nova, voltam ao cabeçalho.
+   São os mesmos elementos: id, contador e ações não mudam. O menu lateral fica aberto ou recolhido como a pessoa deixou.
+   O tamanho de tela vai para o menu da foto enquanto o cabeçalho está fora. Janela separada (cnv-solta) não muda. */
+function cnlDeve() { return NAV2.on && modAtual === 'conversas' && faixa() === 'computador' && !cnvSolta() && !$('app').hidden; }
+function cnlOn() { return document.body.classList.contains('cnl'); }
+function cnlAjustar() {
+  var deve = cnlDeve(); if (deve === cnlOn()) return;
+  var topo = document.querySelector('.topo'), lat = document.querySelector('.lateral'), marca = $('btMarca'), sino = $('btSino'), conta = $('btPerfil'), rec = $('btLateral');
+  if (!topo || !lat || !marca || !sino || !conta || !rec) return;
+  var foco = document.activeElement, a, p;
+  if ($('camadas').querySelector('.menu')) fecharCamadas(); // menu aberto perderia a âncora
+  if (deve) {
+    a = document.createElement('div'); a.id = 'cnlAlto'; p = document.createElement('div'); p.id = 'cnlPe';
+    marca.insertAdjacentHTML('afterbegin', '<span class="cnl-simb" aria-hidden="true"><img src="simbolo.png" alt="" width="35" height="34"></span>');
+    sino.insertBefore(cnlRot('Avisos'), $('seloSino'));
+    a.appendChild(marca); p.appendChild(sino); p.appendChild(conta);
+    lat.insertBefore(a, lat.firstChild); lat.insertBefore(p, rec);
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.cnl-simb,.cnl-rot'), function (x) { x.remove(); });
+    topo.insertBefore(marca, topo.firstChild); topo.appendChild(sino); topo.appendChild(conta);
+    ['cnlAlto', 'cnlPe'].forEach(function (id) { var e = $(id); if (e) e.remove(); });
+  }
+  document.body.classList.toggle('cnl', deve);
+  if (deve) setTimeout(cnlAtualAVista, 0);
+  if (foco && foco !== document.body && document.contains(foco) && document.activeElement !== foco) foco.focus({ preventScroll: true });
+}
+/* menu mais comprido que a tela: o item do módulo aberto não fica escondido atrás do pé do menu */
+function cnlAtualAVista() {
+  var l = document.querySelector('.lateral'), i = l && l.querySelector('.lat-item[aria-current="page"]'), p = $('cnlPe'); if (!i || !p || !i.offsetHeight) return;
+  var d = i.getBoundingClientRect().bottom + 8 - p.getBoundingClientRect().top; if (d > 0) l.scrollTop += d;
+}
+function cnlRot(t) { var s = document.createElement('span'); s.className = 'cnl-rot'; s.setAttribute('aria-hidden', 'true'); s.textContent = t; return s; }
+
+/* medirCasca já roda em toda troca de módulo, de faixa, de janela e de interruptor */
+var cnlMedirBase = medirCasca;
+var cnlAltura = 0;
+medirCasca = function () {
+  try { cnlAjustar(); } catch (e) {}
+  cnlMedirBase();
+  var h = cnlOn() ? document.querySelector('.lateral').clientHeight : 0; // a faixa de aviso ou a janela mudou a altura do menu
+  if (h !== cnlAltura) { cnlAltura = h; if (h) cnlAtualAVista(); }
+};
+
+/* sininho e conta no pé do menu: a caixa abre ao lado, alinhada por baixo */
+var cnlMenuBase = abrirMenu;
+abrirMenu = function (ancora) {
+  cnlMenuBase.apply(this, arguments);
+  if (!cnlOn() || !ancora || !ancora.closest || !ancora.closest('#cnlPe')) return;
+  var m = $('camadas').querySelector('.menu'), l = document.querySelector('.lateral').getBoundingClientRect(); if (!m) return;
+  m.style.top = 'auto'; m.style.right = 'auto'; m.style.left = (l.right + 8) + 'px'; m.style.bottom = '12px';
+  m.style.maxHeight = (window.innerHeight - 24) + 'px'; if (!m.classList.contains('sino')) m.style.overflowY = 'auto';
+};
+var cnlContaBase = abrirMenuConta;
+abrirMenuConta = function () {
+  cnlContaBase.apply(this, arguments);
+  if (!cnlOn()) return;
+  var rot = $('camadas').querySelector('.menu.conta .mc-rot');
+  if (rot) rot.insertAdjacentHTML('beforebegin', '<div class="mc-rot" id="cnlTelaRot">Tamanho de tela</div><div class="cnl-tela" role="group" aria-labelledby="cnlTelaRot"><div class="telas-grupo">' + $('telas').innerHTML + '</div></div><div class="mc-sep"></div>');
+};
+/* mudou o tamanho: marca a escolha nova nos botões do menu e refaz as medidas */
+var cnlTelaBase = aplicarTela;
+aplicarTela = function () {
+  cnlTelaBase.apply(this, arguments);
+  var g = $('camadas').querySelector('.cnl-tela .telas-grupo'); if (!g) return;
+  var f = document.activeElement, t = f && g.contains(f) ? f.getAttribute('data-tela') : '';
+  g.innerHTML = $('telas').innerHTML; medirCasca();
+  if (t) g.querySelector('[data-tela="' + t + '"]').focus();
+};
+/* menu recolhido: nome ao passar o mouse, como nos módulos */
+['mouseover', 'focusin'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { var b = cnlOn() && e.target.closest && e.target.closest('#cnlPe>button,#cnlAlto>button'); if (b) mostrarDica(b); });
+});
 
 iniciar();
 /* ================= v1.82: postos locais, casa × cobertura =================
