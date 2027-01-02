@@ -4203,18 +4203,17 @@ html[data-lateral="recolhida"] .n2-busca-bt span,html[data-lateral="recolhida"] 
 /* celular estreito, perfil simples: a seta da marca encostava na lupa (vinha da 1.150); o toque na marca segue abrindo o menu */
 @media (max-width:399px){body.nav2.nav2-simples .marca .marca-chev{display:none}}
 /* ---------- v1.160: Conversas em tela ampla no computador; cabeçalho mais baixo ----------
-   Tudo depende de body.nav2 (navegação nova): desligada, nada muda.
-   1) Cabeçalho mais baixo em todos os módulos (computador e celular), com toque de 44 px em tela de toque.
-   2) Em Conversas, no computador (body.cnl), o cabeçalho sai e logo, sininho e usuário ficam no menu lateral. */
+   1) Cabeçalho mais baixo em todos os módulos (computador e celular), com toque de 44 px. Para todos desde a v1.161.
+   2) Só com a navegação nova: em Conversas, no computador (body.cnl), o cabeçalho sai e logo, sininho e usuário ficam no menu lateral. */
 @media (min-width:1024px){
-  body.nav2:not(.cnl) .topo{padding:calc(.3em + var(--topo-seg)) 1.5em .3em}
-  body.nav2:not(.cnl) .topo .marca img.marca-h{height:2.25em}
-  body.nav2:not(.cnl) .topo .avatar{width:2.25em;height:2.25em}
+  body:not(.cnl) .topo{padding:calc(.3em + var(--topo-seg)) 1.5em .3em}
+  body:not(.cnl) .topo .marca img.marca-h{height:2.25em}
+  body:not(.cnl) .topo .avatar{width:2.25em;height:2.25em}
 }
 @media (max-width:767px){
-  body.nav2 .topo{padding:calc(.25em + var(--topo-seg)) 1em .25em}
-  body.nav2 .topo .marca img.marca-h{height:2.125em}
-  body.nav2 .topo .selo{top:0}
+  body .topo{padding:calc(.25em + var(--topo-seg)) 1em .25em}
+  body .topo .marca img.marca-h{height:2.125em}
+  body .topo .selo{top:0}
 }
 body.cnl .topo{display:none}
 body.cnl .lateral{padding-top:0}
@@ -4414,7 +4413,7 @@ body.cnv-noite .menu .cnl-tela button[aria-pressed="true"]{background:#2C4A7C;co
 
 /* ================= Configuração ================= */
 var MOTOR = 'https://script.google.com/macros/s/AKfycbzyegcPesXCGSXVs59m6Soaau75Hg-wJ1SDxQLf9jCEb9qm_ihHSSHf_R1NHD4VeWQUpA/exec';
-var VERSAO_SITE = '1.160';
+var VERSAO_SITE = '1.161';
 var TELAS = [
   { id: 'auto', rotulo: 'Automático', px: 16 },
   { id: '1080', rotulo: '1080', px: 15 },
